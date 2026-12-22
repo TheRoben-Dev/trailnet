@@ -30,7 +30,7 @@ jobs:
       - run: shellcheck deploy/*.sh
       - name: The files of a release
         run: |
-          deploy/make-release.sh 0.0.1 "example/x@sha256:$(printf '0%.0s' {1..64})" out
+          deploy/make-release.sh 0.0.1 "example/x@sha256:$(printf '0%.0s' {1..64})" "$PWD/out"
           test -s out/release.json && tar -tzf out/trailnet-host.tar.gz trailnetctl
 
   web:
