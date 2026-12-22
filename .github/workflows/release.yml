@@ -70,3 +70,8 @@ jobs:
           python3 deploy/changelog.py notes "$VERSION" >notes.md
           cp deploy/install.sh out/
           gh release create "$TAG" out/* --verify-tag --title "TrailNet $VERSION" --notes-file notes.md --latest
+
+  try:
+    needs: publish
+    permissions: {}
+    uses: ./.github/workflows/try-release.yml

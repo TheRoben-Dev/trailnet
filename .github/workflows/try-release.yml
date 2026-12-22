@@ -1,0 +1,27 @@
+# Installs the published release the way the README says, on a clean Ubuntu machine with internet access.
+name: Try the release
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions: {}
+
+jobs:
+  install:
+    strategy: { fail-fast: false, matrix: { machine: [ubuntu-24.04, ubuntu-24.04-arm] } }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 15
+    steps:
+      - run: |
+          curl -fsSLO "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/latest/download/install.sh"
+          sudo bash install.sh
+      - name: Healthy, only on loopback, and the first sync gets every source
+        run: |
+          curl -fsS http://127.0.0.1:8420/health
+          test "$(sudo ss -Hltn 'sport = :8420' | awk '{print $4}')" = 127.0.0.1:8420
+          for _ in $(seq 60); do
+            health=$(curl -s http://127.0.0.1:8420/health)
+            jq -e '.status == "ok" and (.games.hsr.stale == []) and .games.hsr.lastSync' <<<"$health" && exit 0
+            sleep 5
+          done
+          echo "$health"; sudo journalctl -u trailnet.service -n 60 --no-pager; exit 1
+      - run: sudo /opt/trailnet/current/trailnetctl status
