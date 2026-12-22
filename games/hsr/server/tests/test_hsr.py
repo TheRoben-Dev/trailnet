@@ -1,0 +1,176 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from saved import inputs, part, read  # noqa: E402
+
+from trailnet.games import AccountError, SourceError, load_game  # noqa: E402
+
+GAME = load_game(Path(__file__).parents[2])
+resources, builds, quests, account = (part(GAME, n) for n in ("resources", "builds", "quests", "account"))
+
+
+@pytest.fixture(scope="module")
+def saved() -> dict[str, Any]:
+    return inputs(GAME)
+
+
+def test_resources(saved: dict[str, Any]) -> None:
+    data = saved["resources"]
+    acheron = data["characters"]["1308"]
+    assert (acheron["name"], acheron["path"], acheron["element"], acheron["rarity"]) == ("Acheron", "Nihility", "Lightning", 5)
+    # In-game base ATK of a level 80 Acheron is 698. Six ascensions, then 79 levels.
+    base, step = acheron["base"][6]["atk"]
+    assert int(base + step * 79) == 698
+    assert sum(v for p, v in acheron["traces"].values() if p == "AttackAddedRatio") == pytest.approx(0.28)
+    assert data["characters"]["8006"]["twin"] == "8005"
+    assert data["characters"]["1224"]["name"] == "March 7th • The Hunt"
+    assert data["sets"]["117"]["places"] == ["Cavern of Corrosion: The Reverie (Dreamscape)"]
+    assert data["lightCones"]["23024"]["stats"][0] == {"CriticalDamageBase": 0.36}
+
+
+def test_resources_reject_a_changed_schema() -> None:
+    raw = read("starrailres")
+    del raw["files"]["relics"]["61171"]["set_id"]
+    with pytest.raises(SourceError):
+        resources.normalize(raw["files"], raw["info"])
+
+
+def test_builds() -> None:
+    data = builds.normalize({k: v.encode() for k, v in read("optimizer").items()})
+    builds.validate(data)
+    assert len(data["characters"]) == 109 and data["problems"] == {}
+    acheron = data["characters"]["1308"]
+    assert acheron["mains"]["rope"] == ["AttackAddedRatio"] and acheron["cone"] == "23024"
+    assert acheron["variants"][0]["sets"][0]["names"] == ["Pioneer Diver of Dead Waters"]
+    # Announced but unreleased characters are in the source. They must not get through.
+    assert "1514" not in data["released"] and "1514" not in json.dumps(data["characters"])
+
+
+def test_one_unreadable_character_does_not_lose_the_rest() -> None:
+    files = read("optimizer")
+    path = next(p for p, s in files.items() if "'1308'" in s and "conditionals/character" in p)
+    files[path] = files[path].replace("Stats.CD", "Stats.NewThing")
+    data = builds.normalize({k: v.encode() for k, v in files.items()})
+    assert "1308" in data["problems"] and "1308" not in data["characters"] and len(data["characters"]) > 100
+
+
+def test_builds_fetch_only_what_changed(monkeypatch: pytest.MonkeyPatch) -> None:
+    files, seen = read("optimizer"), []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.path)
+        if request.url.path.endswith("/git/trees/main"):
+            return httpx.Response(200, json={"truncated": False, "tree": [{"path": p, "type": "blob", "sha": str(len(s))} for p, s in files.items()]})
+        if request.url.path.endswith("/commits/main"):
+            return httpx.Response(200, text="c0ffee")
+        return httpx.Response(200, text=files[request.url.path.split("/c0ffee/")[1]])
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        first = builds.fetch(client, None)
+        assert first["commit"] == "c0ffee" and len(seen) == len(files) + 2
+        seen.clear()
+        assert builds.fetch(client, first) is first and len(seen) == 2
+
+
+def test_quests() -> None:
+    raw = read("missions")
+    data = quests.normalize(raw["missions"], raw["chapters"], raw["version"], raw["text"])
+    points = {p["id"]: p for p in data["points"]}
+    main = [p for p in data["points"] if p["kind"] == "main"]
+    assert main[0]["title"] == "Chaos In the Deep" and main[0]["requires"] == []
+    assert all(set(p["requires"]) <= set(points) for p in points.values())
+    assert all(points[r]["order"] < p["order"] for p in points.values() for r in p["requires"])
+    luofu = points["m1021501"]
+    assert luofu["title"] == "A Dragon Gallant, Its Ocean Distant"
+    with pytest.raises(SourceError):
+        quests.normalize([{"nope": 1}], raw["chapters"], raw["version"], raw["text"])
+
+
+def test_dataset(saved: dict[str, Any]) -> None:
+    import yaml
+
+    def load(name: str) -> Any:
+        return yaml.safe_load((GAME.content / f"{name}.yaml").read_text("utf-8"))
+
+    files = GAME.server.build(saved, load)
+    roster = files["roster"]
+    assert roster["characters"]["1308"]["req"] == "m1030701"
+    assert roster["characters"]["1001"]["req"] is None
+    assert roster["sets"]["117"]["req"] == "m1030701"
+    # A character nobody tagged stays hidden instead of showing up.
+    saved = {**saved, "resources": {**saved["resources"], "characters": {**saved["resources"]["characters"], "1999": saved["resources"]["characters"]["1308"]}}}
+    assert GAME.server.build(saved, load)["roster"]["characters"]["1999"]["req"] == "!untagged"
+    # Without any synced data, the calculator and progress still work.
+    bare = GAME.server.build({}, load)
+    assert bare["rates"]["types"] and bare["progress"]["points"] and bare["roster"]["characters"] == {}
+
+
+def test_every_released_character_has_a_tag_and_every_place_is_known(saved: dict[str, Any]) -> None:
+    import yaml
+
+    spoilers = yaml.safe_load((GAME.content / "spoilers.yaml").read_text("utf-8"))
+    ids = spoilers["characters"]["ids"]
+    released = builds.normalize({k: v.encode() for k, v in read("optimizer").items()})["released"]
+    assert [i for i in released if not i.endswith("b1") and i not in ids and i[:2] not in spoilers["characters"]["prefixes"]] == []
+    assert [s for s, v in saved["resources"]["sets"].items() if v["kind"] == "planar" and s not in spoilers["sets"]] == []
+
+
+def lookup(*replies: Any) -> Any:
+    answers = list(replies)
+
+    def handler(_: httpx.Request) -> httpx.Response:
+        value = answers.pop(0)
+        if isinstance(value, Exception):
+            raise value
+        return value if isinstance(value, httpx.Response) else httpx.Response(200, json=value)
+
+    async def run() -> Any:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await account.lookup(client, "700000001")
+
+    return asyncio.run(run()), len(answers)
+
+
+def test_showcase_is_normalized() -> None:
+    result, _ = lookup(read("showcase-made-up"))
+    assert result.ttl == 60 and result.data["level"] == 66
+    people = {c["id"]: c for c in result.data["characters"]}
+    assert len(people) == 5  # Assist and showcase list the same people twice.
+    assert people["1005"]["enhanced"] is True and people["1005"]["eidolon"] == 1 and people["1308"]["eidolon"] == 0
+    assert people["1308"]["relics"][0]["subs"][0] == {"id": "8", "count": 3, "step": 3}
+    assert people["1001"]["cone"] is None and people["1001"]["relics"] == []
+
+
+@pytest.mark.parametrize(("status", "code"), [(400, "invalid_id"), (404, "not_found"), (424, "maintenance"), (429, "rate_limited")])
+def test_clear_answers_are_final(status: int, code: str) -> None:
+    with pytest.raises(AccountError) as error:
+        lookup(httpx.Response(status, headers={"retry-after": "30"}))  # A second request would find no answer and fail differently.
+    assert error.value.code == code
+    if status == 429:
+        assert error.value.retry_after == 30
+
+
+def test_the_second_source_is_only_for_outages() -> None:
+    result, left = lookup(httpx.Response(503), read("showcase-made-up"))
+    assert result.data["source"]["label"] == "Mihomo" and left == 0
+    with pytest.raises(AccountError) as error:
+        lookup(httpx.ConnectError("down"), httpx.Response(500))
+    assert error.value.code == "unavailable"
+    with pytest.raises(AccountError) as error:
+        lookup({"detailInfo": {"avatarDetailList": [{"avatarId": 1}]}}, {"surprise": 1})
+    assert error.value.code == "changed"
+
+
+def test_empty_showcase_is_not_an_error() -> None:
+    result, _ = lookup({"detailInfo": {"uid": 700000002, "level": 30}, "ttl": 60})
+    assert result.data["characters"] == [] and result.data["level"] == 30

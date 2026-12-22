@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+from dataclasses import replace
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+
+from trailnet.config import Config
+from trailnet.files import read_json
+from trailnet.games import Game, Source, load_games
+from trailnet.sync import publish, published_root, sync_game
+
+
+def published(config: Config, name: str) -> Any:
+    root = published_root(config.data)
+    entry = read_json(root / "index.json")["games"]["lanternfall"]
+    return read_json(root / "lanternfall" / entry["version"] / f"{name}.json")
+
+
+def with_source(config: Config, results: list[Any]) -> Game:
+    def fetch(_: httpx.Client, __: Any) -> dict[str, Any]:
+        value = results.pop(0)
+        if isinstance(value, Exception):
+            raise value
+        return dict(value)
+
+    def validate(data: dict[str, Any]) -> None:
+        if "ok" not in data:
+            raise ValueError("no ok")
+
+    game = load_games(config.games)[0]
+    return replace(game, server=replace(game.server, sources=[Source("s", "S", "https://s.example", "MIT", fetch, validate)]))
+
+
+def test_bad_data_never_replaces_good_data(config: Config) -> None:
+    game = with_source(config, [{"ok": 1}, {"broken": 1}, httpx.ConnectError("down"), {"ok": 2}])
+    saved = config.data / "sources/lanternfall/s.json"
+    with httpx.Client() as client:
+        assert sync_game(config, game, client)
+        assert not sync_game(config, game, client)
+        status = read_json(saved.with_name("status.json"))["s"]
+        assert status["ok"] is False and "no ok" in status["error"] and status["syncedAt"]
+        assert read_json(saved) == {"ok": 1}
+        assert not sync_game(config, game, client)
+        assert read_json(saved) == {"ok": 1}
+        assert sync_game(config, game, client)
+        assert read_json(saved) == {"ok": 2}
+
+
+def test_publish_keeps_the_last_good_version_when_a_module_breaks(config: Config) -> None:
+    assert publish(config)
+    index = read_json(published_root(config.data) / "index.json")
+    game = load_games(config.games)[0]
+
+    def broken(*_: Any) -> dict[str, Any]:
+        raise RuntimeError("bug")
+
+    assert not publish(config, [replace(game, server=replace(game.server, build=broken))])
+    after = read_json(published_root(config.data) / "index.json")
+    assert after["games"]["lanternfall"]["version"] == index["games"]["lanternfall"]["version"]
+    assert "bug" in after["games"]["lanternfall"]["error"]
+
+
+def test_one_broken_module_does_not_affect_another(config: Config) -> None:
+    bad = config.games / "broken"
+    (bad / "server").mkdir(parents=True)
+    (bad / "game.json").write_text('{"id": "broken", "name": "Broken", "capabilities": []}')
+    (bad / "server/__init__.py").write_text("raise RuntimeError('import failed')")
+    assert [g.id for g in load_games(config.games)] == ["lanternfall"]
+    assert publish(config)
+    assert published(config, "progress")["points"]
+
+
+def test_same_input_gives_the_same_version(config: Config) -> None:
+    publish(config)
+    first = read_json(published_root(config.data) / "index.json")["games"]["lanternfall"]["version"]
+    publish(config)
+    assert read_json(published_root(config.data) / "index.json")["games"]["lanternfall"]["version"] == first
+
+
+@pytest.mark.parametrize(("text", "used"), [("keepers: [{id: k9, name: Local, craft: Tin}]", "local"), ("- not a mapping", "invalid"), ("{", "invalid")])
+def test_a_local_file_wins_and_is_labelled(config: Config, text: str, used: str) -> None:
+    local: Path = config.overrides / "lanternfall/world.yaml"
+    local.parent.mkdir(parents=True)
+    local.write_text(text)
+    assert publish(config)
+    assert published(config, "overrides") == {"world": used}
+    keepers = published(config, "keepers")
+    if used == "local":
+        assert keepers == [{"id": "k9", "name": "Local", "craft": "Tin", "local": True}]
+    else:
+        assert keepers[0]["name"] == "Osk"

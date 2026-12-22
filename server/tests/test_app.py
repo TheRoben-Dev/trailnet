@@ -1,0 +1,147 @@
+from __future__ import annotations
+
+import time
+from collections.abc import Iterator
+from dataclasses import replace
+from typing import Any
+
+import httpx
+import pytest
+from starlette.testclient import TestClient
+
+from trailnet import app as app_module
+from trailnet.config import Config
+from trailnet.games import AccountError, AccountResult, load_games
+from trailnet.sync import publish
+
+HEAD = {"X-TrailNet": "1"}
+P, D = "c" * 32, "d" * 32
+
+
+@pytest.fixture
+def client(config: Config) -> Iterator[TestClient]:
+    publish(config)
+    with TestClient(app_module.create_app(config), base_url="http://trailnet.test") as client:
+        yield client
+
+
+def save(client: TestClient) -> None:
+    assert client.post("/api/profiles", json={"id": P, "name": " Robin "}, headers=HEAD).status_code == 200
+
+
+def test_profiles_and_facts_round_trip(client: TestClient) -> None:
+    save(client)
+    now = int(time.time() * 1000)
+    edit = {"game": "lanternfall", "key": "q/arrive", "value": True, "editedAt": now, "device": D}
+    first = client.post(f"/api/profiles/{P}/exchange", json={"now": now, "since": 0, "facts": [edit]}, headers=HEAD).json()
+    assert [(f["key"], f["value"]) for f in first["facts"]] == [("q/arrive", True)]
+    assert client.get("/api/profiles").json()["profiles"][0]["name"] == "Robin"
+
+
+@pytest.mark.parametrize("change", [
+    {"key": "no spaces"}, {"key": "x" * 121}, {"game": "../x"}, {"value": {"a": 1}}, {"value": "x" * 2001}, {"device": "x"},
+    {"editedAt": "now"}, {"editedAt": True},
+])
+def test_bad_facts_are_refused(client: TestClient, change: dict[str, Any]) -> None:
+    save(client)
+    edit = {"game": "lanternfall", "key": "k", "value": 1, "editedAt": 1, "device": D, **change}
+    assert client.post(f"/api/profiles/{P}/exchange", json={"now": 1, "since": 0, "facts": [edit]}, headers=HEAD).status_code == 400
+
+
+@pytest.mark.parametrize("headers", [
+    {}, {**HEAD, "Origin": "https://evil.example"}, {**HEAD, "Sec-Fetch-Site": "cross-site"}, {**HEAD, "Origin": "null"},
+])
+def test_writes_from_other_sites_are_refused(client: TestClient, config: Config, headers: dict[str, str]) -> None:
+    for path in ("/api/updates/update", "/api/updates/check", "/api/profiles"):
+        assert client.post(path, json={"id": P, "name": "x"}, headers=headers).status_code == 403
+    assert not (config.control / "request-update").exists()
+
+
+def test_update_buttons_only_write_fixed_requests(client: TestClient, config: Config) -> None:
+    assert client.post("/api/updates/update", json={"cmd": "rm -rf /"}, headers=HEAD).status_code == 202
+    assert (config.control / "request-update").read_bytes() == b""
+    assert client.post("/api/updates/..%2Fevil", headers=HEAD).status_code in {404, 405}
+    assert client.post("/api/updates/anything", headers=HEAD).status_code == 404
+    assert client.get("/api/updates").json()["pending"] == ["update"]
+    client.post("/api/updates/auto", json={"enabled": False}, headers=HEAD)
+    assert client.get("/api/updates").json()["auto"] is False
+
+
+def test_writes_wait_while_an_update_runs(client: TestClient, config: Config) -> None:
+    save(client)
+    config.status.mkdir(parents=True, exist_ok=True)
+    (config.status / "maintenance").touch()
+    reply = client.post(f"/api/profiles/{P}/exchange", json={"now": 1, "since": 0, "facts": []}, headers=HEAD)
+    assert reply.status_code == 503 and reply.json()["retryAfter"] == 5
+    assert client.get("/api/profiles").status_code == 200
+
+
+@pytest.mark.parametrize("path", [
+    "/data/assets/..%2f..%2fdb%2ftrailnet.sqlite3", "/..%2f..%2fstate%2fdb%2ftrailnet.sqlite3", "/data/lanternfall/..%2f..%2f/index.json",
+])
+def test_no_path_leaves_its_directory(client: TestClient, path: str) -> None:
+    reply = client.get(path)
+    assert reply.status_code == 404 or "TrailNet" in reply.text
+    assert b"SQLite" not in reply.content
+
+
+def test_pages_carry_the_security_headers(client: TestClient) -> None:
+    reply = client.get("/lanternfall/guides/guide-001")
+    assert reply.status_code == 200 and "<title>TrailNet</title>" in reply.text
+    assert "default-src 'self'" in reply.headers["content-security-policy"]
+    assert reply.headers["cache-control"] == "no-cache"
+
+
+def test_health_reports_missing_data_and_update_errors(client: TestClient, config: Config) -> None:
+    assert client.get("/health").json()["status"] == "ok"
+    config.status.mkdir(parents=True, exist_ok=True)
+    (config.status / "updater.json").write_text('{"lastError": "Rolled back 9.9.9", "lastCheck": "2026-01-01T00:00:00Z"}')
+    value = client.get("/health").json()
+    assert value["status"] == "degraded" and value["problems"] == ["updates: Rolled back 9.9.9"]
+
+
+class Upstream:
+    def __init__(self) -> None:
+        self.calls = 0
+        self.error: AccountError | None = None
+
+    async def __call__(self, _: httpx.AsyncClient, account: str) -> AccountResult:
+        self.calls += 1
+        if self.error:
+            raise self.error
+        return AccountResult({"uid": account, "n": self.calls}, 300)
+
+
+@pytest.fixture
+def upstream(config: Config, monkeypatch: pytest.MonkeyPatch) -> Upstream:
+    fake = Upstream()
+    games = [replace(g, server=replace(g.server, account=fake, account_id=r"[0-9]{3}")) for g in load_games(config.games)]
+    monkeypatch.setattr(app_module, "load_games", lambda _: games)
+    return fake
+
+
+def test_account_lookups_are_cached_validated_and_limited(upstream: Upstream, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    def get(account: str) -> httpx.Response:
+        return client.get(f"/api/games/lanternfall/account/{account}")
+
+    assert get("12x").status_code == 400 and upstream.calls == 0
+    assert get("111").json()["n"] == 1
+    assert get("111").json()["n"] == 1 and upstream.calls == 1
+    clock = [time.time() + 301]
+    monkeypatch.setattr(app_module.time, "time", lambda: clock[0])
+    upstream.error = AccountError("rate_limited", 429, 120)
+    stale = get("111").json()
+    assert stale["stale"] is True and stale["n"] == 1 and upstream.calls == 2
+    # The limit covers every account, and nothing is sent until it has passed.
+    assert get("222").status_code == 429 and get("222").json()["retryAfter"] > 100 and upstream.calls == 2
+    clock[0] += 121
+    upstream.error = None
+    assert get("222").json()["uid"] == "222" and upstream.calls == 3
+
+
+def test_not_found_is_remembered(upstream: Upstream, client: TestClient) -> None:
+    upstream.error = AccountError("not_found", 404, 300)
+    for _ in range(3):
+        assert client.get("/api/games/lanternfall/account/404").json()["error"] == "not_found"
+    assert upstream.calls == 1
+    assert client.get("/api/games/nothing/account/1").status_code == 404

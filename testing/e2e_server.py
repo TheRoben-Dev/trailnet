@@ -1,6 +1,6 @@
 """The real server with saved data and no network, for browser tests.
 
-    python testing/e2e_server.py PORT             saved fixtures, thrown away afterwards
+    python testing/e2e_server.py PORT             saved fixtures and the test game, thrown away afterwards
     python testing/e2e_server.py PORT STATE_DIR   an existing state directory, with the made-up showcase
 """
 
@@ -24,6 +24,13 @@ def main() -> None:
     port = int(sys.argv[1])
     state = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(tempfile.mkdtemp(prefix="trailnet-e2e-"))
     os.environ["TRAILNET_STATE"] = str(state)
+    if len(sys.argv) <= 2:
+        games_dir = state / "games"
+        games_dir.mkdir()
+        (games_dir / "hsr").symlink_to(ROOT / "games/hsr")
+        (games_dir / "lanternfall").symlink_to(ROOT / "testing/games/lanternfall")
+        os.environ["TRAILNET_GAMES"] = str(games_dir)
+        os.environ.setdefault("TRAILNET_STATIC", str(ROOT / "web/dist-e2e"))
     import uvicorn
 
     from trailnet import app
