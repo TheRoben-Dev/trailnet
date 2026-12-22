@@ -55,7 +55,7 @@ export function Redacted({ node, game, inline = false }: { node: Hidden; game: P
     return (
       <>
         {node.hint && <span class="hint-text">{node.hint} </span>}
-        <button type="button" class="redacted-inline" aria-label="Hidden spoiler. Reveal once" onClick={() => ask(true)}><span aria-hidden="true">beyond your trail</span></button>
+        <button type="button" class="redacted-inline" aria-label="Beyond your trail: hidden spoiler. Reveal once" onClick={() => ask(true)}><span aria-hidden="true">beyond your trail</span></button>
         {dialog}
       </>
     );

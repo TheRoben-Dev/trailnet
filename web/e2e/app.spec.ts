@@ -1,0 +1,147 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { finished, published } from "../tests/data";
+import { openAs, profile, visit } from "./util";
+
+const hsr = published("games/hsr"), lantern = published("testing/games/lanternfall");
+const MIDWAY = finished(hsr.progress, "m1030701");
+
+test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
+  const p = await profile(request, "Two devices", { lanternfall: { "q/arrive": true } });
+  const [a, b] = [await browser.newContext(), await browser.newContext()];
+  const [one, two] = [await openAs(a, p, "/lanternfall/progress"), await openAs(b, p, "/lanternfall/progress")];
+  const lamps = "Lamps lit", missions = (page: typeof one) => page.getByRole("checkbox", { name: "Repair the ferry" });
+  await expect(missions(two)).toBeVisible();
+  await a.setOffline(true);
+  await b.setOffline(true);
+  await missions(one).click();
+  await one.getByLabel(lamps).fill("5");
+  await one.getByLabel(lamps).blur();
+  await expect(one.locator("header .sync")).toHaveText("Saved on this device");
+  await two.waitForTimeout(30);
+  await two.getByLabel(lamps).fill("9"); // The later edit of the same fact.
+  await two.getByLabel(lamps).blur();
+  // The device with the later edit comes back first, so the older one must not overwrite it.
+  await b.setOffline(false);
+  await expect(two.locator("header .sync")).toHaveText("Saved");
+  await a.setOffline(false);
+  await expect(one.locator("header .sync")).toHaveText("Saved");
+  await expect(one.getByLabel(lamps)).toHaveValue("9");
+  await two.evaluate(() => dispatchEvent(new Event("online")));
+  await expect(missions(two)).toBeChecked();
+  await a.close();
+  await b.close();
+});
+
+test("marking a mission offers everything before it, and unmarking offers what depends on it", async ({ context, request }) => {
+  const p = await profile(request, "Graph", { lanternfall: { "q/arrive": true, "q/ferry": true, "q/reef": true } });
+  const page = await openAs(context, p, "/lanternfall/progress");
+  await page.getByText("The Dock").last().click();
+  await page.getByRole("checkbox", { name: "Repair the ferry" }).click();
+  await expect(page.getByRole("dialog")).toContainText("1 finished mission needs");
+  await page.getByRole("button", { name: "Unmark all 2" }).click();
+  await expect(page.getByText("ZQMISSION")).toHaveCount(0);
+  await page.getByLabel(/full name of the mission/).fill("zqmission cross the reef");
+  await page.getByRole("button", { name: "Set" }).click();
+  await expect(page.getByRole("checkbox", { name: "Repair the ferry" })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: /ZQMISSION/ })).not.toBeChecked();
+});
+
+test("a UID import gives a build check and only suggests what it can prove", async ({ context, request }) => {
+  const p = await profile(request, "Import", { hsr: { ...MIDWAY, "own/1003": true } });
+  const page = await openAs(context, p, "/hsr/check");
+  await page.getByLabel("Your UID").fill("12");
+  await page.getByRole("button", { name: "Import" }).click();
+  await expect(page.getByRole("alert")).toContainText("9 or 10 digits");
+  for (const [uid, text] of [["700000003", "No account has that UID"], ["700000004", "isn't answering"], ["700000002", "empty or hidden"]] as const) {
+    await page.getByLabel("Your UID").fill(uid);
+    await page.locator(".import form button").click();
+    await expect(page.locator(".import")).toContainText(text);
+  }
+});
+
+test("a build check explains itself and keeps working offline", async ({ context, request }) => {
+  const p = await profile(request, "Check", { hsr: { ...MIDWAY, "own/1003": true } });
+  const page = await openAs(context, p, "/hsr/check");
+  await page.getByLabel("Your UID").fill("700000001");
+  await page.locator(".import form button").click();
+  await page.getByRole("button", { name: "Update profile" }).click();
+  await expect(page.getByRole("heading", { name: "Acheron" })).toBeVisible();
+  await page.getByRole("button", { name: /^Feet ?: 55 of 100$/ }).click();
+  await expect(page.locator(".explain")).toContainText("1.70 useful rolls. A perfect relic for this character would have 7.00");
+  await expect(page.locator(".fixes li").first()).toContainText("Izumo Gensei");
+  await context.setOffline(true);
+  await page.getByRole("link", { name: "Farm next" }).click();
+  await expect(page.locator(".stop").first()).toBeVisible();
+  await page.getByRole("link", { name: "Characters", exact: true }).click();
+  // Himeko was marked by hand and isn't in the showcase. She's still owned.
+  await page.getByLabel("Owned").selectOption("yes");
+  await expect(page.locator(".roster")).toContainText("Himeko");
+  await expect(page.locator(".roster li")).toHaveCount(6);
+});
+
+test("the calculator answers from the numbers entered, offline", async ({ context, request }) => {
+  const p = await profile(request, "Warps", { hsr: { ...MIDWAY } });
+  const page = await openAs(context, p, "/hsr/warps");
+  await context.setOffline(true);
+  await page.getByLabel("Pulls since your last 5★").fill("89");
+  await page.getByLabel("Stellar Jade").fill("160");
+  await expect(page.locator(".chance")).toContainText("50.0%");
+  await page.getByText("My last 5★ here wasn't the featured one").click();
+  await expect(page.locator(".chance")).toContainText("100%");
+  await page.getByLabel("What are you pulling for?").selectOption("character-cone");
+  await page.getByLabel("Special Passes").fill("60");
+  await expect(page.getByRole("heading", { name: "Does the order matter?" })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/[€$£]\s?\d|top.?up/i);
+});
+
+test("moving a profile: export, then import as a new one", async ({ context, request }) => {
+  const p = await profile(request, "Mover", { lanternfall: { "q/arrive": true, lamps: 7 } });
+  const page = await openAs(context, p, "/settings");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Export/ }).click();
+  await page.locator('input[type="file"]').setInputFiles(await (await download).path());
+  await expect(page.getByRole("button", { name: "Mover", exact: true })).toHaveCount(2);
+  await visit(page, "/lanternfall/progress");
+  await expect(page.getByLabel("Lamps lit")).toHaveValue("7");
+});
+
+test("updates: the buttons ask the host and nothing else", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Updates"), "/settings/updates");
+  await page.getByRole("button", { name: "Check now" }).click();
+  await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
+});
+
+const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/characters", "/hsr/characters/1308",
+  "/hsr/gear/set-117", "/hsr/warps", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
+for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
+  test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
+    test.setTimeout(90_000);
+    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
+    const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
+    const { pack } = await import("../../games/hsr/web/showcase");
+    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, ...pack(showcase) }, lanternfall: finished(lantern.progress, "arrive") });
+    const page = await openAs(context, p);
+    for (const path of PAGES) {
+      await visit(page, path);
+      if (path === "/hsr/check/1308") await page.locator(".peaks button").nth(3).click();
+      const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => `${n.target.join(" ")} ${n.failureSummary ?? ""}`).slice(0, 3).join(" | ")}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} overflows`).toBeLessThanOrEqual(0);
+    }
+    await context.close();
+  });
+}
+
+test("keyboard: skip link, search and results", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Keys", { hsr: { ...MIDWAY } }), "/hsr");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("/");
+  await page.getByRole("combobox", { name: "Search" }).fill("acheron");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/characters\/1308/);
+});
+

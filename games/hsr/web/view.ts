@@ -80,7 +80,8 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
 
   const characters = new Map<string, SafeCharacter>();
   let hiddenCharacters = 0;
-  for (const [id, { req: _, ...c }] of Object.entries(roster.characters)) {
+  for (const [id, { req, ...c }] of Object.entries(roster.characters)) {
+    void req; // Pages never get to see why something is hidden.
     if (c.twin) continue;
     if (!charSeen(id)) { hiddenCharacters++; continue; }
     const number = (k: "level" | "eidolon" | "rank"): object => (typeof facts[ownKey(id, k)] === "number" ? { [k]: facts[ownKey(id, k)] } : {});

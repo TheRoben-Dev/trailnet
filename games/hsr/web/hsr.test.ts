@@ -1,0 +1,166 @@
+import { describe, expect, it } from "vitest";
+import type { Facts } from "@core/types";
+import { finished, published, seeFor } from "../../../web/tests/data";
+import { plan } from "./farm";
+import { check, idealSubs, maxRoll, pickBuild, scoreSlot, wears } from "./score";
+import { pack, unpack, type Account } from "./showcase";
+import { show, statSheet } from "./stats";
+import { isHidden, type Files, type SafeCharacter, type View } from "./types";
+import { entities, makeView, ownKey } from "./view";
+
+const files = published("games/hsr");
+const raw = files as unknown as Files;
+const account = files.showcase as Account;
+const view = (facts: Facts, revealed: string[] = [], shown = { story: false, roster: false }): View =>
+  makeView(files, { see: seeFor(files.progress, facts, shown), facts, revealed: new Set(revealed) });
+const story = files.progress.points.filter((p) => p.kind === "main").map((p) => p.id);
+const NEW: Facts = {}, MIDWAY = finished(files.progress, "m1021501"), DONE = finished(files.progress, ...story);
+const imported = view({ ...DONE, ...pack(account) });
+const acheron = imported.characters.get("1308")!;
+
+describe("what a profile may see", () => {
+  const secrets = (facts: Facts): string[] => {
+    const see = seeFor(files.progress, facts);
+    return [
+      ...Object.values(raw.roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
+      ...Object.values(raw.roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
+      ...Object.values(raw.roster.sets).flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
+    ];
+  };
+  const text = (facts: Facts): string => {
+    const { characters, cones, sets, ...rest } = view(facts);
+    const see = seeFor(files.progress, facts);
+    return JSON.stringify([[...characters], [...cones], [...sets], { ...rest, gear: null }, entities(files, facts).filter((e) => see(e.req, e.scope))]);
+  };
+  it.each([["new", NEW], ["midway", MIDWAY], ["finished", DONE]] as const)("a %s profile gets no hidden name", (name, facts) => {
+    const hidden = secrets(facts), seen = text(facts);
+    expect(hidden.length > 10).toBe(name !== "finished");
+    expect(hidden.filter((n) => seen.includes(JSON.stringify(n).slice(1, -1)))).toEqual([]);
+  });
+  it("shows more as the story goes on", () => {
+    expect(view(NEW).characters.has("1308")).toBe(false);
+    expect(view(NEW).hiddenCharacters).toBeGreaterThan(view(MIDWAY).hiddenCharacters);
+    expect(view(DONE).characters.has("1308")).toBe(true);
+  });
+  it("always shows owned and imported characters, and the gear they wear", () => {
+    expect(view({ [ownKey("1308")]: true }).characters.get("1308")?.name).toBe("Acheron");
+    const v = view({ ...pack(account) });
+    expect(v.characters.get("1308")?.owned).toBe(false);
+    expect(v.sets.has("117")).toBe(true);
+    expect(v.sets.has("127")).toBe(false);
+  });
+  it("adds a hidden character only by its full name", () => {
+    const v = view(NEW);
+    expect([v.byFullName("acher"), v.byFullName(" ACHERON ")]).toEqual([null, "1308"]);
+  });
+  it("puts teams the player can build first, and knows enhanced teammates", () => {
+    const teams = view({ ...DONE, ...Object.fromEntries(["1303", "1301", "8005", "1225"].map((id) => [ownKey(id), true])) }).characters.get("8005")!.build!.variants[0]!.teams;
+    expect(teams.map((t) => t.owned)).toEqual([...teams.map((t) => t.owned)].sort((a, b) => b - a));
+    expect(teams.flatMap((t) => t.members).some((m) => !isHidden(m) && m.id === "1310")).toBe(true);
+  });
+});
+
+describe("imported stats", () => {
+  it("unpacks what it packed", () => {
+    expect(acheron.shown).toMatchObject({ level: 80, eidolon: 0, unknown: 0, enhanced: false });
+    expect(acheron.shown!.relics.map((r) => r.slot)).toEqual(["head", "hands", "body", "feet", "sphere", "rope"]);
+    expect(imported.characters.get("1005")!.shown!.enhanced).toBe(true);
+    expect(imported.characters.get("8005")!.shown!.level).toBe(80); // The showcase has 8006, the same character.
+  });
+  it("survives damaged or unknown data", () => {
+    expect(unpack("{", raw.gear)).toBeNull();
+    expect(unpack(undefined, raw.gear)).toBeNull();
+    const odd = JSON.parse(pack(account)["show/1308"] as string) as unknown[];
+    (odd[6] as unknown[][])[0]![0] = "99999";
+    expect(unpack(JSON.stringify(odd), raw.gear)).toMatchObject({ unknown: 1 });
+  });
+  it("adds up the stat sheet", () => {
+    const sheet = Object.fromEntries(statSheet(acheron, acheron.shown!, imported.cones.get("23024"), imported.sets).map((l) => [l.label, show(l.value, l.percent)]));
+    // ATK%: traces 28%, feet and rope 43.2% each, a body substat with 3 rolls and 3 steps. Flat ATK: hands 352.8 and a
+    // sphere substat with 2 rolls. No set adds ATK, since only one piece of each planar set is worn.
+    const c = raw.roster.characters["1308"]!.base![6]!.atk!, l = raw.roster.cones["23024"]!.base[6]!.atk!;
+    const atk = (c[0] + c[1] * 79 + l[0] + l[1] * 79) * (1 + 0.28 + 0.432 + 0.432 + 3 * 0.03456 + 3 * 0.00432) + 352.8 + 2 * 16.935;
+    expect(sheet.ATK).toBe(String(Math.floor(atk)));
+    expect(sheet["CRIT DMG"]).toBe(show(0.5 + 0.24 + 0.36 + 0.648 + (3 + 4 + 2 + 2) * 0.05184 + (2 + 5 + 1 + 2) * 0.00648, true));
+  });
+});
+
+describe("scores", () => {
+  const { gear, cones } = imported;
+  const build = pickBuild(acheron)!;
+  const result = check(gear, cones, acheron, build, acheron.shown!);
+  it("matches a relic worked out by hand", () => {
+    // Feet: ATK% at +15 gives 40. CRIT DMG has 2 rolls with 1 step: 2 × 5.184% + 0.648% = 11.016%, or 1.7 of the best
+    // 6.48% roll. Its weight is 1, and SPD, DEF and HP% have none. The best possible feet have CRIT Rate, CRIT DMG and
+    // five upgrades: 7. So 60 × 1.7 / 7 = 14.571, and the slot scores 54.571.
+    const feet = result.slots[3]!;
+    expect(feet.useful).toBeCloseTo(1.7, 9);
+    expect(feet.ideal).toBe(7);
+    expect(feet.score).toBeCloseTo(40 + (60 * 1.7) / 7, 9);
+  });
+  it("adds up to the total", () => {
+    const relics = result.slots.reduce((a, s) => a + s.score, 0) / 6 * 0.75;
+    expect(result.total).toBeCloseTo(relics + 10 + 0 + 5 + 5, 9);
+    expect([result.relicSet, result.planarSet]).toEqual([true, false]);
+  });
+  it("counts a flat stat as the percentage it adds", () => {
+    const sphere = result.slots[4]!.subs.find((s) => s.property === "AttackDelta")!;
+    expect(sphere.as!.property).toBe("AttackAddedRatio");
+    expect(sphere.rolls).toBeCloseTo(sphere.as!.value / maxRoll(gear, "AttackAddedRatio"), 12);
+  });
+  it("orders fixes by what they add", () => {
+    const gains = result.fixes.map((f) => f.gain);
+    expect(gains).toEqual([...gains].sort((a, b) => b - a));
+    expect(result.fixes[0]!.kind).toBe("planarSet");
+  });
+  it("never gives points for a wrong main stat, and says so first", () => {
+    const relic = acheron.shown!.relics[2]!;
+    const wrong = scoreSlot(gear, build, { atk: 1200 }, "body", { ...relic, main: { property: "HealRatioBase", value: 0.3 } });
+    expect(wrong.main).toMatchObject({ points: 0, right: false });
+  });
+  it("handles missing relics", () => {
+    const march = imported.characters.get("1001")!;
+    const empty = check(gear, cones, march, pickBuild(march)!, march.shown!);
+    expect(empty.fixes.filter((f) => f.kind === "missing").length).toBe(6);
+    expect(empty.total).toBeCloseTo(5 * 20 / 80, 9);
+    expect(empty.fixes.some((f) => f.kind === "cone")).toBe(true);
+  });
+  it("accepts any of several valid sets, and picks the build that fits best", () => {
+    const count = new Map([["114", 2], ["121", 2]]);
+    expect(wears({ sets: [], alternative: false, pairs: ["114", "121"], pairStats: ["SpeedAddedRatio"] }, count, 4)).toBe(true);
+    expect(wears({ sets: ["114"], alternative: false }, count, 4)).toBe(false);
+    expect(wears({ sets: ["114", "121"], alternative: false }, count, 4)).toBe(true);
+    expect(wears({ sets: [{ t: "hidden", key: "x" }], alternative: false }, count, 4)).toBe(false);
+  });
+  it("stays within 0 and 100 for every character with a recommendation", () => {
+    for (const c of imported.characters.values()) {
+      for (const b of [c.build, c.enhanced]) {
+        if (!b) continue;
+        const r = check(gear, cones, c as SafeCharacter, b, acheron.shown!);
+        expect(r.total).toBeGreaterThanOrEqual(0);
+        expect(r.total).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+  it("needs weights to have an ideal", () => expect(idealSubs(gear, {}, "HPDelta")).toBe(0));
+});
+
+describe("farm next", () => {
+  it("ranks places, gives reasons and leaves out what can't be scored", () => {
+    const result = plan(imported);
+    expect(result.stops.length).toBeGreaterThan(1);
+    expect(result.stops.map((s) => s.gain)).toEqual(result.stops.map((s) => s.gain).sort((a, b) => b - a));
+    expect(result.stops.every((s) => s.needs.length > 0 && Math.abs(s.gain - s.needs.reduce((a, n) => a + n.gain, 0)) < 1e-9)).toBe(true);
+    expect(result.unscored).toContain("1301");
+  });
+  it("hides places the story hasn't opened", () => {
+    const early = plan(view({ ...pack(account) }));
+    expect(early.locked).toBeGreaterThan(0);
+    expect(JSON.stringify(early.stops)).not.toContain("Reverie");
+  });
+  it("can leave a character out", () => {
+    const names = (skip: string[]): string[] => plan(imported, new Set(skip)).stops.flatMap((s) => s.needs.map((n) => n.character));
+    expect(names([])).toContain("1001");
+    expect(names(["1001"])).not.toContain("1001");
+  });
+});

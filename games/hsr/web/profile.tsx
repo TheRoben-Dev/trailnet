@@ -28,9 +28,9 @@ export function Profile({ slots, selected, select }: { slots: SlotScore[]; selec
       <div class="peaks" role="group" aria-label="Relic slots">
         {slots.map((s, i) => (
           <button type="button" key={s.slot} aria-pressed={selected === s.slot} onClick={() => select(s.slot)}
-            class={s.score >= TARGET ? "over" : ""} style={{ left: `${((x(i) - step / 2) / W) * 100}%`, width: `${(step / W) * 100}%`, "--y": `${(points[i]![1] / (H - 30)) * 100}%` }}
-            aria-label={`${SLOT_NAMES[s.slot]}: ${s.relic ? `${Math.round(s.score)} of 100` : "empty"}`}>
-            <span class="flag num">{s.relic ? Math.round(s.score) : "–"}</span><span class="slot-name">{SLOT_NAMES[s.slot].replace("Planar ", "").replace("Link ", "")}</span>
+            class={s.score >= TARGET ? "over" : ""} style={{ left: `${((x(i) - step / 2) / W) * 100}%`, width: `${(step / W) * 100}%`, "--y": `${(points[i]![1] / (H - 30)) * 100}%` }}>
+            <span class="slot-name">{SLOT_NAMES[s.slot].replace("Planar ", "").replace("Link ", "")}</span><span class="visually-hidden">: </span>
+            <span class="flag num">{s.relic ? Math.round(s.score) : "–"}</span><span class="visually-hidden">{s.relic ? " of 100" : " empty"}</span>
           </button>
         ))}
       </div>

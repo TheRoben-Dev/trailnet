@@ -1,0 +1,124 @@
+import { expect, test, type Page } from "@playwright/test";
+import { finished, published, seeFor } from "../tests/data";
+import type { Facts, Req } from "../src/core/types";
+import { edit, openAs, profile, visit } from "./util";
+
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr");
+const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
+const EVERY = [...new Set([...markers(JSON.stringify(lantern))])].sort();
+const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-002", "/progress"].map((p) => `/lanternfall${p}`);
+
+interface Roster { characters: Record<string, { name: string; req?: Req; twin?: string }>; cones: Record<string, { name: string; req?: Req }>; sets: Record<string, { name: string; req?: Req; places: { name: string; req?: Req }[] }> }
+const roster = hsr.roster as Roster;
+/** Every name a profile must not see. Mission titles count once the mission can't be started yet. */
+function secrets(facts: Facts): string[] {
+  const see = seeFor(hsr.progress, facts), done = new Set(Object.keys(facts).map((k) => k.slice(2)));
+  const closed = hsr.progress.points.filter((p) => !done.has(p.id) && (p.any ? !p.requires.some((r) => done.has(r)) : !p.requires.every((r) => done.has(r))));
+  const open = new Set(hsr.progress.points.filter((p) => !closed.includes(p)).map((p) => p.title));
+  return [
+    ...Object.values(roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
+    ...Object.values(roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
+    ...Object.values(roster.sets).flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
+    ...closed.map((p) => p.title).filter((t) => t.length > 5 && ![...open].some((o) => o.includes(t))),
+    ...hsr.guides.guides.filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
+  ];
+}
+const story = hsr.progress.points.filter((p) => p.kind === "main").map((p) => p.id);
+const PROFILES: [string, Facts, Facts, string[]][] = [
+  ["new", {}, {}, []],
+  ["midway", finished(lantern.progress, "reef"), finished(hsr.progress, "m1021501"),
+    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQFINALE", "ZQHEADING", "ZQINLINE", "ZQKEEPER", "ZQMISSION", "ZQSECTION", "ZQSIDE"]],
+  ["finished", finished(lantern.progress, "ending", "either"), finished(hsr.progress, ...story), EVERY],
+];
+
+/** Everything a person or a screen reader could get from the page: markup, accessibility tree, title and address. */
+async function everything(page: Page): Promise<string> {
+  const html = await page.evaluate(() => document.documentElement.outerHTML + [...document.querySelectorAll("input, select, textarea")].map((e) => (e as HTMLInputElement).value).join(" "));
+  return [html, await page.locator("body").ariaSnapshot(), await page.title(), page.url()].join("\n");
+}
+
+async function search(page: Page, words: string[]): Promise<string> {
+  await page.keyboard.press("Control+k");
+  const input = page.getByRole("combobox", { name: "Search" });
+  let found = "";
+  for (const word of words) {
+    await input.fill(word);
+    found += await page.locator("#hits").innerHTML();
+  }
+  await page.keyboard.press("Escape");
+  return found;
+}
+
+for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
+  test(`${name} profile: no trace of hidden content in the test game`, async ({ context, request }) => {
+    const p = await profile(request, name, { lanternfall: { ...lanternFacts } });
+    const page = await openAs(context, p);
+    let seen = "";
+    for (const path of LANTERN) {
+      await visit(page, path);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      seen += await everything(page);
+      for (const chip of await page.locator('main .chips button[aria-pressed="false"]').all()) { await chip.click(); seen += await everything(page); }
+      seen += await everything(page);
+    }
+    seen += await search(page, EVERY);
+    // Search snippets may cut a marker short.
+    expect(markers(seen).filter((m) => !allowed.some((a) => a.startsWith(m)))).toEqual([]);
+    // And what they have reached does show up, so the check above isn't passing on empty pages.
+    for (const m of allowed.filter((m) => !["ZQANY"].includes(m) || name === "finished")) expect(markers(seen)).toContain(m);
+  });
+
+  test(`${name} profile: no hidden Star Rail names`, async ({ context, request }) => {
+    const p = await profile(request, name, { hsr: { ...hsrFacts } });
+    const page = await openAs(context, p);
+    const hidden = secrets(hsrFacts);
+    let seen = "";
+    const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
+      "/check", "/farm", "/warps", "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
+    for (const path of paths) {
+      await visit(page, `/hsr${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      seen += await everything(page);
+    }
+    seen += await search(page, hidden.slice(0, 80));
+    const text = seen.toLowerCase().replaceAll("&amp;", "&");
+    expect(hidden.filter((n) => text.includes(n.toLowerCase()))).toEqual([]);
+    expect(text.includes("acheron")).toBe(name === "finished");
+    if (name !== "finished") expect(hidden.length).toBeGreaterThan(50);
+  });
+}
+
+test("progress made elsewhere, the settings and reveal once change the page at once", async ({ context, request }) => {
+  const p = await profile(request, "live");
+  const page = await openAs(context, p, "/lanternfall/guides/guide-001");
+  await expect(page.getByText("Instructions you may need are hidden")).toBeVisible();
+  // Reveal once asks first, shows one part, and is forgotten after leaving.
+  await page.getByRole("button", { name: /Reveal once/ }).nth(1).click();
+  await expect(page.getByText("ZQINLINE")).toHaveCount(0);
+  await page.getByRole("dialog").getByRole("button", { name: "Reveal once" }).click();
+  await expect(page.getByText("ZQINLINE")).toBeVisible();
+  expect(markers(await everything(page))).toEqual(["ZQINLINE"]);
+  await page.getByRole("link", { name: "Keepers" }).click();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Keeping your lamp lit");
+  expect(markers(await everything(page))).toEqual([]);
+  // Another device finishes the reef.
+  await edit(request, p, { lanternfall: { ...finished(lantern.progress, "reef") } });
+  await page.evaluate(() => dispatchEvent(new Event("online")));
+  await expect(page.getByRole("heading", { name: /ZQHEADING/ })).toBeVisible();
+  // The off switch.
+  await page.goto("/settings");
+  await page.getByLabel("Hide story spoilers").uncheck();
+  await page.goto("/lanternfall/guides/guide-002");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("ZQTITLE");
+});
+
+test("unmarking progress hides things again while offline", async ({ context, request }) => {
+  const p = await profile(request, "offline", { lanternfall: { ...finished(lantern.progress, "ending") } });
+  const page = await openAs(context, p, "/lanternfall/progress");
+  await context.setOffline(true);
+  await page.getByRole("checkbox", { name: /ZQFINALE/ }).click();
+  await page.getByRole("link", { name: "Guides" }).click();
+  await expect(page.getByText("A voyage guide for later")).toBeVisible();
+  expect(markers(await everything(page))).toEqual([]);
+});

@@ -7,6 +7,8 @@ import { build, defineConfig, type Plugin } from "vite";
 const here = import.meta.dirname;
 const roots = (process.env.TRAILNET_GAME_ROOTS ?? "../games").split(",").map((r) => resolve(here, r));
 
+const dist = resolve(here, process.env.TRAILNET_DIST ?? "dist");
+
 /** Finds game modules on disk, so adding one never means editing the core. */
 function games(): Plugin {
   const id = "virtual:games";
@@ -36,7 +38,6 @@ function serviceWorker(): Plugin {
       files = Object.keys(bundle).filter((f) => !f.endsWith(".map"));
     },
     async closeBundle() {
-      const dist = resolve(here, "dist");
       const pub = readdirSync(resolve(here, "public"));
       const list = [...new Set([...files, ...pub])].filter((f) => f !== "index.html" && !f.endsWith(".woff")).sort();
       const hash = createHash("sha256");
@@ -64,7 +65,7 @@ export default defineConfig({
   resolve: {
     alias: { "@core": resolve(here, "src/core"), preact: resolve(here, "node_modules/preact") },
   },
-  build: { target: "es2023", assetsInlineLimit: 0 },
+  build: { target: "es2023", assetsInlineLimit: 0, outDir: dist, emptyOutDir: true },
   server: {
     fs: { allow: [resolve(here, "..")] },
     proxy: { "/api": "http://127.0.0.1:8420", "/data": "http://127.0.0.1:8420", "/health": "http://127.0.0.1:8420" },

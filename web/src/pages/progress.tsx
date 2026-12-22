@@ -66,11 +66,13 @@ export function ProgressPage({ game }: { game: LoadedGame }): JSX.Element {
 }
 
 function ChapterList({ chapter, game, toggle, open }: { chapter: Chapter; game: LoadedGame; toggle(p: Point): void; open: boolean }): JSX.Element {
+  // Only the starting state. Finishing a chapter shouldn't fold it away under the player's finger.
+  const [start] = useState(open);
   const all = game.progress.chapterPoints(chapter.id);
   const visible = all.filter((p) => game.progress.visible(p));
   const done = all.filter((p) => game.progress.done.has(p.id)).length;
   return (
-    <details class="chapter" open={open}>
+    <details class="chapter" open={start}>
       <summary><span>{chapter.title}</span><span class="muted">{done === all.length ? "Finished" : `${done} done`}</span></summary>
       <ul class="checks">{visible.map((p) => <Row key={p.id} point={p} game={game} toggle={toggle} />)}</ul>
     </details>

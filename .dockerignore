@@ -6,3 +6,4 @@
 .venv
 testing
 docs
+web/dist-e2e
