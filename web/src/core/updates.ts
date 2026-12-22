@@ -22,10 +22,12 @@ export function applyIfSafe(): void { if (ready && !busy()) applyUpdate(); }
 
 export function register(): void {
   if (!("serviceWorker" in navigator) || !import.meta.env.PROD) return;
-  const hadController = navigator.serviceWorker.controller !== null;
+  let hadController = navigator.serviceWorker.controller !== null;
   let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController || reloading) return;
+    // The first controller belongs to this same version. Every later one is an update.
+    if (!hadController) { hadController = true; return; }
+    if (reloading) return;
     reloading = true;
     location.reload();
   });

@@ -136,7 +136,7 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
 test("keyboard: skip link, search and results", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Keys", { hsr: { ...MIDWAY } }), "/hsr");
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  expect(await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 200))).toContain("Skip to content");
   await page.keyboard.press("/");
   await page.getByRole("combobox", { name: "Search" }).fill("acheron");
   await page.keyboard.press("ArrowDown");

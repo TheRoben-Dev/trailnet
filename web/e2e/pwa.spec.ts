@@ -41,7 +41,8 @@ test("an installed app moves to a new version by itself, but never while somethi
   await page.getByRole("button", { name: "Create profile" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Where to, Offline?");
   await controlled(page);
-  await page.goto(`${ORIGIN}/settings`);
+  // Without a reload first, as on the very first visit.
+  await page.getByRole("link", { name: "Offline" }).click();
   await page.getByLabel("Add a profile").fill("Half a na");
   release();
   await checkForUpdate(page);
