@@ -1,0 +1,21 @@
+"""Honkai: Star Rail: sources, account lookups and the published dataset."""
+
+from trailnet.games import ServerModule, Source
+
+from . import account, builds, quests, resources
+from .dataset import build
+
+module = ServerModule(
+    sources=[
+        Source("resources", "StarRailRes", "https://github.com/Mar-7th/StarRailRes",
+               "AGPL-3.0; game content © COGNOSPHERE", resources.fetch, resources.validate),
+        Source("builds", "Fribbels HSR Optimizer", "https://github.com/fribbels/hsr-optimizer",
+               "MIT, © 2024 Fribbels", builds.fetch, builds.validate),
+        Source("quests", "turnbasedgamedata", "https://gitlab.com/Dimbreath/turnbasedgamedata",
+               "no license stated; names and order only, content © COGNOSPHERE", quests.fetch, quests.validate),
+    ],
+    build=build,
+    account=account.lookup,
+    account_id=r"[1-9][0-9]{8,9}",
+    assets=resources.assets,
+)

@@ -1,0 +1,40 @@
+# Warp rules. The calculator reads everything from here and has no numbers of its own.
+# status: "official" is stated by HoYoverse. "community estimate" is a model players worked out.
+checked: 2026-12-22
+sources:
+  client: { label: "Client table GachaTypeBasicInfo (UpPropability)", url: "https://gitlab.com/Dimbreath/turnbasedgamedata" }
+  wiki: { label: "In-game warp details, transcribed on the Honkai: Star Rail Wiki", url: "https://honkai-star-rail.fandom.com/wiki/Light_Cone_Event_Warp" }
+  notice: { label: "HoYoverse, Version 4.7 Event Warp notice", url: "https://www.hoyolab.com/article/47618004" }
+  model: { label: "Community soft pity model, calibrated against the official consolidated rate" }
+  invitation: { label: "HoYoverse, Version 4.4 Event Warp notice (Celestial Invitation), read as an equal chance among 8 characters", url: "https://www.hoyolab.com/article/46135086" }
+jadePerPull: { value: 160, status: official, source: client }
+types:
+  character: &character
+    label: Character event warp
+    target: character
+    pityGroup: character
+    base: { value: 0.006, status: official, source: wiki }
+    consolidated: { value: 0.016, status: official, source: wiki }
+    hardPity: { value: 90, status: official, source: wiki }
+    featured: { value: 0.5, status: official, source: client }
+    featuredAlternative: { value: 0.5625, status: community estimate, source: invitation, note: "Applies only if the featured character can also come from the other half of the roll" }
+    guarantee: { value: true, status: official, source: notice }
+    softPity: { start: 74, step: 0.06, status: community estimate, source: model }
+  cone: &cone
+    label: Light cone event warp
+    target: cone
+    pityGroup: cone
+    base: { value: 0.008, status: official, source: wiki }
+    consolidated: { value: 0.0187, status: official, source: wiki }
+    hardPity: { value: 80, status: official, source: wiki }
+    featured: { value: 0.75, status: official, source: client }
+    guarantee: { value: true, status: official, source: notice }
+    softPity: { start: 66, step: 0.07, status: community estimate, source: model }
+  collabCharacter:
+    <<: *character
+    label: Collaboration character warp
+    pityGroup: collabCharacter
+  collabCone:
+    <<: *cone
+    label: Collaboration light cone warp
+    pityGroup: collabCone

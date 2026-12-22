@@ -1,0 +1,22 @@
+# When a place stops being a spoiler and counts as reachable. These are cautious estimates: a place opens in the
+# app when the first chapter of its region is finished, which can be a little later than in the game.
+places:
+  "Simulated Universe": m4030001
+  "Divergent Universe": m1021501
+  "Storage Zone": open
+  "Corridor of Fading Echoes": m1011001
+  "Silvermane Guard Restricted Zone": m1011001
+  "Everwinter Hill": m1011503
+  "Cloudford": m1021101
+  "Stargazer Navalia": m1021101
+  "Alchemy Commission": m1021501
+  "Fyxestroll Garden": m1021702
+  "The Reverie (Dreamscape)": m1030701
+  "Penacony Grand Theater": m1033101
+  "The Shackling Prison": m1034109
+  "Castrum Kremnos": m1040114
+  "Eye of Twilight": m1040410
+  "Great Tomb of the Nameless Titan": m1043677
+  "Graphia Academy": m1054007
+  "Lookout Cloud Station": m1054506
+  "Life Sciences Institute": m1054604

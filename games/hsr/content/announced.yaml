@@ -1,0 +1,4 @@
+# Officially announced characters and when they release. After that moment, one that the data source
+# doesn't have yet is listed as missing instead of being left out silently.
+- { id: "1514", name: Ellen, path: Destruction, element: Ice, rarity: 5, from: 2026-12-23T03:00:00Z }
+- { id: "1515", name: Astra Yao, path: Harmony, element: Quantum, rarity: 5, from: 2026-12-23T03:00:00Z }
