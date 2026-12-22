@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.1.0 (2026-12-22)
 
 First version, with Honkai: Star Rail.
 
