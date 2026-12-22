@@ -8,6 +8,7 @@ announced for 2026-12-23.
 | Characters, relics, light cones, stats, images | Mar-7th/StarRailRes | `resources` | Works, lags releases by days |
 | Build weights, sets, main stats, teams | fribbels/hsr-optimizer | `builds` | Works |
 | Missions, order, prerequisites | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
+| Enemy weaknesses, endgame cycles | Dimbreath/turnbasedgamedata (GitLab) | `activities` | See "Not tested live" |
 | Player showcase | Enka.Network, then Mihomo | on request | See "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
 | Current banners and dates | HoYoverse announcements, entered by hand | repo file | No automatic source |
@@ -65,6 +66,19 @@ configuration tables is the project StarRailRes itself is built from.
 - **Shaping:** steps that share a chapter and a title are merged into one mission. Rows without a title, or that
   only a script can start, are internal and dropped.
 
+**Activities.** A second adapter reads the same repository for the Teams page.
+
+- **Content used:** `Challenge…MazeConfig`, `Challenge…GroupConfig` and `ScheduleData…` for Memory of Chaos, Pure Fiction and
+  Apocalyptic Shadow; `CocoonConfig`, `MappingInfo`, `StageConfig` and `MonsterConfig` for bosses and caverns. Only
+  elements, dates and ids are kept. Place names come from StarRailRes.
+- **Weaknesses:** the endgame tables list them for each side. For bosses they're the boss's own. Newer caverns list none, so
+  TrailNet shows the elements at least half of the enemies there share, and says so.
+- **Dates:** each region changes at 04:00 on its own server, so TrailNet shows days and no times. A cycle that hasn't started
+  isn't published, even if the tables have it.
+- **Limits:** GitLab answers 429 when files are read too fast, with an hour's wait. The adapter pauses between files, and
+  fetches only after the tables changed. `StageConfig` is 26 MB.
+- **Left out:** Anomaly Arbitration, calyxes and stagnant shadows. Choosing the weaknesses by hand works for those.
+
 ## Player data
 
 **Enka.Network.** `GET https://enka.network/api/hsr/uid/<uid>`. Its API document asks for a custom User-Agent, no
@@ -114,5 +128,7 @@ server can update it at once. Expired and missing banners are labelled, and the 
 
 - **Showcase import:** the environment TrailNet was built in couldn't reach Enka.Network or Mihomo. The import is
   tested with a made-up response in the documented shape.
+- **Activities:** GitLab was rate limiting while this was built. The tables were read one by one from the live source, but the
+  complete sync of `activities` hasn't run against it. The "Live sources" workflow does that.
 - **The optimizer's file list:** the build environment couldn't use GitHub's API for that repository. The "Live sources" workflow
   on GitHub runs the complete sync against every real source, weekly and after each change to an adapter.

@@ -2,7 +2,7 @@
 
 from trailnet.games import ServerModule, Source
 
-from . import account, builds, quests, resources
+from . import account, activities, builds, quests, resources
 from .dataset import build
 
 module = ServerModule(
@@ -13,6 +13,8 @@ module = ServerModule(
                "MIT, © 2024 Fribbels", builds.fetch, builds.validate),
         Source("quests", "turnbasedgamedata", "https://gitlab.com/Dimbreath/turnbasedgamedata",
                "no license stated; names and order only, content © COGNOSPHERE", quests.fetch, quests.validate),
+        Source("activities", "turnbasedgamedata", "https://gitlab.com/Dimbreath/turnbasedgamedata",
+               "no license stated; enemy weaknesses and dates only, content © COGNOSPHERE", activities.fetch, activities.validate),
     ],
     build=build,
     account=account.lookup,

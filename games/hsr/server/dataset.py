@@ -25,7 +25,7 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     if resources is None:
         # Without the game's own names there is nothing to show, but progress, guides and the calculator work.
         return files | {"roster": {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []},
-                        "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}}
+                        "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}, "activities": []}
 
     released = (builds or {}).get("released", {})
     overrides = load("builds") or {}
@@ -66,7 +66,32 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
         },
         "gear": {k: resources[k] for k in ("relics", "main", "sub", "properties")},
         "builds": recommended,
+        "activities": activities(inputs.get("activities"), resources, farming),
     }
+
+
+def activities(data: dict[str, Any] | None, resources: dict[str, Any], farming: dict[str, Any]) -> list[dict[str, Any]]:
+    """What a team can be picked for. A cycle that hasn't started, or a place without a known name, is left out."""
+    if data is None:
+        return []
+    now = datetime.now(UTC)
+    out: list[dict[str, Any]] = []
+    for mode, about in farming["endgame"].items():
+        started = [c for c in data["cycles"].get(mode, []) if moment(c["from"]) <= now]
+        if started:
+            c = started[-1]
+            out.append({"id": mode, "kind": "endgame", "name": about["name"], "req": about["req"],
+                        "from": c["from"], "to": c["to"], "stages": c["stages"]})
+    for f in data["farmed"]:
+        if f["kind"] == "echo":
+            names = [resources["echoes"][i] for i in f["items"] if i in resources.get("echoes", {})]
+        else:
+            sets = [resources["sets"].get(i[1:-1], {"places": []}) for i in f["items"]]  # 81174 stands for set 117.
+            names = [p for s in sets for p in s["places"] if p.startswith("Cavern of Corrosion")]
+        if names and f["weak"]:
+            out.append({"id": f["id"], "kind": f["kind"], "name": names[0], "req": place_tag(names[0], farming), "listed": f["listed"],
+                        "stages": [{"stage": 0, "sides": [f["weak"]]}]})
+    return out
 
 
 def moment(value: Any) -> datetime:
@@ -96,7 +121,8 @@ def leaves(req: Any) -> list[str]:
 
 
 def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], points: set[str]) -> None:
-    tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"])
+    tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"],
+              {k: v["req"] for k, v in farming["endgame"].items()})
     for table in tables:
         for name, req in table.items():
             for leaf in leaves(req):
