@@ -1,0 +1,100 @@
+# Data sources
+
+Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
+announced for 2026-12-23.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Characters, relics, light cones, stats, images | Mar-7th/StarRailRes | `resources` | Works, lags releases by days |
+| Build weights, sets, main stats, teams | fribbels/hsr-optimizer | `builds` | Works |
+| Missions, order, prerequisites, farming places | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
+| Player showcase | Enka.Network, then Mihomo | on request | See "Not tested live" |
+| Warp rates and rules | Client data and in-game warp details | repo file | Works |
+| Current banners and dates | HoYoverse announcements, entered by hand | repo file | No automatic source |
+
+## Mar-7th/StarRailRes
+
+- **Content used:** `index_new/en/*.json` (characters, promotions, trace trees, paths, elements, relics, relic sets,
+  affixes, light cones, properties) and `icon/`, `image/`.
+- **Freshness:** `info.json` said 4.7.0, last commit 2026-11-12, the day 4.7 released. It has 99 character entries (10 of
+  them Trailblazer variants) including the newest released one, Aventurine • Waveflair (1513). It gets a new
+  version around release day, so there is a gap of hours to days. During that gap TrailNet shows the character
+  as "missing" and uses the optimizer's basic entry if it is marked released.
+- **License:** AGPL-3.0 for the repository. The content itself belongs to HoYoverse. TrailNet downloads it to your
+  server at run time. The repo holds only small excerpts as test fixtures.
+- **Limits:** served by raw.githubusercontent.com. One sync reads about 12 files and only downloads images it lacks.
+- **Gaps:** no missions, no drop locations, no trace priority, no "released" flag.
+
+## fribbels/hsr-optimizer
+
+- **License:** MIT, Copyright (c) 2024 Fribbels. The notice is in THIRD_PARTY_NOTICES.md and the app credits it.
+- **Where the data is:** one file per character, `src/lib/conditionals/character/<group>/<Name>.ts`.
+  - `scoring().stats`: substat weights from 0 to 1.
+  - `scoring().parts`: accepted main stats for body, feet, sphere and rope.
+  - `simulation().relicSets`, `.ornamentSets`: sets the optimizer accepts. Entries spread from
+    `scoringConstants.ts` are alternatives, which TrailNet marks as such.
+  - `simulation().substats`: substat order. `simulation().teammates`: the reference team.
+    `leaderboardTeams`: more teams.
+  - `defaultLightCone` in the exported config, and `src/data/game_data.json` for names and the `unreleased` flag.
+- **Extraction:** the sync parses the TypeScript with tree-sitter and evaluates only literals, enum members, `X.id`,
+  spreads of known constants and one filter form. It never runs the code. Anything else in a character's file makes
+  that character "no recommendation" and is logged. Files are read at one commit, so a sync is reproducible.
+- **Freshness:** last commit 2026-12-21. Beta characters exist in the files. Entries with `unreleased: true` are
+  dropped, and so is any team or light cone that uses one.
+- **Limits:** one GitHub API call per sync (60 an hour without a token) plus raw files for changed blobs only.
+- **Gaps:** no trace priority, no written reasons, no patch version. The light cone list is what its reference builds
+  use, not a ranking. TrailNet says so instead of inventing an order.
+
+## Dimbreath/turnbasedgamedata
+
+You asked for a permitted source for missions. No official list exists. The wiki's mission page lists chapters
+without the graph, and other lists are on guide sites, which are ruled out. This public mirror of the client's
+configuration tables is the project StarRailRes itself is built from.
+
+- **Content used:** `MainMission`, `MissionChapterConfig`, `MissionVersionConst`, `MappingInfo`, and the names of those
+  rows from `TextMapEN` (61 MB, read once per change).
+- **Schema:** each mission has `Type` (Main, Companion, Branch, Gap, Daily), `ChapterID`, `TakeParam` (mission ids and
+  account level needed to start it) and `TakeOperation` (And, Or).
+- **Freshness:** version constant 470, so 4.7. Last commit 2026-12-20.
+- **License:** none stated. TrailNet uses names, ids and order only, and no dialogue or descriptions.
+- **Is it "game file access"?** I read that rule as "never touch your game installation". This is a public repository
+  and nothing on your devices is read. If you meant it more strictly, remove `quests` from the module's
+  sources. The copy of the list in the repo keeps working.
+- **Release gate:** rows are accepted only while the version constant is at most the version StarRailRes reports.
+- **Shaping:** steps that share a chapter and a title are merged into one mission. Rows without a title, or that
+  only a script can start, are internal and dropped.
+
+## Player data
+
+**Enka.Network.** `GET https://enka.network/api/hsr/uid/<uid>`. Its API document asks for a custom User-Agent, no
+enumeration of UIDs, and no repeat request before the returned `ttl` has passed. Errors: 400 wrong UID, 404 no such
+player, 424 maintenance, 429 rate limited, 500/503 fault, 504 upstream timeout. A 429 may have no JSON body. The
+document now covers Genshin and ZZZ in detail; the HSR response is described by its client libraries.
+
+**Mihomo.** `GET https://api.mihomo.me/sr_info/<uid>?lang=en`, the raw form of the same showcase data. Used only when
+Enka is down, never to get around its rate limit.
+
+The proxy sends one request at a time, caches for the `ttl` (at least 60 s), backs off after errors, and serves the
+last good answer, labelled, when the source is down.
+
+## Warp rates
+
+| Value | Character | Light cone | Status |
+|---|---|---|---|
+| Base 5-star rate | 0.6% | 0.8% | official |
+| Rate including the guarantee | 1.6% | 1.87% | official |
+| Guaranteed 5-star | 90 | 80 | official |
+| Featured share | 50% | 75% | official |
+| Soft pity curve | from 74 | from 66 | community estimate |
+
+Your expected values are right. The client's own table `GachaTypeBasicInfo` states the 50 and 75, also for collaboration warps.
+The percentages are on the in-game warp details page, which has no public URL, so I checked them against the wiki's transcription.
+HoYoverse's 4.7 warp notice confirms that the counter carries over between
+warps of the same type and not to other types.
+
+## Banners
+
+There is no automatic source I'm willing to use. The client tables list banners with empty dates, HoYoverse's
+announcement pages load their text from a private API, and the rest are guide sites. So banners are a small file,
+`games/hsr/content/banners.yaml`, taken from HoYoverse's announcements and shipped with releases. A local file on the
+server can update it at once. Expired and missing banners are labelled, and the calculator works without any.
