@@ -111,7 +111,11 @@ export function Missing(): JSX.Element {
 
 function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
   const nav = useRef<HTMLElement>(null);
-  useEffect(() => { nav.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" }); }, [path]);
+  // Not scrollIntoView: that also moves the place Tab continues from, past the skip link.
+  useEffect(() => {
+    const tab = nav.current?.querySelector<HTMLElement>("[aria-current]");
+    if (nav.current && tab) nav.current.scrollLeft = tab.offsetLeft - nav.current.offsetLeft - (nav.current.clientWidth - tab.offsetWidth) / 2;
+  }, [path]);
   const has = game.manifest.capabilities;
   const base = `/${game.manifest.id}`;
   const links = [
