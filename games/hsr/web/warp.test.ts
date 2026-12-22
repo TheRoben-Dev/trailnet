@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { python } from "../../../web/tests/data";
 import type { Rates } from "./types";
 import {
   copiesNeeded, cumulative, hazard, inOrder, meanPulls, nextFiveStar, pullsFor, pullsFrom, pullsNeeded, rule, shortfall, within, worstCase,
@@ -9,7 +10,6 @@ import {
 
 // The real config, so these tests also guard the numbers in rates.yaml.
 const root = resolve(import.meta.dirname, "../../..");
-const python = process.env.TRAILNET_PYTHON ?? resolve(root, ".venv/bin/python");
 const rates = JSON.parse(execFileSync(python, ["-c", "import json,yaml,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1])),default=str))",
   resolve(root, "games/hsr/content/rates.yaml")], { encoding: "utf8" })) as Rates;
 const character = rule(rates.types.character!), cone = rule(rates.types.cone!);

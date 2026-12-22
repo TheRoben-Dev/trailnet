@@ -7,7 +7,7 @@ announced for 2026-12-23.
 |---|---|---|---|
 | Characters, relics, light cones, stats, images | Mar-7th/StarRailRes | `resources` | Works, lags releases by days |
 | Build weights, sets, main stats, teams | fribbels/hsr-optimizer | `builds` | Works |
-| Missions, order, prerequisites, farming places | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
+| Missions, order, prerequisites | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
 | Player showcase | Enka.Network, then Mihomo | on request | See "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
 | Current banners and dates | HoYoverse announcements, entered by hand | repo file | No automatic source |
@@ -23,7 +23,8 @@ announced for 2026-12-23.
 - **License:** AGPL-3.0 for the repository. The content itself belongs to HoYoverse. TrailNet downloads it to your
   server at run time. The repo holds only small excerpts as test fixtures.
 - **Limits:** served by raw.githubusercontent.com. One sync reads about 12 files and only downloads images it lacks.
-- **Gaps:** no missions, no drop locations, no trace priority, no "released" flag.
+- **Drop places:** `items.json` lists where each relic set comes from (`come_from`). Farm next uses that.
+- **Gaps:** no missions, no drop odds, no trace priority, no "released" flag.
 
 ## fribbels/hsr-optimizer
 
@@ -51,7 +52,7 @@ You asked for a permitted source for missions. No official list exists. The wiki
 without the graph, and other lists are on guide sites, which are ruled out. This public mirror of the client's
 configuration tables is the project StarRailRes itself is built from.
 
-- **Content used:** `MainMission`, `MissionChapterConfig`, `MissionVersionConst`, `MappingInfo`, and the names of those
+- **Content used:** `MainMission`, `MissionChapterConfig`, `MissionVersionConst`, and the names of those
   rows from `TextMapEN` (61 MB, read once per change).
 - **Schema:** each mission has `Type` (Main, Companion, Branch, Gap, Daily), `ChapterID`, `TakeParam` (mission ids and
   account level needed to start it) and `TakeOperation` (And, Or).
@@ -85,16 +86,33 @@ last good answer, labelled, when the source is down.
 | Rate including the guarantee | 1.6% | 1.87% | official |
 | Guaranteed 5-star | 90 | 80 | official |
 | Featured share | 50% | 75% | official |
-| Soft pity curve | from 74 | from 66 | community estimate |
+| Soft pity curve | from 74, +6 points a pull | from 66, +7 points a pull | community estimate |
 
 Your expected values are right. The client's own table `GachaTypeBasicInfo` states the 50 and 75, also for collaboration warps.
-The percentages are on the in-game warp details page, which has no public URL, so I checked them against the wiki's transcription.
-HoYoverse's 4.7 warp notice confirms that the counter carries over between
+The other percentages are on the in-game warp details page, which has no public URL, so I checked them against the
+wiki's transcription. HoYoverse's
+[4.7 warp notice](https://www.hoyolab.com/article/47618004) confirms that the counter carries over between
 warps of the same type and not to other types.
+
+The soft pity curves were fitted to the official rate including the guarantee: they give 1.6% and 1.87%, and a test
+checks that. The exact curve isn't published.
+
+**The 56.25% alternative.** It follows from HoYoverse's
+[4.4 notice](https://www.hoyolab.com/article/46135086), if the losing half of a character warp is an equal draw from
+eight characters that can include the featured one. That's a reading and not a stated rate, so it's an advanced
+setting labelled community estimate. The often quoted 78.125% for light cones has no source I could find, so it's left out.
 
 ## Banners
 
 There is no automatic source I'm willing to use. The client tables list banners with empty dates, HoYoverse's
-announcement pages load their text from a private API, and the rest are guide sites. So banners are a small file,
+announcement pages load their text from a private API, and the rest are guide sites. The 4.8 dates come from a secondary
+report of the official preview, and the file says so. So banners are a small file,
 `games/hsr/content/banners.yaml`, taken from HoYoverse's announcements and shipped with releases. A local file on the
 server can update it at once. Expired and missing banners are labelled, and the calculator works without any.
+
+## Not tested live
+
+- **Showcase import:** the environment TrailNet was built in couldn't reach Enka.Network or Mihomo. The import is
+  tested with a made-up response in the documented shape.
+- **The optimizer's file list:** the build environment couldn't use GitHub's API for that repository. The "Live sources" workflow
+  on GitHub runs the complete sync against every real source, weekly and after each change to an adapter.
