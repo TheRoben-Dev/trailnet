@@ -43,6 +43,18 @@ async function fetchFiles(game: string, entry: GameIndex): Promise<Files> {
   return Object.fromEntries(loaded);
 }
 
+/** Saves the index only after its files are saved, then drops older ones. Offline use never sees half a sync. */
+async function keepOffline(response: Response, index: DataIndex): Promise<void> {
+  if (!("caches" in window)) return;
+  const cache = await caches.open("trailnet-data-v1");
+  await cache.put("/data/index.json", response);
+  const current = new Set(Object.entries(index.games).map(([game, g]) => `${game}/${g.version ?? ""}`));
+  for (const request of await cache.keys()) {
+    const version = /^\/data\/([^/]+\/[^/]+)\//.exec(new URL(request.url).pathname)?.[1];
+    if (version && !current.has(version)) await cache.delete(request);
+  }
+}
+
 export function Provider({ children }: { children: ComponentChildren }): JSX.Element {
   const [store] = useState(() => new Store());
   const [tick, bump] = useState(0);
@@ -61,7 +73,9 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
     try {
       const response = await fetch("/data/index.json");
       if (!response.ok) throw new Error(String(response.status));
+      const copy = response.clone();
       const next = (await response.json()) as DataIndex;
+      let complete = true;
       setIndex(next);
       setOffline(!navigator.onLine);
       for (const [manifest] of registry) {
@@ -75,9 +89,11 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
             return old && "version" in old && old.version === version ? f : { ...f, [manifest.id]: { version, files: loaded } };
           });
         } catch (error) {
+          complete = false;
           setFiles((f) => (f[manifest.id] && "files" in f[manifest.id]! ? f : { ...f, [manifest.id]: { error: String(error) } }));
         }
       }
+      if (complete) await keepOffline(copy, next).catch(() => undefined);
     } catch {
       setOffline(true);
     }
@@ -123,6 +139,8 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       id: manifest.id, manifest, view, facts, see, base: `/${manifest.id}`, index: entry,
       set: (changes: Record<string, Value>) => store.set(manifest.id, changes),
       resolve: (kind, id) => lookup.get(`${kind}:${id}`) ?? null,
+      guidesFor: (kind, id) => guides.filter((g) => !g.hidden && g.refs.includes(`${kind}:${id}`))
+        .map((g) => ({ to: `/${manifest.id}/guides/${g.id}`, title: g.title, summary: g.summary })),
       reveal: (key) => setRevealed((r) => new Set([...r, key])),
       asset: (p) => (p ? `/data/assets/${manifest.id}/${p}` : undefined),
     };

@@ -22,7 +22,7 @@ export interface Point {
   level?: number;
 }
 export interface Chapter { id: string; title: string; order: number; kind: string }
-export interface ProgressData { points: Point[]; chapters: Chapter[] }
+export interface ProgressData { points: Point[]; chapters: Chapter[]; kinds?: Record<string, string> }
 
 export type Inline =
   | { t: "text" | "code"; v: string }
@@ -104,6 +104,8 @@ export interface GameContext<V = unknown> {
   id: string; manifest: Manifest; view: V; facts: Facts; see: See; base: string; index: GameIndex;
   set(changes: Record<string, Value>): void;
   resolve(kind: string, id: string): Entity | null;
+  /** Guides about one entity that the player may read. */
+  guidesFor(kind: string, id: string): { to: string; title: string; summary: string }[];
   /** Shows one hidden thing until the player leaves the page. */
   reveal(key: string): void;
   asset(path: string | undefined): string | undefined;

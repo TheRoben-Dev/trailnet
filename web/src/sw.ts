@@ -30,13 +30,11 @@ sw.addEventListener("message", (event) => {
 });
 
 async function fresh(request: Request): Promise<Response> {
-  const cache = await caches.open(DATA);
   try {
-    const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
-    return response;
+    return await fetch(request);
   } catch {
-    return (await cache.match(request)) ?? Response.error();
+    // The page saves the index once it has every file the index names, so this copy always works offline.
+    return (await (await caches.open(DATA)).match("/data/index.json")) ?? Response.error();
   }
 }
 
@@ -49,24 +47,12 @@ async function permanent(request: Request, name: string): Promise<Response> {
   return response;
 }
 
-async function dropOldData(index: Response): Promise<void> {
-  const body = (await index.json()) as { games: Record<string, { version?: string }> };
-  const current = new Set(Object.entries(body.games).map(([game, g]) => `${game}/${g.version ?? ""}`));
-  const cache = await caches.open(DATA);
-  for (const request of await cache.keys()) {
-    const match = /^\/data\/([^/]+\/[^/]+)\//.exec(new URL(request.url).pathname);
-    if (match?.[1] && !current.has(match[1])) await cache.delete(request);
-  }
-}
-
 sw.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname === "/health") return;
   if (url.pathname === "/data/index.json") {
-    const response = fresh(event.request);
-    event.respondWith(response);
-    event.waitUntil(response.then((r) => (r.ok ? dropOldData(r.clone()) : undefined)).catch(() => undefined));
+    event.respondWith(fresh(event.request));
   } else if (url.pathname.startsWith("/data/assets/")) {
     event.respondWith(permanent(event.request, IMAGES));
   } else if (url.pathname.startsWith("/data/")) {

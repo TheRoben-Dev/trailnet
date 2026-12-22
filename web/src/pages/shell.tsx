@@ -110,6 +110,8 @@ export function Missing(): JSX.Element {
 }
 
 function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => { nav.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" }); }, [path]);
   const has = game.manifest.capabilities;
   const base = `/${game.manifest.id}`;
   const links = [
@@ -119,7 +121,7 @@ function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Elemen
     ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress" }] : []),
   ];
   return (
-    <nav class="tabs" aria-label={game.manifest.name}>
+    <nav class="tabs" ref={nav} aria-label={game.manifest.name}>
       {links.map((l) => (
         <A key={l.to} to={l.to} aria-current={(l.to === base ? path === base : path.startsWith(l.to)) ? "page" : undefined}>{l.title}</A>
       ))}

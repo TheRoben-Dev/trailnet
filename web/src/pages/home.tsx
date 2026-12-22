@@ -71,7 +71,7 @@ export function GameHome({ game }: { game: LoadedGame }): JSX.Element {
           : next[0] && <p class="lead">Next on your trail: <A to={`/${game.manifest.id}/progress`}>{next[0].title}</A></p>
       )}
       {game.ready && Summary && <Summary game={game.context} />}
-      {game.ready && has.includes("guides") && (
+      {game.ready && has.includes("guides") && game.guides.some((g) => !g.hidden) && (
         <><h2>Guides</h2>
           <ul class="list">
             {game.guides.filter((g) => !g.hidden).slice(0, 5).map((g) => (

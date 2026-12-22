@@ -33,7 +33,8 @@ export function register(): void {
   document.addEventListener("visibilitychange", () => { if (document.hidden) applyIfSafe(); });
   setInterval(() => { if (Date.now() - lastInput > 60_000) applyIfSafe(); }, 10_000);
 
-  void navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((registration) => {
+  void navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((registration: ServiceWorkerRegistration | undefined) => {
+    if (!registration) return; // Some privacy modes accept the call and register nothing.
     const found = (worker: ServiceWorker | null): void => {
       if (!worker || !navigator.serviceWorker.controller) return;
       const check = (): void => {
@@ -50,5 +51,5 @@ export function register(): void {
     const poll = (): void => void registration.update().catch(() => undefined);
     setInterval(poll, 15 * 60_000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
-  });
+  }).catch((error: unknown) => console.warn("Offline use is unavailable:", error));
 }

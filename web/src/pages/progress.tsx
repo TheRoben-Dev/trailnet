@@ -7,7 +7,6 @@ import { Dialog, Notice, useTitle } from "../core/ui";
 import { FirstRun } from "./home";
 import { Waiting } from "./shell";
 
-const KINDS: Record<string, string> = { main: "Story", companion: "Companion missions", side: "Side missions" };
 type Ask = { point: Point; others: string[]; undo: boolean } | null;
 
 export function ProgressPage({ game }: { game: LoadedGame }): JSX.Element {
@@ -40,7 +39,7 @@ export function ProgressPage({ game }: { game: LoadedGame }): JSX.Element {
       <Trackers game={game} />
       <h2>Missions</h2>
       <div class="chips" role="group" aria-label="Kind of mission">
-        {kinds.map((k) => <button type="button" key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{KINDS[k] ?? k}</button>)}
+        {kinds.map((k) => <button type="button" key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{progress.data.kinds?.[k] ?? k}</button>)}
       </div>
       <p class="muted">Only missions you've finished or can start now are listed. Later ones stay hidden.</p>
       {chapters.map((c, i) => <ChapterList key={c.id} chapter={c} game={game} toggle={toggle} open={i === chapters.length - 1} />)}
