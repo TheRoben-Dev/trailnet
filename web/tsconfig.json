@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "paths": { "@core/*": ["./src/core/*"], "preact": ["./node_modules/preact"], "preact/*": ["./node_modules/preact/*"], "vitest": ["./node_modules/vitest"] },
+    "noEmit": true
+  },
+  "include": ["src", "tests", "../games/*/web", "../testing/games/*/web", "vite.config.ts"],
+  "exclude": ["src/sw.ts"]
+}

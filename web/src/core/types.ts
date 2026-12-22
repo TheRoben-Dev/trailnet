@@ -1,0 +1,130 @@
+import type { ComponentType } from "preact";
+
+/** A spoiler requirement: progress points, combined with "all of" and "any of". */
+export type Req = string | { all: Req[] } | { any: Req[] };
+/** Which setting governs a requirement: the story, or characters the player hasn't met. */
+export type Scope = "story" | "roster";
+export type See = (req: Req | undefined, scope?: Scope) => boolean;
+
+export type Value = string | number | boolean | null;
+export type Facts = Readonly<Record<string, Value>>;
+
+export interface Point {
+  id: string;
+  title: string;
+  kind: string;
+  chapter: string | null;
+  order: number;
+  /** Every one of these must be done first, or just one of them if `any` is set. */
+  requires: string[];
+  any?: boolean;
+  /** Points with a minimum account level can't be offered automatically. */
+  level?: number;
+}
+export interface Chapter { id: string; title: string; order: number; kind: string }
+export interface ProgressData { points: Point[]; chapters: Chapter[] }
+
+export type Inline =
+  | { t: "text" | "code"; v: string }
+  | { t: "b" | "i"; c: Inline[] }
+  | { t: "a"; href: string; c: Inline[] }
+  | { t: "ref"; kind: string; id: string; c?: Inline[] };
+export type Block =
+  | { t: "h"; level: number; id: string; c: Inline[] }
+  | { t: "p"; c: Inline[] }
+  | { t: "ul" | "ol"; items: Inline[][] }
+  | { t: "table"; head: Inline[][]; rows: Inline[][][] }
+  | { t: "img"; alt: string; src: string };
+/** What a spoiler leaves behind. It carries nothing that came from the hidden content. */
+export interface Hidden { t: "hidden"; key: string; hint?: string; important?: boolean }
+
+interface Gate { t: "gate"; req: Req; hint?: string; important?: boolean }
+export type RawInline =
+  | Extract<Inline, { t: "text" | "code" }>
+  | { t: "b" | "i"; c: RawInline[] }
+  | { t: "a"; href: string; c: RawInline[] }
+  | { t: "ref"; kind: string; id: string; c?: RawInline[] }
+  | (Gate & { c: RawInline[] });
+export type RawBlock =
+  | { t: "h"; level: number; id: string; c: RawInline[] }
+  | { t: "p"; c: RawInline[] }
+  | { t: "ul" | "ol"; items: RawInline[][] }
+  | { t: "table"; head: RawInline[][]; rows: RawInline[][][] }
+  | { t: "img"; alt: string; src: string }
+  | (Gate & { blocks: RawBlock[] });
+
+export interface GuideMeta {
+  id: string; topic: string; title: string; summary: string; gameVersion: string;
+  sources: { label: string; url?: string }[]; author: string; reviewed: string; status: "draft" | "reviewed";
+  related: string[]; refs: string[]; external: { label: string; url: string }[]; local?: boolean;
+}
+export interface RawGuide extends GuideMeta { req?: Req; safeTitle?: string; blocks: RawBlock[] }
+
+export type SafeInline =
+  | Extract<Inline, { t: "text" | "code" }>
+  | { t: "b" | "i"; c: SafeInline[] }
+  | { t: "a"; href: string; c: SafeInline[] }
+  | { t: "link"; to: string; c: SafeInline[] }
+  | Hidden;
+export type SafeBlock =
+  | { t: "h"; level: number; id: string; c: SafeInline[] }
+  | { t: "p"; c: SafeInline[] }
+  | { t: "ul" | "ol"; items: SafeInline[][] }
+  | { t: "table"; head: SafeInline[][]; rows: SafeInline[][][] }
+  | { t: "img"; alt: string; src: string }
+  | Hidden;
+export interface SafeGuide extends GuideMeta { blocks: SafeBlock[]; hidden: boolean; missing: boolean; outdated: boolean }
+
+/** Something with a name that guides can link to and search can find. */
+export interface Entity {
+  kind: string; id: string; name: string; to: string; label: string; icon?: string; keywords?: string; req?: Req;
+  scope?: Scope;
+}
+
+export interface SourceStatus {
+  name: string; label: string; url: string; license: string; ok: boolean; stale: boolean;
+  syncedAt?: string; checkedAt?: string; error?: string | null;
+}
+export interface GameIndex {
+  version?: string; files?: string[]; publishedAt?: string; error?: string | null; sources: SourceStatus[];
+}
+export interface DataIndex { generatedAt: string | null; appVersion: string; games: Record<string, GameIndex> }
+
+export type Capability =
+  | "roster" | "build-check" | "account-import" | "pull-calculator" | "farming" | "guides" | "progress";
+export interface Manifest {
+  id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
+}
+export interface Tracker {
+  key: string; group: string; label: string; type: "number" | "flag"; max?: number; req?: Req;
+}
+
+export interface PageProps<V> { game: GameContext<V>; params: string[] }
+export interface GameContext<V = unknown> {
+  id: string; manifest: Manifest; view: V; facts: Facts; see: See; base: string; index: GameIndex;
+  set(changes: Record<string, Value>): void;
+  resolve(kind: string, id: string): Entity | null;
+  /** Shows one hidden thing until the player leaves the page. */
+  reveal(key: string): void;
+  asset(path: string | undefined): string | undefined;
+}
+export interface GamePage<V> {
+  path: string; title: string; capability: Capability; nav?: boolean; component: ComponentType<PageProps<V>>;
+}
+
+/** The web half of a game module. `view` is the only place that sees unredacted data. */
+export interface GameModule<V = unknown> {
+  pages: GamePage<V>[];
+  /** Turns raw published files into what the player may see. Everything rendered comes from this. */
+  view(files: Record<string, unknown>, ctx: { see: See; facts: Facts; revealed: ReadonlySet<string> }): V;
+  entities(files: Record<string, unknown>, facts: Facts): Entity[];
+  gameVersion(files: Record<string, unknown>): string | null;
+  trackers: Tracker[];
+  /** A short summary for the game's home screen. */
+  Summary?: ComponentType<{ game: GameContext<V> }>;
+  /** Extra controls on the progress page, such as marking owned characters. */
+  Setup?: ComponentType<{ game: GameContext<V> }>;
+}
+export function defineGame<V>(module: GameModule<V>): GameModule {
+  return module as unknown as GameModule;
+}

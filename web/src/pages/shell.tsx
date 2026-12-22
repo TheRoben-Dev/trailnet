@@ -1,0 +1,168 @@
+import type { JSX } from "preact";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { useApp, type Hit, type LoadedGame } from "../core/app";
+import { A, navigate, usePath } from "../core/router";
+import { Notice } from "../core/ui";
+import { applyUpdate, onUpdate, updateReady } from "../core/updates";
+import { GameHome, Home } from "./home";
+import { GuidePage, GuidesPage } from "./guides";
+import { ProgressPage } from "./progress";
+import { SettingsPage } from "./settings";
+import { UpdatesPage } from "./updates";
+
+export function Shell(): JSX.Element {
+  const app = useApp();
+  const path = usePath();
+  const [searching, setSearching] = useState(false);
+  const [updated, setUpdated] = useState(updateReady());
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+  useEffect(() => onUpdate(() => setUpdated(true)), []);
+  useEffect(() => {
+    if (first.current) first.current = false;
+    else main.current?.focus({ preventScroll: true });
+  }, [path]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      const typing = (e.target as HTMLElement).matches("input, textarea, select");
+      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) {
+        e.preventDefault();
+        setSearching(true);
+      }
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, []);
+
+  const [, id, section, ...params] = path.split("/").map(decodeURIComponent);
+  const game = app.games.find((g) => g.manifest.id === id);
+  const accent = game?.manifest.theme.accent;
+  const failing = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
+
+  return (
+    <div class="shell" style={accent ? { "--accent": accent } : undefined}>
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="top">
+        <A to="/" class="brand"><img src="/icon.svg" alt="" width="28" height="28" />TrailNet</A>
+        <button type="button" class="search-open" onClick={() => setSearching(true)}>
+          <span>Search</span><kbd>/</kbd>
+        </button>
+        <SyncState />
+        <A to="/settings" class="profile" aria-label={`Profile and settings: ${app.store.profile?.name ?? "no profile"}`}>
+          {app.store.profile?.name ?? "Set up"}
+        </A>
+      </header>
+      {game && <GameNav game={game} path={path} />}
+      <main id="main" ref={main} tabIndex={-1}>
+        {updated && (
+          <Notice>
+            A new version of TrailNet is ready. It loads by itself when you're idle.{" "}
+            <button type="button" class="link" onClick={applyUpdate}>Load it now</button>
+          </Notice>
+        )}
+        {app.offline && <Notice>You're offline. Everything saved on this device still works.</Notice>}
+        {failing.length > 0 && (
+          <Notice kind="warn">
+            Some data may be out of date: {failing.map((s) => s.label).join(", ")}. The last good copy is shown.{" "}
+            <A to="/settings/updates">Details</A>
+          </Notice>
+        )}
+        {game?.error && <Notice kind="bad">{game.error}</Notice>}
+        <Route path={path} game={game} id={id} section={section} params={params} />
+      </main>
+      <footer class="foot">
+        <p>TrailNet is a fan project and is not affiliated with or endorsed by HoYoverse. {game?.manifest.notice}</p>
+        <p><A to="/settings/about">Credits and licenses</A></p>
+      </footer>
+      {searching && <Search onClose={() => setSearching(false)} />}
+    </div>
+  );
+}
+
+function Route({ path, game, id, section, params }: {
+  path: string; game: LoadedGame | undefined; id: string | undefined; section: string | undefined; params: string[];
+}): JSX.Element {
+  if (path === "/") return <Home />;
+  if (id === "settings") return section === "updates" ? <UpdatesPage /> : <SettingsPage section={section} />;
+  if (!game) return <Missing />;
+  if (!section) return <GameHome game={game} />;
+  if (section === "guides" && game.manifest.capabilities.includes("guides")) {
+    return params[0] ? <GuidePage game={game} id={params[0]} /> : <GuidesPage game={game} />;
+  }
+  if (section === "progress" && game.manifest.capabilities.includes("progress")) return <ProgressPage game={game} />;
+  const page = game.module.pages.find((p) => p.path === section && game.manifest.capabilities.includes(p.capability));
+  if (!page) return <Missing />;
+  if (!game.ready) return <Waiting game={game} />;
+  const Page = page.component;
+  return <Page key={path} game={game.context} params={params} />;
+}
+
+export function Waiting({ game }: { game: LoadedGame }): JSX.Element {
+  const { index, offline } = useApp();
+  if (index && !game.index.version) {
+    return <Notice kind="warn">There is no data for {game.manifest.name} yet. It appears after the first sync.</Notice>;
+  }
+  return <p class="muted" role="status">{offline ? "This isn't saved on this device yet." : "Loading…"}</p>;
+}
+
+export function Missing(): JSX.Element {
+  return <section><h1>Nothing here</h1><p>This page doesn't exist. <A to="/">Go to the start page</A>.</p></section>;
+}
+
+function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
+  const has = game.manifest.capabilities;
+  const base = `/${game.manifest.id}`;
+  const links = [
+    { to: base, title: game.manifest.name },
+    ...game.module.pages.filter((p) => p.nav && has.includes(p.capability)).map((p) => ({ to: `${base}/${p.path}`, title: p.title })),
+    ...(has.includes("guides") ? [{ to: `${base}/guides`, title: "Guides" }] : []),
+    ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress" }] : []),
+  ];
+  return (
+    <nav class="tabs" aria-label={game.manifest.name}>
+      {links.map((l) => (
+        <A key={l.to} to={l.to} aria-current={(l.to === base ? path === base : path.startsWith(l.to)) ? "page" : undefined}>{l.title}</A>
+      ))}
+    </nav>
+  );
+}
+
+function SyncState(): JSX.Element {
+  const { store } = useApp();
+  const text = { synced: "Saved", pending: "Saving", offline: "Saved on this device", paused: "Updating" }[store.state];
+  return <span class={`sync ${store.state}`} role="status" title="Changes are kept on this device until the server has them">{text}</span>;
+}
+
+function Search({ onClose }: { onClose(): void }): JSX.Element {
+  const { search } = useApp();
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const ref = useRef<HTMLDialogElement>(null);
+  const hits: Hit[] = search(query);
+  useEffect(() => ref.current?.showModal(), []);
+  const go = (hit: Hit | undefined): void => { if (hit) { onClose(); navigate(hit.to); } };
+  return (
+    <dialog ref={ref} class="dialog search" aria-label="Search" onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+      <input
+        type="search" placeholder="Characters, gear, guides" aria-label="Search" value={query} autofocus
+        list={undefined} role="combobox" aria-expanded={hits.length > 0} aria-controls="hits" aria-activedescendant={hits.length ? `hit-${active}` : undefined}
+        onInput={(e) => { setQuery(e.currentTarget.value); setActive(0); }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, hits.length - 1)); }
+          if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+          if (e.key === "Enter") go(hits[active]);
+        }}
+      />
+      <ul id="hits" role="listbox" aria-label="Results">
+        {hits.map((h, i) => (
+          <li key={h.to} id={`hit-${i}`} role="option" aria-selected={i === active} onClick={() => go(h)}>
+            {h.icon && <img src={h.icon} alt="" width="36" height="36" loading="lazy" />}
+            <span><strong>{h.title}</strong><small>{h.snippet ?? h.label}</small></span>
+          </li>
+        ))}
+      </ul>
+      {query && hits.length === 0 && <p class="muted pad">No match in what you've unlocked so far.</p>}
+    </dialog>
+  );
+}
