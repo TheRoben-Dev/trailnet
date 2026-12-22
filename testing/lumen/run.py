@@ -272,9 +272,11 @@ def main() -> None:
         box("sh", "-c", "rm -f /var/lib/trailnet/updater/journal.json; python3 - <<'X'\n"
             "import json;p='/var/lib/trailnet/updater/state.json';s=json.load(open(p));s['broken']=[];json.dump(s,open(p,'w'))\nX")
 
-    # Only the boot timer may recover this one. A scheduled run that starts just before the power cut would be a
-    # second interruption, after which the release is rightly not tried again.
-    box("systemctl", "stop", "trailnet.timer", "trailnet.path")
+    # In a real power cut nothing runs after the crash. Here the update restarts the timer, which could start a run
+    # before the machine stops. That would be a second interruption, and then the release is rightly not tried again.
+    # /run is empty after a boot, so this lasts exactly until the power is back.
+    box("sh", "-c", "mkdir -p /run/systemd/system/trailnet.service.d && printf '[Unit]\\nConditionPathExists=/run/never\\n'"
+        " > /run/systemd/system/trailnet.service.d/hold.conf && systemctl daemon-reload")
     latest["version"] = "0.3.0"
     ctl("update", check=False, env={"TRAILNET_TEST_CRASH": "activated"})
     box("sh", "-c", "echo on > /var/lib/trailnet/control/auto-update")
