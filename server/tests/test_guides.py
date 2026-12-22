@@ -45,6 +45,12 @@ def test_every_kind_of_gate() -> None:
     assert len(gates(guide["blocks"])) == 4
 
 
+@pytest.mark.parametrize("line", ["|---|---|", "| --- | :-: |", "|-|-|"])
+def test_the_line_under_a_table_head_is_not_a_row(line: str) -> None:
+    guide, _ = compiled(f"| A | B |\n{line}\n| 1 | [[2|requires=p1]] |\n")
+    assert [len(row) for row in guide["blocks"][0]["rows"]] == [2]
+
+
 @pytest.mark.parametrize(("body", "word"), [
     ("[[x|requires=nope]]", "nope"), ("::: spoiler requires=\"nope\"\nx\n:::", "nope"), ("::: spoiler\nx\n:::", "no requirement"),
     ("::: spoiler requires=\"p1\"\nSECRET", "never closed"), ("::: spoiler reqires=\"p1\"\nx\n:::", "unknown spoiler attribute"),

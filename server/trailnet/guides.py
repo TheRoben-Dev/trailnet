@@ -154,13 +154,13 @@ class Compiler:
             if line.startswith("|"):
                 rows = []
                 while i < len(lines) and lines[i].startswith("|"):
-                    rows.append([c.strip() for c in lines[i].strip().strip("|").split(" | ")])
+                    if not re.fullmatch(r"\|[\s:|-]*-[\s:|-]*", lines[i].strip()):
+                        rows.append([c.strip() for c in lines[i].strip().strip("|").split(" | ")])
                     i += 1
-                body = [r for r in rows[1:] if not all(re.fullmatch(r":?-+:?", c) for c in r)]
                 out.append({
                     "t": "table",
-                    "head": [self.inline(c) for c in rows[0]],
-                    "rows": [[self.inline(c) for c in r] for r in body],
+                    "head": [self.inline(c) for c in rows[0]] if rows else [],
+                    "rows": [[self.inline(c) for c in r] for r in rows[1:]],
                 })
                 continue
             bullet = re.compile(r"^(?:[-*]|\d+\.)\s+(.*)$")
