@@ -1,0 +1,645 @@
+#!/usr/bin/env python3
+"""TrailNet host tool: installs, updates, backs up and restores the stack. Standard library only.
+
+`trailnetctl tick` runs every few minutes from a systemd timer and does whatever is due: recover an
+interrupted update, handle requests from the Updates page, back up, sync, check for a release, update.
+
+An update writes a journal before each step that can't be repeated. Whatever interrupts it, the next
+tick finds the journal and either finishes the update or restores the previous version and its data.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import fcntl
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tarfile
+import time
+import urllib.error
+import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT = Path(os.environ.get("TRAILNET_ROOT", "/"))
+ETC = ROOT / "etc/trailnet"
+OPT = ROOT / "opt/trailnet"
+VAR = ROOT / "var/lib/trailnet"
+UNITS = ROOT / "etc/systemd/system"
+RELEASES, CURRENT = OPT / "releases", OPT / "current"
+DB = VAR / "db/trailnet.sqlite3"
+CONTROL, STATUS, BACKUPS, PRIVATE = VAR / "control", VAR / "status", VAR / "backups", VAR / "updater"
+JOURNAL, STATE = PRIVATE / "journal.json", PRIVATE / "state.json"
+MAINTENANCE = STATUS / "maintenance"
+APP_UID = 10001
+VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+IMAGE = re.compile(r"^[a-z0-9.:/_-]+@sha256:[0-9a-f]{64}$")
+DEFAULTS = {
+    "TRAILNET_PORT": "8420",
+    "TRAILNET_REPO": "TheRoben-Dev/trailnet",
+    "TRAILNET_API": "https://api.github.com",
+    "TRAILNET_CHECK_HOURS": "6",
+    "TRAILNET_UPDATE_WINDOW": "00:00-24:00",
+    "TRAILNET_SYNC_HOURS": "12",
+    "TRAILNET_BACKUP_HOUR": "4",
+    "TRAILNET_BACKUP_KEEP": "14",
+    "TRAILNET_HEALTH_TIMEOUT": "120",
+}
+MAX_INTERRUPTIONS = 2
+
+
+class Failure(Exception):
+    pass
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+
+
+def stamp() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def crash_point(name: str) -> None:
+    """Lets the tests cut the power at a given step. Does nothing unless TRAILNET_TEST_CRASH is set."""
+    if os.environ.get("TRAILNET_TEST_CRASH") == name:
+        log(f"test crash at {name}")
+        os._exit(137)
+
+
+def config() -> dict[str, str]:
+    values = dict(DEFAULTS)
+    with contextlib.suppress(FileNotFoundError):
+        for line in (ETC / "trailnet.env").read_text().splitlines():
+            key, eq, value = line.strip().partition("=")
+            if eq and not key.startswith("#"):
+                values[key.strip()] = value.strip().strip("\"'")
+    return values
+
+
+def write(path: Path, content: bytes | str, mode: int = 0o644) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    with open(tmp, "wb") as f:
+        f.write(content.encode() if isinstance(content, str) else content)
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+    folder = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(folder)
+    finally:
+        os.close(folder)
+
+
+def read_json(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text())
+        return value if isinstance(value, dict) else {}
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def update_state(**changes: object) -> dict:
+    """Host state, plus the part of it the app may show."""
+    state = {**read_json(STATE), **changes}
+    write(STATE, json.dumps(state, indent=1), 0o600)
+    public = {k: state.get(k) for k in ("lastCheck", "latest", "changelog", "history", "lastError", "busy")}
+    write(STATUS / "updater.json", json.dumps(public))
+    return state
+
+
+def run(*args: str, env: dict[str, str] | None = None, timeout: int = 900, check: bool = True) -> str:
+    result = subprocess.run(
+        args, env={**os.environ, **(env or {})}, timeout=timeout, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, check=False,
+    )
+    if check and result.returncode != 0:
+        tail = " / ".join(result.stdout.strip().splitlines()[-4:])
+        raise Failure(f"{' '.join(args[:4])} … exited with {result.returncode}: {tail[-600:]}")
+    return result.stdout
+
+
+def compose(release: Path, *args: str, check: bool = True) -> str:
+    env = {k: v for k, v in config().items() if k in {"TRAILNET_PORT"}}
+    env.update(TRAILNET_VAR=str(VAR), TRAILNET_ETC=str(ETC))
+    return run(
+        "docker", "compose", "-p", "trailnet", "--env-file", str(release / "image.env"),
+        "-f", str(release / "compose.yaml"), *args, env=env, check=check,
+    )
+
+
+def installed() -> str | None:
+    return CURRENT.resolve().name if CURRENT.is_symlink() and CURRENT.exists() else None
+
+
+def parse(version: str) -> tuple[int, ...]:
+    match = VERSION.match(version)
+    if not match:
+        raise Failure(f"{version[:40]!r} is not a stable version number")
+    return tuple(map(int, match.groups()))
+
+
+# --- releases ---------------------------------------------------------------
+
+
+def request(url: str, accept: str) -> bytes:
+    headers = {"Accept": accept, "User-Agent": f"trailnetctl/{installed() or 'none'}"}
+    token = ETC / "github-token"
+    if token.is_file():
+        headers["Authorization"] = f"Bearer {token.read_text().strip()}"
+
+    class NoTokenOnRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+            new = super().redirect_request(req, fp, code, msg, hdrs, newurl)
+            if new:
+                new.headers.pop("Authorization", None)
+            return new
+
+    opener = urllib.request.build_opener(NoTokenOnRedirect)
+    try:
+        with opener.open(urllib.request.Request(url, headers=headers), timeout=30) as response:
+            return response.read(50_000_000)
+    except urllib.error.HTTPError as error:
+        raise Failure(f"GitHub answered {error.code} for {url.split('?')[0]}") from None
+    except (urllib.error.URLError, OSError) as error:
+        raise Failure(f"could not reach GitHub: {getattr(error, 'reason', error)}") from None
+
+
+def latest_release() -> dict:
+    c = config()
+    raw = request(f"{c['TRAILNET_API']}/repos/{c['TRAILNET_REPO']}/releases/latest", "application/vnd.github+json")
+    release = json.loads(raw)
+    version = str(release["tag_name"]).removeprefix("v")
+    parse(version)
+    assets = {a["name"]: a["url"] for a in release["assets"]}
+    return {"version": version, "changelog": str(release.get("body") or "")[:20_000], "assets": assets}
+
+
+def download(release: dict) -> Path:
+    """Fetches and verifies a release into its own directory. Safe to repeat."""
+    version = release["version"]
+    target = RELEASES / version
+    if (target / "image.env").is_file():
+        return target
+    for name in ("release.json", "trailnet-host.tar.gz"):
+        if name not in release["assets"]:
+            raise Failure(f"release {version} has no {name}")
+    meta = json.loads(request(release["assets"]["release.json"], "application/octet-stream"))
+    bundle = request(release["assets"]["trailnet-host.tar.gz"], "application/octet-stream")
+    if meta.get("version") != version or not IMAGE.match(str(meta.get("image"))):
+        raise Failure(f"release {version} has an invalid release.json")
+    if hashlib.sha256(bundle).hexdigest() != meta.get("hostSha256"):
+        raise Failure(f"release {version}: the host bundle doesn't match its checksum")
+    return unpack(version, meta["image"], bundle)
+
+
+def unpack(version: str, image: str, bundle: bytes) -> Path:
+    staging = RELEASES / f".{version}.partial"
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True)
+    with tarfile.open(fileobj=io.BytesIO(bundle), mode="r:gz") as tar:
+        tar.extractall(staging, filter="data")
+    write(staging / "image.env", f"TRAILNET_IMAGE={image}\nTRAILNET_VERSION={version}\n")
+    target = RELEASES / version
+    shutil.rmtree(target, ignore_errors=True)
+    os.replace(staging, target)
+    return target
+
+
+# --- host files -------------------------------------------------------------
+
+
+def systemctl(*args: str) -> None:
+    if shutil.which("systemctl") and Path("/run/systemd/system").is_dir():
+        run("systemctl", *args, timeout=60)
+
+
+def activate(release: Path) -> None:
+    """Points `current` at a release and installs its systemd units, dropping units it no longer has."""
+    link = OPT / ".current.new"
+    link.unlink(missing_ok=True)
+    link.symlink_to(release)
+    os.replace(link, CURRENT)
+    wanted = {p.name: p.read_text() for p in (release / "systemd").iterdir()}
+    UNITS.mkdir(parents=True, exist_ok=True)
+    present = {p.name for p in UNITS.glob("trailnet*") if p.is_file()}
+    changed = [n for n, text in wanted.items() if n not in present or (UNITS / n).read_text() != text]
+    for name in present - set(wanted):
+        systemctl("disable", "--now", name)
+        (UNITS / name).unlink()
+    for name in changed:
+        write(UNITS / name, wanted[name])
+    if changed or present - set(wanted):
+        systemctl("daemon-reload")
+    for name in wanted:
+        if not name.endswith(".service"):
+            systemctl("enable", "--now", name)
+            if name in changed:
+                systemctl("restart", name)
+
+
+def folders() -> None:
+    for path, uid, mode in (
+        (ETC, 0, 0o755), (ETC / "overrides", 0, 0o755), (OPT, 0, 0o755), (RELEASES, 0, 0o755), (VAR, 0, 0o755),
+        (VAR / "db", APP_UID, 0o750), (VAR / "data", APP_UID, 0o755), (CONTROL, APP_UID, 0o755),
+        (STATUS, 0, 0o755), (BACKUPS, 0, 0o700), (PRIVATE, 0, 0o700),
+    ):
+        path.mkdir(parents=True, exist_ok=True)
+        os.chown(path, uid, uid)
+        os.chmod(path, mode)
+
+
+def wait_healthy(version: str) -> None:
+    c = config()
+    deadline = time.monotonic() + int(c["TRAILNET_HEALTH_TIMEOUT"])
+    last = "no answer"
+    good = 0
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{c['TRAILNET_PORT']}/health", timeout=5) as response:
+                found = json.load(response).get("version")
+                last = f"version {found}"
+                good = good + 1 if found == version else 0
+                if good >= 3:  # Stays up, rather than answering once and crashing.
+                    return
+        except (OSError, ValueError) as error:
+            last, good = str(getattr(error, "reason", error)), 0
+        time.sleep(1)
+    raise Failure(f"version {version} did not become healthy ({last})")
+
+
+# --- backups ----------------------------------------------------------------
+
+
+def backup(target: Path) -> Path:
+    """Copies the database with SQLite's online backup, which is safe while the app writes to it."""
+    staging = target.with_name(f".{target.name}.partial")
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True, mode=0o700)
+    if DB.exists():
+        source, copy = sqlite3.connect(DB, timeout=30), sqlite3.connect(staging / "trailnet.sqlite3")
+        try:
+            source.backup(copy)
+            copy.execute("PRAGMA journal_mode=DELETE")
+            if copy.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                raise Failure("the backup failed its integrity check")
+        finally:
+            source.close()
+            copy.close()
+    shutil.copytree(
+        ETC, staging / "etc", ignore=shutil.ignore_patterns("github-token"),
+    )
+    write(staging / "backup.json", json.dumps({"version": installed(), "createdAt": stamp()}))
+    shutil.rmtree(target, ignore_errors=True)
+    os.replace(staging, target)
+    return target
+
+
+def restore_database(source: Path) -> None:
+    """The app must be stopped. Goes through a temporary file so a crash leaves the old or new database."""
+    copy = source / "trailnet.sqlite3"
+    if not copy.exists():
+        return
+    tmp = DB.with_name(".restore.sqlite3")
+    shutil.copyfile(copy, tmp)
+    os.chown(tmp, APP_UID, APP_UID)
+    os.chmod(tmp, 0o640)
+    with open(tmp, "rb") as f:
+        os.fsync(f.fileno())
+    for suffix in ("-wal", "-shm"):
+        DB.with_name(DB.name + suffix).unlink(missing_ok=True)
+    os.replace(tmp, DB)
+
+
+def prune_backups() -> None:
+    keep = max(1, int(config()["TRAILNET_BACKUP_KEEP"]))
+    for prefix in ("daily-", "update-", "manual-"):
+        for old in sorted(BACKUPS.glob(f"{prefix}*"), reverse=True)[keep:]:
+            shutil.rmtree(old)
+
+
+# --- update and rollback ----------------------------------------------------
+
+
+def journal(**changes: object) -> dict:
+    entry = {**read_json(JOURNAL), **changes}
+    write(JOURNAL, json.dumps(entry), 0o600)
+    return entry
+
+
+def record(result: str, old: str | None, new: str, detail: str | None = None) -> None:
+    entry = {"at": stamp(), "from": old, "to": new, "result": result, "detail": detail}
+    history = [entry, *read_json(STATE).get("history", [])][:30]
+    update_state(history=history, lastError=detail if result != "updated" else None)
+
+
+def update(release: dict) -> bool:
+    old, new = installed(), release["version"]
+    if old is None or parse(new) <= parse(old):
+        return False
+    update_state(busy=True)
+    log(f"updating {old} to {new}")
+    try:
+        target = download(release)
+        compose(target, "pull", "--quiet")
+    except Failure as error:
+        # Nothing has changed yet. This is usually the network, so the next check may try again.
+        update_state(busy=False, lastError=f"could not download {new}: {error}")
+        log(f"download failed: {error}")
+        return False
+    crash_point("downloaded")
+    earlier = read_json(JOURNAL)
+    count = earlier.get("interruptions", 0) if earlier.get("new") == new else 0
+    write(JOURNAL, json.dumps({"phase": "started", "old": old, "new": new, "interruptions": count}), 0o600)
+    try:
+        write(MAINTENANCE, "")  # The app refuses writes from here on, so the backup misses nothing.
+        time.sleep(1)
+        saved = backup(BACKUPS / f"update-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{old}")
+        journal(phase="switching", backup=str(saved))
+        crash_point("backed-up")
+        compose(target, "run", "--rm", "--no-deps", "app", "migrate")
+        crash_point("migrated")
+        activate(target)
+        crash_point("activated")
+        compose(target, "up", "-d", "--remove-orphans")
+        wait_healthy(new)
+        crash_point("healthy")
+        # This process still runs the old code. The new tool must prove it works before it takes over.
+        run(str(target / "trailnetctl"), "self-test", timeout=60)
+        compose(target, "run", "--rm", "--no-deps", "sync", "publish", check=False)
+        journal(phase="committed")
+    except (Failure, OSError, subprocess.SubprocessError, sqlite3.Error) as error:
+        log(f"update failed: {error}")
+        rollback(f"{type(error).__name__}: {error}" if not isinstance(error, Failure) else str(error), broken=True)
+        return False
+    crash_point("committed")
+    finish()
+    return True
+
+
+def finish() -> None:
+    entry = read_json(JOURNAL)
+    MAINTENANCE.unlink(missing_ok=True)
+    record("updated", entry["old"], entry["new"])
+    JOURNAL.unlink(missing_ok=True)
+    update_state(busy=False)
+    log(f"now running {entry['new']}")
+    clean(keep={entry["old"], entry["new"]})
+
+
+def rollback(reason: str, broken: bool) -> None:
+    entry = read_json(JOURNAL)
+    old, new = entry["old"], entry["new"]
+    log(f"restoring {old}")
+    previous, failed = RELEASES / old, RELEASES / new
+    if entry["phase"] != "started":
+        journal(phase="restoring", reason=reason)
+        compose(failed, "down", "--remove-orphans", check=False)
+        crash_point("restoring")
+        restore_database(Path(entry["backup"]))
+        activate(previous)
+        compose(previous, "up", "-d", "--remove-orphans")
+        wait_healthy(old)
+        compose(previous, "run", "--rm", "--no-deps", "sync", "publish", check=False)
+    MAINTENANCE.unlink(missing_ok=True)
+    if broken:
+        update_state(broken=sorted({*read_json(STATE).get("broken", []), new}))
+    record("rolled back", old, new, reason[:500])
+    if broken:
+        JOURNAL.unlink(missing_ok=True)
+    else:
+        journal(phase="idle")  # Keeps the interruption count, so a release that crashes the host isn't retried forever.
+    update_state(busy=False)
+    clean(keep={old})
+    log(f"restored {old}")
+
+
+def recover() -> None:
+    entry = read_json(JOURNAL)
+    phase = entry.get("phase", "idle")
+    if phase == "idle":
+        if MAINTENANCE.exists():
+            MAINTENANCE.unlink()
+        return
+    if phase == "committed":
+        log("finishing an update that was interrupted after it succeeded")
+        finish()
+        return
+    count = int(entry.get("interruptions", 0)) + 1
+    journal(interruptions=count)
+    log(f"found an interrupted update in phase {phase}")
+    if phase == "restoring":
+        rollback(entry.get("reason", "interrupted"), broken=True)
+    else:
+        rollback(f"the update was interrupted ({phase})", broken=count >= MAX_INTERRUPTIONS)
+
+
+def clean(keep: set[str]) -> None:
+    keep = keep | {installed() or ""}
+    images = set()
+    for path in RELEASES.iterdir():
+        if path.name in keep:
+            with contextlib.suppress(FileNotFoundError):
+                images.add((path / "image.env").read_text().split("\n")[0].partition("=")[2])
+    for path in list(RELEASES.iterdir()):
+        if path.name not in keep:
+            with contextlib.suppress(FileNotFoundError):
+                image = (path / "image.env").read_text().split("\n")[0].partition("=")[2]
+                if image not in images:
+                    run("docker", "image", "rm", image, check=False)
+            shutil.rmtree(path, ignore_errors=True)
+    prune_backups()
+
+
+# --- scheduled work ---------------------------------------------------------
+
+
+def check_release() -> dict | None:
+    try:
+        release = latest_release()
+    except (Failure, KeyError, ValueError) as error:
+        update_state(lastCheck=stamp(), checkedAt=time.time(), lastError=f"update check failed: {error}")
+        log(f"check failed: {error}")
+        return None
+    state = read_json(STATE)
+    error = state.get("lastError")
+    keep = error if error and not error.startswith(("update check failed", "could not download")) else None
+    update_state(
+        lastCheck=stamp(), checkedAt=time.time(), latest=release["version"], changelog=release["changelog"], lastError=keep,
+    )
+    return release
+
+
+def in_window(spec: str, now: datetime) -> bool:
+    match = re.match(r"^(\d\d):(\d\d)-(\d\d):(\d\d)$", spec)
+    if not match:
+        raise Failure(f"TRAILNET_UPDATE_WINDOW {spec!r} is not HH:MM-HH:MM")
+    a, b, c, d = map(int, match.groups())
+    start, end, at = a * 60 + b, c * 60 + d, now.hour * 60 + now.minute
+    return start <= at < end if start <= end else at >= start or at < end
+
+
+def taken(name: str) -> bool:
+    """A request is only the existence of a file. Its content is never read."""
+    path = CONTROL / f"request-{name}"
+    if not os.path.lexists(path):
+        return False
+    path.unlink()
+    return True
+
+
+def auto_enabled() -> bool:
+    try:
+        fd = os.open(CONTROL / "auto-update", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return True
+    try:
+        return os.read(fd, 16).strip() != b"off"
+    finally:
+        os.close(fd)
+
+
+def sync() -> None:
+    release = CURRENT.resolve()
+    compose(release, "run", "--rm", "--no-deps", "sync", "sync", check=False)
+    update_state(syncedAt=time.time())
+
+
+def tick() -> None:
+    wants_update, wants_check = taken("update"), taken("check")
+    recover()
+    c, state, now = config(), read_json(STATE), time.time()
+    today = f"{datetime.now():%Y%m%d}"
+    if datetime.now().hour >= int(c["TRAILNET_BACKUP_HOUR"]) and not (BACKUPS / f"daily-{today}").exists():
+        backup(BACKUPS / f"daily-{today}")
+        prune_backups()
+        log("daily backup done")
+    due = now - state.get("checkedAt", 0) >= float(c["TRAILNET_CHECK_HOURS"]) * 3600
+    ready = read_json(STATE).get("latest")
+    pending = bool(ready) and ready != installed() and ready not in state.get("broken", [])
+    if wants_update or wants_check or due or (pending and auto_enabled() and in_window(c["TRAILNET_UPDATE_WINDOW"], datetime.now())):
+        release = check_release()
+        if release:
+            broken = release["version"] in read_json(STATE).get("broken", [])
+            allowed = auto_enabled() and in_window(c["TRAILNET_UPDATE_WINDOW"], datetime.now()) and not broken
+            if wants_update or allowed:  # "Update now" may retry a release that failed before.
+                update(release)
+    if now - read_json(STATE).get("syncedAt", 0) >= float(c["TRAILNET_SYNC_HOURS"]) * 3600:
+        sync()
+
+
+@contextlib.contextmanager
+def lock():
+    """One lock for updates, syncs, backups and restores. The kernel drops it if the process dies."""
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    with open(PRIVATE / "lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def install(version: str, image: str, bundle: Path) -> None:
+    folders()
+    if installed() == version:
+        target = CURRENT.resolve()
+    elif installed() is not None:
+        raise Failure(f"{installed()} is already installed, and updates itself. To force one, run `trailnetctl update`")
+    else:
+        parse(version)
+        if not IMAGE.match(image):
+            raise Failure("the image must be pinned by digest")
+        target = unpack(version, image, bundle.read_bytes())
+    compose(target, "pull", "--quiet")
+    compose(target, "run", "--rm", "--no-deps", "app", "migrate")
+    compose(target, "up", "-d", "--remove-orphans")
+    wait_healthy(version)
+    update_state()
+    activate(target)
+    log(f"TrailNet {version} is running on 127.0.0.1:{config()['TRAILNET_PORT']}")
+
+
+def restore(source: Path) -> None:
+    source = source.resolve(strict=True)
+    release = CURRENT.resolve()
+    backup(BACKUPS / f"manual-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-before-restore")
+    compose(release, "stop", "app")
+    try:
+        restore_database(source)
+        compose(release, "run", "--rm", "--no-deps", "app", "migrate")
+    finally:
+        compose(release, "up", "-d")
+    wait_healthy(installed() or "")
+    log(f"restored {source.name}")
+
+
+def self_test() -> None:
+    config()
+    in_window(config()["TRAILNET_UPDATE_WINDOW"], datetime.now())
+    compose(Path(__file__).resolve().parent, "config", "--quiet")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="trailnetctl", description="Manage TrailNet on this server.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("tick", help="do whatever is due (run by systemd)")
+    commands.add_parser("status", help="show the installed version and recent updates")
+    commands.add_parser("check", help="check for a release now")
+    commands.add_parser("update", help="update now, also outside the window")
+    commands.add_parser("sync", help="sync game data now")
+    commands.add_parser("backup", help="back up now")
+    commands.add_parser("self-test", help="check that this version of the tool works")
+    p = commands.add_parser("restore", help="restore the profile database from a backup directory")
+    p.add_argument("path", type=Path)
+    p = commands.add_parser("install", help="first install (used by install.sh)")
+    p.add_argument("--version", required=True)
+    p.add_argument("--image", required=True)
+    p.add_argument("--bundle", type=Path, required=True)
+    args = parser.parse_args()
+    if args.command == "self-test":
+        self_test()
+        return 0
+    if args.command == "status":
+        print(json.dumps({"installed": installed(), "journal": read_json(JOURNAL), **read_json(STATE)}, indent=2))
+        return 0
+    if os.geteuid() != 0:
+        print("run trailnetctl as root", file=sys.stderr)
+        return 1
+    with lock():
+        if args.command == "tick":
+            tick()
+        elif args.command == "install":
+            install(args.version, args.image, args.bundle)
+        else:
+            recover()
+            if args.command == "check":
+                release = check_release()
+                if release:
+                    log(f"installed {installed()}, latest {release['version']}")
+            elif args.command == "update":
+                release = check_release()
+                if release and not update(release):
+                    log(f"running {installed()}")
+            elif args.command == "sync":
+                sync()
+            elif args.command == "backup":
+                log(str(backup(BACKUPS / f"manual-{datetime.now(UTC):%Y%m%dT%H%M%SZ}")))
+            elif args.command == "restore":
+                restore(args.path)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Failure as failure:
+        print(f"error: {failure}", file=sys.stderr)
+        sys.exit(1)

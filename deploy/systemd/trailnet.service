@@ -1,0 +1,12 @@
+[Unit]
+Description=TrailNet: updates, data sync and backups
+Documentation=https://github.com/TheRoben-Dev/trailnet/blob/main/docs/DEPLOY.md
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/trailnet/current/trailnetctl tick
+TimeoutStartSec=45min
+Nice=10

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Builds the files attached to a GitHub Release: release.json and trailnet-host.tar.gz.
+#   deploy/make-release.sh VERSION IMAGE@sha256:DIGEST OUTPUT_DIR
+set -euo pipefail
+version=${1:?} image=${2:?} out=${3:?}
+cd "$(dirname "$0")"
+mkdir -p "$out"
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -cf - trailnetctl compose.yaml systemd | gzip -n >"$out/trailnet-host.tar.gz"
+python3 - "$version" "$image" "$out" <<'PY'
+import hashlib, json, pathlib, sys
+version, image, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+digest = hashlib.sha256((out / "trailnet-host.tar.gz").read_bytes()).hexdigest()
+(out / "release.json").write_text(json.dumps({"version": version, "image": image, "hostSha256": digest}, indent=2) + "\n")
+PY

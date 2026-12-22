@@ -1,0 +1,39 @@
+# Written by TrailNet releases. Your settings belong in /etc/trailnet/trailnet.env.
+name: trailnet
+
+x-service: &service
+  image: ${TRAILNET_IMAGE:?}
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=64m"]
+  logging:
+    driver: json-file
+    options: { max-size: 5m, max-file: "3" }
+
+services:
+  app:
+    <<: *service
+    command: [serve, --host, 0.0.0.0, --port, "8420"]
+    restart: unless-stopped
+    ports: ["127.0.0.1:${TRAILNET_PORT:?}:8420"]
+    volumes:
+      - ${TRAILNET_VAR:?}/db:/state/db
+      - ${TRAILNET_VAR:?}/control:/state/control
+      - ${TRAILNET_VAR:?}/data:/state/data:ro
+      - ${TRAILNET_VAR:?}/status:/state/status:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8420/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+
+  # Not a long-running service. The host starts it on schedule, under the same lock as updates.
+  sync:
+    <<: *service
+    command: [sync]
+    profiles: [jobs]
+    volumes:
+      - ${TRAILNET_VAR:?}/data:/state/data
+      - ${TRAILNET_ETC:?}/overrides:/state/overrides:ro

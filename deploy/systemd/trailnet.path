@@ -1,0 +1,9 @@
+[Unit]
+Description=Handle requests from TrailNet's Updates page
+
+[Path]
+PathExistsGlob=/var/lib/trailnet/control/request-*
+Unit=trailnet.service
+
+[Install]
+WantedBy=paths.target
