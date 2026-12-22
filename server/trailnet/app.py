@@ -1,0 +1,368 @@
+"""The web app: static files, published data, profiles, account lookups and the updates page."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import re
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import httpx
+from starlette.applications import Starlette
+from starlette.exceptions import HTTPException
+from starlette.middleware import Middleware
+from starlette.requests import Request
+from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.routing import Route
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+from .config import Config
+from .db import MAX_NAME, Store
+from .files import read_json, write_bytes
+from .games import AccountError, Game, load_games
+from .sync import published_root
+
+log = logging.getLogger("trailnet.app")
+MAX_BODY = 2_000_000
+MAX_CACHED_ACCOUNTS = 200
+ID = re.compile(r"[a-f0-9]{32}")
+IMMUTABLE = "public, max-age=31536000, immutable"
+
+
+class Guard:
+    """Rejects cross-site writes and oversized bodies, and sets security headers.
+
+    A write needs the X-TrailNet header. A cross-site page can't send it without a CORS preflight, and
+    this server never answers one. Origin and Sec-Fetch-Site are checked too, when the browser sends them.
+    """
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        request = Request(scope)
+        if request.method not in {"GET", "HEAD"}:
+            origin = request.headers.get("origin")
+            same = origin is None or origin.split("://", 1)[-1] == request.headers.get("host")
+            site = request.headers.get("sec-fetch-site", "same-origin")
+            if request.headers.get("x-trailnet") != "1" or not same or site != "same-origin":
+                await problem("cross_site", 403)(scope, receive, send)
+                return
+            try:
+                size = int(request.headers.get("content-length", "0"))
+            except ValueError:
+                size = MAX_BODY + 1
+            if size > MAX_BODY or "transfer-encoding" in request.headers:
+                await problem("too_large", 413)(scope, receive, send)
+                return
+
+        async def secured(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                message["headers"] = [
+                    *message.get("headers", []),
+                    (b"x-content-type-options", b"nosniff"),
+                    (b"referrer-policy", b"no-referrer"),
+                    (b"x-frame-options", b"DENY"),
+                    (
+                        b"content-security-policy",
+                        b"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                        b"object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                    ),
+                ]
+            await send(message)
+
+        await self.app(scope, receive, secured)
+
+
+def problem(code: str, status: int, **extra: Any) -> JSONResponse:
+    headers = {"Cache-Control": "no-store"}
+    if extra.get("retryAfter"):
+        headers["Retry-After"] = str(extra["retryAfter"])
+    return JSONResponse({"error": code, **extra}, status, headers)
+
+
+def fresh(value: Any, status: int = 200) -> JSONResponse:
+    return JSONResponse(value, status, {"Cache-Control": "no-store"})
+
+
+async def body(request: Request) -> dict[str, Any]:
+    try:
+        value = await request.json()
+    except ValueError:
+        raise HTTPException(400, "invalid_json") from None
+    if not isinstance(value, dict):
+        raise HTTPException(400, "invalid_json")
+    return value
+
+
+class Accounts:
+    """Account lookups with a cache that honours the upstream TTL, one request at a time per game."""
+
+    def __init__(self, games: dict[str, Game], user_agent: str):
+        self.games = games
+        self.client = httpx.AsyncClient(headers={"User-Agent": user_agent}, timeout=20)
+        self.cache: dict[tuple[str, str], tuple[float, float, dict[str, Any]]] = {}
+        self.failures: dict[tuple[str, str], tuple[float, AccountError]] = {}
+        self.blocked: dict[str, float] = {}
+        self.locks = {g: asyncio.Lock() for g in games}
+
+    async def get(self, game: str, account: str) -> dict[str, Any]:
+        module = self.games[game].server
+        if module.account is None or not re.fullmatch(module.account_id, account):
+            raise AccountError("invalid_id", 400)
+        key = (game, account)
+        async with self.locks[game]:
+            now = time.time()
+            hit = self.cache.get(key)
+            if hit and hit[0] > now:
+                return self._reply(hit, False)
+            failed = self.failures.get(key)
+            wait = max(self.blocked.get(game, 0), failed[0] if failed else 0) - now
+            if wait > 0:
+                if hit:
+                    return self._reply(hit, True)
+                code, status = (failed[1].code, failed[1].status) if failed else ("rate_limited", 429)
+                raise AccountError(code, status, int(wait) + 1)
+            try:
+                result = await module.account(self.client, account)
+            except AccountError as error:
+                pause = error.retry_after or 60
+                self.failures[key] = (now + pause, error)
+                if error.code == "rate_limited":
+                    self.blocked[game] = now + pause
+                if hit and error.status >= 429:
+                    return self._reply(hit, True)
+                raise
+            self.failures.pop(key, None)
+            entry = (now + max(60, result.ttl), now, result.data)
+            self.cache[key] = entry
+            while len(self.cache) > MAX_CACHED_ACCOUNTS:
+                self.cache.pop(next(iter(self.cache)))
+            while len(self.failures) > MAX_CACHED_ACCOUNTS:
+                self.failures.pop(next(iter(self.failures)))
+            return self._reply(entry, False)
+
+    @staticmethod
+    def _reply(entry: tuple[float, float, dict[str, Any]], stale: bool) -> dict[str, Any]:
+        def iso(t: float) -> str:
+            return datetime.fromtimestamp(t, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        return {**entry[2], "fetchedAt": iso(entry[1]), "refreshAfter": iso(entry[0]), "stale": stale}
+
+
+def age_hours(stamp: str | None) -> float:
+    if not stamp:
+        return float("inf")
+    return (datetime.now(UTC) - datetime.fromisoformat(stamp)).total_seconds() / 3600
+
+
+def create_app(config: Config | None = None) -> Starlette:
+    config = config or Config.load()
+    store = Store(config.db)
+    games = {g.id: g for g in load_games(config.games)}
+    accounts = Accounts(games, config.user_agent)
+    published = published_root(config.data)
+
+    def data_index() -> dict[str, Any]:
+        index: dict[str, Any] = read_json(published / "index.json", {"games": {}, "generatedAt": None})
+        for game in index["games"].values():
+            for source in game["sources"]:
+                source["stale"] = not source.get("ok") or age_hours(source.get("syncedAt")) > config.stale_after_hours
+        return index
+
+    def updater() -> dict[str, Any]:
+        state: dict[str, Any] = read_json(config.status / "updater.json", {})
+        return state
+
+    def health_state() -> tuple[dict[str, Any], int]:
+        problems = []
+        code = 200
+        try:
+            store.check()
+        except Exception as error:
+            code = 503
+            problems.append(f"database: {type(error).__name__}")
+        index = data_index()
+        synced: dict[str, dict[str, Any]] = {}
+        for name in games:
+            entry = index["games"].get(name)
+            if entry is None or not entry.get("version"):
+                problems.append(f"{name}: no published data")
+                synced[name] = {"lastSync": None, "ok": False}
+                continue
+            times = [s.get("syncedAt") for s in entry["sources"]]
+            stale = [s["name"] for s in entry["sources"] if s["stale"]]
+            synced[name] = {
+                "lastSync": min((t for t in times if t), default=None), "ok": not stale and not entry.get("error"),
+                "stale": stale,
+            }
+            if entry.get("error"):
+                problems.append(f"{name}: publishing failed")
+            if stale:
+                problems.append(f"{name}: stale sources {', '.join(stale)}")
+        state = updater()
+        if state.get("lastError"):
+            problems.append(f"updates: {state['lastError']}")
+        status = "error" if code != 200 else "degraded" if problems else "ok"
+        return {
+            "status": status, "version": config.version, "games": synced,
+            "lastUpdateCheck": state.get("lastCheck"), "problems": problems,
+        }, code
+
+    async def health(_: Request) -> Response:
+        value, code = await asyncio.to_thread(health_state)
+        return fresh(value, code)
+
+    def writable() -> None:
+        # Set by the host while an update is in progress. Devices keep their edits queued and retry.
+        if (config.status / "maintenance").exists():
+            raise HTTPException(503, "maintenance")
+
+    async def profiles(request: Request) -> Response:
+        if request.method == "GET":
+            return fresh({"profiles": await asyncio.to_thread(store.profiles)})
+        value = await body(request)
+        name, profile = value.get("name"), value.get("id")
+        if not isinstance(name, str) or not 0 < len(name.strip()) <= MAX_NAME:
+            return problem("invalid_name", 400)
+        if not isinstance(profile, str) or not ID.fullmatch(profile):
+            return problem("invalid_id", 400)
+        writable()
+        await asyncio.to_thread(store.save_profile, profile, name.strip())
+        return fresh({"id": profile})
+
+    async def delete_profile(request: Request) -> Response:
+        writable()
+        await asyncio.to_thread(store.delete_profile, request.path_params["id"])
+        return fresh({})
+
+    async def exchange(request: Request) -> Response:
+        value = await body(request)
+        facts, since, sent = value.get("facts"), value.get("since"), value.get("now")
+        if not isinstance(facts, list) or len(facts) > 20_000 or not isinstance(since, int) or not isinstance(sent, int):
+            return problem("invalid_request", 400)
+        for f in facts:
+            valid = (
+                isinstance(f, dict)
+                and isinstance(f.get("key"), str) and re.fullmatch(r"[A-Za-z0-9_./:-]{1,120}", f["key"])
+                and isinstance(f.get("game"), str) and re.fullmatch(r"[a-z][a-z0-9-]{1,30}", f["game"])
+                and isinstance(f.get("device"), str) and ID.fullmatch(f["device"])
+                and type(f.get("editedAt")) is int and abs(f["editedAt"]) < 2**53
+                and isinstance(f.get("value"), str | int | float | bool | None)
+                and (not isinstance(f["value"], str) or len(f["value"]) <= 2000)
+            )
+            if not valid:
+                return problem("invalid_fact", 400)
+        writable()
+        offset = int(time.time() * 1000) - sent
+        result = await asyncio.to_thread(store.exchange, request.path_params["id"], since, facts, offset)
+        return problem("no_profile", 404) if result is None else fresh(result)
+
+    async def account(request: Request) -> Response:
+        game = request.path_params["game"]
+        if game not in games:
+            return problem("not_found", 404)
+        try:
+            return fresh(await accounts.get(game, request.path_params["account"]))
+        except AccountError as error:
+            return problem(error.code, error.status, retryAfter=error.retry_after)
+
+    async def updates(_: Request) -> Response:
+        auto = await asyncio.to_thread(lambda: read_text(config.control / "auto-update") != "off")
+        pending = [n for n in ("check", "update") if (config.control / f"request-{n}").exists()]
+        return fresh({"installed": config.version, "auto": auto, "pending": pending, **updater()})
+
+    async def request_update(request: Request) -> Response:
+        # The path picks one of two fixed names. Nothing from the browser reaches the host.
+        action = {"check": "request-check", "update": "request-update"}.get(request.path_params["action"])
+        if action is None:
+            return problem("not_found", 404)
+        await asyncio.to_thread(write_bytes, config.control / action, b"")
+        return fresh({}, 202)
+
+    async def set_auto(request: Request) -> Response:
+        enabled = (await body(request)).get("enabled")
+        if not isinstance(enabled, bool):
+            return problem("invalid_request", 400)
+        await asyncio.to_thread(write_bytes, config.control / "auto-update", b"on" if enabled else b"off")
+        return fresh({"auto": enabled})
+
+    async def changelog(_: Request) -> Response:
+        return fresh({"text": await asyncio.to_thread(read_text, config.changelog)})
+
+    async def index(_: Request) -> Response:
+        return fresh({**await asyncio.to_thread(data_index), "appVersion": config.version})
+
+    async def data_file(request: Request) -> Response:
+        p = request.path_params
+        path = published / p["game"] / p["version"] / f"{p['name']}.json"
+        if not all(re.fullmatch(r"[a-z0-9-]+", p[k]) for k in ("game", "version", "name")) or not path.is_file():
+            return problem("not_found", 404)
+        return FileResponse(path, headers={"Cache-Control": IMMUTABLE}, media_type="application/json")
+
+    async def asset(request: Request) -> Response:
+        root = (config.data / "assets").resolve()
+        path = (root / request.path_params["path"]).resolve()
+        if root not in path.parents or not path.is_file():
+            return problem("not_found", 404)
+        return FileResponse(path, headers={"Cache-Control": "public, max-age=604800"})
+
+    async def static(request: Request) -> Response:
+        root = config.static.resolve()
+        path = (root / request.path_params["path"]).resolve()
+        if root in path.parents and path.is_file():
+            hashed = path.parent == root / "assets"
+            headers = {"Cache-Control": IMMUTABLE if hashed else "no-cache"}
+            return FileResponse(path, headers=headers)
+        if request.url.path.startswith(("/api/", "/assets/", "/data/")) or not (root / "index.html").is_file():
+            return problem("not_found", 404)
+        return FileResponse(root / "index.html", headers={"Cache-Control": "no-cache"})
+
+    async def on_http_error(_: Request, error: Exception) -> Response:
+        assert isinstance(error, HTTPException)
+        extra = {"retryAfter": 5} if error.status_code == 503 else {}
+        code = error.detail if re.fullmatch(r"[a-z_]+", error.detail) else "http_error"
+        return problem(code, error.status_code, **extra)
+
+    @asynccontextmanager
+    async def lifespan(_: Starlette) -> AsyncIterator[None]:
+        yield
+        await accounts.client.aclose()
+
+    Handler = Callable[[Request], Awaitable[Response]]
+    routes: list[tuple[str, Handler, list[str]]] = [
+        ("/health", health, ["GET"]),
+        ("/api/profiles", profiles, ["GET", "POST"]),
+        ("/api/profiles/{id}", delete_profile, ["DELETE"]),
+        ("/api/profiles/{id}/exchange", exchange, ["POST"]),
+        ("/api/games/{game}/account/{account}", account, ["GET"]),
+        ("/api/updates", updates, ["GET"]),
+        ("/api/updates/auto", set_auto, ["POST"]),
+        ("/api/updates/{action}", request_update, ["POST"]),
+        ("/api/changelog", changelog, ["GET"]),
+        ("/data/index.json", index, ["GET"]),
+        ("/data/{game}/{version}/{name}.json", data_file, ["GET"]),
+        ("/data/assets/{path:path}", asset, ["GET"]),
+        ("/{path:path}", static, ["GET"]),
+    ]
+    return Starlette(
+        routes=[Route(path, handler, methods=methods) for path, handler, methods in routes],
+        middleware=[Middleware(Guard)],
+        exception_handlers={HTTPException: on_http_error},
+        lifespan=lifespan,
+    )
+
+
+def read_text(path: Path) -> str:
+    try:
+        return path.read_text("utf-8")
+    except FileNotFoundError:
+        return ""

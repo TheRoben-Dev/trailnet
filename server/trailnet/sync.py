@@ -1,0 +1,214 @@
+"""Sync sources, then publish versioned JSON.
+
+data/sources/<game>/<source>.json   last good normalized data for each source
+data/sources/<game>/status.json     when each source was last checked and what went wrong
+data/published/v<N>/index.json      points at the current files of every game
+data/published/v<N>/<game>/<hash>/  immutable published files
+
+The published directory is versioned by format, so a rolled back app never reads newer files.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import logging
+import shutil
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import httpx
+import yaml
+
+from .config import Config
+from .files import dumps, now_iso, read_json, write_bytes, write_json
+from .games import Game, load_games
+from .guides import compile_guides
+
+log = logging.getLogger("trailnet.sync")
+FORMAT = 1
+KEEP_VERSIONS = 3
+MAX_ASSET = 3_000_000
+
+
+def published_root(data: Path) -> Path:
+    return data / "published" / f"v{FORMAT}"
+
+
+def http_client(config: Config) -> httpx.Client:
+    return httpx.Client(
+        headers={"User-Agent": config.user_agent},
+        timeout=httpx.Timeout(60, connect=15),
+        follow_redirects=True,
+        transport=httpx.HTTPTransport(retries=2),
+    )
+
+
+def sync_game(config: Config, game: Game, client: httpx.Client) -> bool:
+    root = config.data / "sources" / game.id
+    status = read_json(root / "status.json", {})
+    healthy = True
+    for source in game.server.sources:
+        entry = dict(status.get(source.name, {}))
+        entry["checkedAt"] = now_iso()
+        previous = read_json(root / f"{source.name}.json")
+        try:
+            fresh = source.fetch(client, previous)
+            source.validate(fresh)
+            write_json(root / f"{source.name}.json", fresh)
+            entry.update(syncedAt=entry["checkedAt"], ok=True, error=None)
+            log.info("%s/%s synced", game.id, source.name)
+        except Exception as error:
+            healthy = False
+            kind = type(error).__name__
+            entry.update(ok=False, error=f"{kind}: {error}"[:300])
+            log.error(
+                "%s/%s failed, %s: %s: %s",
+                game.id, source.name, "keeping last good data" if previous else "no earlier data", kind, error,
+            )
+        status[source.name] = entry
+        write_json(root / "status.json", status)
+    return healthy
+
+
+def sync_assets(config: Config, game: Game, client: httpx.Client) -> None:
+    """Download images named by the module. Files are addressed by neutral ids, never by a name."""
+    if game.server.assets is None:
+        return
+    root = config.data / "assets" / game.id
+    inputs = {s.name: read_json(config.data / "sources" / game.id / f"{s.name}.json", {}) for s in game.server.sources}
+    failed = 0
+    for name, url in game.server.assets(inputs).items():
+        target = root / name
+        if target.exists() or ".." in name:
+            continue
+        try:
+            response = client.get(url)
+            response.raise_for_status()
+            kind = response.headers.get("content-type", "")
+            if not kind.startswith("image/") or len(response.content) > MAX_ASSET:
+                raise ValueError(f"unexpected {kind}, {len(response.content)} bytes")
+            write_bytes(target, response.content)
+        except Exception as error:
+            failed += 1
+            log.warning("%s asset %s failed: %s", game.id, name, error)
+            if failed >= 10:
+                log.error("%s: too many asset failures, trying again at the next sync", game.id)
+                return
+
+
+def content_reader(config: Config, game: Game) -> tuple[Callable[[str], Any], dict[str, str]]:
+    """Repo content with the optional server-side file on top. Returns the reader and what was overridden."""
+    used: dict[str, str] = {}
+
+    def load(name: str) -> Any:
+        base = yaml.safe_load((game.content / f"{name}.yaml").read_text("utf-8"))
+        local = config.overrides / game.id / f"{name}.yaml"
+        if local.is_file():
+            try:
+                extra = yaml.safe_load(local.read_text("utf-8"))
+                if type(extra) is not type(base):
+                    raise ValueError(f"expected a {type(base).__name__}")
+            except Exception as error:
+                log.error("local override %s ignored: %s", local, error)
+                used[name] = "invalid"
+                return base
+            used[name] = "local"
+            return merge(base, extra)
+        return base
+
+    return load, used
+
+
+def merge(base: Any, extra: Any) -> Any:
+    if isinstance(base, dict) and isinstance(extra, dict):
+        return {**base, **{k: merge(base[k], v) if k in base else mark(v) for k, v in extra.items()}}
+    return mark(extra)
+
+
+def mark(value: Any) -> Any:
+    """Objects that came from the server's local file carry a flag that the UI shows as a label."""
+    if isinstance(value, dict):
+        return {**value, "local": True}
+    if isinstance(value, list):
+        return [mark(v) for v in value]
+    return value
+
+
+def build_game(config: Config, game: Game) -> dict[str, Any]:
+    root = config.data / "sources" / game.id
+    inputs = {s.name: read_json(root / f"{s.name}.json") for s in game.server.sources}
+    load, used = content_reader(config, game)
+    files = game.server.build({k: v for k, v in inputs.items() if v is not None}, load)
+    progress = files.setdefault("progress", {"points": [], "chapters": []})
+    points = {p["id"] for p in progress["points"]}
+    local_guides = config.overrides / game.id / "guides"
+    guides, problems = compile_guides([game.content / "guides", local_guides], game.id, points, local_guides)
+    for problem in problems:
+        log.error("%s guide: %s", game.id, problem)
+    files["guides"] = {"guides": guides}
+    files["overrides"] = used
+    return files
+
+
+def publish(config: Config, games: list[Game] | None = None) -> bool:
+    root = published_root(config.data)
+    index = read_json(root / "index.json", {"games": {}})
+    games = load_games(config.games) if games is None else games
+    healthy = True
+    for game in games:
+        status = read_json(config.data / "sources" / game.id / "status.json", {})
+        sources = [
+            {
+                "name": s.name, "label": s.label, "url": s.url, "license": s.license,
+                **status.get(s.name, {"ok": False, "error": "never synced"}),
+            }
+            for s in game.server.sources
+        ]
+        entry = index["games"].get(game.id, {})
+        try:
+            files = {name: dumps(value) for name, value in build_game(config, game).items()}
+            digest = hashlib.sha256()
+            for name in sorted(files):
+                digest.update(name.encode() + b"\0" + files[name] + b"\0")
+            version = digest.hexdigest()[:16]
+            target = root / game.id / version
+            if not (target / ".complete").exists():
+                for name, body in files.items():
+                    write_bytes(target / f"{name}.json", body)
+                write_bytes(target / ".complete", b"")
+            entry = {"version": version, "files": sorted(files), "publishedAt": now_iso(), "error": None}
+            log.info("%s published %s", game.id, version)
+        except Exception as error:
+            healthy = False
+            entry = {**entry, "error": f"{type(error).__name__}: {error}"[:300]}
+            log.exception("%s could not be published, keeping the last good version", game.id)
+        index["games"][game.id] = {**entry, "sources": sources}
+    index["games"] = {k: v for k, v in index["games"].items() if k in {g.id for g in games}}
+    index["generatedAt"] = now_iso()
+    write_json(root / "index.json", index)
+    for game in games:
+        _prune(root / game.id, index["games"][game.id].get("version"))
+    return healthy
+
+
+def _prune(root: Path, current: str | None) -> None:
+    if not root.is_dir():
+        return
+    versions = sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime, reverse=True)
+    for old in [p for p in versions if p.name != current][KEEP_VERSIONS - 1 :]:
+        shutil.rmtree(old, ignore_errors=True)
+
+
+def run(config: Config) -> bool:
+    games = load_games(config.games)
+    healthy = True
+    with http_client(config) as client:
+        for game in games:
+            try:
+                healthy &= sync_game(config, game, client)
+                sync_assets(config, game, client)
+            except Exception:
+                healthy = False
+                log.exception("%s sync crashed", game.id)
+    return publish(config, games) and healthy
