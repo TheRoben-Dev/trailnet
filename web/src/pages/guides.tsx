@@ -52,11 +52,13 @@ export function GuidePage({ game, id }: { game: LoadedGame; id: string }): JSX.E
   const toc = headings(guide.blocks);
   const related = guide.related.flatMap((r) => game.guides.filter((g) => g.id === r));
   return (
-    <div class="guide-layout">
-      <article class="guide">
+    <article class="guide-layout">
+      <header class="guide guide-head">
         <p class="eyebrow">{TOPICS[guide.topic] ?? guide.topic} guide</p>
         <h1>{guide.title}</h1>
         <p class="lead">{guide.summary}</p>
+      </header>
+      <div class="guide">
         {guide.local && <Notice>This guide comes from a local file on your server.</Notice>}
         {guide.status === "draft" && <Notice kind="warn">Draft. Written by AI and not reviewed by a person yet.</Notice>}
         {guide.outdated && <Notice kind="warn">Written for game version {guide.gameVersion}. Some of it may have changed since.</Notice>}
@@ -82,13 +84,13 @@ export function GuidePage({ game, id }: { game: LoadedGame; id: string }): JSX.E
               <li key={l.url}><a href={l.url} rel="noreferrer" target="_blank"><strong>{l.label}</strong><span class="muted">{new URL(l.url).hostname}</span></a></li>
             ))}</ul></>
         )}
-      </article>
+      </div>
       {toc.length > 1 && (
         <nav class="toc" aria-label="In this guide">
           <h2>In this guide</h2>
           <ol>{toc.map((h) => <li key={h.id} class={`l${h.level}`}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
         </nav>
       )}
-    </div>
+    </article>
   );
 }

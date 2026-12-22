@@ -26,8 +26,7 @@ export async function openAs(context: BrowserContext, p: string, path = "/"): Pr
     if (localStorage.getItem("tn.profiles") === null) localStorage.setItem("tn.profiles", JSON.stringify([{ id: current, name: "…" }]));
   }, p);
   const page = await context.newPage();
-  await page.goto(path);
-  await expect(page.locator("header .sync")).toHaveText("Saved");
+  await visit(page, path);
   return page;
 }
 

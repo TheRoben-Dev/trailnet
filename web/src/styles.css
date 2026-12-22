@@ -95,15 +95,15 @@ legend { font: 600 1.05rem var(--head); padding: 0 .4rem; }
 .redacted-inline { min-height: 0; padding: 0 .45em; font: inherit; font-size: .92em; line-height: 1.45; border: 1px dashed var(--line-strong); color: var(--muted); display: inline; background: repeating-linear-gradient(135deg, transparent 0 5px, #1d2724 5px 6px); }
 .is-hidden strong { color: var(--muted); }
 
-.guide-layout { display: grid; gap: 2.5rem; } .guide { max-width: 68ch; font-size: 1.12rem; line-height: 1.65; } .guide .lead { font-size: 1.2rem; }
+.guide-layout { display: grid; gap: 1.2rem 2.5rem; } .guide { max-width: 68ch; font-size: 1.12rem; line-height: 1.65; } .guide .lead { font-size: 1.2rem; }
 .guide li { margin: .3em 0; } .guide .list li { margin: 0; } .eyebrow { color: var(--accent); font: 600 1rem var(--head); margin-bottom: 0; }
 .guide-foot { margin-top: 3rem; font-size: 1rem; } .guide-image { max-height: 20rem; }
-.toc { order: -1; font-size: .98rem; } .toc h2 { font-size: 1.05rem; margin: 0 0 .4rem; } .toc ol { list-style: none; padding: 0; margin: 0; } .toc a { color: var(--muted); display: block; padding: .3rem 0; text-decoration: none; } .toc a:hover { color: var(--text); } .toc .l3 { padding-left: 1rem; }
+.guide-head { order: -2; } .toc { order: -1; font-size: .98rem; } .toc h2 { font-size: 1.05rem; margin: 0 0 .4rem; } .toc ol { list-style: none; padding: 0; margin: 0; } .toc a { color: var(--muted); display: block; padding: .3rem 0; text-decoration: none; } .toc a:hover { color: var(--text); } .toc .l3 { padding-left: 1rem; }
 
 .blazes { display: inline-flex; gap: 3px; vertical-align: middle; } .blazes i { width: 6px; height: 14px; border-radius: 1px; background: var(--line); } .blazes i.on { background: var(--accent); }
 
 @media (min-width: 62rem) {
-  .guide-layout { grid-template-columns: minmax(0, 68ch) 16rem; justify-content: space-between; } .toc { order: 0; position: sticky; top: 1.5rem; align-self: start; margin-top: 4rem; border-left: 1px solid var(--line); padding-left: 1.2rem; }
+  .guide-layout { grid-template-columns: minmax(0, 68ch) 16rem; grid-template-rows: auto 1fr; justify-content: space-between; } .toc { grid-area: 1 / 2 / span 2; position: sticky; top: 1.5rem; align-self: start; margin-top: 4rem; border-left: 1px solid var(--line); padding-left: 1.2rem; }
 }
 @media (max-width: 34rem) { .search-open kbd, .sync.synced { display: none; } .top { gap: .5rem; } .profile { max-width: 5.5rem; } }
 @media (prefers-reduced-motion: no-preference) { .tabs a, button { transition: border-color .15s, color .15s; } }

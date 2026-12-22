@@ -100,8 +100,10 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
   }, []);
   useEffect(() => {
     void refresh();
-    const timer = setInterval(() => void refresh(), 10 * 60_000);
-    return () => clearInterval(timer);
+    const again = (): void => void refresh();
+    const timer = setInterval(again, 10 * 60_000);
+    addEventListener("online", again);
+    return () => { clearInterval(timer); removeEventListener("online", again); };
   }, [refresh]);
 
   const core = store.facts("core");
