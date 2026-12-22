@@ -35,13 +35,13 @@ if [[ -f $env_file ]]; then
 else
   port=${port:-8420}
 fi
-[[ $port =~ ^[0-9]+$ ]] && ((port > 0 && port < 65536)) || fail "invalid port: $port"
+if ! [[ $port =~ ^[0-9]+$ ]] || ((port < 1 || port > 65535)); then fail "invalid port: $port"; fi
 
 ours=$(docker ps --filter label=com.docker.compose.project=trailnet --filter label=com.docker.compose.service=app --format '{{.Ports}}')
-if [[ $ours != *":$port->"* ]] && ss -Hltn "sport = :$port" | grep -q .; then
+if [[ $ours != *":$port->"* ]] && [[ -n $(ss -Hltn "sport = :$port") ]]; then
   fail "port $port is already in use: $(ss -Hltnp "sport = :$port" | head -1 | sed 's/.*users:/users:/'). Pick another with --port"
 fi
-if command -v tailscale >/dev/null && tailscale serve status 2>/dev/null | grep -Eq "(127\.0\.0\.1|localhost):$port\b"; then
+if command -v tailscale >/dev/null && grep -Eq "(127\.0\.0\.1|localhost):$port\b" <<<"$(tailscale serve status 2>/dev/null)"; then
   [[ -n $ours ]] || fail "a Tailscale Serve entry already points at port $port. Pick another with --port"
 fi
 

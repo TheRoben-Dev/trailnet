@@ -11,9 +11,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from saved import inputs, part, read  # noqa: E402
+from saved import inputs, part, read
 
-from trailnet.games import AccountError, SourceError, load_game  # noqa: E402
+from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
 resources, builds, quests, account = (part(GAME, n) for n in ("resources", "builds", "quests", "account"))

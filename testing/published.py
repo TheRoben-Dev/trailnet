@@ -8,7 +8,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "server"), str(ROOT / "games/hsr/server/tests")]
 
 from saved import inputs, read  # noqa: E402
-
 from trailnet.files import dumps  # noqa: E402
 from trailnet.games import load_game  # noqa: E402
 from trailnet.guides import compile_guides  # noqa: E402

@@ -132,9 +132,23 @@ def ok(message: str) -> None:
     print(f"ok  {time.time() - started:5.0f}s  {message}", flush=True)
 
 
+def build_images() -> None:
+    """The server stand-in and the real image, both from this checkout, and a registry to pull from."""
+    proxy = ["--build-arg", "HTTPS_PROXY"] if os.environ.get("HTTPS_PROXY") else []
+    ca = os.environ.get("SSL_CERT_FILE")
+    secret = ["--secret", f"id=ca,src={ca}"] if proxy and ca else []
+    builds = [
+        subprocess.Popen(["docker", "build", "-q", "--network", "host", *proxy, *extra, "-t", tag, str(path)], stdout=subprocess.DEVNULL)
+        for tag, path, extra in (("trailnet-lumen", REPO / "testing/lumen", secret), ("trailnet-e2e-base", REPO, []))
+    ]
+    if any([b.wait() for b in builds]):
+        raise SystemExit("FAILED: docker build")
+    if not sh("docker", "ps", "-q", "--filter", "publish=5000").strip():
+        sh("docker", "run", "-d", "--rm", "--name", "trailnet-registry", "-p", "5000:5000", "registry:3")
+
+
 def main() -> None:
-    sh("docker", "build", "-q", "--network", "host", *(["--build-arg", "HTTPS_PROXY"] if os.environ.get("HTTPS_PROXY") else []),
-       "-t", "trailnet-e2e-base", str(REPO))
+    build_images()
 
     bad_health = "RUN sed -i 's/code = 200$/code = 503/' /app/server/trailnet/app.py"
     migration = (
@@ -169,7 +183,7 @@ def main() -> None:
     server = http.server.ThreadingHTTPServer((BRIDGE, 5080), Releases)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     sh("docker", "rm", "-f", BOX, check=False)
-    sh("docker", "run", "-d", "--name", BOX, "--privileged", "--cgroupns=private", "--tmpfs", "/run", "--tmpfs", "/tmp", "lumen")
+    sh("docker", "run", "-d", "--name", BOX, "--privileged", "--cgroupns=private", "--tmpfs", "/run", "--tmpfs", "/tmp", "trailnet-lumen")
     wait("systemd", lambda: box("systemctl", "is-system-running", check=False).strip() == "running")
     sh("docker", "cp", str(REPO / "deploy/install.sh"), f"{BOX}:/root/install.sh")
     latest["version"] = "0.1.0"
@@ -208,7 +222,8 @@ def main() -> None:
 
     assert edit("after-0.1.1") == 200
     latest["version"] = "0.1.2"
-    box("sh", "-c", "echo on > /var/lib/trailnet/control/auto-update; sed -i 's/CHECK_HOURS=.*/CHECK_HOURS=0/' /etc/trailnet/trailnet.env; echo TRAILNET_HEALTH_TIMEOUT=12 >> /etc/trailnet/trailnet.env")
+    box("sh", "-c", "echo on > /var/lib/trailnet/control/auto-update;"
+        " sed -i 's/CHECK_HOURS=.*/CHECK_HOURS=0/' /etc/trailnet/trailnet.env; echo TRAILNET_HEALTH_TIMEOUT=12 >> /etc/trailnet/trailnet.env")
     box("systemctl", "start", "trailnet.service")
     assert version() == "0.1.1"
     status = json.loads(ctl("status"))
@@ -254,13 +269,15 @@ def main() -> None:
         assert edit(f"after-{point}") == 200
         ok(f"power loss after '{point}': runs {installed}, progress kept, edits accepted again")
         # Forget the interruption, so each step is tested on its own.
-        box("sh", "-c", "rm -f /var/lib/trailnet/updater/journal.json; python3 - <<'X'\nimport json;p='/var/lib/trailnet/updater/state.json';s=json.load(open(p));s['broken']=[];json.dump(s,open(p,'w'))\nX")
+        box("sh", "-c", "rm -f /var/lib/trailnet/updater/journal.json; python3 - <<'X'\n"
+            "import json;p='/var/lib/trailnet/updater/state.json';s=json.load(open(p));s['broken']=[];json.dump(s,open(p,'w'))\nX")
 
     latest["version"] = "0.3.0"
     ctl("update", check=False, env={"TRAILNET_TEST_CRASH": "activated"})
     box("sh", "-c", "echo on > /var/lib/trailnet/control/auto-update")
     power_loss()
-    wait("the boot timer to recover and update", lambda: version() == "0.3.0" and "compose-change" in box("docker", "inspect", "trailnet-app-1", check=False), 200)
+    wait("the boot timer to recover and update",
+         lambda: version() == "0.3.0" and "compose-change" in box("docker", "inspect", "trailnet-app-1", check=False), 200)
     wait("commit", lambda: not json.loads(ctl("status"))["journal"])
     intact()
     ok("after a power loss the boot timer recovers and completes the update by itself")

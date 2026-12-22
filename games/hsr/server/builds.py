@@ -139,7 +139,7 @@ def character(
         if name not in names or f"{name}: " not in text(body):
             continue
         simulation = names[name].child_by_field_name("body").named_children[0]
-        plain = dict.fromkeys(spreads, [])
+        plain: dict[str, Any] = dict.fromkeys(spreads, [])
         keys = {"substats", "teammates", "leaderboardTeams", "relicSets", "ornamentSets"}
         scope = {**scope, "relics2pByStats": pairs}
         everything = obj(simulation, {**scope, **spreads}, keys)

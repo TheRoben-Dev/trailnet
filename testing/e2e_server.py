@@ -32,7 +32,6 @@ def main() -> None:
         os.environ["TRAILNET_GAMES"] = str(games_dir)
         os.environ.setdefault("TRAILNET_STATIC", str(ROOT / "web/dist-e2e"))
     import uvicorn
-
     from trailnet import app
     from trailnet.config import Config
     from trailnet.db import migrate
