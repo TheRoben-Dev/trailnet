@@ -1,0 +1,142 @@
+import type { Entity, Facts, Hidden, Req, See } from "@core/types";
+import { image, type ImageKind } from "./images";
+import { base, unpack } from "./showcase";
+import type {
+  Banner, Build, Files, Gear, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
+} from "./types";
+
+export const ownKey = (id: string, detail?: "level" | "eidolon" | "cone" | "rank"): string => `own/${id}${detail ? `/${detail}` : ""}`;
+const hidden = (kind: string, id: string): Hidden => ({ t: "hidden", key: `${kind}:${id}` });
+
+/** A tag that says who or what may be shown. Data without one is open, and null means the same. */
+function tag(req: Req | null | undefined): Req | undefined { return req ?? undefined; }
+
+function equipped(facts: Facts, gear: Gear): Map<string, Shown> {
+  const out = new Map<string, Shown>();
+  for (const key of Object.keys(facts)) {
+    if (!key.startsWith("show/")) continue;
+    const shown = unpack(facts[key], gear);
+    if (shown) out.set(key.slice(5), shown);
+  }
+  return out;
+}
+
+/** What the player has in hand can't be a spoiler: their characters, and the gear those wear. */
+function possessions(facts: Facts, gear: Gear): { characters: Set<string>; cones: Set<string>; sets: Set<string>; shown: Map<string, Shown> } {
+  const shown = equipped(facts, gear);
+  const characters = new Set([...shown.keys(), ...Object.keys(facts).flatMap((k) => /^own\/(\d+)$/.exec(k)?.[1] ?? [])]);
+  const cones = new Set([...shown.values()].flatMap((s) => (s.cone ? [s.cone.id] : [])));
+  for (const [k, v] of Object.entries(facts)) if (/^own\/\d+\/cone$/.test(k) && typeof v === "string") cones.add(v);
+  return { characters, cones, sets: new Set([...shown.values()].flatMap((s) => s.relics.map((r) => r.set))), shown };
+}
+
+export function makeView(raw: Record<string, unknown>, { see, facts, revealed }: { see: See; facts: Facts; revealed: ReadonlySet<string> }): View {
+  const files = raw as unknown as Files;
+  const { roster, gear, builds } = files;
+  const mine = possessions(facts, gear);
+  const may = (kind: string, id: string, req: Req | null | undefined, owned: ReadonlySet<string>): boolean =>
+    owned.has(id) || revealed.has(`${kind}:${id}`) || see(tag(req), kind === "set" ? "story" : "roster");
+  const charSeen = (id: string): boolean => {
+    const c = roster.characters[id];
+    return c !== undefined && may("char", id, c.req, mine.characters);
+  };
+  const cones = new Map(Object.entries(roster.cones).filter(([id, c]) => may("cone", id, c.req, mine.cones))
+    .map(([id, { req: _, ...c }]) => [id, c]));
+  const sets = new Map(Object.entries(roster.sets).filter(([id, s]) => may("set", id, s.req, mine.sets))
+    .map(([id, { req: _, places, ...s }]): [string, SafeSet] => [id, {
+      ...s, places: places.map((p, i) => (see(tag(p.req)) ? p.name : hidden("place", `${id}-${i}`))),
+    }]));
+
+  const choice = (c: Files["builds"][string]["variants"][number]["sets"][number]): SetChoice => ({
+    sets: c.sets.map((id) => (sets.has(id) ? id : hidden("set", id))), alternative: c.alternative,
+    ...(c.pairStats ? { pairStats: c.pairStats, pairs: (c.pairs ?? []).filter((id) => sets.has(id)) } : {}),
+  });
+  const team = (members: { id: string; cones: string[] }[]): Team => ({
+    members: members.map((m) => {
+      const id = base(m.id);
+      return charSeen(id) ? { id, cones: m.cones.filter((c) => cones.has(c)) } : hidden("char", id);
+    }),
+    owned: members.filter((m) => mine.characters.has(base(m.id))).length,
+  });
+  /** Light cones the source pairs with a character: its default, then those used when it's in a team. */
+  const conesOf = new Map<string, Set<string>>();
+  const addCone = (id: string, cone: string): void => void conesOf.set(id, (conesOf.get(id) ?? new Set()).add(cone));
+  for (const [id, b] of Object.entries(builds)) if (b.cone) addCone(id, b.cone);
+  for (const b of Object.values(builds)) {
+    for (const m of b.variants.flatMap((v) => v.teams.flat())) for (const c of m.cones) addCone(m.id, c);
+  }
+  const build = (id: string): Build | null => {
+    const b = builds[id];
+    if (!b) return null;
+    return {
+      weights: b.weights, mains: b.mains, overridden: b.overridden === true, ...(b.note ? { note: b.note } : {}),
+      cones: [...(conesOf.get(id) ?? [])].map((c): Seen<string> => (cones.has(c) ? c : hidden("cone", c))),
+      variants: b.variants.map((v): Variant => ({
+        role: v.role, substats: v.substats, sets: v.sets.map(choice), planars: v.planars.map(choice),
+        teams: v.teams.map(team).sort((x, y) => y.owned - x.owned),
+      })),
+    };
+  };
+
+  const characters = new Map<string, SafeCharacter>();
+  let hiddenCharacters = 0;
+  for (const [id, { req: _, ...c }] of Object.entries(roster.characters)) {
+    if (c.twin) continue;
+    if (!charSeen(id)) { hiddenCharacters++; continue; }
+    const number = (k: "level" | "eidolon" | "rank"): object => (typeof facts[ownKey(id, k)] === "number" ? { [k]: facts[ownKey(id, k)] } : {});
+    const cone = facts[ownKey(id, "cone")];
+    characters.set(id, {
+      ...c, id, owned: facts[ownKey(id)] === true, ...number("level"), ...number("eidolon"), ...number("rank"),
+      ...(typeof cone === "string" && cones.has(cone) ? { cone } : {}),
+      shown: mine.shown.get(id) ?? null, build: build(id), enhanced: build(`${id}b1`),
+    });
+  }
+
+  const banners = files.banners.map((b): Banner => {
+    const id = b.characters?.[0] ?? b.cones?.[0] ?? null;
+    const character = b.characters ? id !== null && characters.get(id) : undefined;
+    const name = b.characters ? character && character.name : id !== null && cones.get(id)?.name;
+    return {
+      id: b.id, type: b.type, name: name || hidden(b.characters ? "char" : "cone", id ?? b.id), featured: name ? id : null,
+      from: b.from, to: b.to, source: b.source, checked: b.checked, local: b.local === true,
+    };
+  });
+  const clean = (s: string): string => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+  return {
+    gameVersion: roster.gameVersion, characters, hiddenCharacters, cones, sets, gear, rates: files.rates, banners,
+    missing: {
+      names: roster.missing.filter((id) => characters.has(id)).map((id) => characters.get(id)!.name),
+      hidden: roster.missing.filter((id) => !characters.has(id)).length,
+    },
+    unreadable: [...characters.values()].filter((c) => !c.build).map((c) => c.name),
+    overrides: files.overrides,
+    byFullName: (name) => {
+      const wanted = clean(name);
+      return wanted ? Object.entries(roster.characters).find(([, c]) => !c.twin && clean(c.name) === wanted)?.[0] ?? null : null;
+    },
+  };
+}
+
+export function entities(raw: Record<string, unknown>, facts: Facts): Entity[] {
+  const { roster, gear } = raw as unknown as Files;
+  const mine = possessions(facts, gear);
+  const gate = (req: Req | null | undefined, owned: boolean): { req?: Req } => (req && !owned ? { req } : {});
+  const icon = (kind: ImageKind, id: string): { icon?: string } => {
+    const src = image(kind, id);
+    return src ? { icon: src } : {};
+  };
+  return [
+    ...Object.entries(roster.characters).filter(([, c]) => !c.twin).map(([id, c]): Entity => ({
+      kind: "char", id, name: c.name, to: `/hsr/characters/${id}`, label: `${c.rarity}★ ${c.element} · ${c.path}`,
+      ...(c.partial ? {} : icon("character", id)), scope: "roster", ...gate(c.req, mine.characters.has(id)),
+    })),
+    ...Object.entries(roster.cones).map(([id, c]): Entity => ({
+      kind: "cone", id, name: c.name, to: `/hsr/gear/cone-${id}`, label: `${c.rarity}★ light cone · ${c.path}`,
+      ...icon("cone", id), scope: "roster", ...gate(c.req, mine.cones.has(id)),
+    })),
+    ...Object.entries(roster.sets).map(([id, s]): Entity => ({
+      kind: "set", id, name: s.name, to: `/hsr/gear/set-${id}`, label: s.kind === "relic" ? "Relic set" : "Planar ornament",
+      ...icon("set", id), ...gate(s.req, mine.sets.has(id)),
+    })),
+  ];
+}

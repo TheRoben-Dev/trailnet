@@ -221,7 +221,10 @@ def compile_guide(source: str, points: set[str]) -> tuple[Node | None, list[str]
         return None, problems
 
     compiler = Compiler(points)
-    requires = {k: ",".join(map(str, meta[f])) for k, f in (("all", "requires"), ("any", "requiresAny")) if meta.get(f)}
+    requires = {
+        k: ",".join(map(str, meta[f] if isinstance(meta[f], list) else [meta[f]]))
+        for k, f in (("all", "requires"), ("any", "requiresAny")) if f in meta
+    }
     guide: Node = {
         "id": meta["id"], "topic": meta["topic"], "title": meta["title"], "summary": meta["summary"],
         "gameVersion": str(meta["gameVersion"]), "sources": sources, "author": meta["author"],

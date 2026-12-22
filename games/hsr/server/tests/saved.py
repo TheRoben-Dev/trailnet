@@ -1,0 +1,40 @@
+"""Saved upstream responses, trimmed to what the adapters read. Nothing in them is made up except the showcase.
+
+starrailres-4.7      Mar-7th/StarRailRes, AGPL-3.0: 20 characters and the light cones they need, every relic set
+optimizer-6be966a    fribbels/hsr-optimizer, MIT: the source files the adapter reads
+missions-470         turnbasedgamedata: the first missions, up to the end of the Xianzhou Luofu story
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).parent / "fixtures"
+SERVER = HERE.parents[3] / "server"
+if str(SERVER) not in sys.path:
+    sys.path.insert(0, str(SERVER))
+
+
+def read(name: str) -> Any:
+    path = next(HERE.glob(f"{name}*"))
+    return json.loads(gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_text("utf-8"))
+
+
+def part(game: Any, name: str) -> Any:
+    """A module inside the loaded game package, such as `builds`."""
+    return sys.modules[f"{game.server.build.__module__.rsplit('.', 1)[0]}.{name}"]
+
+
+def inputs(game: Any) -> dict[str, Any]:
+    """What a sync would have stored. The mission list comes from the repository's own copy."""
+    raw = read("starrailres")
+    resources = part(game, "resources").normalize(raw["files"], raw["info"])
+    builds = part(game, "builds").normalize({k: v.encode() for k, v in read("optimizer").items()})
+    known = set(resources["characters"])
+    for key in ("characters", "released"):
+        builds[key] = {k: v for k, v in builds[key].items() if k.removesuffix("b1") in known}
+    return {"resources": resources, "builds": builds}
