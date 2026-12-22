@@ -1,0 +1,16 @@
+# Every string that starts with ZQ is a marker. Tests look for them where a spoiler could leak.
+progress:
+  kinds: { main: Voyage, side: Errand }
+  chapters:
+    - { id: dock, title: The Dock, order: 0, kind: main }
+    - { id: reef, title: ZQCHAPTER Reef, order: 1, kind: main }
+  points:
+    - { id: arrive, title: Light the first lamp, kind: main, chapter: dock, order: 0, requires: [] }
+    - { id: ferry, title: Repair the ferry, kind: main, chapter: dock, order: 1, requires: [arrive] }
+    - { id: reef, title: ZQMISSION Cross the reef, kind: main, chapter: reef, order: 2, requires: [ferry] }
+    - { id: ending, title: ZQFINALE Put out the sun, kind: main, chapter: reef, order: 3, requires: [reef] }
+    - { id: errand, title: Feed the gulls, kind: side, chapter: null, order: 4, requires: [arrive] }
+    - { id: either, title: ZQSIDE Choose a harbor, kind: side, chapter: null, order: 5, requires: [ferry, errand], any: true }
+keepers:
+  - { id: k1, name: Osk, craft: Rope }
+  - { id: k2, name: ZQKEEPER Marrow, craft: ZQCRAFT Glass, req: reef }
