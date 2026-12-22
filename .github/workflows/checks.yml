@@ -63,9 +63,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
 
-  # Installs, updates, breaks, cuts the power and rolls back on a disposable Ubuntu with systemd.
+  # Installs, updates, breaks, cuts the power and rolls back on a disposable Ubuntu with systemd,
+  # on amd64 and arm64.
   host:
-    runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { machine: [ubuntu-24.04, ubuntu-24.04-arm] } }
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
