@@ -68,6 +68,7 @@ test("the app starts and keeps edits without a server", async ({ page }) => {
   await expect.poll(async () => fetch(`${ORIGIN}/health`).then(() => true, () => false)).toBe(false);
   await page.goto(`${ORIGIN}/lanternfall/progress`); // A cold start, straight into a page that wasn't opened before.
   await page.getByRole("checkbox", { name: "Light the first lamp" }).click();
+  await expect(page.getByRole("checkbox", { name: "Light the first lamp" })).toBeChecked();
   await page.reload();
   await expect(page.getByRole("checkbox", { name: "Light the first lamp" })).toBeChecked();
   await expect(page.locator("header .sync")).toHaveText("Saved on this device");
