@@ -4,6 +4,7 @@ import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
 import { OwnedPicker, Roster } from "./roster";
 import { Summary } from "./summary";
+import { TeamsPage } from "./teams-page";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
 import { WarpPage } from "./warps";
@@ -18,6 +19,7 @@ export default defineGame<View>({
   pages: [
     { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage },
     { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage },
+    { path: "teams", title: "Teams", capability: "team-builder", nav: true, component: TeamsPage },
     { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
     { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage },

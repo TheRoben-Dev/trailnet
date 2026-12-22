@@ -95,6 +95,24 @@ test("the calculator answers from the numbers entered, offline", async ({ contex
   await expect(page.locator("body")).not.toContainText(/[€$£]\s?\d|top.?up/i);
 });
 
+test("teams come from owned characters, follow choices and name nobody hidden", async ({ context, request }) => {
+  const mine = Object.fromEntries(["1001", "1002", "1003", "1005", "1013", "1105"].map((id) => [`own/${id}`, true]));
+  const p = await profile(request, "Teams", { hsr: mine });
+  const page = await openAs(context, p, "/hsr/teams");
+  await context.setOffline(true);
+  await expect(page.locator(".squad").first().locator(".squad-members li")).toHaveCount(4);
+  await expect(page.locator("main")).toContainText("someone beyond your trail");
+  await expect(page.locator("main")).toContainText("activities are beyond your trail");
+  await page.getByLabel("Activity").selectOption({ label: "Storage Zone" });
+  await expect(page.locator(".team-title")).toContainText("Physical");
+  await page.getByLabel("Build around").selectOption({ label: "Himeko" });
+  await expect(page.locator(".squad").first()).toContainText("Himeko");
+  await page.getByRole("button", { name: "Leave out Himeko" }).first().click();
+  await expect(page.locator(".squad-members").first()).not.toContainText("Himeko");
+  await page.getByRole("button", { name: "Bring back Himeko" }).click();
+  await expect(page.getByRole("button", { name: "Bring back Himeko" })).toHaveCount(0);
+});
+
 test("moving a profile: export, then import as a new one", async ({ context, request }) => {
   const p = await profile(request, "Mover", { lanternfall: { "q/arrive": true, lamps: 7 } });
   const page = await openAs(context, p, "/settings");
@@ -112,7 +130,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
   await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
 });
 
-const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/characters", "/hsr/characters/1308",
+const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
   test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {

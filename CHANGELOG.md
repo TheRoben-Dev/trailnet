@@ -2,6 +2,11 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Teams: picks teams from the characters you own for the current Memory of Chaos, Pure Fiction and Apocalyptic Shadow, for
+  Echo of War bosses and caverns, or for any weaknesses you choose. Each pick says why, and nobody is in two teams at once.
+
 ## 0.1.0 (2026-12-22)
 
 First version, with Honkai: Star Rail.

@@ -8,7 +8,7 @@ import type { SafeCharacter, View } from "./types";
 import { ownKey } from "./view";
 import { CharacterPage } from "./character";
 
-const ELEMENTS = ["Physical", "Fire", "Ice", "Lightning", "Wind", "Quantum", "Imaginary"];
+export const ELEMENTS = ["Physical", "Fire", "Ice", "Lightning", "Wind", "Quantum", "Imaginary"];
 interface Filters { text: string; path: string; element: string; rarity: string; owned: string }
 const NONE: Filters = { text: "", path: "", element: "", rarity: "", owned: "" };
 
