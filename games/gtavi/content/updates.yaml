@@ -1,0 +1,17 @@
+# What each update brought, in a few words of our own, for the feed on the start page. Rockstar Support has no feed that a server can read, so this is
+# kept by hand. Newest first. A mission's name stays out: a fix can be about one the player hasn't reached.
+- id: 1-003-001
+  title: Title update 1.003.001
+  at: "2026-12-08"
+  url: https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s
+  added: [Three story missions can't get stuck any more, Autosaves work more reliably, Heat haze and phone fixes]
+- id: 930-087-001
+  title: Title update 930.087.001
+  at: "2026-11-30"
+  url: https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s
+  added: ["More than 150 fixes, many for missions that got stuck", Fewer crashes and black screens, Stores no longer stay closed]
+- id: launch-updates
+  title: Launch updates
+  at: "2026-11-23"
+  url: https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s
+  added: [Story phone calls come through, Weather and autosaves no longer get stuck, A wanted level can always be lost]

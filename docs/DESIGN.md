@@ -29,6 +29,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 | Fortnite | A loading screen just before the drop | Slanted blue bands with comic dots, heavy capitals, a cut corner, thick lower edges, yellow for the one thing to press. Gabarito, as in TrailNet. |
 | Warframe | An Orokin relic | Ivory plates with a line of gold for what matters now, two round corners and two sharp ones, strands that meet in a point, void light in leaves. El Messiri. |
 | No Man's Sky | A science fiction paperback from the seventies | A sky printed in flat bands, wide thin letters, hexagon badges, a flat orange sun for what matters now, and the spine's four colours as a stripe. Unbounded. |
+| Grand Theft Auto VI | The key of a motel room, beside the pool at night | A pink plastic fob with a brass ring for what matters now, light on the water, pointed badges, painted sign letters, roads in neon pink. Sansita Swashed. |
 
 To make one:
 

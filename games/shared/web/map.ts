@@ -1,6 +1,6 @@
 /** What the map page knows, for any game: ground to draw, places to name and layers of things to find. All of it has to be safe to show. */
 /** `left` and `top` are where the drawing starts, so a map can leave out an empty edge. */
-export interface Ground { left: number; top: number; width: number; height: number; land: string; /** An image the server downloaded, laid over the whole ground. */ picture?: string; roads?: string; rails?: string }
+export interface Ground { left: number; top: number; width: number; height: number; land: string; /** An image the server downloaded, laid over the whole ground. */ picture?: string; roads?: string; /** Smaller roads, drawn fainter and only once the map is close enough to follow them. */ streets?: string; rails?: string }
 export interface Place { name: string; x: number; y: number; size?: "state" | "town" | /** Its marker is on the same spot, so the name goes below it. */ "pin" }
 export interface Marker { id: string; layer: string; name: string; x: number; y: number; done: boolean }
 export interface Layer {

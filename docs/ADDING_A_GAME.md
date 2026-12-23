@@ -70,6 +70,7 @@ group, a double id or an unknown progress point.
 - `MapPage` in `map-page.tsx` takes a `MapData`: the ground as SVG paths in the game's own units, places, and layers of markers with a line
   icon and a hue. It brings zooming, filters, ticking off, "Nearest one left", keyboard use and the list. Ticks are the facts
   `map/<layer>/<id>`, so give a marker an id that never changes. `MapView` in `map-view.tsx` is the map alone, also for areas (`heat`).
+- Smaller roads go in `ground.streets`. They're fainter, and show once the map is close enough to follow them, as in `games/gtavi`.
 - The ground can also be a picture that your server downloads (`ground.picture`), as `games/fortnite/web/view.ts` does. The adapter then has to
   place the markers on it, and check that they land inside: a new season brings a new picture and maybe another scale. Places of size `pin` write
   their name under a marker, and a layer's `tick` renames "Found".
