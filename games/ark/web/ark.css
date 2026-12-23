@@ -1,0 +1,29 @@
+@layer game {
+  .ark-specimen { display: grid; place-items: center; flex: none; width: 3.6rem; aspect-ratio: 1; overflow: hidden; border-radius: var(--round-s); background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--accent) 26%, var(--lift)), color-mix(in oklab, var(--bg) 60%, var(--raise)));
+    :is(img, canvas) { width: 92%; height: 92%; object-fit: contain; } > span { font: 600 1.4rem var(--head); color: var(--muted); } }
+
+  .ark-all { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    a { display: grid; align-content: start; gap: .6rem; height: 100%; padding: .7rem .7rem .9rem; color: var(--text); text-decoration: none; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); &:hover { border-color: var(--accent); strong { color: var(--accent); } } }
+    .ark-specimen { width: 100%; } strong { display: block; font: 600 1.05rem/1.2 var(--head); overflow-wrap: anywhere; }
+    @media (width <= 34rem) { grid-template-columns: 1fr 1fr; strong { font-size: .95rem; } } }
+  .ark-hero { display: grid; gap: 1rem 2.2rem; align-items: center; margin-top: .9rem; .ark-specimen { width: min(15rem, 62vw); } h1 { margin-top: 0; } @media (width > 48rem) { grid-template-columns: 17rem 1fr; .ark-specimen { width: 17rem; } } }
+  .ark-rates { background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); padding: 0 1.1rem; margin: 1.2rem 0; > summary { flex-wrap: wrap; gap: .2rem .6rem; > .muted { margin-left: auto; font: 500 .95rem var(--body); } } .ark-rate { margin: 0 0 .3rem; strong { font: 600 1.3rem var(--head); } } }
+  .ark-stats dd small { font: 400 .9rem var(--body); }
+  .ark-level { display: block; max-width: 9rem; }
+  .ark-best { display: flex; gap: 1.1rem; align-items: flex-start; strong { font: 650 1.6rem/1.2 var(--head); } p { margin: .3rem 0 0; } }
+  .ark-food :is(td, thead th:not(:first-child)) { white-space: nowrap; }
+  .ark-stages { list-style: none; padding: 0; margin: 1rem 0; display: flex; gap: .4rem; li { flex: var(--long) 1 9rem; padding: .8rem .9rem; background: var(--raise); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--round-s); } strong, span { display: block; } strong { font: 600 1rem var(--head); } span { font: 650 1.25rem var(--head); }
+    @media (width <= 48rem) { flex-wrap: wrap; li { flex: 1 1 9rem; } } }
+
+  .ark-pick { position: relative; margin: 1.2rem 0; max-width: 40rem; ul { list-style: none; margin: .4rem 0 0; padding: .4rem; display: grid; background: var(--raise); border: 1px solid var(--line-strong); border-radius: var(--round); }
+    button { width: 100%; display: flex; gap: .8rem; justify-content: start; text-align: left; border-radius: var(--round-s); padding: .35rem .5rem; } .ark-specimen { width: 2.8rem; } }
+  .ark-new { display: grid; gap: 1.2rem; grid-template-columns: auto 1fr; h2 { margin: 0 0 .5rem; } .ark-specimen { width: 7rem; } @media (width <= 34rem) { grid-template-columns: 1fr; } }
+  .ark-young, .ark-kind > ul { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); > li { margin: 0; } }
+  .ark-young-top { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; h2 { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; } p { margin: .15rem 0 0; } .ark-specimen { width: 4.4rem; } .ring b { font-size: 1.05rem; } }
+  .ark-percent { width: 7.5rem; }
+  .ark-kinds { display: grid; gap: 0 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); > .several { grid-column: 1 / -1; } }
+  .ark-kind > h2 { display: flex; gap: .6rem; align-items: baseline; small { font-size: 1rem; } }
+  .ark-own { display: flex; gap: 1rem; align-items: center; h3 { margin: 0; overflow-wrap: anywhere; } p { margin: .15rem 0 0; } .ark-specimen { width: 6rem; } }
+  .ark-kind dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0; > div { padding: .45rem .6rem; border-radius: var(--round-s); background: color-mix(in oklab, var(--bg) 55%, transparent); border-left: 3px solid transparent; &.ark-highest { border-color: var(--good); dd { color: var(--good); } } } dt { font-size: .85rem; } dd { font: 650 1.1rem var(--head); } }
+  .ark-sync { display: grid; gap: 1.1rem; align-items: start; @media (width >= 60rem) { grid-template-columns: 1fr 1fr; } > .panel { margin: 0; } }
+}

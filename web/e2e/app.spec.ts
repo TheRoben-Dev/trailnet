@@ -4,7 +4,7 @@ import { finished, published } from "../tests/data";
 import { madeUpSave } from "../tests/nms-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), gtav = published("games/gtav"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -236,7 +236,8 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress",
   "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress",
   "/gtavi", "/gtavi/map", "/gtavi/map/hoops", "/gtavi/checklist", "/gtavi/achievements", "/gtavi/progress", "/gtavi/guides", "/gtavi/guides/guide-001",
-  "/gtav", "/gtav/map", "/gtav/map/jumps", "/gtav/checklist", "/gtav/garage", "/gtav/garage/adder", "/gtav/sync", "/gtav/lore", `/gtav/lore/${gtav.lore.entries![0]!.id}`, "/gtav/achievements", "/gtav/progress", "/gtav/guides", "/gtav/guides/guide-001"];
+  "/gtav", "/gtav/map", "/gtav/map/jumps", "/gtav/checklist", "/gtav/garage", "/gtav/garage/adder", "/gtav/sync", "/gtav/lore", `/gtav/lore/${gtav.lore.entries![0]!.id}`, "/gtav/achievements", "/gtav/progress", "/gtav/guides", "/gtav/guides/guide-001",
+  "/ark", "/ark/creatures", "/ark/creatures/rex", "/ark/creatures/umbra", "/ark/nursery", "/ark/tames", "/ark/guardians", "/ark/sync", "/ark/lore", `/ark/lore/${ark.lore.entries![0]!.id}`, "/ark/achievements", "/ark/progress"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -417,11 +418,11 @@ test("guides: search, topics and going back to the same list", async ({ context,
   await expect(page.getByText("No guide you can read yet fits that")).toBeVisible();
 });
 
-// In parts, because there are too many pages for one test's time limit.
+// One part for each game, because there are too many pages for one test's time limit.
 const gameOf = (path: string): string => path.split("/")[1]!;
-const PARTS: [string, string[]][] = [["Star Rail", PAGES.filter((p) => gameOf(p) === "hsr")], ["Zenless", PAGES.filter((p) => gameOf(p) === "zzz")], ["other", PAGES.filter((p) => !["hsr", "zzz"].includes(gameOf(p)))]];
+const PARTS = [...new Set(PAGES.map(gameOf))].map((game) => [game, PAGES.filter((p) => gameOf(p) === game)] as const);
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) for (const [part, pages] of PARTS) {
-  test(`${name}: every ${part} page is accessible and fits`, async ({ browser, request }) => {
+  test(`${name}: every page of ${part || "TrailNet"} is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
@@ -510,7 +511,7 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(5);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(7);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
@@ -615,7 +616,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "gtav"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -813,4 +814,64 @@ test("No Man's Sky: a save brings in things, bases and glyphs, and never leaves 
   await page.getByRole("button", { name: "Forget it" }).click();
   await visit(page, "/nms/bases");
   await expect(page.locator("main")).toContainText("No bases yet");
+});
+
+/** A creature as ARK writes it to a file, with invented numbers. */
+const exported = (more: Record<string, string>): string => {
+  const facts = { DinoID1: "11", DinoID2: "22", DinoClass: '"/Game/PrimalEarth/Dinos/Rex/Rex_Character_BP.Rex_Character_BP_C"', bIsFemale: "True", TamedName: "Made-up Marrow", CharacterLevel: "212", BabyAge: "1", ...more };
+  return `[Dino Data]\n${Object.entries(facts).map(([k, v]) => `${k}=${v}`).join("\n")}\n\n[Max Character Status Values]\n${[8800, 1260, 9000, 390, 15000, 100, 0, 640, 2.55, 0, 0, 0].map((v, n) => `Value${n}=${v}`).join("\n")}\n`;
+};
+
+test("ARK: files from the game become tames and a nursery, and never leave the browser", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Tamer"), "/ark/sync");
+  const sent: string[] = [];
+  page.on("request", (r) => { if (r.method() !== "GET") sent.push(r.postData() ?? ""); });
+  const file = page.locator('input[type="file"]'), ini = (name: string, text: string) => ({ name, mimeType: "text/plain", buffer: Buffer.from(text) });
+  await file.setInputFiles(ini("notes.ini", "[Shopping]\nmilk=2"));
+  await expect(page.getByRole("alert")).toContainText("isn't a creature");
+  await file.setInputFiles([ini("a.ini", exported({ TamerString: "Private Tribe" })), ini("b.ini", exported({ DinoID1: "33", TamedName: "Made-up Tinder", BabyAge: "0.3" })), ini("c.ini", exported({ DinoID1: "44", DinoClass: '"/Game/Mods/X.Modded_C"' }))]);
+  await expect(page.getByText("2 creatures are in")).toBeVisible();
+  await expect(page.getByText(/doesn't know, most likely from a mod/)).toBeVisible();
+  await visit(page, "/ark/tames");
+  await expect(page.locator(".ark-kind h3")).toHaveText(["Made-up Marrow", "Made-up Tinder"]);
+  await expect(page.locator(".ark-kind li").first()).toContainText("355%");
+  await visit(page, "/ark/nursery");
+  await expect(page.locator(".ark-young > li")).toHaveCount(1);
+  await expect(page.locator(".ark-young > li")).toContainText("30%");
+  expect(sent.join()).not.toContain("Private Tribe");
+});
+
+test("ARK: taming and an egg follow the server's rates, offline too", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Breeder"), "/ark/creatures/rex");
+  await context.setOffline(true);
+  await expect(page.locator(".ark-best")).toContainText("17 Exceptional Kibble");
+  await page.locator(".ark-rates summary").click();
+  await page.getByLabel("Rates").selectOption({ label: "My own" });
+  await page.getByLabel("Taming", { exact: true }).fill("4");
+  await page.getByLabel("Taming", { exact: true }).blur();
+  await expect(page.locator(".ark-best")).toContainText("5 Exceptional Kibble");
+  await page.getByRole("button", { name: "Start an egg now" }).click();
+  await page.getByRole("link", { name: "your nursery" }).click();
+  const young = page.locator(".ark-young > li");
+  await expect(young).toContainText("Waiting to be born");
+  await young.getByRole("button", { name: "Born now" }).click();
+  await expect(young).toContainText("Baby");
+  await young.getByLabel("Grown, in %").fill("60");
+  await young.getByLabel("Grown, in %").blur();
+  await expect(young).toContainText("Adolescent");
+  await young.getByRole("button", { name: "Remove" }).click();
+  await young.getByRole("button", { name: "Yes, remove it" }).click();
+  await expect(young).toHaveCount(0);
+});
+
+test("ARK: a tame is written down by hand with only a keyboard", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Console"), "/ark/tames");
+  await page.getByLabel("Write one down").fill("otter");
+  await page.keyboard.press("Enter");
+  await page.getByLabel("Name", { exact: true }).fill("Pebble");
+  await page.getByLabel("Level").fill("150");
+  await page.getByLabel("Weight").fill("210");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".ark-kind li")).toContainText("Pebble");
+  await expect(page.locator(".ark-kind li dl > div")).toHaveCount(1);
 });

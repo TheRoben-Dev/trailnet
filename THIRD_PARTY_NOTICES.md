@@ -3,6 +3,7 @@
 TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
 belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto V, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
+ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
 
 ## Data
 
@@ -34,6 +35,10 @@ Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, 
 | Grand Theft Auto V: roads, rails, vehicles | [gta-v-data-dumps](https://github.com/DurtyFree/gta-v-data-dumps) by DurtyFree | None stated, game content by Rockstar Games | Nothing |
 | Grand Theft Auto V: lore texts | [GTA Wiki](https://gta.wiki) | Game content by Rockstar Games | No lore texts |
 | Grand Theft Auto V: names of missions and achievements | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/gtav/content/` |
+| ARK: Survival Ascended: creatures, taming, breeding and food | [ARK Smart Breeding](https://github.com/cadon/ARKStatsExtractor), Copyright (c) 2015 cadon | MIT, below, game content by Studio Wildcard | An excerpt as a test fixture, and its formulas in `games/ark/web/calc.ts` |
+| ARK: Survival Ascended: pictures of creatures | [species-images](https://github.com/arkutils/species-images), Copyright (c) 2025 arkutils contributors | MIT, below, game content by Studio Wildcard | A list of names as a test fixture |
+| ARK: Survival Ascended: explorer notes | [ARK Official Community Wiki](https://ark.wiki.gg/wiki/Explorer_Notes) | CC BY-NC-SA 4.0, texts by Studio Wildcard | Nothing. The test fixtures are invented |
+| ARK: Survival Ascended: names of the achievements | Steam's public list | Names by Studio Wildcard, descriptions written for TrailNet | `games/ark/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -51,6 +56,7 @@ Your server downloads everything else directly from these sources.
 - [Unbounded](https://github.com/googlefonts/unbounded), Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Abril Fatface](https://github.com/googlefonts/abril), Copyright 2011 TypeTogether, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Sansita Swashed](https://github.com/Omnibus-Type/Sansita-Swashed), Copyright 2020 The Sansita Swashed Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Skranji](https://fonts.google.com/specimen/Skranji), Copyright (c) 2012 by Font Diner, Inc DBA Neapolitan, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 

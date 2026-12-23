@@ -1,7 +1,8 @@
 # Data sources
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
-[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi) and [Grand Theft Auto V's](#grand-theft-auto-v).
+[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi),
+[Grand Theft Auto V's](#grand-theft-auto-v) and [ARK: Survival Ascended's](#ark-survival-ascended).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -405,9 +406,9 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky and Grand Theft Auto V. TrailNet keeps titles, dates, links and headings, never the text, because
-  it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
-- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all three games on 2026-12-23.
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, Grand Theft Auto V and ARK. TrailNet keeps titles, dates, links and headings, never the text,
+  because it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all five games on 2026-12-23.
 
 # No Man's Sky
 
@@ -535,3 +536,51 @@ repository. An article waits for the mission the wiki says it appears after, and
 wait for the end of the story.
 
 By hand after an update: `updates.yaml`, and `checklist.yaml` and `achievements.yaml` if the game gets new collections or achievements.
+
+# ARK: Survival Ascended
+
+Checked on 2026-12-23, with the game's values at 97.0.1.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Creatures: stats, taming, breeding, food | cadon/ARKStatsExtractor on GitHub (ARK Smart Breeding) | `creatures` | Works, 273 creatures |
+| Pictures and colour masks | arkutils/species-images on GitHub | `pictures` | Works, 254 creatures have one of this game |
+| Guardians and artifacts | Gamesomg, compared with other lists | repo file | Names, places and what's needed |
+| Achievements | Steam's list | repo file | Names, and goals in our own words |
+| Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
+| Server rates | `cdn2.arkdedicated.com/asa`, the files the official servers read | `rates` | Works |
+| Lore: explorer notes | The ARK Official Community Wiki, ark.wiki.gg | `lore` | Works, 845 notes |
+| Player progress | Files the game exports, and Steam | | See below |
+
+## ARK Smart Breeding
+
+- **License:** MIT. Values for this game are only what differs from Survival Evolved, so both files are read and laid over each other.
+- **Gaps:** about 70 newer creatures have no food in it yet. Their page says so. Those with a task of their own, or that are only raised from an egg, have no food either.
+- **How good it is:** taming a level 150 Rex takes 17 Exceptional Kibble and 58 minutes, and a Dodo grows up in 15 hours and 26 minutes, as in other calculators.
+- The game's own taming multiplier of 4 is part of the sum, as in ARK Smart Breeding, and isn't in the files.
+
+## Pictures
+
+MIT for the project, artwork by Studio Wildcard. Each is a grey picture with a mask that says which part has which of a creature's six colours, so TrailNet can paint a
+player's own creature in the browser.
+
+## Files from the game
+
+The export option in a creature's menu writes `DinoExport_<id>.ini` in `ShooterGame/Saved/DinoExports`. It has the creature's class, level, stats, colours, imprint, mutations and age. It also
+has the names of its tamer and tribe, which TrailNet doesn't keep. The layout was taken from ARK Smart Breeding's reader. **It hasn't been tried with a file from the game itself yet.**
+
+## Explorer notes
+
+- **License:** the wiki is CC BY-NC-SA 4.0, and the notes themselves are Studio Wildcard's. Each server downloads them for its own players. They aren't in this repository, whose fixtures are invented.
+- One request asks which pages changed. Only then are the 19 pages downloaded, in one more.
+- Notes in Latin, Chinese and hieroglyphs come with the wiki's English translation, and that's the one shown.
+- `content/entries.yaml` puts them in sets of ten or so, and says after which guardian each set opens. Names in `content/spoilers.yaml` make a single note wait longer.
+- Left out: the notes of Genesis Part 2 and its Chronicles, which aren't in this game yet, and notes the wiki lists as not canon.
+
+## Rates of the official servers
+
+`dynamicconfig.ini` for the usual servers, and one more file each for Small Tribes, Arkpocalypse and Conquest. Studio Wildcard changes them for events, so they're read at every sync.
+
+Not used: save files (the player's own server only, hundreds of megabytes), and anything about other people's servers. The game has no public page or API with a player's creatures.
+
+By hand after a big update: `updates.yaml`, `checklist.yaml`, `achievements.yaml`, `story.yaml` and `entries.yaml`.

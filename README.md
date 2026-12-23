@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Know what to fix, what to farm and what your odds are.</b><br>
-  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky, and maps and checklists for Grand Theft Auto V and VI.<br><br>
+  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky, maps and checklists for Grand Theft Auto V and VI, and taming, breeding and a nursery for ARK: Survival Ascended.<br><br>
   <a href="#install-on-a-server">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#run-it-from-a-clone">Run it from a clone</a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
@@ -80,13 +80,15 @@ up as you play.
 - **Grand Theft Auto V and Online:** a map of San Andreas with 700 things to find, the 100% checklist, and a garage for the vehicles you own, with progress
   read from Steam or a PC save.
 - **Grand Theft Auto VI:** a map of Leonida with collectibles, stunts, races and robberies, and a checklist of everything that counts for 100%.
-- **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2, Grand Theft Auto V, Warframe and No Man's Sky.
-  Tick the others by hand. The ones you haven't reached stay hidden.
+- **ARK: Survival Ascended:** what each creature eats and how long taming takes at your server's rates, clocks for eggs and young ones, your own creatures
+  side by side with stats read from the game, and every guardian and artifact.
+- **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2, Grand Theft Auto V,
+  Warframe, No Man's Sky and ARK: Survival Ascended. Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
-> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games, Digital Extremes or Hello Games. The game names and the
+> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games, Digital Extremes, Hello Games or Studio Wildcard. The game names and the
 > artwork in the screenshots belong to their owners. TrailNet never suggests spending money.
 
 ## Install on a server
