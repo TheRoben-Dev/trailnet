@@ -11,8 +11,10 @@ interface Remote { game: string; key: string; value: Value; editedAt: number; de
 /** The server refuses more than 2 MB at once. */
 const BATCH = 1_000_000;
 export type SyncState = "synced" | "pending" | "offline" | "paused";
+/** Whether the server has accounts, and whether this device is signed in to one. Without accounts, everybody opens every profile. */
+export type Access = "open" | "member" | "admin" | "out";
 
-const KEY = { profiles: "tn.profiles", current: "tn.current", device: "tn.device", unsent: "tn.unsent", facts: (id: string) => `tn.facts.${id}` };
+const KEY = { profiles: "tn.profiles", current: "tn.current", device: "tn.device", unsent: "tn.unsent", access: "tn.access", facts: (id: string) => `tn.facts.${id}` };
 const headers = { "Content-Type": "application/json", "X-TrailNet": "1" };
 
 export function hex(): string {
@@ -32,13 +34,17 @@ export class Store {
   profiles: Profile[] = load(KEY.profiles, []);
   current: string | null = load(KEY.current, null);
   state: SyncState = "pending";
+  /** Kept on the device, so that going offline doesn't open what signing out closed. */
+  access: Access = load(KEY.access, "open");
+  /** Whether the server has been asked yet. Until then a new device doesn't know if there is something to sign in to. */
+  asked = false;
   private stored: Stored = { facts: {}, cursor: 0 };
   private unsentProfiles: Record<string, "save" | "delete"> = load(KEY.unsent, {});
   private readonly device: string;
   private readonly listeners = new Set<() => void>();
   private cache = new Map<string, Facts>();
   private timer: ReturnType<typeof setTimeout> | undefined;
-  private running = false;
+  private running: Promise<void> | null = null;
   private again = false;
 
   constructor() {
@@ -49,6 +55,7 @@ export class Store {
       if (!e.key?.startsWith("tn.")) return;
       this.profiles = load(KEY.profiles, []);
       this.unsentProfiles = load(KEY.unsent, {});
+      this.access = load(KEY.access, "open");
       this.open();
       this.changed();
     });
@@ -131,13 +138,13 @@ export class Store {
     return JSON.stringify({ format: "trailnet-profile", version: 1, name: this.profile?.name ?? "", games }, null, 2);
   }
 
-  /** Imports into a new profile, so it can never overwrite one. */
+  /** Imports into a new profile, so it can never overwrite one. An account has only one, so there it goes on top of what's in it. */
   import(text: string): Profile {
     const data = JSON.parse(text) as { format?: string; version?: number; name?: unknown; games?: unknown };
     if (data.format !== "trailnet-profile" || data.version !== 1 || typeof data.games !== "object" || !data.games) {
       throw new Error("This isn't a TrailNet profile export.");
     }
-    const profile = this.create((typeof data.name === "string" && data.name.slice(0, 40)) || "Imported");
+    const profile = (this.access === "open" ? null : this.profile) ?? this.create((typeof data.name === "string" && data.name.slice(0, 40)) || "Imported");
     for (const [game, facts] of Object.entries(data.games as Record<string, unknown>)) {
       if (!/^[a-z][a-z0-9-]{1,30}$/.test(game) || typeof facts !== "object" || !facts) continue;
       this.set(game, Object.fromEntries(Object.entries(facts).filter(([k, v]) =>
@@ -146,9 +153,14 @@ export class Store {
     return profile;
   }
 
-  async sync(): Promise<void> {
-    if (this.running) { this.again = true; return; }
-    this.running = true;
+  /** Resolves when the server has been asked, also about what changed while it was being asked. */
+  sync(): Promise<void> {
+    if (this.running) this.again = true;
+    else this.running = this.exchanges();
+    return this.running;
+  }
+
+  private async exchanges(): Promise<void> {
     try {
       do {
         this.again = false;
@@ -157,7 +169,8 @@ export class Store {
     } catch {
       this.state = "offline";
     } finally {
-      this.running = false;
+      this.running = null;
+      this.asked = true;
       this.changed();
     }
   }
@@ -168,19 +181,22 @@ export class Store {
       const response = action === "delete"
         ? await fetch(`/api/profiles/${id}`, { method: "DELETE", headers })
         : await fetch("/api/profiles", { method: "POST", headers, body: JSON.stringify(profile) });
-      if (this.paused(response)) return;
+      // An account can't make or change another one, so a profile from before accounts would be refused for ever.
+      if (response.status !== 403 && this.paused(response)) return;
       this.unsentProfiles = Object.fromEntries(Object.entries(this.unsentProfiles).filter(([k]) => k !== id));
       localStorage.setItem(KEY.unsent, JSON.stringify(this.unsentProfiles));
     }
     const response = await fetch("/api/profiles", { cache: "no-store" });
     if (this.paused(response)) return;
-    const { profiles } = (await response.json()) as { profiles: Profile[] };
+    const { profiles, accounts, admin } = (await response.json()) as { profiles: Profile[]; accounts: boolean; admin: boolean };
+    this.allow(!accounts ? "open" : admin ? "admin" : "member");
     const unsent = new Set(Object.keys(this.unsentProfiles));
     this.profiles = [
       ...profiles.filter((p) => !unsent.has(p.id)).map(({ id, name }) => ({ id, name })),
       ...this.profiles.filter((p) => unsent.has(p.id)),
     ];
     localStorage.setItem(KEY.profiles, JSON.stringify(this.profiles));
+    if (accounts) this.forgetOthers();
     if (this.current && !this.profile) this.select(this.profiles[0]?.id ?? null);
     if (!this.current && this.profiles[0]) this.select(this.profiles[0].id);
     const id = this.current;
@@ -219,9 +235,45 @@ export class Store {
 
   private paused(response: Response): boolean {
     if (response.ok) return false;
+    if (response.status === 401) this.allow("out");
     // 503 means an update is in progress. Anything else is a fault. Edits stay queued either way.
     this.state = response.status === 503 ? "paused" : "offline";
     return true;
+  }
+
+  /** After signing in. Whoever used this device before may have been someone else. */
+  async enter(): Promise<void> {
+    this.allow("member");
+    this.asked = false;
+    this.profiles = [];
+    this.unsentProfiles = {};
+    localStorage.setItem(KEY.unsent, "{}");
+    this.select(null);
+    await this.sync();
+  }
+
+  /** After signing out. Nothing of the account stays on the device. */
+  leave(): void {
+    this.allow("out");
+    this.profiles = [];
+    localStorage.setItem(KEY.profiles, "[]");
+    this.forgetOthers(true);
+    this.select(null);
+  }
+
+  private allow(access: Access): void {
+    this.access = access;
+    localStorage.setItem(KEY.access, JSON.stringify(access));
+  }
+
+  /** Drops other profiles' progress from this device, except edits the server doesn't have. Those are sent when their owner signs in here. */
+  private forgetOthers(all = false): void {
+    const prefix = KEY.facts("");
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix) || this.profiles.some((p) => KEY.facts(p.id) === key)) continue;
+      const { facts } = load<Stored>(key, { facts: {}, cursor: 0 });
+      if (all || !Object.values(facts).some((f) => f.pending)) localStorage.removeItem(key);
+    }
   }
 
   private queue(id: string, action: "save" | "delete"): void {

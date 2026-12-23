@@ -2,6 +2,13 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Accounts with a PIN. Make your profile the admin under Settings, Accounts, and add the others there. Everyone then signs in, and the server
+  only gives them their own profile. Until you do that, everything works as before.
+- Profiles you already have keep their progress, and stay locked until the admin gives them a PIN.
+- Wrong PINs make the next try wait longer and longer. If the admin's PIN is lost, `trailnetctl reset-pin` on the server gives a new one.
+
 ## 0.12.0 (2026-12-23)
 
 - Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off

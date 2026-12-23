@@ -17,7 +17,7 @@ TrailNet brings your builds, farming, pulls and progress together in one app tha
 phone and computer, and it keeps working when you're offline.
 
 - **No game login.** Your public UID or Steam profile is enough. TrailNet never asks for a password, cookies or a warp history link.
-- **Yours alone.** Your profiles stay on your server, reachable only inside your tailnet.
+- **Yours alone.** Your profiles stay on your server, reachable only inside your tailnet. Share it, and everyone gets an account with a PIN.
 - **Shows its work.** Every score can be opened to see how it adds up, and every recommendation names its source.
 - **Looks after itself.** Game data and the app update on their own, and a release that fails is rolled back.
 
@@ -82,6 +82,7 @@ up as you play.
   Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play.
+- **Accounts:** an admin adds the others, and everyone opens only their own profile.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
 > TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games, Digital Extremes or Hello Games. The game names and the

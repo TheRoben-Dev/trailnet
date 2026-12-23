@@ -266,6 +266,9 @@
   .reading { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); .badge { grid-row: span 4 !important; } }
   .today { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); .card { margin: 0; display: flex; gap: 1.1rem; align-items: flex-start; color: var(--text); text-decoration: none; strong { display: block; font: 650 1.3rem/1.2 var(--head); text-wrap: balance; } > span:last-child > span { color: var(--muted); margin-top: .5rem; } &:hover { border-color: var(--accent); } } }
   .welcome { display: grid; gap: .3rem 1.6rem; @media (min-width: 48rem) { grid-template-columns: 1fr auto; align-items: center; .button { grid-area: 1 / 2 / span 2; } } h2, p { margin: 0; } .button { justify-self: start; margin-top: .6rem; } }
+  input[hidden] { display: none; }
+  .sign-in { display: grid; gap: 1rem; p, .notice { margin: 0; } input { width: 100%; } button { justify-self: start; } }
+  .accounts { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); > li { margin: 0; overflow-wrap: anywhere; } h2 { margin: 0; } .row { margin-bottom: 0; } }
   .first-run { max-width: 40rem; .panel { padding: clamp(1.3rem, 4vw, 2rem); } }
 
   .checks { display: grid; gap: .1rem; .check { padding: .5rem .8rem; border-radius: var(--round-s); &:hover { background: oklch(1 0 0 / .05); } &:has(:checked) { color: var(--muted); } } input[type=checkbox] { border-radius: 50%; &:checked { background: var(--good); border-color: var(--good); } } }
@@ -344,7 +347,8 @@
   @media (64rem <= width < 72rem) { .tabs:not(.many) :is(a, .more) { padding-inline: .5rem; font-size: .95rem; } }
   @media (width >= 76rem) { .tabs.many a { padding-inline: .5rem; font-size: .95rem; } }
   @media (max-width: 24rem) { .tabs:not(.sub) > :is(a, button) { font-size: .74rem; } }
-  @media (max-width: 26rem) { .tabs.sub { gap: 0; a { padding-inline: .5rem; font-size: .9rem; } } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
+  @media (max-width: 26rem) { .tabs.sub { gap: 0; padding-inline: .25rem; a { padding-inline: .42rem; font-size: .86rem; } } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
+  @media (max-width: 24rem) { .tabs.sub a { padding-inline: .3rem; font-size: .8rem; } }
 }
 
 @media (prefers-reduced-motion: no-preference) {
