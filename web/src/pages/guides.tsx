@@ -2,6 +2,7 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import type { LoadedGame } from "../core/app";
 import { Blocks, headings } from "../core/guide";
+import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { Notice, Redacted, useTitle } from "../core/ui";
 import { Missing, Waiting } from "./shell";
@@ -20,6 +21,7 @@ export function GuidesPage({ game }: { game: LoadedGame }): JSX.Element {
   return (
     <section>
       <h1>Guides</h1>
+      <p class="lead">Short, original reads. Anything beyond your progress stays hidden until you get there.</p>
       <div class="chips" role="group" aria-label="Topic">
         {["", ...topics].map((t) => (
           <button type="button" key={t} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t ? TOPICS[t] ?? t : "All"}</button>
@@ -30,7 +32,7 @@ export function GuidesPage({ game }: { game: LoadedGame }): JSX.Element {
         {shown.map((g) => (
           <li key={g.id} class={g.hidden ? "is-hidden" : ""}>
             <A to={`/${game.manifest.id}/guides/${g.id}`}>
-              <strong>{g.title}</strong><span class="muted">{g.summary}</span>
+              <span class="badge"><Icon name={g.topic} /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span>
               <span class="tags">
                 <span>{TOPICS[g.topic] ?? g.topic}</span>
                 {g.status === "draft" && <span class="warn-text">Draft</span>}

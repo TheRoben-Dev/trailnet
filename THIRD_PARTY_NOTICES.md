@@ -15,7 +15,8 @@ Your server downloads everything else directly from these sources.
 ## In the web app
 
 - [Preact](https://preactjs.com), Copyright (c) 2015-present Jason Miller, MIT
-- [Barlow and Barlow Semi Condensed](https://github.com/jpt/barlow), Copyright 2017 The Barlow Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Figtree](https://github.com/erikdkennedy/figtree), Copyright 2022 The Figtree Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Gabarito](https://github.com/naipefoundry/gabarito), Copyright 2023 The Gabarito Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 

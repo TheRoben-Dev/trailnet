@@ -56,7 +56,7 @@ export function UpdatesPage(): JSX.Element {
             {newer && <button type="button" class="primary" disabled={waiting} onClick={() => void post("update")}>Update now</button>}
             {waiting && <span role="status">{state.busy ? "Updating…" : "Waiting for the server to pick this up…"}</span>}
           </div>
-          <label class="check"><input type="checkbox" checked={state.auto} onChange={(e) => void post("auto", { enabled: e.currentTarget.checked })} />
+          <label class="check switch"><input type="checkbox" checked={state.auto} onChange={(e) => void post("auto", { enabled: e.currentTarget.checked })} />
             <span><strong>Install updates automatically</strong><small>If an update fails, the previous version and its data come back by themselves.</small></span></label>
           {newer && state.changelog && <><h2>What's new in {newer}</h2><pre class="changelog">{state.changelog}</pre></>}
           <h2>History</h2>

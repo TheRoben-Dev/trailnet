@@ -15,12 +15,18 @@ export function Profile({ slots, selected, select }: { slots: SlotScore[]; selec
     const next = points[i + 1];
     return next ? [[px, py], [(px + next[0]) / 2, Math.min(BOTTOM, Math.max(py, next[1]) + 14)]] : [[px, py]];
   });
-  const line = [[LEFT, BOTTOM - 4], ...ridge, [W - RIGHT, BOTTOM - 4]].map(([a, b]) => `${a!.toFixed(1)},${b!.toFixed(1)}`).join(" L");
+  // Every point is level, so the slots become rolling hills and the tops stay exactly at their scores.
+  const line = [[LEFT, BOTTOM - 4], ...ridge, [W - RIGHT, BOTTOM - 4]].map(([a, b], i, all) => {
+    if (i === 0) return `${a!.toFixed(1)},${b!.toFixed(1)}`;
+    const [c, d] = all[i - 1]!, half = ((a! + c!) / 2).toFixed(1);
+    return `C${half},${d!.toFixed(1)} ${half},${b!.toFixed(1)} ${a!.toFixed(1)},${b!.toFixed(1)}`;
+  }).join(" ");
   return (
     <div class="profile-chart">
       <svg viewBox={`0 0 ${W} ${H - 30}`} preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop class="hill-top" /><stop class="hill-foot" offset="1" /></linearGradient></defs>
         {[25, 50, 75, 100].map((v) => <line key={v} class="contour" x1={LEFT} x2={W - RIGHT} y1={y(v)} y2={y(v)} />)}
-        <path class="ground" d={`M${line} L${W - RIGHT},${BOTTOM} L${LEFT},${BOTTOM} Z`} />
+        <path class="ground" fill="url(#hill)" d={`M${line} L${W - RIGHT},${BOTTOM} L${LEFT},${BOTTOM} Z`} />
         <path class="ridge" d={`M${line}`} />
         <line class="target" x1={LEFT} x2={W - RIGHT} y1={y(TARGET)} y2={y(TARGET)} />
       </svg>

@@ -3,7 +3,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "preact/ho
 import modules from "virtual:games";
 import { Progress } from "./progress";
 import { guideText, makeSee, redactGuide, type SpoilerSettings } from "./redact";
-import { usePath } from "./router";
+import { usePath, useVisit } from "./router";
 import { Store } from "./store";
 import type {
   DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, SafeGuide, See, Value,
@@ -31,6 +31,7 @@ export function useApp(): AppState {
 }
 
 type Files = Record<string, unknown>;
+const NONE: ReadonlySet<string> = new Set();
 const EMPTY: ProgressData = { points: [], chapters: [] };
 
 async function fetchFiles(game: string, entry: GameIndex): Promise<Files> {
@@ -61,13 +62,15 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
   const [index, setIndex] = useState<DataIndex | null>(null);
   const [offline, setOffline] = useState(false);
   const [files, setFiles] = useState<Record<string, { version: string; files: Files } | { error: string }>>({});
-  const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const path = usePath();
+  // "Reveal once" belongs to one visit by one profile. Any other visit starts with everything hidden, from its first frame.
+  const here = `${useVisit()}/${store.current ?? ""}`;
+  const [reveals, setReveals] = useState<{ here: string; keys: ReadonlySet<string> }>({ here, keys: NONE });
+  const revealed = reveals.here === here ? reveals.keys : NONE;
 
   useEffect(() => store.subscribe(() => bump((n) => n + 1)), [store]);
   useEffect(() => void store.sync(), [store]);
-  // "Reveal once" lasts until the player leaves the page.
-  useEffect(() => { setRevealed(new Set()); applyIfSafe(); }, [path, store.current]);
+  useEffect(() => { applyIfSafe(); }, [path, store.current]);
 
   const refresh = useCallback(async () => {
     try {
@@ -143,11 +146,11 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       resolve: (kind, id) => lookup.get(`${kind}:${id}`) ?? null,
       guidesFor: (kind, id) => guides.filter((g) => !g.hidden && g.refs.includes(`${kind}:${id}`))
         .map((g) => ({ to: `/${manifest.id}/guides/${g.id}`, title: g.title, summary: g.summary })),
-      reveal: (key) => setRevealed((r) => new Set([...r, key])),
+      reveal: (key) => setReveals({ here, keys: new Set([...revealed, key]) }),
       asset: (p) => (p ? `/data/assets/${manifest.id}/${p}` : undefined),
     };
     return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, context, see, entities };
-  }), [index, files, settings, revealed, store, tick]);
+  }), [index, files, settings, revealed, here, store, tick]);
 
   const search = useCallback((query: string): Hit[] => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);

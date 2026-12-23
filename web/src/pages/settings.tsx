@@ -52,9 +52,9 @@ function ProfileSettings(): JSX.Element {
       </label>
 
       <h2>Spoilers</h2>
-      <label class="check"><input type="checkbox" checked={!settings.story} onChange={(e) => setSetting("story", !e.currentTarget.checked)} />
+      <label class="check switch"><input type="checkbox" checked={!settings.story} onChange={(e) => setSetting("story", !e.currentTarget.checked)} />
         <span><strong>Hide story spoilers</strong><small>Missions, places, bosses and guide sections beyond your progress.</small></span></label>
-      <label class="check"><input type="checkbox" checked={!settings.roster} onChange={(e) => setSetting("roster", !e.currentTarget.checked)} />
+      <label class="check switch"><input type="checkbox" checked={!settings.roster} onChange={(e) => setSetting("roster", !e.currentTarget.checked)} />
         <span><strong>Hide characters I haven't reached</strong><small>Names, portraits, teams and banners. Characters you own are always shown.</small></span></label>
 
       <h2>Move or copy this profile</h2>

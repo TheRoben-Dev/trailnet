@@ -1,9 +1,7 @@
 import { render } from "preact";
-import "@fontsource/barlow/400.css";
-import "@fontsource/barlow/400-italic.css";
-import "@fontsource/barlow/600.css";
-import "@fontsource/barlow-semi-condensed/500.css";
-import "@fontsource/barlow-semi-condensed/600.css";
+import "@fontsource-variable/figtree/wght.css";
+import "@fontsource-variable/figtree/wght-italic.css";
+import "@fontsource-variable/gabarito/wght.css";
 import "./styles.css";
 import { Provider } from "./core/app";
 import { register } from "./core/updates";
