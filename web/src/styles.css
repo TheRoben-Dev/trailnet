@@ -259,6 +259,23 @@
   .toc { order: -1; font-size: 1rem; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); padding: 1rem 1.2rem; h2 { font-size: 1.1rem; margin: 0 0 .4rem; } ol { list-style: none; padding: 0; margin: 0; scroll-target-group: auto; } a { color: var(--muted); display: block; padding: .35rem .7rem; margin: 0 -.7rem; border-radius: var(--round-s); text-decoration: none; &:hover { color: var(--text); background: oklch(1 0 0 / .06); } } .l3 { padding-left: 1rem; } }
   .toc a:target-current { color: var(--text); background: color-mix(in oklab, var(--accent) 18%, transparent); font-weight: 600; }
 
+  /* Stories get the whole page to themselves: one centred column, more air than a guide, and a thread of light that follows the reader. */
+  .lore-count { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin: 1.4rem 0; }
+  .shelf { margin-top: 2.6rem; > h2 { font-size: 1.8rem; margin: 0; } > p { margin: .3rem 0 0; max-width: 60ch; } }
+  .lore-later { margin-top: 2.6rem; > p { padding: 0 .6rem; margin: 0; } > .list { padding: 0 .6rem .8rem; } }
+  .story { max-width: 42rem; margin-inline: auto;
+    > header { padding: clamp(1rem, 5vw, 3.2rem) 0 clamp(.6rem, 2vw, 1.4rem); h1 { font-size: clamp(2.4rem, 1.7rem + 3.4vw, 4rem); margin: .35em 0 .3em; } .lead { font-size: 1.35rem; line-height: 1.5; } .eyebrow { margin: 0; } }
+    .list { grid-template-columns: 1fr; }
+  }
+  .story-text { font-size: 1.2rem; line-height: 1.78; overflow-wrap: break-word;
+    > p { margin: 1.15em 0; } > h2 { font-size: 1.75rem; margin: 2.2em 0 .5em; } > h3 { margin-top: 1.8em; } li { margin: .4em 0; }
+    > p:first-child::first-letter { font: 700 3.5em/.82 var(--head); float: left; padding: .06em .12em 0 0; color: var(--accent); }
+    .redacted { font-size: 1.0625rem; line-height: 1.55; }
+  }
+  .story-toc { border-block: 1px solid var(--line); margin: 1rem 0; ol { margin: 0 0 1rem; } li { padding: .3rem 0; } }
+  .story-end { text-align: center; margin: 3rem 0 0; }
+  .story-progress { display: none; }
+
   @media (min-width: 62rem) {
     .guide-layout { grid-template-columns: minmax(0, 66ch) 17rem; grid-template-rows: auto 1fr; justify-content: space-between; }
     .toc { grid-area: 1 / 2 / span 2; position: sticky; top: 5rem; align-self: start; margin-top: 4rem; }
@@ -285,7 +302,7 @@
   /* Ten or more pages don't fit next to their icons, however wide the window is. */
   @media (width > 48rem) { .tabs:has(> :nth-child(10)) a .icon { display: none; } }
   @media (48rem < width < 88rem) { .tabs :is(a, .more) .icon { display: none; } }
-  @media (64rem <= width < 72rem) { .tabs :is(a, .more) { padding-inline: .5rem; font-size: .95rem; } }
+  @media (64rem <= width < 72rem) { .tabs { gap: 0; :is(a, .more) { padding-inline: .42rem; font-size: .92rem; } } }
   @media (max-width: 24rem) { .tabs:not(.sub) > :is(a, button) { font-size: .74rem; } }
   @media (max-width: 26rem) { .tabs.sub { gap: 0; a { padding-inline: .5rem; font-size: .9rem; } } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
 }
@@ -320,3 +337,10 @@
 @keyframes drift { to { translate: var(--x, 10%) var(--y, 6%); scale: 1.12; } }
 @keyframes leave { to { opacity: 0; } }
 @keyframes enter { from { opacity: 0; translate: 0 .8rem; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .story-progress { display: block; position: fixed; z-index: 7; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: story-progress linear both; animation-timeline: scroll(); }
+    @keyframes story-progress { from { scale: 0 1; } }
+  }
+}

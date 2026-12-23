@@ -65,7 +65,8 @@ configuration tables is the project StarRailRes itself is built from.
 - **Schema:** each mission has `Type` (Main, Companion, Branch, Gap, Daily), `ChapterID`, `TakeParam` (mission ids and
   account level needed to start it) and `TakeOperation` (And, Or).
 - **Freshness:** version constant 470, so 4.7. Last commit 2026-12-20.
-- **License:** none stated. TrailNet uses names, ids and order only, and no dialogue or descriptions.
+- **License:** none stated. TrailNet publishes names, ids and order only, and no dialogue or descriptions. The stories on
+  the Lore page were written after reading the texts in it (see [Lore](#lore)).
 - **Is it "game file access"?** I read that rule as "never touch your game installation". This is a public repository
   and nothing on your devices is read. If you meant it more strictly, remove `quests` from the module's
   sources. The copy of the list in the repo keeps working.
@@ -213,7 +214,8 @@ Rail: nothing on your devices is touched.
   If a row no longer matches, the sync fails and the last good copy stays.
 - **Partners:** who sets off an Additional Ability is read from the ability's text. The table doesn't say who has a Defensive Assist, so
   TrailNet counts Defense agents only.
-- **License:** none stated, asks for credit. Ids, numbers, names and the ability's condition are used, and no dialogue.
+- **License:** none stated, asks for credit. Ids, numbers, names and the ability's condition are used, and no dialogue. The same
+  goes for [Lore](#lore).
 - **Freshness:** the GitHub copy is at 3.2, so agents from 3.3 and 3.4 have stats but no recommendation, costs or partners yet. The
   original is on another site, whose robots.txt keeps programs away from raw files, so TrailNet doesn't use it.
 
@@ -242,3 +244,13 @@ same precautions: two requests per sync and `uid=1`.
 
 The percentages are on the in-game details page, which has no public URL. The file links to a page that quotes it. That the count carries over
 is in HoYoverse's own notice.
+
+## Lore
+
+The stories in `games/*/content/lore` are original texts. Claude wrote them after reading the games' own books, dialogue and mission
+summaries in the two mirrors above, at version 4.7 of Star Rail and 3.2 of Zenless Zone Zero, and checked names and events against them.
+
+- Nothing is copied from the games except names and now and then a short line that somebody says. No wiki or guide site was used.
+- Moods, comparisons and small touches of a scene are the narrator's. What happens, and to whom, comes from the texts.
+- Each story lists the parts of the game it draws on. All are drafts until a person has read them.
+- The worlds and characters belong to COGNOSPHERE and HoYoverse.

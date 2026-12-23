@@ -11,6 +11,7 @@ sys.path[:0] = [str(ROOT / "server"), *(str(p) for p in ROOT.glob("games/*/serve
 from trailnet.files import dumps  # noqa: E402
 from trailnet.games import load_game  # noqa: E402
 from trailnet.guides import compile_guides  # noqa: E402
+from trailnet.lore import compile_lore  # noqa: E402
 
 game = load_game(ROOT / sys.argv[1])
 
@@ -28,6 +29,7 @@ saved = importlib.import_module(SAVED[game.id]) if game.id in SAVED else None
 files = game.server.build(saved.inputs(game) if saved else {}, load)
 points = {p["id"] for p in files["progress"]["points"]}
 files["guides"] = {"guides": compile_guides([game.content / "guides"], game.id, points)[0]}
+files["lore"] = compile_lore(game.content / "lore", points)[0]
 if saved:
     files["overrides"] = {}
     account = sys.modules[game.server.account.__module__]

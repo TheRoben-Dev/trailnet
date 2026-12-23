@@ -31,7 +31,8 @@ def check(config: Config) -> int:
             for message in problems.messages:
                 failed = True
                 print(f"FAIL {game.id}: {message}")
-            print(f"ok   {game.id}: {len(files['progress']['points'])} points, {len(files['guides']['guides'])} guides")
+            counts = f"{len(files['guides']['guides'])} guides, {len(files['lore']['stories'])} stories"
+            print(f"ok   {game.id}: {len(files['progress']['points'])} points, {counts}")
         except Exception as error:
             failed = True
             print(f"FAIL {path.name}: {type(error).__name__}: {error}")

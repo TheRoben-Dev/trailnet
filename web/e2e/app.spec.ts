@@ -216,6 +216,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
 
 const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
+  "/hsr/lore", "/hsr/lore/lore-001", "/hsr/lore/lore-019", "/hsr/lore/lore-035", "/lanternfall/lore/lore-001", "/zzz/lore", "/zzz/lore/lore-010",
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
   "/zzz/progress", "/zzz/guides"];
 
@@ -307,6 +308,28 @@ test("news: the calendar, one hidden part revealed, and offline", async ({ conte
   await expect(page.locator("main")).not.toContainText("Now, Lay Laughter");
 });
 
+test("lore: a story reads offline, is kept as finished, and leads to the next one", async ({ context, request }) => {
+  const p = await profile(request, "Reader", { hsr: { ...MIDWAY } });
+  const page = await openAs(context, p, "/hsr/lore");
+  await expect(page.getByRole("heading", { name: "Penacony" })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Amphoreus");
+  await context.setOffline(true);
+  await page.getByRole("link", { name: "Start reading" }).click();
+  const title = page.getByRole("heading", { level: 1 }), first = await title.textContent();
+  await expect(page.locator(".story-text > p").first()).toBeVisible();
+  await page.getByRole("button", { name: "Mark as finished" }).click();
+  await expect(page.getByRole("button", { name: "Finished" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("navigation", { name: "More stories" }).getByRole("link").first().click();
+  await expect(title).not.toHaveText(first!);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.getByRole("link", { name: "Lore", exact: true }).first().click();
+  await expect(page.locator(".lore-count")).toContainText("1 of ");
+  await expect(page.getByRole("link", { name: "Continue reading" })).toBeVisible();
+  // The rest waits in one place that doesn't say which worlds are still ahead.
+  await page.locator(".lore-later summary").click();
+  await expect(page.locator(".lore-later li").first()).toContainText("A story beyond your trail");
+});
+
 test("keyboard: skip link, search and results", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Keys", { hsr: { ...MIDWAY } }), "/hsr");
   await page.keyboard.press("Tab");
@@ -328,7 +351,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);
   await more.click();
   const sheet = page.getByRole("dialog", { name: "More in Honkai: Star Rail" });
-  await expect(sheet.getByRole("link")).toHaveText(["Upgrades", "Teams", "Pull calculator", "Pull planner", "News", "Guides", "Progress"]);
+  await expect(sheet.getByRole("link")).toHaveText(["Upgrades", "Teams", "Pull calculator", "Pull planner", "News", "Guides", "Lore", "Progress"]);
   const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -355,6 +378,6 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   // A game with few pages needs no More.
   await visit(page, "/lanternfall");
   await expect(page.locator(".tabs .more")).toHaveCount(0);
-  await expect(page.locator(".tabs a")).toHaveText(["Home", "Keepers", "Guides", "Progress"]);
+  await expect(page.locator(".tabs a")).toHaveText(["Home", "Keepers", "Guides", "Lore", "Progress"]);
   await context.close();
 });

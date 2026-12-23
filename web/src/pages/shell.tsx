@@ -8,6 +8,7 @@ import { Notice } from "../core/ui";
 import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
 import { GuidePage, GuidesPage } from "./guides";
+import { LorePage, StoryPage } from "./lore";
 import { ProgressPage } from "./progress";
 import { RemindersPage } from "./reminders";
 import { SettingsPage } from "./settings";
@@ -101,6 +102,9 @@ function Route({ path, game, id, section, params }: {
   if (section === "guides" && game.manifest.capabilities.includes("guides")) {
     return params[0] ? <GuidePage game={game} id={params[0]} /> : <GuidesPage game={game} />;
   }
+  if (section === "lore" && game.manifest.capabilities.includes("lore")) {
+    return params[0] ? <StoryPage key={path} game={game} id={params[0]} /> : <LorePage game={game} />;
+  }
   if (section === "progress" && game.manifest.capabilities.includes("progress")) return <ProgressPage game={game} />;
   const page = game.module.pages.find((p) => p.path === section && game.manifest.capabilities.includes(p.capability));
   if (!page) return <Missing />;
@@ -128,6 +132,7 @@ export function sections(game: LoadedGame): { to: string; title: string; icon: s
   return [
     ...game.module.pages.filter((p) => p.nav && has.includes(p.capability)).map((p) => ({ to: `${base}/${p.path}`, title: p.title, icon: p.capability, about: p.about })),
     ...(has.includes("guides") ? [{ to: `${base}/guides`, title: "Guides", icon: "guides", about: "Short reads that keep spoilers hidden" }] : []),
+    ...(has.includes("lore") ? [{ to: `${base}/lore`, title: "Lore", icon: "lore", about: "Stories of this universe, as far as you've come" }] : []),
     ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress", icon: "progress", about: "Tell TrailNet how far you've come" }] : []),
   ];
 }

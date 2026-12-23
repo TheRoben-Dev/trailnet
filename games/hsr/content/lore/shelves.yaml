@@ -1,0 +1,8 @@
+# The shelves of the Lore page, in reading order. A shelf's name is a spoiler too: it names a world.
+- { id: cosmos, title: The known universe, about: "Gods, rails and the dark between the stars. A good place to start.", spoilerFree: true }
+- { id: paths, title: Those who walk the Paths, about: "The powers of the cosmos, and what they believe in.", spoilerFree: true }
+- { id: jarilo, title: Jarilo-VI, about: "The last city in the snow.", requires: m1010101 }
+- { id: luofu, title: The Xianzhou Luofu, about: "A ship as large as a country, and a very old grudge.", requires: m1020101 }
+- { id: penacony, title: Penacony, about: "The Planet of Festivities, asleep and awake.", requires: m1030101 }
+- { id: amphoreus, title: Amphoreus, about: "The Eternal Land, where it is always dusk.", requires: m1040101 }
+- { id: planarcadia, title: Planarcadia, about: "A world drawn by hand, under a laughing moon.", requires: m1054008 }

@@ -1,5 +1,5 @@
 import type {
-  Block, Entity, Hidden, RawBlock, RawGuide, RawInline, Req, SafeBlock, SafeGuide, SafeInline, See,
+  Block, Entity, Hidden, RawBlock, RawGuide, RawInline, RawLore, Req, SafeBlock, SafeGuide, SafeInline, See, Shelf,
 } from "./types";
 
 export interface SpoilerSettings { story: boolean; roster: boolean }
@@ -96,6 +96,21 @@ export function redactGuide(guide: RawGuide, ctx: RedactContext): SafeGuide {
   const redactor = new Redactor(guide.id, ctx);
   const safe = redactor.blocks(blocks);
   return { ...meta, blocks: safe, hidden: false, missing: redactor.missing, outdated };
+}
+
+/** Stories follow the rules of guides. A shelf's name is hidden on its own, because it can name a place still ahead. */
+export function redactLore(lore: RawLore, ctx: RedactContext): Shelf[] {
+  return lore.shelves.map(({ req, ...shelf }) => ({
+    id: shelf.id,
+    ...(ctx.see(req) ? { title: shelf.title, about: shelf.about } : { title: null, about: "" }),
+    stories: lore.stories.filter((s) => s.topic === shelf.id)
+      .map((s) => redactGuide({ ...s, safeTitle: s.safeTitle ?? "A story beyond your trail" }, ctx)),
+  }));
+}
+
+/** Minutes it takes to read what the player may see. */
+export function minutes(story: SafeGuide): number {
+  return Math.max(1, Math.round(guideText(story).split(/\s+/).length / 210));
 }
 
 export function plain(nodes: SafeInline[]): string {

@@ -65,6 +65,7 @@ Use these before making something new.
 | An icon | `Icon`, inside `.badge` when it leads a card |
 | A score from 0 to 100 | `Ring` |
 | Hidden content | `Redacted`. Never write your own marker. |
+| Something long to read slowly | `.story` and `.story-text`, as on a story page: one centred column, larger text, a first letter in the accent, a thin line showing how far you are |
 | Where data comes from | `Provenance` |
 | Star Rail: picture, face with score, stars, set, cone | `Picture`, `Face`, `Stars`, `SetLink`, `ConeLink` in `games/hsr/web/parts.tsx`. ZZZ has its own in `games/zzz/web/parts.tsx`, with `Rank` instead of `Stars` |
 

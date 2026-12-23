@@ -8,7 +8,7 @@ games/<id>/
   game.json            id, name, capabilities, theme accent, legal notice
   server/__init__.py   module = ServerModule(...)
   web/index.ts         export default defineGame({...})
-  content/             YAML files, and guides/*.md
+  content/             YAML files, guides/*.md and lore/*.md
 ```
 
 Games that work alike can share code in `games/shared`: the pull calculator, planner, news, build history and upgrades in `web/`, and notices,
@@ -20,7 +20,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
-`farming`, `upgrade-planner`, `team-builder`, `news`, `guides`, `progress`. The app shows only pages whose capability is listed.
+`farming`, `upgrade-planner`, `team-builder`, `news`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
 
 ## The server half
 
@@ -103,6 +103,23 @@ The boss is [[a name|requires=m1|hint=someone you know]].
 ```
 
 Only original text, no copying from guide sites. Leave out what no source supports.
+
+## Lore
+
+Stories about the game's universe, for a game that has one worth reading about. Add the `lore` capability, name the shelves in
+`content/lore/shelves.yaml`, and write one file per story, `content/lore/lore-NNN.md`:
+
+```yaml
+- { id: jarilo, title: Jarilo-VI, about: The last city in the snow., requires: m1010101 }   # or spoilerFree: true
+```
+
+A story is written like a guide, with the same tags. `topic` is the shelf, `order` its place there, and `requires` or
+`spoilerFree: true` is always needed. A shelf's name stays hidden until its own rule is met, whatever its stories say.
+
+- Gate a story by the last mission it gives away. A character's name counts too: write `{{char:1308}}`, and the link follows the
+  character's own rule. `web/tests/lore.test.ts` reads every story as a player who has just reached it, and fails on names that are still ahead.
+- Tell it, don't list it. One narrator, short scenes, 350 to 600 words, headings that work as chapter breaks. Read the game's own
+  texts first, and write in your own words. Leave out what they don't say, or make clear that it's a guess or a legend.
 
 ## Check it
 

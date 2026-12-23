@@ -19,7 +19,7 @@ from .files import read_json
 log = logging.getLogger("trailnet.games")
 CAPABILITIES = {
     "roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder",
-    "guides", "news", "progress",
+    "guides", "lore", "news", "progress",
 }
 
 SHARED = "trailnet_shared"

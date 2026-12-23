@@ -14,6 +14,7 @@ Anything that can't be resolved becomes a requirement nobody can meet, so mistak
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -191,25 +192,27 @@ def parse_attrs(text: str) -> dict[str, str]:
     return {m[1]: m[2] if m[2] is not None else (m[3] or "") for m in ATTR.finditer(text)}
 
 
-def compile_guide(source: str, points: set[str]) -> tuple[Node | None, list[str]]:
-    """Returns the compiled guide, or None if its metadata is unusable, plus every problem found."""
+def read_entry(source: str, points: set[str], kind: str, extra: frozenset[str] = frozenset()) -> tuple[Node, Node, Compiler] | list[str]:
+    """Reads one Markdown file. Returns its metadata, the compiled entry and the compiler, or the problems that make it unusable.
+
+    `kind` is what its id starts with, and `extra` holds the metadata fields only this kind has.
+    """
     match = re.match(r"^---\n(.*?)\n---\n(.*)$", source, re.S)
     if not match:
-        return None, ["no metadata block"]
+        return ["no metadata block"]
     try:
         meta = yaml.safe_load(match[1])
     except yaml.YAMLError as error:
-        return None, [f"metadata is not valid YAML: {error}"]
+        return [f"metadata is not valid YAML: {error}"]
     if not isinstance(meta, dict):
-        return None, ["metadata is not a mapping"]
-    problems = [f"metadata field {k!r} is missing" for k in sorted(REQUIRED - set(meta))]
-    problems += [f"metadata field {k!r} is unknown" for k in sorted(set(meta) - REQUIRED - OPTIONAL)]
+        return ["metadata is not a mapping"]
+    required = REQUIRED | extra
+    problems = [f"metadata field {k!r} is missing" for k in sorted(required - set(meta))]
+    problems += [f"metadata field {k!r} is unknown" for k in sorted(set(meta) - required - OPTIONAL)]
     if problems:
-        return None, problems
-    if not re.fullmatch(r"guide-\d{3}", str(meta["id"])):
-        problems.append("id must look like guide-001, because it is part of the URL and must not hint at the story")
-    if meta["topic"] not in TOPICS:
-        problems.append(f"topic {meta['topic']!r} is not one of {sorted(TOPICS)}")
+        return problems
+    if not re.fullmatch(rf"{kind}-\d{{3}}", str(meta["id"])):
+        problems.append(f"id must look like {kind}-001, because it is part of the URL and must not hint at the story")
     if meta["status"] not in STATUSES:
         problems.append(f"status {meta['status']!r} is not one of {sorted(STATUSES)}")
     if not isinstance(meta["reviewed"], date):
@@ -218,14 +221,14 @@ def compile_guide(source: str, points: set[str]) -> tuple[Node | None, list[str]
     if not isinstance(sources, list) or not all(isinstance(s, dict) and "label" in s for s in sources) or not sources:
         problems.append("sources must be a non-empty list of {label, url}")
     if problems:
-        return None, problems
+        return problems
 
     compiler = Compiler(points)
     requires = {
         k: ",".join(map(str, meta[f] if isinstance(meta[f], list) else [meta[f]]))
         for k, f in (("all", "requires"), ("any", "requiresAny")) if f in meta
     }
-    guide: Node = {
+    entry: Node = {
         "id": meta["id"], "topic": meta["topic"], "title": meta["title"], "summary": meta["summary"],
         "gameVersion": str(meta["gameVersion"]), "sources": sources, "author": meta["author"],
         "reviewed": meta["reviewed"].isoformat(), "status": meta["status"],
@@ -233,34 +236,52 @@ def compile_guide(source: str, points: set[str]) -> tuple[Node | None, list[str]
         "blocks": compiler.blocks(match[2].split("\n")),
     }
     if requires:
-        guide["req"] = compiler.requirement(requires)
+        entry["req"] = compiler.requirement(requires)
         if meta.get("safeTitle"):
-            guide["safeTitle"] = meta["safeTitle"]
-    elif meta["topic"] in STORY_TOPICS and not meta.get("spoilerFree"):
+            entry["safeTitle"] = meta["safeTitle"]
+    return meta, entry, compiler
+
+
+def compile_guide(source: str, points: set[str]) -> tuple[Node | None, list[str]]:
+    """Returns the compiled guide, or None if its metadata is unusable, plus every problem found."""
+    read = read_entry(source, points, "guide")
+    if isinstance(read, list):
+        return None, read
+    meta, guide, compiler = read
+    if meta["topic"] not in TOPICS:
+        return None, [f"topic {meta['topic']!r} is not one of {sorted(TOPICS)}"]
+    if "req" not in guide and meta["topic"] in STORY_TOPICS and not meta.get("spoilerFree"):
         compiler.problems.append("a story guide needs `requires` or `spoilerFree: true`; it is hidden until then")
         guide["req"] = {"all": [UNKNOWN]}
     return guide, compiler.problems
 
 
-def compile_guides(
-    roots: list[Path], game: str, points: set[str], local: Path | None = None
+def collect(
+    roots: list[Path], local: Path | None, kind: str, compile_one: Callable[[str], tuple[Node | None, list[str]]]
 ) -> tuple[list[Node], list[str]]:
+    """Compiles every file in the directories. A file in the server's own directory replaces the one with the same id."""
     found: dict[str, Node] = {}
     problems: list[str] = []
     for root in roots:
         for path in sorted(root.glob("*.md")) if root.is_dir() else []:
-            guide, issues = compile_guide(path.read_text("utf-8"), points)
+            entry, issues = compile_one(path.read_text("utf-8"))
             problems += [f"{path.name}: {issue}" for issue in issues]
-            if guide is None:
+            if entry is None:
                 continue
             if root == local:
-                guide["local"] = True
-            elif guide["id"] in found:
-                problems.append(f"{path.name}: id {guide['id']} is used twice")
-            found[guide["id"]] = guide
-    for guide in found.values():
-        for other in guide["related"]:
+                entry["local"] = True
+            elif entry["id"] in found:
+                problems.append(f"{path.name}: id {entry['id']} is used twice")
+            found[entry["id"]] = entry
+    for entry in found.values():
+        for other in entry["related"]:
             if other not in found:
-                problems.append(f"{guide['id']}: related guide {other} doesn't exist")
-        guide["related"] = [r for r in guide["related"] if r in found]
-    return sorted(found.values(), key=lambda g: g["id"]), problems
+                problems.append(f"{entry['id']}: related {kind} {other} doesn't exist")
+        entry["related"] = [r for r in entry["related"] if r in found]
+    return sorted(found.values(), key=lambda e: e["id"]), problems
+
+
+def compile_guides(
+    roots: list[Path], game: str, points: set[str], local: Path | None = None
+) -> tuple[list[Node], list[str]]:
+    return collect(roots, local, "guide", lambda source: compile_guide(source, points))

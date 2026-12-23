@@ -2,18 +2,19 @@ import { createContext, type ComponentChildren, type JSX } from "preact";
 import { useCallback, useContext, useEffect, useMemo, useState } from "preact/hooks";
 import modules from "virtual:games";
 import { Progress } from "./progress";
-import { guideText, makeSee, redactGuide, type SpoilerSettings } from "./redact";
+import { guideText, makeSee, redactGuide, redactLore, type SpoilerSettings } from "./redact";
 import { usePath, useVisit } from "./router";
 import { Store } from "./store";
 import type {
-  DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, SafeGuide, See, Value,
+  DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, RawLore, SafeGuide, See, Shelf,
+  Value,
 } from "./types";
 import { applyIfSafe } from "./updates";
 
 /** Everything the core knows about one game. Only redacted data leaves this module. */
 export interface LoadedGame {
   manifest: Manifest; module: GameModule; index: GameIndex; ready: boolean; error: string | null;
-  progress: Progress; guides: SafeGuide[]; context: GameContext; see: See; entities: Entity[];
+  progress: Progress; guides: SafeGuide[]; shelves: Shelf[]; context: GameContext; see: See; entities: Entity[];
 }
 export interface Hit { to: string; title: string; label: string; icon?: string; snippet?: string }
 interface AppState {
@@ -42,6 +43,14 @@ async function fetchFiles(game: string, entry: GameIndex): Promise<Files> {
     return [name, await response.json()] as const;
   }));
   return Object.fromEntries(loaded);
+}
+
+/** Every guide and story the player may read, with its address and what it is. */
+function reads(game: string, guides: SafeGuide[], shelves: Shelf[]): [string, SafeGuide, string][] {
+  return [
+    ...guides.map((g): [string, SafeGuide, string] => [`/${game}/guides/${g.id}`, g, "Guide"]),
+    ...shelves.flatMap((s) => s.stories.map((g): [string, SafeGuide, string] => [`/${game}/lore/${g.id}`, g, "Story"])),
+  ].filter(([, g]) => !g.hidden);
 }
 
 /** Saves the index only after its files are saved, then drops older ones. Offline use never sees half a sync. */
@@ -125,6 +134,7 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
     let view: unknown = null;
     let entities: Entity[] = [];
     let guides: SafeGuide[] = [];
+    let shelves: Shelf[] = [];
     const ready = Object.keys(raw).length > 0;
     if (ready) {
       try {
@@ -132,8 +142,9 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
         entities = module.entities(raw, facts).filter((e) => see(e.req, e.scope) || revealed.has(`${e.kind}:${e.id}`));
         const lookup = new Map(entities.map((e) => [`${e.kind}:${e.id}`, e]));
         const currentVersion = module.gameVersion(raw);
-        guides = ((raw.guides as { guides: RawGuide[] }).guides ?? []).map((g) =>
-          redactGuide(g, { see, revealed, currentVersion, resolve: (k, id) => lookup.get(`${k}:${id}`) ?? null }));
+        const ctx = { see, revealed, currentVersion, resolve: (k: string, id: string) => lookup.get(`${k}:${id}`) ?? null };
+        guides = ((raw.guides as { guides: RawGuide[] }).guides ?? []).map((g) => redactGuide(g, ctx));
+        shelves = redactLore((raw.lore as RawLore | undefined) ?? { shelves: [], stories: [] }, ctx);
       } catch (e) {
         console.error(`${manifest.id} failed`, e);
         error = "This game's data couldn't be read.";
@@ -144,12 +155,12 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       id: manifest.id, manifest, view, facts, see, base: `/${manifest.id}`, index: entry,
       set: (changes: Record<string, Value>) => store.set(manifest.id, changes),
       resolve: (kind, id) => lookup.get(`${kind}:${id}`) ?? null,
-      guidesFor: (kind, id) => guides.filter((g) => !g.hidden && g.refs.includes(`${kind}:${id}`))
-        .map((g) => ({ to: `/${manifest.id}/guides/${g.id}`, title: g.title, summary: g.summary })),
+      guidesFor: (kind, id) => reads(manifest.id, guides, shelves).filter(([, g]) => g.refs.includes(`${kind}:${id}`))
+        .map(([to, g]) => ({ to, title: g.title, summary: g.summary })),
       reveal: (key) => setReveals({ here, keys: new Set([...revealed, key]) }),
       asset: (p) => (p ? `/data/assets/${manifest.id}/${p}` : undefined),
     };
-    return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, context, see, entities };
+    return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, shelves, context, see, entities };
   }), [index, files, settings, revealed, here, store, tick]);
 
   const search = useCallback((query: string): Hit[] => {
@@ -167,12 +178,11 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       for (const e of game.entities) {
         add(e.name, `${e.keywords ?? ""} ${e.label}`, { to: e.to, title: e.name, label: e.label, ...(e.icon ? { icon: e.icon } : {}) });
       }
-      for (const g of game.guides) {
-        if (g.hidden) continue;
+      for (const [to, g, label] of reads(game.manifest.id, game.guides, game.shelves)) {
         const text = guideText(g);
         const at = text.toLowerCase().indexOf(words[0]!);
         add(g.title, text, {
-          to: `/${game.manifest.id}/guides/${g.id}`, title: g.title, label: "Guide",
+          to, title: g.title, label,
           snippet: text.slice(Math.max(0, at - 40), at + 80).replace(/\s+/g, " ").trim(),
         });
       }

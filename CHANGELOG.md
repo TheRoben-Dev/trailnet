@@ -2,6 +2,12 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Lore: stories about the worlds, people and powers behind the game, written for reading slowly. 35 for Honkai: Star Rail and 23 for
+  Zenless Zone Zero, all drafts until reviewed. A story opens once you've finished the mission it would give away.
+- Mark stories as finished to keep your place on every device. They work offline and show up in search and on character pages.
+
 ## 0.5.0 (2026-12-23)
 
 - The bar at the bottom on phones no longer scrolls sideways. It has Home, Build check, Farm next, Characters (Agents in Zenless

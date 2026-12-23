@@ -1,0 +1,5 @@
+# The shelves of the Lore page, in reading order. A shelf's name is a spoiler too: it names a place in the story.
+- { id: hollows, title: The city and the Hollows, about: "What the black domes are, and how people live next to them.", spoilerFree: true }
+- { id: sixth, title: Tales from Sixth Street, about: "The strange clients of a small video store.", requires: q100300000 }
+- { id: waifei, title: The Waifei Peninsula, about: "A temple by the sea, and what lies in the mist behind it.", requires: q40821 }
+- { id: roscaelifer, title: Roscaelifer, about: "The city above the clouds.", requires: q42133 }

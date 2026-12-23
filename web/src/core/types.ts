@@ -75,6 +75,12 @@ export type SafeBlock =
   | Hidden;
 export interface SafeGuide extends GuideMeta { blocks: SafeBlock[]; hidden: boolean; missing: boolean; outdated: boolean }
 
+/** A story is a guide whose topic is the shelf it stands on. */
+export interface RawStory extends RawGuide { order: number }
+export interface RawShelf { id: string; title: string; about: string; req?: Req }
+export interface RawLore { shelves: RawShelf[]; stories: RawStory[] }
+export interface Shelf { id: string; /** Null while even its name is a spoiler. */ title: string | null; about: string; stories: SafeGuide[] }
+
 /** Something with a name that guides can link to and search can find. */
 export interface Entity {
   kind: string; id: string; name: string; to: string; label: string; icon?: string; keywords?: string; req?: Req;
@@ -92,7 +98,7 @@ export interface DataIndex { generatedAt: string | null; appVersion: string; gam
 
 export type Capability =
   | "roster" | "build-check" | "account-import" | "pull-calculator" | "pull-planner" | "farming" | "upgrade-planner" | "team-builder" | "guides"
-  | "news" | "progress";
+  | "lore" | "news" | "progress";
 export interface Manifest {
   id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
 }
@@ -105,7 +111,7 @@ export interface GameContext<V = unknown> {
   id: string; manifest: Manifest; view: V; facts: Facts; see: See; base: string; index: GameIndex;
   set(changes: Record<string, Value>): void;
   resolve(kind: string, id: string): Entity | null;
-  /** Guides about one entity that the player may read. */
+  /** Guides and stories about one entity that the player may read. */
   guidesFor(kind: string, id: string): { to: string; title: string; summary: string }[];
   /** Shows one hidden thing until the player leaves the page. */
   reveal(key: string): void;

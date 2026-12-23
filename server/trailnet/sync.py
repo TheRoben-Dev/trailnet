@@ -24,6 +24,7 @@ from .config import Config
 from .files import dumps, now_iso, read_json, write_bytes, write_json
 from .games import Game, load_games
 from .guides import compile_guides
+from .lore import compile_lore
 
 log = logging.getLogger("trailnet.sync")
 FORMAT = 1
@@ -147,6 +148,9 @@ def build_game(config: Config, game: Game) -> dict[str, Any]:
     for problem in problems:
         log.error("%s guide: %s", game.id, problem)
     files["guides"] = {"guides": guides}
+    files["lore"], problems = compile_lore(game.content / "lore", points, config.overrides / game.id / "lore")
+    for problem in problems:
+        log.error("%s lore: %s", game.id, problem)
     files["overrides"] = used
     return files
 
