@@ -2,10 +2,18 @@ import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
 const listeners = new Set<() => void>();
+let visits = 0;
+let last = location.pathname;
+/** Counts a visit the moment the address changes. The page itself may be drawn later, or never if the player turns back. */
+function arrive(): void {
+  if (location.pathname !== last) visits++;
+  last = location.pathname;
+}
 
 export function navigate(to: string, replace = false, from?: Element): void {
   const moved = new URL(to, location.href).pathname !== location.pathname;
   history[replace ? "replaceState" : "pushState"](null, "", to);
+  arrive();
   const show = (): void => {
     for (const l of listeners) l();
     scrollTo({ top: 0, behavior: "instant" });
@@ -21,17 +29,20 @@ export function navigate(to: string, replace = false, from?: Element): void {
   });
   transition.ready.catch(() => undefined); // Skipped, for example by the next navigation. The page still changes.
 }
-addEventListener("popstate", () => { for (const l of listeners) l(); });
+addEventListener("popstate", () => { arrive(); for (const l of listeners) l(); });
 
-export function usePath(): string {
-  const [path, set] = useState(location.pathname);
+function useNow<T>(read: () => T): T {
+  const [value, set] = useState(read);
   useEffect(() => {
-    const update = (): void => set(location.pathname);
+    const update = (): void => set(read);
     listeners.add(update);
     return () => void listeners.delete(update);
   }, []);
-  return path;
+  return value;
 }
+export const usePath = (): string => useNow(() => location.pathname);
+/** A number that is different for every visit to a page, also when it's the same page again. */
+export const useVisit = (): number => useNow(() => visits);
 
 export function A({ to, children, ...rest }: {
   to: string; children: ComponentChildren; class?: string; "aria-label"?: string; "aria-current"?: "page" | undefined;
