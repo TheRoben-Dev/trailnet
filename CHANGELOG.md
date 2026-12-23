@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.7.0 (2026-12-23)
 
 - Lore: the games' own texts, for reading slowly. About 1,000 books, letters, archive entries and character stories from Honkai: Star
   Rail, and about 250 agent files, Hollow manual pages, films and letters from Zenless Zone Zero. Your server downloads them with the
