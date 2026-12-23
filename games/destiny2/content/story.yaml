@@ -1,0 +1,27 @@
+# Campaigns and their missions, in order. Checked on 2026-12-23 against https://www.destinypedia.com/Story. Ids never change once released: a
+# profile's ticks use them. The game lets players start with any campaign, so only the missions inside one wait for each other.
+kinds: { main: Campaigns, past: Campaigns that left the game }
+chapters:
+  - { id: past, title: Before Shadowkeep, kind: past, points: [
+      { id: p1, title: The Red War }, { id: p2, title: Curse of Osiris }, { id: p3, title: Warmind }, { id: p4, title: Forsaken } ] }
+  - { id: sk, title: Shadowkeep, kind: main, points: [
+      { id: sk1, title: A Mysterious Disturbance }, { id: sk2, title: In Search of Answers }, { id: sk3, title: The Scarlet Keep }, { id: sk4, title: In the Deep }, { id: sk5, title: Beyond } ] }
+  - { id: bl, title: Beyond Light, kind: main, points: [
+      { id: bl1, title: "Darkness's Doorstep" }, { id: bl2, title: The New Kell }, { id: bl3, title: Rising Resistance }, { id: bl4, title: The Warrior }, { id: bl5, title: The Technocrat },
+      { id: bl6, title: The Glassway }, { id: bl7, title: The Kell of Darkness }, { id: bl8, title: Sabotaging Salvation }, { id: bl9, title: The Aftermath }, { id: bl10, title: The Dark Priestess } ] }
+  - { id: wq, title: The Witch Queen, kind: main, points: [
+      { id: wq1, title: The Arrival }, { id: wq2, title: The Investigation }, { id: wq3, title: The Ghosts }, { id: wq4, title: The Communion }, { id: wq5, title: The Mirror },
+      { id: wq6, title: The Cunning }, { id: wq7, title: The Last Chance }, { id: wq8, title: The Ritual } ] }
+  - { id: lf, title: Lightfall, kind: main, points: [
+      { id: lf1, title: First Contact }, { id: lf2, title: Under Siege }, { id: lf3, title: Downfall }, { id: lf4, title: Breakneck }, { id: lf5, title: On The Verge }, { id: lf6, title: No Time Left },
+      { id: lf7, title: Headlong }, { id: lf8, title: Desperate Measures } ] }
+  - { id: fs, title: The Final Shape, kind: main, points: [
+      { id: fs1, title: Transmigration }, { id: fs2, title: Temptation }, { id: fs3, title: Exegesis }, { id: fs4, title: Requiem }, { id: fs5, title: Ascent }, { id: fs6, title: Dissent },
+      { id: fs7, title: Iconoclasm }, { id: fs8, title: Excision } ] }
+  - { id: ef, title: The Edge of Fate, kind: main, points: [
+      { id: ef1, title: The Invitation }, { id: ef2, title: Transient }, { id: ef3, title: Saturnism }, { id: ef4, title: Gouge }, { id: ef5, title: Fallow }, { id: ef6, title: Nostos }, { id: ef7, title: Commencement },
+      { id: ef8, title: Morphology }, { id: ef9, title: Charge }, { id: ef10, title: Disruption }, { id: ef11, title: Calculus }, { id: ef12, title: Quarantine }, { id: ef13, title: Criticality }, { id: ef14, title: The Message } ] }
+  - { id: rn, title: Renegades, kind: main, points: [
+      { id: rn1, title: Imperium }, { id: rn2, title: Welcome to the Frontier }, { id: rn3, title: Fearsome Retainer }, { id: rn4, title: Out in the Cold }, { id: rn5, title: The Long Con }, { id: rn6, title: Glory Beyond } ] }
+# Triumphs that only somebody who finished a mission can have.
+proof: { "3003120420": p4, "2253402840": wq8, "2053976875": lf8, "2024002713": lf8, "1580882372": fs7, "3923106078": fs8, "3854636015": ef14, "587536046": rn6 }

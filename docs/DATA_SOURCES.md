@@ -1,7 +1,8 @@
 # Data sources
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
-[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi) and [ARK: Survival Ascended's](#ark-survival-ascended).
+[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi), [ARK: Survival Ascended's](#ark-survival-ascended) and
+[Destiny 2's](#destiny-2).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -405,7 +406,7 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky and ARK. TrailNet keeps titles, dates, links and headings, never the text,
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, ARK and Destiny 2. TrailNet keeps titles, dates, links and headings, never the text,
   because it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
 - The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all four games on 2026-12-23.
 
@@ -540,3 +541,40 @@ has the names of its tamer and tribe, which TrailNet doesn't keep. The layout wa
 Not used: save files (the player's own server only, hundreds of megabytes), and anything about other people's servers. The game has no public page or API with a player's creatures.
 
 By hand after a big update: `updates.yaml`, `checklist.yaml`, `achievements.yaml`, `story.yaml` and `entries.yaml`.
+
+# Destiny 2
+
+Checked on 2026-12-23. The last content update was Monument of Triumph, on 2026-06-09.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Titles, their Triumphs, catalysts | Bungie's manifest, `www.bungie.net/Platform/Destiny2/Manifest/` | `triumphs` | Works without a key, 42 seals |
+| Exotics, weapons and the perks they can roll | Bungie's manifest | `arsenal` | Works, 282 Exotics and 765 weapons |
+| Lore: books, and the texts of Exotics | Bungie's manifest | `lore` | Works, 108 books |
+| Which season an item came with | Destiny Item Manager's `d2-additional-info` on GitHub | `seasons` | Works. Decides when an Exotic's text opens |
+| Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
+| Campaign missions, raids and dungeons, books in order | Compared in public lists | repo file | Names, and places |
+| Achievements | Steam's list | repo file | Names, and goals in our own words |
+| Player progress | Bungie's API, by Bungie Name | | Needs a key. **Not tried with a real key yet** |
+| Xûr's stock, and raids with a weekly challenge | Bungie's API | | Needs a key. **Not tried with a real key yet** |
+
+## Bungie's manifest
+
+- **License:** Bungie's terms for its API. The texts and pictures are Bungie's, so each server downloads its own. The fixture has invented lore.
+- The table of items alone is about 200 MB. Tables are read row by row, and only when the manifest's version changed.
+- **Weapons:** the newest version of each name. Left out: older versions, the Adept and Timelost ones, and those that always have the same perks.
+- **Gaps:** about half of the weapons have no source in the tables. Where the game shows a rule instead of a source, TrailNet shows nothing. Triumphs that the game keeps
+  secret are counted, and shown when the player asks.
+
+## A player, and this week
+
+- The key is free, from [bungie.net/en/Application](https://www.bungie.net/en/Application). Only the server has it, and sends it to `www.bungie.net` alone.
+- `SearchDestinyPlayerByBungieName` finds the player, on the platform they chose for Cross Save. `Profile` then gives Triumphs (900) and Collections (800). No sign-in is
+  needed, unless the player made these private at bungie.net.
+- `Vendors` says what Xûr (2190858386) sells, and `Milestones` which raids have a challenge this week. Without a key, the page still counts down to the reset and to Xûr.
+- What a player's Triumphs say about finished campaigns is offered, and never marked without asking. The proof for each campaign is in `content/story.yaml`.
+
+Not used: sign-in with Bungie, which would add the vault and need a public web address, and light.gg or other sites with recommended rolls.
+
+By hand after a big update: `story.yaml` (missions and proof), `titles.yaml`, `week.yaml`, `entries.yaml`, `spoilers.yaml` (seasons and terms), `updates.yaml` and `achievements.yaml`.
+A seal without a place shows under Other. A book without a rule isn't shown. Bungie has said that the campaigns that left the game return in roughly 2027 to 2028.

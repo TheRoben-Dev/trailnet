@@ -204,7 +204,10 @@ def test_a_service_key_is_kept_and_never_shown(config: Config, monkeypatch: pyte
             raise AccountError("bad_key", 409, 60)
         return AccountResult({"name": account}, 300)
 
-    games = [replace(g, server=replace(g.server, account=lookup, account_id=r".+", account_key=True)) for g in load_games(config.games)]
+    async def live(client: httpx.AsyncClient, key: str) -> AccountResult:
+        return await lookup(client, "all", key)
+
+    games = [replace(g, server=replace(g.server, account=lookup, account_id=r".+", account_key=True, live=live)) for g in load_games(config.games)]
     monkeypatch.setattr(app_module, "load_games", lambda _: games)
     publish(config, games)
     with TestClient(app_module.create_app(config), base_url="http://trailnet.test") as client:
@@ -214,10 +217,13 @@ def test_a_service_key_is_kept_and_never_shown(config: Config, monkeypatch: pyte
         def get() -> httpx.Response:
             return client.get("/api/games/lanternfall/account/me")
 
-        assert get().json()["error"] == "no_key" and seen == []
+        def week() -> httpx.Response:
+            return client.get("/api/games/lanternfall/live")
+
+        assert get().json()["error"] == week().json()["error"] == "no_key" and seen == []
         assert save("no spaces allowed").status_code == save(5).status_code == 400
-        assert save("wrong-key").json() == {} and get().json()["error"] == "bad_key"
+        assert save("wrong-key").json() == {} and get().json()["error"] == week().json()["error"] == "bad_key"
         # A new key is tried at once, although the last try failed a moment ago.
-        assert save("right-key").status_code == 200 and get().json()["name"] == "me"
+        assert save("right-key").status_code == 200 and get().json()["name"] == "me" and week().json()["name"] == "all"
         assert "right-key" not in get().text and client.get("/api/games/lanternfall/key").status_code == 404
         assert client.post("/api/games/nothing/key", json={"key": "right-key"}, headers={"X-TrailNet": "1"}).status_code == 404

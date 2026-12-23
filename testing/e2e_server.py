@@ -17,7 +17,7 @@ from types import ModuleType
 ROOT = Path(__file__).resolve().parents[1]
 # The module with each game's saved data. The made-up showcase is next to it.
 SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved", "fortnite": "fortnite_saved", "warframe": "warframe_saved", "nms": "nms_saved",
-         "gtavi": "gtavi_saved", "ark": "ark_saved"}
+         "gtavi": "gtavi_saved", "ark": "ark_saved", "destiny2": "destiny2_saved"}
 VENV = ROOT / ".venv/bin/python"
 if VENV.exists() and Path(sys.prefix) != ROOT / ".venv":
     os.execv(VENV, [str(VENV), *sys.argv])
@@ -111,11 +111,16 @@ def main() -> None:
             write_json(root / "status.json", {s.name: stamp for s in game.server.sources})
         if game.server.account:
             account = sys.modules[game.server.account.__module__]
+            saved = importlib.import_module(SAVED[game.id])
+            if hasattr(saved, "stub"):  # A service with a form of its own brings its own.
+                assert game.server.live
+                saved.stub(sys.modules[game.server.live.__module__], account)
+                continue
             if game.server.live:
-                stub_game_servers(sys.modules[game.server.live.__module__], account, importlib.import_module(SAVED[game.id]))
+                stub_game_servers(sys.modules[game.server.live.__module__], account, saved)
                 continue
             if game.server.account_key:
-                stub_keyed(account, importlib.import_module(SAVED[game.id]))
+                stub_keyed(account, saved)
                 continue
             stub_lookup(account, json.loads((tests / "fixtures/showcase-made-up.json").read_text()))
     stub_steam(steam, (ROOT / "server/tests/fixtures/steam-made-up.xml").read_text())

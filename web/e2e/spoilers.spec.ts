@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets }
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), destiny2 = published("games/destiny2");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -295,5 +295,28 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.prog
     seen += await everything(page) + await search(page, ARK);
     expect(ARK.filter((n) => !open.includes(n) && seen.includes(n))).toEqual([]);
     expect(open.filter((n) => !seen.includes(n))).toEqual([]);
+  });
+}
+
+const DESTINY = ["The Forsaken Prince", "Luna's Lost", "Regarding Stasis", "Lucent Tales", "Witness", "Cloud Strider Legacies", "The Rubicon", "The Garden-Way", "Meetings with friends and foes"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(destiny2.progress, "sk5", "bl10", "wq8"), DESTINY.slice(0, 5)], ["finished", finished(destiny2.progress, ...destiny2.progress.points.map((q) => q.id)), DESTINY]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Destiny 2 names`, async ({ context, request }) => {
+    const some = destiny2.lore.entries!.filter((e, n) => n % 9 === 0 || DESTINY.includes(e.title)).map((e) => `/lore/${e.id}`), { seals } = destiny2.titles as { seals: { id: string }[] }, { items } = destiny2.exotics as { items: { id: string }[] };
+    const page = await openAs(context, await profile(request, name, { destiny2: { ...facts } }));
+    const missions = destiny2.progress.points.filter((q) => facts[`q/${q.id}`] !== true && !q.requires.every((r) => facts[`q/${r}`] === true)).map((q) => q.title)
+      // These are also part of an expansion's name, a Triumph's and a perk's.
+      .filter((t) => !["Beyond", "Charge", "Desperate Measures"].includes(t));
+    let seen = "";
+    for (const path of ["", "/titles", ...seals.map((s) => `/titles/${s.id}`), "/exotics", ...items.map((i) => `/exotics/${i.id}`), "/weapons", "/week", "/sync", "/progress", "/achievements", "/lore", ...some]) {
+      await visit(page, `/destiny2${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50);
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, [...DESTINY, ...missions.slice(0, 20)], ["hsr", "zzz"]);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...DESTINY.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
   });
 }
