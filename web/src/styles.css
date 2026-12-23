@@ -260,7 +260,8 @@
         .icon { color: var(--accent); font-size: 1.1rem; } &:hover { background: var(--accent); color: var(--on-accent); .icon { color: inherit; } } } }
     .soon { padding-top: 1.3rem; ol { list-style: none; margin: .5rem 0 0; padding: 0; }
       ol li + li { border-top: 1px solid var(--line); } a { display: flex; align-items: center; gap: 1rem; padding: .65rem 0; color: var(--text); text-decoration: none; } a:hover strong { color: var(--accent); }
-      strong { display: block; font: 600 1.1rem/1.25 var(--head); } .left { flex: none; width: 3.9rem; padding: .35rem 0; border-radius: var(--round-s); text-align: center; font: 650 1.1rem var(--head); color: var(--accent); background: color-mix(in oklab, var(--accent) 17%, transparent); } }
+      strong, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } small::first-letter { text-transform: uppercase; } a > span { min-width: 0; }
+      strong { font: 600 1.1rem/1.25 var(--head); } .left { flex: none; width: 3.9rem; padding: .35rem 0; border-radius: var(--round-s); text-align: center; font: 650 1.1rem var(--head); color: var(--accent); background: color-mix(in oklab, var(--accent) 17%, transparent); } }
   }
   .reading { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); .badge { grid-row: span 4 !important; } }
   .today { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); .card { margin: 0; display: flex; gap: 1.1rem; align-items: flex-start; color: var(--text); text-decoration: none; strong { display: block; font: 650 1.3rem/1.2 var(--head); text-wrap: balance; } > span:last-child > span { color: var(--muted); margin-top: .5rem; } &:hover { border-color: var(--accent); } } }

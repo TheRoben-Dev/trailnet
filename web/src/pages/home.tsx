@@ -128,7 +128,7 @@ function ComingUp({ cards }: { cards: CardData[] }): JSX.Element {
         <ol>
           {dates.map((d) => (
             <li key={`${d.game.manifest.id}/${d.name}/${d.at}`} style={{ "--accent": d.game.manifest.theme.accent }}>
-              <A to={d.to}><span class="left num">{until(d.at, now)}</span><span><strong>{d.name}</strong><small>{d.game.manifest.name} · {d.verb} {moment(d.at)}</small></span></A>
+              <A to={d.to}><span class="left num">{until(d.at, now)}</span><span><strong>{d.name}</strong><small>{d.verb} {moment(d.at)} · {d.game.manifest.name}</small></span></A>
             </li>
           ))}
         </ol>
