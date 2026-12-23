@@ -208,16 +208,26 @@
   .sync { font-size: .9rem; color: var(--text); display: flex; align-items: center; gap: .45rem; &::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--good); } &.pending::before { background: var(--accent); } &:is(.offline, .paused)::before { background: var(--warn); } }
 
   .tabs { display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: none; padding: .35rem; border-radius: 99rem; background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid color-mix(in oklab, var(--line-strong) 45%, transparent); box-shadow: var(--shade); width: fit-content; max-width: 100%; position: sticky; top: .7rem; z-index: 5;
-    a { position: relative; z-index: 1; display: flex; align-items: center; gap: .5rem; color: var(--text); text-decoration: none; padding: .5rem .78rem; border-radius: 99rem; white-space: nowrap; font: 600 1rem var(--head);
+    :is(a, .more) { position: relative; z-index: 1; display: flex; align-items: center; gap: .5rem; color: var(--text); text-decoration: none; padding: .5rem .78rem; border: 0; min-height: 0; background: none; border-radius: 99rem; white-space: nowrap; font: 600 1rem var(--head);
       &:hover { background: oklch(1 0 0 / .07); } &:focus-visible { outline-offset: -3px; border-radius: 99rem; }
       &[aria-current] { color: var(--on-accent); background: var(--accent); } }
     &.sub { margin-top: .4rem; position: static; }
+    @media (width >= 64rem) { > .more { display: none; } }
+    @media (width < 64rem) { > .rest { display: none; } }
+  }
+  /* The pages that don't fit in the bar on a phone or a tablet. On a phone it comes up from the bar. */
+  .sheet { @media (max-width: 48rem) { width: 100%; max-width: none; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--round-l) var(--round-l) 0 0; } }
+  .sheet-body { padding: 1rem max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .7rem; padding-left: .3rem; } h2 { margin: 0; }
+    ul { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; list-style: none; margin: 0; padding: 0; } li:last-child:nth-child(odd) { grid-column: span 2; }
+    a { display: flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding: .5rem .9rem; border-radius: var(--round); background: var(--lift); color: var(--text); text-decoration: none; font: 600 1.02rem/1.2 var(--head); .icon { flex: none; color: var(--accent); }
+      &:hover { background: color-mix(in oklab, var(--accent) 16%, var(--lift)); } &[aria-current] { background: var(--accent); color: var(--on-accent); .icon { color: inherit; } } }
   }
   /* The highlight travels to the page you open. */
   @supports (anchor-name: --a) and (left: anchor(left)) {
     .tabs:has([aria-current]) {
       &::before { content: ""; position: absolute; position-anchor: --tab; left: anchor(left); top: anchor(top); width: anchor-size(width); height: anchor-size(height); border-radius: 99rem; background: var(--accent); }
-      a[aria-current] { anchor-name: --tab; background: none; }
+      :is(a, .more)[aria-current] { anchor-name: --tab; background: none; }
     }
   }
 
@@ -254,22 +264,30 @@
     .toc { grid-area: 1 / 2 / span 2; position: sticky; top: 5rem; align-self: start; margin-top: 4rem; }
   }
   @media (max-width: 48rem) {
-    :root { --dock: calc(4.9rem + env(safe-area-inset-bottom)); }
+    :root { --under: max(.4rem, env(safe-area-inset-bottom) - .75rem); --dock: calc(4.15rem + var(--under)); }
     html { scroll-padding-top: 1rem; }
     .scene { height: 32rem; i:nth-child(n) { width: 150%; } i:nth-child(3) { right: -75%; } i:nth-child(1) { left: -60%; } i:nth-child(4) { left: 0; } }
     .search-open { min-width: 0; padding: 0; width: 2.75rem; justify-content: center; kbd { display: none; } > span { position: absolute; clip-path: inset(50%); } }
     .sync.synced { position: absolute; clip-path: inset(50%); }
-    /* Within reach of a thumb. It scrolls sideways when a game has many pages. */
-    .tabs:not(.sub) { position: fixed; z-index: 6; inset: auto 0 0; top: auto; width: auto; border-radius: var(--round-l) var(--round-l) 0 0; border-width: 1px 0 0; padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom)); background: color-mix(in oklab, var(--raise) 90%, transparent); box-shadow: 0 -1rem 2rem -1rem oklch(0.12 0.045 282 / .8); scroll-snap-type: x proximity;
-      a { flex: 1 0 4.7rem; flex-direction: column; justify-content: center; gap: .15rem; padding: .5rem .3rem .4rem; border-radius: 1.1rem; font: 600 .8rem/1.1 var(--head); scroll-snap-align: center; &:focus-visible { border-radius: 1.1rem; } .icon { width: 1.55rem; height: 1.55rem; } }
-      &::before { border-radius: 1.1rem; }
+    /* Within reach of a thumb. The labels may sit a little into the space iPhones keep free for the home indicator. */
+    .tabs:not(.sub) { position: fixed; z-index: 6; inset: auto 0 0; width: auto; gap: 0; border-radius: var(--round-l) var(--round-l) 0 0; border-width: 1px 0 0; background: var(--raise); backdrop-filter: none;
+      padding: .5rem max(.5rem, env(safe-area-inset-right)) var(--under) max(.5rem, env(safe-area-inset-left));
+      > :is(a, button) { flex: 1 1 0; min-width: 0; min-height: 3.4rem; flex-direction: column; justify-content: flex-start; gap: .2rem; padding: 0; border: 0; border-radius: var(--round-s); background: none; color: var(--muted); font: 600 .8rem/1.2 var(--head); white-space: nowrap;
+        &:focus-visible { border-radius: var(--round-s); }
+        .icon { box-sizing: border-box; width: 3.6rem; height: 2.1rem; padding: .3rem 0; border-radius: 99rem; }
+        &:hover .icon { background: oklch(1 0 0 / .07); }
+        &[aria-current] { color: var(--text); .icon { color: var(--on-accent); background: var(--accent); } } }
+      @supports (anchor-name: --a) and (left: anchor(left)) { > [aria-current] { anchor-name: none; .icon { anchor-name: --tab; background: none; } } }
     }
+    /* The page fades out before it reaches the bar, so nothing shows in the bar's round corners. */
+    .shell:has(> .tabs)::after { content: ""; position: fixed; z-index: 5; inset: auto 0 0; height: calc(var(--dock) + 1.5rem); background: linear-gradient(transparent, var(--bg) 1.5rem); pointer-events: none; }
   }
   /* Ten or more pages don't fit next to their icons, however wide the window is. */
   @media (width > 48rem) { .tabs:has(> :nth-child(10)) a .icon { display: none; } }
-  @media (48rem < width < 88rem) { .tabs a .icon { display: none; } }
-  @media (48rem < width < 72rem) { .tabs a { padding-inline: .5rem; font-size: .95rem; } }
-  @media (max-width: 26rem) { .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
+  @media (48rem < width < 88rem) { .tabs :is(a, .more) .icon { display: none; } }
+  @media (64rem <= width < 72rem) { .tabs :is(a, .more) { padding-inline: .5rem; font-size: .95rem; } }
+  @media (max-width: 24rem) { .tabs:not(.sub) > :is(a, button) { font-size: .74rem; } }
+  @media (max-width: 26rem) { .tabs.sub { gap: 0; a { padding-inline: .5rem; font-size: .9rem; } } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
 }
 
 @media (prefers-reduced-motion: no-preference) {

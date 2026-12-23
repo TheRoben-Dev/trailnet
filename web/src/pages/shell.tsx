@@ -132,8 +132,11 @@ export function sections(game: LoadedGame): { to: string; title: string; icon: s
   ];
 }
 
+/** How many places fit in the bar on phones and tablets. With more pages than that, the last place opens a sheet with the rest. */
+const BAR = 5;
+
 function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
-  const nav = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null), sheet = useRef<HTMLDialogElement>(null);
   // Not scrollIntoView: that also moves the place Tab continues from, past the skip link.
   useEffect(() => {
     const tab = nav.current?.querySelector<HTMLElement>("[aria-current]");
@@ -141,12 +144,40 @@ function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Elemen
   }, [path]);
   const base = `/${game.manifest.id}`;
   const links = [{ to: base, title: "Home", icon: "home" }, ...sections(game)];
+  const current = (l: { to: string }): "page" | undefined => (path === l.to || (l.to !== base && path.startsWith(`${l.to}/`)) ? "page" : undefined);
+  const rest = links.length > BAR ? links.slice(BAR - 1) : [];
+  const close = (): void => sheet.current?.close();
+  useEffect(close, [path]);
+  useEffect(() => {
+    // The sheet belongs to the bar, so it goes when the window grows past it.
+    const wide = matchMedia("(width >= 64rem)");
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
+  // Wide windows show every link. On phones and tablets, CSS swaps the ones marked "rest" for the button.
   return (
-    <nav class="tabs" ref={nav} aria-label={game.manifest.name}>
-      {links.map((l) => (
-        <A key={l.to} to={l.to} aria-current={(l.to === base ? path === base : path.startsWith(l.to)) ? "page" : undefined}><Icon name={l.icon} />{l.title}</A>
-      ))}
-    </nav>
+    <>
+      <nav class="tabs" ref={nav} aria-label={game.manifest.name}>
+        {links.map((l) => (
+          <A key={l.to} to={l.to} class={rest.includes(l) ? "rest" : undefined} aria-current={current(l)}><Icon name={l.icon} />{l.title}</A>
+        ))}
+        {rest.length > 0 && (
+          <button type="button" class="more" aria-haspopup="dialog" aria-current={rest.some(current) ? "true" : undefined} onClick={() => sheet.current?.showModal()}>
+            <Icon name="more" />More
+          </button>
+        )}
+      </nav>
+      {rest.length > 0 && (
+        <dialog ref={sheet} class="dialog sheet" aria-label={`More in ${game.manifest.name}`} onClick={(e) => { if (e.target === sheet.current) close(); }}>
+          <div class="sheet-body">
+            <header><h2>More</h2><button type="button" class="quiet" onClick={close}>Close</button></header>
+            <ul>
+              {rest.map((l) => <li key={l.to} onClick={close}><A to={l.to} aria-current={current(l)}><Icon name={l.icon} />{l.title}</A></li>)}
+            </ul>
+          </div>
+        </dialog>
+      )}
+    </>
   );
 }
 

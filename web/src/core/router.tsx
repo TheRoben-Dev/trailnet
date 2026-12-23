@@ -45,7 +45,7 @@ export const usePath = (): string => useNow(() => location.pathname);
 export const useVisit = (): number => useNow(() => visits);
 
 export function A({ to, children, ...rest }: {
-  to: string; children: ComponentChildren; class?: string; "aria-label"?: string; "aria-current"?: "page" | undefined;
+  to: string; children: ComponentChildren; class?: string | undefined; "aria-label"?: string; "aria-current"?: "page" | undefined;
 }): JSX.Element {
   return (
     <a
