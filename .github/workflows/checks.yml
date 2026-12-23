@@ -57,7 +57,8 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  browser:
+  browser: # In two halves, because every game adds pages to look at.
+    strategy: { fail-fast: false, matrix: { half: [1, 2] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults: { run: { working-directory: web } }
@@ -71,7 +72,7 @@ jobs:
       - run: pip install -r ../server/requirements.lock
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - run: npm run e2e -- --shard=${{ matrix.half }}/2
 
   # Installs, updates, breaks, cuts the power and rolls back on a disposable Ubuntu with systemd,
   # on amd64 and arm64.

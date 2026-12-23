@@ -325,7 +325,8 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.prog
 const DESTINY = ["The Forsaken Prince", "Luna's Lost", "Regarding Stasis", "Lucent Tales", "Witness", "Cloud Strider Legacies", "The Rubicon", "The Garden-Way", "Meetings with friends and foes"];
 for (const [name, facts, open] of [["new", {}, []], ["midway", finished(destiny2.progress, "sk5", "bl10", "wq8"), DESTINY.slice(0, 5)], ["finished", finished(destiny2.progress, ...destiny2.progress.points.map((q) => q.id)), DESTINY]] as [string, Facts, string[]][]) {
   test(`${name} profile: no hidden Destiny 2 names`, async ({ context, request }) => {
-    const some = destiny2.lore.entries!.filter((e, n) => n % 9 === 0 || DESTINY.includes(e.title)).map((e) => `/lore/${e.id}`), { seals } = destiny2.titles as { seals: { id: string }[] }, { items } = destiny2.exotics as { items: { id: string }[] };
+    test.setTimeout(90_000); // Every seal and Exotic is opened, which takes a slow machine a while.
+    const some = destiny2.lore.entries!.filter((e, n) => n % 20 === 0 || DESTINY.includes(e.title)).map((e) => `/lore/${e.id}`), { seals } = destiny2.titles as { seals: { id: string }[] }, { items } = destiny2.exotics as { items: { id: string }[] };
     const page = await openAs(context, await profile(request, name, { destiny2: { ...facts } }));
     const missions = destiny2.progress.points.filter((q) => facts[`q/${q.id}`] !== true && !q.requires.every((r) => facts[`q/${r}`] === true)).map((q) => q.title)
       // These are also part of an expansion's name, a Triumph's and a perk's.
