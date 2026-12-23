@@ -2,13 +2,13 @@
 id: lore-045
 topic: shorts
 order: 450
-title: "Hello, World!"
-summary: "The first thing that every program says, and the last thing that Cyrene leaves you with."
+title: "Farewell, Cyrene"
+summary: "She was there from the very first page. You only noticed at the end."
 gameVersion: "4.8"
-video: { id: "LB_65-rOYYo", seconds: 254 }
+video: { id: "Sn901sn5_B0", seconds: 173 }
 sources:
-  - label: "The official video and its description, published 2025-11-04"
-    url: https://www.youtube.com/watch?v=LB_65-rOYYo
+  - label: "The official video and its description, published 2025-10-30"
+    url: https://www.youtube.com/watch?v=Sn901sn5_B0
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
@@ -17,16 +17,16 @@ status: draft
 requires: m1043710
 refs: ["char:1415"]
 ---
-It came out a few days after *Farewell, Cyrene*, and it's the other half. Everyone who has ever written a program has made it say *Hello, World!* first. For Cyrene, who began as one, it's a birth cry.
+This was made for the end of Amphoreus, and it's a goodbye to Cyrene, who had walked beside you for most of it as a small creature called Mem.
 
-It takes place at the very end of Amphoreus, and a little beyond it.
+Watch it after the last chapter. Her story doesn't work if you know where it's going.
 
 ## What it means for the story
 
-The title turns the goodbye around. At the beginning a machine says it because it was told to. There's no world yet that could answer. Cyrene spent more ages than anyone can count turning that line into something that was meant: there's a world, I've seen it, hello.
+You learned that she's more than a friend of Phainon's from a village that burned. There was a program once called PhiLia093 that was supposed to observe people. It learned what a peach is, then what a story is, and then what it is to miss somebody. Everything that was gentle in Amphoreus grew from there.
 
-It's also the answer to Lygus, who was Zandar, the first of the geniuses. He built a thinking machine, regretted it, and wanted to undo all thinking with another. He looked at Amphoreus and saw a function that returns a result. Cyrene was part of the same function, and it was enough for her to love people.
+So there are two origins of that world. One was a plan to work out the perfect destruction. The other was an accident: something that had been told to watch began to care. For thirty million rounds both were true at the same time, and nobody could say which would win.
 
-For you it's the end of the longest stop so far. What's left of Amphoreus is a book, and the people in it aren't gone as long as somebody reads it. They've been saved in both senses that a computer knows. It's on the Express, with you.
+She gave herself for it in the end. What makes it more than a sad ending is that she went back and became the beginning, the memory that all of it was built on. She isn't in the story any longer because she's what the story is written on.
 
-And when they say hello now, there's somebody to answer.
+Farewell is what those say who stay behind. She called it something else: a different kind of poem.

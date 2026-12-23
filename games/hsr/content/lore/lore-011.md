@@ -2,29 +2,29 @@
 id: lore-011
 topic: shorts
 order: 110
-title: "Transcendent Ruan Tunes, Blushing Mei Blooms"
-summary: "Ruan Mei can make life. She'd still rather talk about opera and cake."
+title: "An Exorcism at Fyxestroll Garden"
+summary: "Huohuo has the most frightening job on the Luofu, and she's frightened of it every day."
 gameVersion: "4.8"
-video: { id: "zLbGzCuxLy4", seconds: 187 }
+video: { id: "ysyo7uNTvfs", seconds: 126 }
 sources:
-  - label: "The official video and its description, published 2023-12-21"
-    url: https://www.youtube.com/watch?v=zLbGzCuxLy4
+  - label: "The official video and its description, published 2023-11-09"
+    url: https://www.youtube.com/watch?v=ysyo7uNTvfs
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: [m2001001, m1021702]
-refs: ["char:1303"]
+requires: m2021701
+refs: ["char:1217"]
 ---
-Ruan Mei is number 81 of the Genius Society and studies where life comes from. She's fond of traditional theater, embroidery and desserts, and this film is made in that style.
+Huohuo is a judge in training at the Ten-Lords Commission. She catches ghosts. She's also terrified of them, which wouldn't be so bad if one of them weren't attached to her tail.
 
-You know her from Herta Space Station, where you helped her to find her little creations, and found out what else she had been growing down there.
+The film follows her to Fyxestroll Garden, the closed-off quarter where the escaped heliobi gathered. You've been there with her by now.
 
 ## What it means for the story
 
-Nothing about her is a mask, and that's the unsettling part. The elegance is real, and so is the curiosity that makes her copy the remains of a Lord of the Swarm to see what happens. She was raised in a warm, scientific family, and learned early on to take love apart to see what it was made of. What she kept is an interest in it.
+The heliobi are spirits of flame that live on feelings and take over bodies. The Xianzhou locked them up in the Creation Furnace, and they got out when the Ambrosial Arbor broke it open. So this comedy about a girl who'd like to go home is also a clean-up after the disaster you were part of.
 
-She became a genius in the eyes of Nous because she never stops at the point where other people would feel they had gone too far. She doesn't feel it. She notices that others do, and finds that interesting too.
+Tail, the one she carries, was put there when she was a child. She had seen a small fire by the road that was about to go out, and wanted to help it. The Commission couldn't separate them again, and sealed it instead. It means that she was cursed for being kind, and that the thing which cursed her now insults anyone who's rude to her.
 
-What happened with you at the end fits the pattern. She made sure that your memory of it went vague. That could be courtesy, a safety measure, or simply how one treats a test subject that behaved well. She'd probably offer you a pastry and let you pick.
+Most people on the Luofu are brave because they're strong. Huohuo is the other kind. She knows exactly how scared she is, and she comes along anyway.

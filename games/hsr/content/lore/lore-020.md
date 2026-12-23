@@ -2,31 +2,29 @@
 id: lore-020
 topic: shorts
 order: 200
-title: "If We Had Wings"
-summary: "Two siblings, one bird, and the question of what you owe to something that can't fly."
+title: "A Moment Among the Stars: Non-Zero-Sum Game"
+summary: "In some games everybody can win. Aventurine is still looking for one."
 gameVersion: "4.8"
-video: { id: "LlO4z29axuA", seconds: 231 }
+video: { id: "gsGHRwJNmDU", seconds: 44 }
 sources:
-  - label: "The official video and its description, published 2024-05-02"
-    url: https://www.youtube.com/watch?v=LlO4z29axuA
+  - label: "The official video and its description, published 2024-04-16"
+    url: https://www.youtube.com/watch?v=gsGHRwJNmDU
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1033101
-refs: ["char:1309"]
+requires: m1031801
+refs: ["char:1304"]
 ---
-Robin and Sunday grew up in Penacony after a Stellaron took their home. As children they found an injured bird, and couldn't agree about what was best for it. This film goes back to that.
+Forty-four seconds, and a title from mathematics. In a zero-sum game, whatever you win someone else has lost. A non-zero-sum game leaves room for something else.
 
-By now you know how it ended. Sunday wanted to put the whole universe into a dream in which nobody could fall, and Robin stood on the other side of it, with you.
+It belongs beside *Inherently Unjust Destiny*, and after Aventurine's great performance in Penacony.
 
 ## What it means for the story
 
-The bird is the argument in its smallest form. You can keep it in a cage, where it'll be fed and safe and never know the sky. Or you let it go, and live with what may happen. Sunday could never forgive the world for the second possibility. Everything he did for the Order follows from that one wish, and it was a kind one.
+Everything in his life has been the first kind. He was sold, and his price was another man's profit. He won his freedom with a gamble, and then a seat among the Ten Stonehearts with a bigger one. The Corporation is built on the belief that somebody always pays.
 
-Robin loved him and disagreed. She had left the cage herself, was shot at, lost her voice and went on singing. She doesn't claim that flying is safe. She says that it isn't his to forbid.
+And yet his great scheme in Penacony wasn't that. He wanted a way in for the Corporation, and the Express needed the truth about the dream. By letting himself be cut down he got both. You were used, and you were also helped. He knew that he was doing both.
 
-It's what makes him such a good opponent. There's no greed in him and no cruelty. He only trusted nobody else with the pain, and decided to carry it for all of them, without asking.
-
-The title is a wish, and they both do have wings. They're just not the kind you can fly with.
+That makes him more interesting than a villain with a sad past. He's someone who has learned one set of rules by heart, and keeps testing whether there's another. Dr. Ratio, who claims to find him unbearable, slipped him a note for the moment when all was lost. It's worth remembering that he kept it, and read it.

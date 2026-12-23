@@ -2,31 +2,29 @@
 id: lore-053
 topic: shorts
 order: 530
-title: "A Joyful Funeral Beneath the Moon"
-summary: "A god has died. The guests are asked to laugh."
+title: "Death of the Elation"
+summary: "Asat Pramad gives a eulogy. It's worth asking who for."
 gameVersion: "4.8"
-video: { id: "i2NcADoqM5U", seconds: 374 }
+video: { id: "Wg_Y8mauIHg", seconds: 217 }
 sources:
-  - label: "The official video and its description, published 2026-11-10"
-    url: https://www.youtube.com/watch?v=i2NcADoqM5U
+  - label: "The official video and its description, published 2026-06-26"
+    url: https://www.youtube.com/watch?v=Wg_Y8mauIHg
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1054705
-refs: ["char:1511"]
+requires: m1054307
+refs: ["char:1003"]
 ---
-The developers ask you to watch this after version 4.7, and it's closed until then here too. It's about Aha, the Aeon of Elation, whom you came to know as Nihilux.
+Enroute, the Masked Fool. Isee, the navigator. Asat Pramad, Lord Ravager of the Destruction. By the end of the third chapter in Planarcadia you know that they're one and the same. The film is his, along with Ryusuke and Himeko.
 
-You've been behind the scenes with her, and heard the truth beneath the Imaginary Tree. This is the ceremony that goes with it.
+Watch it only after that chapter. It's about the very thing that was hidden from you.
 
 ## What it means for the story
 
-A joyful funeral sounds like a contradiction, and Aha is made of those. Asat Pramad announced to the whole universe that the Elation had perished long ago. A god can hardly be insulted worse, or better: it's a very good joke, and by now you've heard how much of it is true.
+The narrator speaks as if at a funeral. That fits him. He never destroys anything while it's laughing. First he makes sure that it has stopped, and then he offers his condolences.
 
-You have to imagine what laughter is in this story. The Masked Fools treat it as a game, and the Mourning Actors weep because they've understood it. Both belong to the same Aeon. Joy that has never seen a grave is only noise. Aha knows how each act ends, and puts on the show all the same, for an audience that will be gone tomorrow.
+It also shows how he works. Other Ravagers burn worlds. He puts on a face. The Ryusuke whom you showed around the Express, and who was so glad that Himeko was well, was the part he was playing. The real Ryusuke paid for it. It's a theft of a person, and it works because people are kind to those they know.
 
-So the funeral isn't for one person. It's for everybody who couldn't be saved, held in a way that they might have enjoyed.
-
-And there's the promise you made each other when you parted. A god of tricks who says *see you later* deserves a little suspicion. It would be just like Aha if the corpse got up at the end, and took a bow.
+And then there's the title. He claims that Elation itself is dead. In Planarcadia, a world that lives on laughter and wishes, it's the worst thing that one could say. He may be lying, it's what he does. But remember that he said it. The story isn't finished with that sentence.

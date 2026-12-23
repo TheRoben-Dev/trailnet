@@ -2,30 +2,29 @@
 id: lore-012
 topic: shorts
 order: 120
-title: "A Night of Ever-Flame: Scene 33"
-summary: "Another numbered scene, in a burning house, and this time the guests are the monsters."
+title: "Transcendent Ruan Tunes, Blushing Mei Blooms"
+summary: "Ruan Mei can make life. She'd still rather talk about opera and cake."
 gameVersion: "4.8"
-video: { id: "8eWVW8ml9G4", seconds: 186 }
+video: { id: "zLbGzCuxLy4", seconds: 187 }
 sources:
-  - label: "The official video and its description, published 2024-01-18"
-    url: https://www.youtube.com/watch?v=8eWVW8ml9G4
+  - label: "The official video and its description, published 2023-12-21"
+    url: https://www.youtube.com/watch?v=zLbGzCuxLy4
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1030701
+requires: [m2001001, m1021702]
+refs: ["char:1303"]
 ---
-The Ever-Flame Mansion is a company of Destruction's followers, led by Duke Inferno. With him are Akash the Tuner, Dubra the Scribe, Caterina the Shacklebound, and Constance, who is called the Dahlia. They burn what they visit. The Stellaron Hunters come to call.
+Ruan Mei is number 81 of the Genius Society and studies where life comes from. She's fond of traditional theater, embroidery and desserts, and this film is made in that style.
 
-It happens some time before Penacony, and it has a scene number like the Hunters' other work. Elio wrote this evening as well.
+You know her from Herta Space Station, where you helped her to find her little creations, and found out what else she had been growing down there.
 
 ## What it means for the story
 
-You usually see the Destruction as an army: the Antimatter Legion, endless and without faces. This is a different sort of follower. The members of the Mansion have manners, names and a taste for drama, and chose this. It's a reminder that Nanook doesn't have to conquer anyone. There are always people who are glad to be asked.
+Nothing about her is a mask, and that's the unsettling part. The elegance is real, and so is the curiosity that makes her copy the remains of a Lord of the Swarm to see what happens. She was raised in a warm, scientific family, and learned early on to take love apart to see what it was made of. What she kept is an interest in it.
 
-It's also one of the few times you can see what the Hunters are for. On paper they're terrorists who collect Stellarons. Look at whom they fight and it becomes harder to say which side they're on.
+She became a genius in the eyes of Nous because she never stops at the point where other people would feel they had gone too far. She doesn't feel it. She notices that others do, and finds that interesting too.
 
-## The one with the flower's name {requires="m1033808" hint="About one of the guests, much later."}
-
-Constance is the guest to remember. She left the Destruction, joined the Memokeepers, and betrayed them too. By the time she turned up in Penacony again, the mansion had burned down, and nearly every memory of her with it.
+What happened with you at the end fits the pattern. She made sure that your memory of it went vague. That could be courtesy, a safety measure, or simply how one treats a test subject that behaved well. She'd probably offer you a pastry and let you pick.

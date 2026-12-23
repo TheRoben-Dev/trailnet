@@ -2,29 +2,29 @@
 id: lore-027
 topic: shorts
 order: 270
-title: "Cosmic Ninjutsu Inscriptions: Lunar Vileslayer Scroll"
-summary: "Rappa tells her own story. She uses rap, graffiti and a great many ninja."
+title: "Unlike a Floating Cloud"
+summary: "Somebody else wore her face. Tingyun has to decide what to do with what's left."
 gameVersion: "4.8"
-video: { id: "mJCUl-UU9KQ", seconds: 166 }
+video: { id: "F0FmRWadmVM", seconds: 166 }
 sources:
-  - label: "The official video and its description, published 2024-10-17"
-    url: https://www.youtube.com/watch?v=mJCUl-UU9KQ
+  - label: "The official video and its description, published 2024-12-19"
+    url: https://www.youtube.com/watch?v=F0FmRWadmVM
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1034210
-refs: ["char:1317"]
+requires: m1036106
+refs: ["char:1225"]
 ---
-Rappa is a Galaxy Ranger and, according to Rappa, a ninja. This is a scroll from the chronicle of her deeds, told in her own way: evil ninja, dazzling seals, and justice under the moon.
+The Tingyun who welcomed you on the Luofu was Phantylia, a Lord Ravager, wearing the face of a woman she had destroyed. The real one survived, barely, and Ruan Mei put her back together. This film is hers.
 
-Its place is after the business with the Slumbernana Monkeys at Paperfold University, when you've seen what's behind it.
+It takes place around the time you met her again in Penacony, along with rather too many copies of her.
 
 ## What it means for the story
 
-It's very funny, and there's a wound in the middle of it. Rappa was a test subject. Somebody experimented on her in a laboratory, and one other person there gave her stories about ninja to hold on to. When she broke out she took the stories with her, since they were the only language she had for what had happened.
+It's an unusual kind of homecoming. Everyone on the Luofu knows Tingyun. They mourned her, and were deceived by her, and she was present for neither. If she goes back, she'll see it in every face. She calls herself Fugue now, which can be a piece of music or a flight, and also a word for a person who wanders off and forgets who they were.
 
-So you can read her tale on two levels. The *evil ninja* are the people with the needles. *Osaru*, the monkey she chases across the universe, is Dr. Primitive of the Genius Society, who turns people back into animals to see what's underneath. The moonlit fortress is a building with cells.
+She does remember, and that's the difference. Phantylia took her name, her voice and her place, but had to imitate the rest. The merchant's eye, the promise of presents for everybody, the stubborn good humor: they weren't in the copy.
 
-None of that makes the ninja less real. The film lets her win by her own rules. And in the story you've just finished, it was her memories, the nonsense and the pain together, that cured everybody else.
+Her tail carries some of the Destruction's fire now. It's what was meant to kill her. She has decided to regard it as capital. A cloud goes where the wind pushes it. She has a route in mind.

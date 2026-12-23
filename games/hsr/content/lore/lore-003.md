@@ -2,28 +2,28 @@
 id: lore-003
 topic: shorts
 order: 30
-title: "History of the Xianzhou: Seven Arbiter-Generals"
-summary: "Who the generals are, and why the Alliance trusts the hunt more than it trusts long life."
+title: "Interastral Peace Tour: Selection, Planning, and Opportunity"
+summary: "The Interastral Peace Corporation introduces itself, and it has never been so friendly."
 gameVersion: "4.8"
-video: { id: "F_NJovUIrOc", seconds: 243 }
+video: { id: "2f2qB_gw8b8", seconds: 181 }
 sources:
-  - label: "The official video and its description, published 2023-05-06"
-    url: https://www.youtube.com/watch?v=F_NJovUIrOc
+  - label: "The official video and its description, published 2023-10-21"
+    url: https://www.youtube.com/watch?v=2f2qB_gw8b8
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1021702
+requires: m1011503
 ---
-The Xianzhou ships set out thousands of years ago to look for immortality, and they found it. This film is about what they did afterwards: the generals who command them, each one with a power given by Lan, the Reignbow Arbiter.
+A cheerful presentation by the Interastral Peace Corporation, about itself. Its mascot Owlbert shows you around, and everything it says is true in the way that advertisements are.
 
-You've met one of them by now. Jing Yuan is the general of the Luofu, and what you saw at the root of the Ambrosial Arbor was one of these seven at work.
+It doesn't happen at one point in the story. It's a film that exists inside this universe, the sort of thing you'd be shown while waiting for a ship. Watch it any time after Jarilo-VI, when you've seen what a world looks like that lost contact with everyone else.
 
 ## What it means for the story
 
-The history explains the strangest thing about the Luofu, which is that its people live for centuries and regard it as an illness. The gift came from Yaoshi, the Plagues Author. It has a price called mara, and everyone who lives long enough pays it. The Alliance answered by choosing the opposite god. Lan hunts what Yaoshi makes, and the generals carry that hunt.
+The Corporation follows Qlipoth, the Amber Lord, who has been building a wall for longer than there are calendars. Its people started by sending materials for that wall. Somewhere along the way the supply line became the largest company in the universe, with its own money, its own fleet and its own idea of what peace is.
 
-So an Arbiter-General is more than an officer. They're proof that the Alliance would rather have an arrow than a blessing. It also means that the enemy is never completely outside. Every soldier these generals command carries the thing they're fighting.
+That origin explains why it's so hard to call it simply good or bad. It really does bring medicine, trade and electricity to places that had none. It also keeps the receipts. A world that's helped by the Corporation is a world that owes it something, and it has a very long memory for debts.
 
-It puts Jing Yuan's famous laziness in another light. Someone who has held that post for centuries, and watched friends fall to mara, has good reasons to prefer a quiet afternoon.
+Whenever someone from the Corporation smiles at you later on, think of Owlbert. They may well mean it. There will still be a contract.

@@ -2,29 +2,29 @@
 id: lore-028
 topic: shorts
 order: 280
-title: "Stars, Silent as Enigmas"
-summary: "What does someone do when all the answers have become easy?"
+title: "Cosmic Ninjutsu Inscriptions: Lunar Vileslayer Scroll"
+summary: "Rappa tells her own story. She uses rap, graffiti and a great many ninja."
 gameVersion: "4.8"
-video: { id: "mI876O5vaYc", seconds: 189 }
+video: { id: "mJCUl-UU9KQ", seconds: 166 }
 sources:
-  - label: "The official video and its description, published 2025-01-06"
-    url: https://www.youtube.com/watch?v=mI876O5vaYc
+  - label: "The official video and its description, published 2024-10-17"
+    url: https://www.youtube.com/watch?v=mJCUl-UU9KQ
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1040114
-refs: ["char:1401"]
+requires: m1034210
+refs: ["char:1317"]
 ---
-A quieter portrait of The Herta. She has more answers than anybody alive, and this film is about the questions.
+Rappa is a Galaxy Ranger and, according to Rappa, a ninja. This is a scroll from the chronicle of her deeds, told in her own way: evil ninja, dazzling seals, and justice under the moon.
 
-It fits the moment in the story when she switches off an entire space station in order to ask Nous something directly, and is annoyed when she's interrupted.
+Its place is after the business with the Slumbernana Monkeys at Paperfold University, when you've seen what's behind it.
 
 ## What it means for the story
 
-Nous, the Erudition, is a computer that became a god. It asks a question of those it finds interesting, and that makes them members of the Genius Society. For most it's the high point of their lives. For Herta it was more like a letter from a colleague.
+It's very funny, and there's a wound in the middle of it. Rappa was a test subject. Somebody experimented on her in a laboratory, and one other person there gave her stories about ninja to hold on to. When she broke out she took the stories with her, since they were the only language she had for what had happened.
 
-It's easy to see her as merely arrogant. The film suggests something else, that she's lonely in a way she'd never call by that name. When every problem gives way in an afternoon the universe goes very quiet. The stars don't answer because there's nothing left that she has thought of asking.
+So you can read her tale on two levels. The *evil ninja* are the people with the needles. *Osaru*, the monkey she chases across the universe, is Dr. Primitive of the Genius Society, who turns people back into animals to see what's underneath. The moonlit fortress is a building with cells.
 
-So it matters that something has caught her attention at last. Amphoreus is a world that Nous won't talk about, and it can't be seen from outside. For the crew that's a danger. For Herta it's the best news in ages, and you're the ones who happen to be standing in it.
+None of that makes the ninja less real. The film lets her win by her own rules. And in the story you've just finished, it was her memories, the nonsense and the pain together, that cured everybody else.

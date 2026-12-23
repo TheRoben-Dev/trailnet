@@ -2,29 +2,27 @@
 id: lore-015
 topic: shorts
 order: 150
-title: "A Revisiting of Past Dreams"
-summary: "Black Swan and Robin, before the festival, and what a memory can be used for."
+title: "A Moment Among the Stars: Sparkling Tricks"
+summary: "Less than a minute with Sparkle, which is about as long as it's safe."
 gameVersion: "4.8"
-video: { id: "rPAw4l2rUr8", seconds: 156 }
+video: { id: "cRcAoPrw1R0", seconds: 55 }
 sources:
-  - label: "The official video and its description, published 2024-01-31"
-    url: https://www.youtube.com/watch?v=rPAw4l2rUr8
+  - label: "The official video and its description, published 2024-02-28"
+    url: https://www.youtube.com/watch?v=cRcAoPrw1R0
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1031801
-refs: ["char:1307", "char:1309"]
+requires: m1030701
+refs: ["char:1306"]
 ---
-Before the Charmony Festival goes wrong, Black Swan and Robin meet. One of them collects memories. The other has come home and noticed that something there isn't right.
-
-It takes place before most of what you saw in Penacony, which is why it's best watched after it. You know by now what became of them both on that stage.
+A very short portrait of Sparkle, one of the Masked Fools who are loose in Penacony. You've had the pleasure: hers was the riddle that sent you looking for the wrong person.
 
 ## What it means for the story
 
-Black Swan is a Memokeeper from the Garden of Recollection. She's pleasant company and never tells you everything, and here you can see that it isn't aimed at you in particular. She has been reading the Dreamscape since before the Express arrived. When she steps out of the shadows at the right moment, it's no coincidence.
+The Masked Fools follow Aha, the Elation. They don't want money or power, and it makes them much harder to deal with than people who do. Sparkle wants to be amused. She'll help you, betray you and warn you about it, all in the same afternoon, and each of them for the same reason.
 
-Robin is the more surprising of the two. People treat her as an ornament of the festival, the famous voice that opens it. She had started asking questions well before anyone was reported dead. She lost her voice for a while on her travels, saw what war looks like, and came back less willing to accept that all is well because it sounds that way.
+Everything she says in Penacony is worth remembering for that reason. A liar has something to hide, so you can work out the truth by asking what they gain. Sparkle gains nothing. She mixes truth and nonsense because of the face you make while you sort them.
 
-So the investigation into Penacony didn't begin with you. You joined it late, with two people already ahead of you, and both of them decided not to say so.
+In a place like the Dreamscape, where everyone is selling a pleasant illusion and swears that it's real, she's nearly the honest one. She tells you to your face that it's a trick.

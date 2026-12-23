@@ -2,13 +2,13 @@
 id: lore-021
 topic: shorts
 order: 160
-title: "Rise of the Void Hunter"
-summary: "What it takes to be called a Void Hunter, and what's said about it on television."
+title: "Rising From the Ashes"
+summary: "The end of the Tour de Inferno, down at Cinder Lake."
 gameVersion: "3.2"
-video: { id: "E-QNfpTlJ3Q", seconds: 387 }
+video: { id: "tR__sbfPHtY", seconds: 213 }
 sources:
-  - label: "The official video and its description, published 2024-12-16"
-    url: https://www.youtube.com/watch?v=E-QNfpTlJ3Q
+  - label: "The official video and its description, published in October 2024"
+    url: https://www.youtube.com/watch?v=tR__sbfPHtY
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,19 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40601
-refs: ["char:1091"]
+requires: q40401
+refs: ["char:1071"]
 ---
-Hoshimi Miyabi is the youngest Void Hunter, the highest title that New Eridu has for somebody who fights in Hollows. The film shows how she got there.
+It's the ending of the fourth chapter. If you haven't ridden the race yet, leave this one for afterwards.
 
-It was made for the fifth chapter, *A Storm of Falling Stars*. By now you know what was done behind her back during those days.
+Pompey threw his Sparkstone into Cinder Lake, as the custom has it. Someone had tampered with it. What came next was no longer a race.
 
 ## What it means for the story
 
-A Void Hunter isn't simply a very strong agent. It's what the city holds up against its fear. People who saw a capital disappear in a night want to believe that there's someone who could stop it the next time. Miyabi is on posters. She'd rather train.
+Caesar fell. For a while everyone had to believe that she was dead. A rift below the lake saved her, and it could be the same one that saved the first Overlord, so the legend repeats itself. It's just that legends don't tell you what it's like.
 
-The fifth chapter showed what that belief is worth to politicians. Bringer wanted the power of Public Security and the glory of an emergency, and a famous swordswoman was useful for both. She's strong enough to cut through nearly anything, and very easy to underestimate in a meeting. She falls asleep in them, or they think she does.
+She'd been afraid before the race. She knew that she could fight, and had begun to suspect that this wasn't the same as being able to lead. She comes back with an answer. An Overlord doesn't stand above the others. She stands in front of them.
 
-But she saw through it, in her fashion. For her the title is no honor. It's an obligation she inherited along with a sword, and the sword wants something as well. For that part of the story, see *The Path to Becoming a Hero*.
+Pompey is the sad part of it. He was the more honorable opponent, he'd offered a fair settlement, and Lucius used him. The enemy at the end wears his body, and the scheme isn't his.
+
+It's also a first glimpse of what's to come. Someone supplies people with things that turn them into monsters. Ask yourself who gains by it.

@@ -2,29 +2,29 @@
 id: lore-048
 topic: shorts
 order: 480
-title: "Scene 999: GAME NOT OVER"
-summary: "Silver Wolf, Kafka and a game that refuses to end."
+title: "Beyond Weal and Woe"
+summary: "Yao Guang sees every fate. She'd like to disagree with one."
 gameVersion: "4.8"
-video: { id: "paFelc1vM1k", seconds: 236 }
+video: { id: "kmzwoua4dUk", seconds: 225 }
 sources:
-  - label: "The official video and its description, published 2026-04-16"
-    url: https://www.youtube.com/watch?v=paFelc1vM1k
+  - label: "The official video and its description, published 2026-02-08"
+    url: https://www.youtube.com/watch?v=kmzwoua4dUk
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1054110
-refs: ["char:1506"]
+requires: m1054007
+refs: ["char:1502"]
 ---
-One more scene from Elio's script, with the highest number yet. It's about Silver Wolf, the hacker among the Stellaron Hunters, and it goes back to Punklorde, the world that she treated as a game until she'd played it through.
+Yao Guang is a general of the Xianzhou Yuque and its best diviner. As a student she skipped the morning exercises to play cards, and won. This was the first film of the *Improv Tour*, the series that goes with Planarcadia, and it belongs to her.
 
-It leads straight to the Silver Wolf you've met in Planarcadia, the one who has reached level 999.
+It fits in after the first chapter there, when you know why she came.
 
 ## What it means for the story
 
-The way she tells it, she joined the Hunters as one joins a server. There was a new map, a few strong co-op partners, and an administrator called Elio. She hands Kafka and the others a console each and asks if they want to play a round. It sounds like a joke, and it's also the closest she gets to saying that she isn't alone any more.
+Weal and woe are what's written on a fortune stick: good luck or bad. *Beyond* them is where a diviner isn't supposed to go. She reads what will be, and her master taught that there's only ever one path.
 
-The scene stands between two Paths. Finality says that all things end, and Elio reads his script from there. Elation says that the fun can always go on. Silver Wolf has been given a piece of the second in order to work for the first. *Game over* is the one message that she's never accepted.
+She has looked at Planarcadia with that eye and seen a catastrophe. She could announce it and be right. Instead she tries to get the Aeon of Elation to rewrite the ending. That's a remarkable plan for somebody who serves the Hunt. She goes to the one god who has never taken a rule seriously, since the rules are what's in her way.
 
-You'll notice that the Hunters have become easier to like by now. Keep in mind that she's in Planarcadia for a reason. Somebody wrote it down. Whether she's following the script or playing with it is something that she'll hardly tell you.
+There's an old wound behind it. When a battle was lost over the Fanghu, she sat and divined without a pause, and didn't find a single thread that would've saved it. This time she isn't only looking.

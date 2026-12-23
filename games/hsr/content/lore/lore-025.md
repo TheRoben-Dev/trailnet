@@ -2,29 +2,29 @@
 id: lore-025
 topic: shorts
 order: 250
-title: "After the Sunset"
-summary: "Sunday lost. Then he had to wake up the next day."
+title: "Stoneheart's Oath Ring: Both Ends of the Scale"
+summary: "Aventurine broke something that wasn't his to break. His colleagues take a vote."
 gameVersion: "4.8"
-video: { id: "ZFWC0dwB3wY", seconds: 215 }
+video: { id: "C5YQEsZ-yWU", seconds: 195 }
 sources:
-  - label: "The official video and its description, published 2024-11-28"
-    url: https://www.youtube.com/watch?v=ZFWC0dwB3wY
+  - label: "The official video and its description, published 2024-07-13"
+    url: https://www.youtube.com/watch?v=C5YQEsZ-yWU
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1036106
-refs: ["char:1313", "char:1309"]
+requires: m1034109
+refs: ["char:1304", "char:1314"]
 ---
-Sunday tried to give the universe an endless seventh day, and you stopped him. This film is about the time after it, when he's neither a leader nor a martyr, and about his sister Robin, who still is his sister.
+The Ten Stonehearts each carry a Cornerstone, a piece of the power of Preservation. In Penacony Aventurine smashed his on purpose, so that it could be smuggled past The Family. The operation was a success. The stone is still broken.
 
-It takes place between the end of Penacony's story and the day he asks to board the Express.
+So the others meet to decide what becomes of him, under Diamond, who leads them. It takes place after the Corporation has got what it wanted from Penacony.
 
 ## What it means for the story
 
-He might have become a prisoner, or a ghost who plots his return. What he does is harder. He keeps the question that started it all, whether the weak can be happy in a world like this, and gives up the answer. He has seen that it was wrong. He hasn't got a new one.
+It's the first good look at the Stonehearts as a group, and the first lesson is that they aren't one. They're ten people with ten kinds of leverage who happen to have the same employer. A vote among them says little about guilt. It shows who owes whom.
 
-That's a fitting reason for boarding a train. The Nameless don't promise anybody paradise. They go and look. For a man who'd planned the perfect day down to the hour, travelling as a guest, with no say in the destination, is a real penance.
+Consider it from their side. One of them has proved that a Cornerstone can be destroyed and that a whole world can be won by it. Punish him, and you've told the others never to take a risk. Let him go, and you've told them that the oath has a price. That's the scale in the title, and both ends are bad.
 
-Robin doesn't excuse him, and doesn't let go of him either. She stayed to clean up what he left behind. When they part it isn't the scene with the cage again. This time she's the one who opens the door, and he's the one who has to fly.
+For Aventurine it's familiar ground. He has been weighed before, on Sigonia, for sixty copper coins. At least this time those who hold the scale know his name.

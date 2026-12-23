@@ -2,13 +2,13 @@
 id: lore-022
 topic: shorts
 order: 220
-title: "The Embers of Glamoth"
-summary: "How the last knight of a dead empire was hired by Kafka."
+title: "Presently, Beneath a Shared Sky of Stars"
+summary: "The knights of Glamoth had numbers. This is about what they had besides."
 gameVersion: "4.8"
-video: { id: "pdiwGOicQVs", seconds: 364 }
+video: { id: "qsBBZRNoP8s", seconds: 232 }
 sources:
-  - label: "The official video and its description, published 2024-06-13"
-    url: https://www.youtube.com/watch?v=pdiwGOicQVs
+  - label: "The official video and its description, published 2024-06-10"
+    url: https://www.youtube.com/watch?v=qsBBZRNoP8s
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
@@ -17,14 +17,14 @@ status: draft
 requires: m1033101
 refs: ["char:1310"]
 ---
-The other half of Firefly's past. *Presently, Beneath a Shared Sky of Stars* is about the knights of Glamoth together. This one is about the one who was left, AR-26710, and about the end of the war that she was made for.
+Glamoth was an empire that no longer had soldiers enough against the Swarm, so it made them. The Iron Cavalry were grown in pods, given armor and a number, and sent out for the glory of an Empress. The film follows a few of them: AR-214, AR-53935, AR-1368, and AR-26710.
 
-It ends with the Stellaron Hunters. Kafka comes to a battlefield with an offer.
+You know the last one. She's Firefly.
 
 ## What it means for the story
 
-Glamoth won, in the sense that the Swarm didn't. There was no empire to come home to. For a soldier who was grown for a single purpose that's a peculiar freedom: the order has been carried out, and nobody has thought of what comes next.
+It's set long before Penacony, and before the armor called SAM became a name on a wanted list. It answers something that the main story only touches on. Firefly told you that she can't dream, that her body is dissolving, and that she'd like to see the sky. Here you learn that she wasn't the only one who did.
 
-Firefly suffers from entropy loss, which slowly takes her body apart. The armor keeps her alive, and it's also what she wants to be rid of. So when she fights as SAM she's burning up what little she has in order to have some of it as herself. It gives another meaning to the days she spent with you in Penacony, eating cake rolls and looking at a view.
+The cruelty of Glamoth lies in its thoroughness. The knights were given a reason to die and nothing else: no childhood, no names, not even an Empress, since the throne they fought for was empty. Everything they had together they'd smuggled in themselves, in the pauses between battles.
 
-She was told that she'd meet death three times in the dream, and she went in regardless. After this film it's easier to see why. She has died for an Empress who didn't exist. It was the first time that she got something for it.
+And that's why her choice counts. She has joined the Stellaron Hunters because Elio's script promised that she would get to choose a death of her own, and with it a life. For someone who was built to have neither, that isn't a small wage.

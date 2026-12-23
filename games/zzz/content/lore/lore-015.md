@@ -2,13 +2,13 @@
 id: lore-015
 topic: shorts
 order: 100
-title: "NEPS_Finalll_Versionnn.avi"
-summary: "Public Security wants a promotional film. Zhu Yuan would like to get back to work."
+title: "The Defense Force's \"Ruthless\" Operation"
+summary: "Soldier 11 carries out her orders to the letter. That's where it gets complicated."
 gameVersion: "3.2"
-video: { id: "0AMqJU4SNhE", seconds: 208 }
+video: { id: "RsK0hyllsaY", seconds: 188 }
 sources:
-  - label: "The official video and its description, published 2024-07-20"
-    url: https://www.youtube.com/watch?v=0AMqJU4SNhE
+  - label: "The official video and its description, published 2024-07-10"
+    url: https://www.youtube.com/watch?v=RsK0hyllsaY
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -17,16 +17,18 @@ author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: q100303000
-refs: ["char:1241"]
+refs: ["char:1041"]
 ---
-The file name says it all: somebody at New Eridu Public Security has been editing this for far too long. It's a recruitment film, and Zhu Yuan is supposed to be its star.
+Soldier 11 belongs to Obol Squad of the Defense Force. She has a number and no name, speaks in reports, and eats noodles that nobody else can stand. The film is about an operation, with the word *ruthless* in quotation marks.
 
-It goes with the third chapter, in which you worked with her team, more or less, and mostly without telling them who you were.
+It can be placed anywhere in the first chapters. Here it opens after the third, when you've seen how differently the city's forces work.
 
 ## What it means for the story
 
-Zhu Yuan is what the police would like to be. She's from a family of officers, has no unsolved cases, and really believes in the badge. That's why they want her in front of the camera. She gives a good picture of an institution that's rather less tidy behind it.
+The quotation marks matter. She does everything to look like a perfect soldier, who has no wishes and no doubts. And she's bad at it, in small ways. She has a favorite dish. She can't remember what she's supposed to call you, and tries out another title each time.
 
-You've seen as much. Somebody high up in Public Security had arrangements with the people it was meant to hunt, and it would've been convenient to have a hard-working captain who didn't look too closely. She looked.
+You could take it for clumsiness. It's more that somebody inside the uniform is trying to find out who she is, with the only tool she's been given, which is discipline.
 
-It's the reason why she's dangerous for you, too. You run an illegal business, and she's your neighbor. She has every means of finding out. One day she'll have to choose between the law and what it's there for, and the film, with all its slogans, has no line for that.
+## The name under the number {requires="q40651" hint="Who she was before."}
+
+Her name is Harin. She's a clone, from the same Silver Squad as Anby, made to obey without question. Anby gave up her own place so that she could live. Harin believed for years that she'd been abandoned. She became the best soldier she could, for the sake of one who had walked away from all that.

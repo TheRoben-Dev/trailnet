@@ -2,29 +2,29 @@
 id: lore-018
 topic: shorts
 order: 180
-title: "A Moment Among the Stars: Inherently Unjust Destiny"
-summary: "What a boy on Sigonia was told about luck."
+title: "Kyoden: A Cleave Across the Transient World"
+summary: "Twelve swords were made to save Izumo. Then two more."
 gameVersion: "4.8"
-video: { id: "8AaPHNlrwFU", seconds: 77 }
+video: { id: "Z3aWHMg92_U", seconds: 242 }
 sources:
-  - label: "The official video and its description, published 2024-04-10"
-    url: https://www.youtube.com/watch?v=8AaPHNlrwFU
+  - label: "The official video and its description, published 2024-03-21"
+    url: https://www.youtube.com/watch?v=Z3aWHMg92_U
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1031801
-refs: ["char:1304"]
+refs: ["char:1308"]
 ---
-A short look at the childhood of the man who calls himself Aventurine. His name was Kakavasha, and he was born an Avgin on Sigonia, a desert world with no mercy for his people.
-
-You've met him as a gambler with a bright coat and a brighter smile. When he walked across his stage in the Clock Studios Theme Park, this was one of the voices that walked with him.
+A companion to *Rondo Across Countless Kalpas*, told like an old legend. Izumo forged twelve swords to defend itself, the Sentinels, with names such as Truth, Sky and Maw. When they weren't enough, there were two others: Origin and End.
 
 ## What it means for the story
 
-His family believed that he was blessed. He was born when the rain came, and he always won. He lost his parents, his sister and then every last one of his people, and he was still winning. Luck of that sort isn't a gift, once you see it from his side. It means that you're the one who's left.
+It's worth counting. Twelve swords for a world that still thinks of itself as something to protect. Two for one that has stopped expecting to survive, and has started to think about how the story closes.
 
-It explains how he plays. Most gamblers risk what they can afford to lose. He stakes himself, every time, because he has never been sure that he deserves to have kept that. If the dice ever fall the other way it would at least settle the question.
+The game keeps the maker's account of this as well, with most of it blacked out. What can be read is that somebody handed a blade they'd made to a girl, and hoped. In the end the swords won, and there was no one left for them to defend.
 
-So his plan in Penacony wasn't as reckless as it looked, and it was sadder. He needed someone to strike him down in front of everybody. He was sure it would work out, since it always had, and he was hoping a little that it wouldn't.
+The sword Acheron carries through Penacony comes from this history. It explains why she strikes with the sheath and leaves the blade inside. A weapon like that isn't made for a fight between people. When she did draw it, at the end of Aventurine's performance, it cut through the dream itself.
+
+*Transient world* is an old expression for the life we live, floating and soon over. Izumo's legend says that you can cut through that too. It doesn't say it was a good idea.

@@ -2,28 +2,28 @@
 id: lore-038
 topic: shorts
 order: 380
-title: "Fables About the Stars, Part 2"
-summary: "Four ways for everything to end, and one god who looks forward to it."
+title: "On the Journey"
+summary: "Two years of travelling, and a look out of the window."
 gameVersion: "4.8"
-video: { id: "io9W-dvBTog", seconds: 306 }
+video: { id: "_OUWtPhDQpk", seconds: 174 }
 sources:
-  - label: "The official video and its description, published 2025-06-23"
-    url: https://www.youtube.com/watch?v=io9W-dvBTog
+  - label: "The official video and its description, published 2025-04-25"
+    url: https://www.youtube.com/watch?v=_OUWtPhDQpk
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1040505
+requires: m1040310
 ---
-The second of the *Fables About the Stars* is about endings. It speaks of a theory of four apocalypses, of the omens that go before them, and of Nanook, the Destruction.
+This was made for the game's second birthday. It looks back at the road so far: the station, the snow, the ships, the dream and the first months in Amphoreus.
 
-It came out just before the story in which you learned what's really growing inside Amphoreus. It makes the most sense right after that.
+It isn't a chapter of the story. It's the sort of evening in the Express when somebody takes out the photos, and it's best watched when you know everyone in them.
 
 ## What it means for the story
 
-Before, the Destruction may have seemed the simplest of the Paths: it breaks things. The fable gives it an argument. The universe is running down. One day all stars will be out and everything will have the same temperature, and nothing will ever happen again. If that's the end in any case, Nanook says, then what lives on is the mistake.
+Still, it touches on something the story takes seriously. The Nameless don't own anything, conquer anything or stay. All that's left of a visit is that people remember it, and that you do. The Express runs on that. Akivili is gone, and the train still moves because there are people who get on.
 
-You've met the result. Irontomb is a Lord Ravager who's still being born, and Amphoreus is its cradle: a world run as a calculation, thirty million times over, to work out how to destroy everything that thinks. Neither Titans nor heroes were the point of it. They were the working.
+It's an odd time for such a film, and a good one. The Express is without fuel in front of Amphoreus. March 7th lies ill. You and Dan Heng are cut off from the rest inside a world that no one could see into. Never has the crew been further apart.
 
-Against that stands Phainon, who saw all of those rounds and said no each time. The theory allows for four ways in which things end. It has no line for someone who won't agree to any of them.
+So it reads like a promise. Each stop looked like the last one at some point. On Jarilo-VI you couldn't get off the planet, and in Penacony you hadn't even woken up. The line goes on anyway, and somewhere on it there's a table with your cup.

@@ -2,13 +2,13 @@
 id: lore-037
 topic: shorts
 order: 320
-title: "Dramatic Theory"
-summary: "Velina has a perfect smile and a complete theory of how to use it."
+title: "He Returns from the Abyss"
+summary: "Hugo was dead. Lycaon knew better."
 gameVersion: "3.2"
-video: { id: "iUNYuELxJZ0", seconds: 205 }
+video: { id: "JP3Fn9dJGMg", seconds: 58 }
 sources:
-  - label: "The official video and its description, published 2026-06-15"
-    url: https://www.youtube.com/watch?v=iUNYuELxJZ0
+  - label: "The official video and its description, published in April 2025"
+    url: https://www.youtube.com/watch?v=JP3Fn9dJGMg
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q42133
-refs: ["char:1561"]
+requires: q40701
+refs: ["char:1291", "char:1141"]
 ---
-You've left New Eridu and got to know Roscaelifer, the other city. Velina Airgid runs its External Strategy Department. She's the one who receives you, and everything goes smoothly, a little too smoothly to be true.
-
-The film goes with the first chapter of the third season, *Angel Who Brushes Away the Dust*.
+A scene from the second half of *Bury Your Tears With the Past*, with Hugo Vlad and Von Lycaon. For the whole city Hugo had died, and by the hand of his former partner. It was a performance, and they'd staged it together.
 
 ## What it means for the story
 
-A theory of drama deals with roles, masks and the moment when they come off. Velina knows all about it. At court she's flawless. Elsewhere people speak of a Death Witch, and lower their voices. And the Bangboo, whom nobody thinks of asking, have a third name for her: they call her an angel.
+It needed two people who can predict each other to the second. That's the beautiful part. For years they'd been telling everybody how much they despised one another. One left Mockingbird to serve, the other stayed to steal. And then Hugo puts his life into those hands and doesn't ask twice.
 
-All three are the same woman, and the last one is what she keeps quiet about. That tells you a lot about the city. In Roscaelifer a bad reputation is something one can work with. To be seen caring for small, discarded things would be a weakness.
+There's a line about accepting the darkest part of yourself. It's what he comes back with. He's a Ravenlock, a son of the family that he's been robbing. Hartman rules it with fear, and Hugo has noticed that he could do that too, and rather well. He doesn't deny it any longer. He just won't be it.
 
-It prepares you for what's to come there. New Eridu hides its secrets badly, under blacked-out lines and closed files. Roscaelifer hides them behind perfect manners, and shows you to the door with a bow. When you meet somebody there who's completely in control, it's worth asking what they do when the curtain's down.
+So the abyss is less the place where he pretended to die than the one he's got inside. In the end he turns down his name and keeps his gang.
+
+And Lycaon will tell you that it was purely professional. You may believe that if you like.

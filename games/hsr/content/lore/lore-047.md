@@ -2,29 +2,28 @@
 id: lore-047
 topic: shorts
 order: 470
-title: "I'll Never Forgive Star Rail"
-summary: "Sparxie has a complaint, a channel, and a great number of viewers."
+title: "Anti-Destruction Alliance"
+summary: "Irontomb is gone. The people who beat it are still on the line."
 gameVersion: "4.8"
-video: { id: "7ia3b_9-znQ", seconds: 222 }
+video: { id: "ZwnE5o7_gzA", seconds: 180 }
 sources:
-  - label: "The official video and its description, published 2026-02-26"
-    url: https://www.youtube.com/watch?v=7ia3b_9-znQ
+  - label: "The official video and its description, published 2026-02-02"
+    url: https://www.youtube.com/watch?v=ZwnE5o7_gzA
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1054007
-refs: ["char:1501"]
+requires: m1043710
 ---
-Sparxie streams. Outrage, travel tips, tears and mushrooms: whatever is watched is right, and she has the accounts to prove it. In this film her subject is the game itself.
+A conference call, held after the battle for Amphoreus. For the first time in ages, the Express, the Xianzhou, the Corporation, the Genius Society and others fought on the same side. This is what they do on the following day.
 
-You met her on arriving in Planarcadia, the world where being laughed with, or at, is a source of power.
+It takes place between Amphoreus and your next stop.
 
 ## What it means for the story
 
-It's a joke that knows what it is. She breaks through the wall between the story and you, as followers of the Elation like to do. The complaint is content, the anger is content, and by watching to the end you've helped her.
+It's one of those moments that change the shape of a story without any fighting. Until now, the Lord Ravagers were met one by one, by whoever had the bad luck to be there. Phantylia was the Luofu's problem. Irontomb would've been everybody's, and just in time enough people understood it.
 
-But Planarcadia takes this quite literally. The wishes and the attention of the crowd are a force there, and the Phantasmoon Games decide who gets to use it. In such a world a streamer is no clown on the edge of things. She's a kind of priest.
+It won't be an easy alliance. The Xianzhou remember, and the Corporation keeps accounts. The geniuses come only if they're interested. What brought them together was the Astral Express, which has no army, no territory and nothing to gain. That makes the crew the only one all of them trust, and it puts you in a place that you never applied for.
 
-It also tells you who she is. The game says that Sparxie and Sparkle are, at heart, the same: the mask and the fool. Sparkle plays for her own amusement and doesn't care who's looking. Sparxie is what happens to the same trick when there's always somebody looking. She can be anyone at all, as long as they like her. That's a lonelier job than she'd ever let you see, unless it got good numbers.
+There's a cost to that. A train that wanders from star to star is easy to like. One that leads an alliance is a target. The Destruction knows now who tipped the scales, and it still has several generals.

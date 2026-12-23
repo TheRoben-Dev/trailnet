@@ -2,13 +2,13 @@
 id: lore-026
 topic: shorts
 order: 210
-title: "For My Yixuan"
-summary: "Two sisters learned to draw a bird out of ink. One of them picked up the sword."
+title: "The Path to Becoming a Hero"
+summary: "Miyabi's mother told her what a hero is for. Then she asked her to prove it."
 gameVersion: "3.2"
-video: { id: "dJe0zuy7_6s", seconds: 519 }
+video: { id: "MSncQJ-pRbM", seconds: 359 }
 sources:
-  - label: "The official video and its description, published 2025-05-31"
-    url: https://www.youtube.com/watch?v=dJe0zuy7_6s
+  - label: "The official video and its description, published 2024-12-14"
+    url: https://www.youtube.com/watch?v=MSncQJ-pRbM
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40821
-refs: ["char:1371"]
+requires: q40601
+refs: ["char:1091"]
 ---
-Yixuan and her older sister Yijiang were orphans until the High Preceptor of Yunkui Summit took them in. The film tells of the two of them growing up, of a birthday present, and of the Qingming Sword.
+This is the other film about Miyabi, and the quieter one. It goes back to her childhood, and to the night when the old capital fell.
 
-Most of it takes place before the fall of the old capital. The rest is why Yixuan became the thirteenth in that office. Yijiang was the twelfth.
+Her mother had always taught her that heroes are born to protect others. She carried Tailless, the cursed sword of the Hoshimi family. On that night she handed it to her daughter, and asked her to end her life with it.
 
 ## What it means for the story
 
-The Qingming Sword makes its bearer stronger than a Void Hunter. In exchange it burns up the senses, and then the memories. Yijiang drew it on the day the old capital fell, and went on using it until she no longer recognized her own sister. Nobody else from that mission came home.
+You've known Miyabi as somebody who counts training as a hobby and says little. After this film her silence sounds different. The blade that she's famous for has cost her the most important person in her life, and she draws it every working day.
 
-Yixuan carries all this around with her, together with something that's worse: her sister said something to her at the end, and she can't recall it. For somebody whose art consists in seeing through things that's hard to bear.
+Tailless takes something from whoever holds it. The Hoshimi have passed it on for generations, and it has devoured many of them. That she can control it isn't only talent. She has already given what it would ask for.
 
-It explains the food, the naps and the jokes. She knows precisely what happens to a person who gives everything. So she's a teacher who sends her students to bed. When she takes you in and forbids you to throw yourself away for a good cause, it isn't a rule of the school. It's what she'd have liked to say to someone else.
+And it answers the question that the fifth chapter leaves open, of why she can't be bought or frightened. Those who tried offered her fame, or threatened to take it away. What her mother left her with is a definition. A hero protects. It says nothing about being thanked, and nothing about being happy.

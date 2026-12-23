@@ -2,13 +2,13 @@
 id: lore-028
 topic: shorts
 order: 230
-title: "A Lady's Tenet"
-summary: "Alice Thymefield likes things to be symmetrical. The world isn't very considerate about it."
+title: "Thousand Miles, Unparalleled"
+summary: "From the finale of the fifth chapter, when everybody comes."
 gameVersion: "3.2"
-video: { id: "kBQnjxq8Fc8", seconds: 232 }
+video: { id: "Z9Y1pgPjppU", seconds: 131 }
 sources:
-  - label: "The official video and its description, published 2025-08-04"
-    url: https://www.youtube.com/watch?v=kBQnjxq8Fc8
+  - label: "The official video and its description, published in December 2024"
+    url: https://www.youtube.com/watch?v=Z9Y1pgPjppU
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40943
-refs: ["char:1401"]
+requires: q40601
+refs: ["char:1091"]
 ---
-Alice is the daughter of the noble Thymefield family, a fine fencer and a good student, and she can't bear a crooked picture. The film is about the rules by which she lives.
-
-It goes with the second chapter of the season, in which she joined Spook Shack and looked into some old stories with you.
+A scene from *A Storm of Falling Stars*. The people it's listed under are a surprising mix: Section 6, Public Security, the Sons of Calydon. That fits the last stretch of the chapter, where all of them have the same opponent.
 
 ## What it means for the story
 
-The rules seem funny at first. She fences as if somebody were measuring it, and suffers when a plate has an uneven number of cakes on it. But she learned early that everybody's looking, and that a Thymefield doesn't make a scene. If you're allowed no mistakes, then order is a great comfort. It's the one thing that keeps its promises.
+Justin Bringer was the acting head of Public Security. He had Miyabi arrested for his own crimes, took the power of her family's sword, and became an Ethereal by it. In a way that made it easier. Nobody has to debate about a monster.
 
-And then she joins a club that collects ghost stories, of all things. She's afraid of ghosts. They don't follow any rules, and that's just why. For once she's going towards something which she can't straighten.
+What matters is who turns up. Bikers without a license beside officers who'd normally write them a ticket. Zhu Yuan, who has just found out what her superior is. You've met them one by one, a chapter each, and mostly they had good reasons not to trust each other. You were the only one who knew them all.
 
-The chapter tells you what her family's name is built on, and it isn't quite as even as the silver on the table. She could've looked away. What she does is a thing no etiquette asks for: she decides which part of the inheritance she wants to have. A tenet is something that you hold because you believe it. Before, she only had manners.
+This is what the first season has been building. It was never about one hero with a sword, though there is one. A city that has learned to look away finds that it can also look up, together, for the length of an evening.
+
+*Unparalleled* is Miyabi. The thousand miles are everybody else.

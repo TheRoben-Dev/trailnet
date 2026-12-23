@@ -2,29 +2,29 @@
 id: lore-023
 topic: shorts
 order: 230
-title: "A Moment Among the Stars: Bonajade Exchange"
-summary: "There's a pawnshop where you can trade anything. Read the small print."
+title: "The Embers of Glamoth"
+summary: "How the last knight of a dead empire was hired by Kafka."
 gameVersion: "4.8"
-video: { id: "2gxPAn5vkiI", seconds: 81 }
+video: { id: "pdiwGOicQVs", seconds: 364 }
 sources:
-  - label: "The official video and its description, published 2024-07-09"
-    url: https://www.youtube.com/watch?v=2gxPAn5vkiI
+  - label: "The official video and its description, published 2024-06-13"
+    url: https://www.youtube.com/watch?v=pdiwGOicQVs
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1034109
-refs: ["char:1314"]
+requires: m1033101
+refs: ["char:1310"]
 ---
-Jade is one of the Ten Stonehearts and runs a pawnshop called Bonajade Exchange. She gives people what they wish for most. In return she takes something they don't think they'll miss.
+The other half of Firefly's past. *Presently, Beneath a Shared Sky of Stars* is about the knights of Glamoth together. This one is about the one who was left, AR-26710, and about the end of the war that she was made for.
 
-You've seen her across the table on the Radiant Feldspar, where she talked Old Oti out of his own plan and handed the Express a share of Penacony.
+It ends with the Stellaron Hunters. Kafka comes to a battlefield with an offer.
 
 ## What it means for the story
 
-The short is about her method, and it's the same with a frightened young woman or with a dream tycoon. She doesn't threaten, and she hardly ever lies. She listens until she knows what you're ashamed of wanting, and offers it to you at a fair price.
+Glamoth won, in the sense that the Swarm didn't. There was no empire to come home to. For a soldier who was grown for a single purpose that's a peculiar freedom: the order has been carried out, and nobody has thought of what comes next.
 
-What she collects is rarely money. A wish that has been granted tells her who you are, and somebody who owes her everything is worth more than a payment. She has raised children who became useful. She planted a thought in Firefly on that airship, and wasn't in a hurry to see what would grow.
+Firefly suffers from entropy loss, which slowly takes her body apart. The armor keeps her alive, and it's also what she wants to be rid of. So when she fights as SAM she's burning up what little she has in order to have some of it as herself. It gives another meaning to the days she spent with you in Penacony, eating cake rolls and looking at a view.
 
-The share she gave you is best seen in that light. It was generous. It also means that whatever becomes of Penacony is now partly your responsibility, in writing. Many people have left her shop delighted. They usually come back.
+She was told that she'd meet death three times in the dream, and she went in regardless. After this film it's easier to see why. She has died for an Empress who didn't exist. It was the first time that she got something for it.

@@ -276,10 +276,13 @@ in this repository, and the test fixtures for it are invented.
 - Five introductions for Zenless (`games/zzz/content/lore`) are written by AI, because the game has no text of its own to read about those
   basics. They are drafts until a person has reviewed them.
 - **Short films** (the shelf `shorts`) are official videos from the YouTube channels [Honkai: Star Rail](https://www.youtube.com/channel/UC2PeMPA8PAOp-bynLoCeMLA)
-  and [Zenless Zone Zero](https://www.youtube.com/channel/UC2SpC8rL9LaeQriE4YNdyzA), checked on 2026-12-23. Star Rail has the playlists "Animated Shorts" and "Myriad Celestia Trailer", Zenless the
-  "Character Short Animation" and "Character Teaser" lists and one film about Eridu. All of them allowed embedding that day. Left out: an advert for a concert and one
-  for makeup, and Zenless's "The Final Journey", which belongs to version 3.3, a part of the story TrailNet doesn't know yet.
-- Where a film belongs was worked out from its description, the mission log, the character stories and the version it came out with. The texts beside the films are written by AI from
+  and [Zenless Zone Zero](https://www.youtube.com/channel/UC2SpC8rL9LaeQriE4YNdyzA), checked on 2026-12-23. Star Rail has the playlists "Animated Shorts",
+  "Myriad Celestia Trailer" and "Improv Tour Trailer" and the opening scene. Zenless has "Character Short Animation", "Character Teaser", "Cutscene", one film about Eridu and
+  one of Section 6. The first 88 films allowed embedding that day. For the opening scene, the "Improv Tour", the cutscenes and Section 6 it was checked for two only.
+  Left out: an advert for a concert and one for makeup, version trailers, music videos, character demos, the recap for Zenless's first anniversary, and Zenless's
+  "The Final Journey", which belongs to version 3.3, a part of the story TrailNet doesn't know yet.
+- Where a film belongs was worked out from its description, the mission log, the character stories, reports in the press and the version it came out with. Where that left
+  a doubt, the film waits for the end of its chapter. A source with only a month has the date from the press. The texts beside the films are written by AI from
   the same sources, and not from watching the films. They are drafts until a person has reviewed them.
 - Only the id and the length of a video are stored. Pressing play loads it from `www.youtube-nocookie.com`, the only outside site the pages may show. YouTube then
   sees your internet address and the address of your TrailNet server, without the page, because its player refuses to work without that.

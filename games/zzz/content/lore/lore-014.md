@@ -2,13 +2,13 @@
 id: lore-014
 topic: shorts
 order: 90
-title: "The Defense Force's \"Ruthless\" Operation"
-summary: "Soldier 11 carries out her orders to the letter. That's where it gets complicated."
+title: "Oh Ellen, Please!"
+summary: "She's a maid, a shark and a schoolgirl, and she'd like to go home now."
 gameVersion: "3.2"
-video: { id: "RsK0hyllsaY", seconds: 188 }
+video: { id: "eURuH5-boxo", seconds: 185 }
 sources:
-  - label: "The official video and its description, published 2024-07-10"
-    url: https://www.youtube.com/watch?v=RsK0hyllsaY
+  - label: "The official video and its description, published 2024-06-29"
+    url: https://www.youtube.com/watch?v=eURuH5-boxo
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,19 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q100303000
-refs: ["char:1041"]
+requires: q40251
+refs: ["char:1191"]
 ---
-Soldier 11 belongs to Obol Squad of the Defense Force. She has a number and no name, speaks in reports, and eats noodles that nobody else can stand. The film is about an operation, with the word *ruthless* in quotation marks.
+Ellen Joe works for Victoria Housekeeping, which does the sort of cleaning that leaves nobody standing. She's also still at school, and tired. The film plays with everybody who wants something from her.
 
-It can be placed anywhere in the first chapters. Here it opens after the third, when you've seen how differently the city's forces work.
+You know her employers from *Mission Unthinkable*, where the housekeepers showed how they work.
 
 ## What it means for the story
 
-The quotation marks matter. She does everything to look like a perfect soldier, who has no wishes and no doubts. And she's bad at it, in small ways. She has a favorite dish. She can't remember what she's supposed to call you, and tries out another title each time.
+She says that she'd like to quit, because it's too much effort. She never does. The laziness is partly real, since her way of fighting burns so much energy that she lives on lollipops. Mostly it's a way of not saying that she's fond of these people.
 
-You could take it for clumsiness. It's more that somebody inside the uniform is trying to find out who she is, with the only tool she's been given, which is discipline.
+It's interesting that she has a whole other life. Most of the agents you meet have given themselves up to one thing: a badge, a debt or a grudge. Ellen has homework. She has friends who don't know what she does at night, and she goes to some lengths to keep it that way.
 
-## The name under the number {requires="q40651" hint="Who she was before."}
-
-Her name is Harin. She's a clone, from the same Silver Squad as Anby, made to obey without question. Anby gave up her own place so that she could live. Harin believed for years that she'd been abandoned. She became the best soldier she could, for the sake of one who had walked away from all that.
+In a city on the edge of a catastrophe it's nearly a statement. Other people fight for its future. Ellen just insists on having an ordinary afternoon in it. For all her complaints, the housekeepers have never made her choose between the two.

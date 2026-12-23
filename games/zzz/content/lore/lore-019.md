@@ -2,13 +2,13 @@
 id: lore-019
 topic: shorts
 order: 140
-title: "Oni Guardian"
-summary: "Yanagi does the paperwork for four people. There's a reason why she's armed."
+title: "Desert Melody"
+summary: "Caesar King rides ahead, because somebody has to and because she likes it."
 gameVersion: "3.2"
-video: { id: "_-E2gjaiMhI", seconds: 265 }
+video: { id: "-8zsNS5FNEI", seconds: 175 }
 sources:
-  - label: "The official video and its description, published 2024-11-04"
-    url: https://www.youtube.com/watch?v=_-E2gjaiMhI
+  - label: "The official video and its description, published 2024-09-23"
+    url: https://www.youtube.com/watch?v=-8zsNS5FNEI
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40601
-refs: ["char:1221"]
+requires: q40401
+refs: ["char:1071"]
 ---
-Tsukishiro Yanagi is the deputy chief of Section 6. She plans the missions, writes the reports, and makes sure that Soukaku gets something to eat. The film is about what lies under so much order.
+Caesar leads the Sons of Calydon, a gang of bikers in the Outer Ring, the dry country beyond the city. The film is a song about the road and about the people whom she takes along.
 
-It fits with the fifth chapter, in which Section 6 stood at the center of the storm.
+It goes with the fourth chapter, the *Tour de Inferno*, in which you rode with her for the throne of the Outer Ring.
 
 ## What it means for the story
 
-There's oni blood in her too. Soukaku has the horns and the hunger, so it's plain to see. In Yanagi you'd hardly know. She's put it away as neatly as everything else, and only lets it out when there's nothing left to file.
+She was raised by Big Daddy, who led the gang before her. In the fourth chapter you saw what this is worth out there. The Outer Ring has no police and hardly any law. It has promises. A leader is someone whose word holds, and Caesar has never learned to give hers with a reservation.
 
-That's why she's Soukaku's guardian, and not because a form says so. Once, somebody intended to use this child as a weapon. Yanagi knows what it's like to have such a thing inside, and what it takes to stay a person around it. She teaches it without lectures, with sandwiches and regular bedtimes.
+That's her strength and her weak point. She trusts anyone she's accepted, completely, and someone made use of it. She also finds it hard to say when she's afraid. Being called King is a joke about her name, until people start to lean on it.
 
-Section 6 is full of people whom the city needs and fears a little. Miyabi carries a sword that nobody ought to carry. Harumasa hides how ill he is. Yanagi keeps an eye on all of them, and gets asked whether the report is ready. It's ready. It has been since yesterday.
+The city looks down on the Outer Ring. New Eridu threw away what it couldn't use, and those people live from it. The story needed this trip. It's the first time that you see the miracle from the outside, from where the bill is paid.

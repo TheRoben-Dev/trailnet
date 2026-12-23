@@ -2,13 +2,13 @@
 id: lore-034
 topic: shorts
 order: 290
-title: "Hold That Grudge Properly"
-summary: "Sunna writes the songs. She also keeps a list."
+title: "Testimony of the Blind"
+summary: "Trigger can't see your face. She saw what happened to her squad."
 gameVersion: "3.2"
-video: { id: "0DmndMnuh5E", seconds: 90 }
+video: { id: "Ct3j5CiDirc", seconds: 204 }
 sources:
-  - label: "The official video and its description, published 2026-02-05"
-    url: https://www.youtube.com/watch?v=0DmndMnuh5E
+  - label: "The official video and its description, published 2025-03-31"
+    url: https://www.youtube.com/watch?v=Ct3j5CiDirc
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q41716
-refs: ["char:1491"]
+requires: q40651
+refs: ["char:1361"]
 ---
-Sunna is the composer of the Angels of Delusion, an idol group with more nerve than money. The film is a minute and a half long, and concerns a grudge, which she maintains with great care.
+Trigger is the sniper of Obol Squad, and she's nearly blind. In a Hollow she sees better than anybody, because her eyes only react to Ether. The film is about how they came to be like that.
 
-It goes with the interlude after the sixth chapter, in which you helped the group to get on a stage.
+You met her in *Bury Your Tears With the Past*, when she followed a trail that others would've liked to leave alone.
 
 ## What it means for the story
 
-After everything that happened with the sword you needed something smaller. The interlude is about three people who want to sing, and that's all. But it isn't trivial. In this city most people carry something heavy, and the usual advice is to put it down. Sunna's opinion is that you can also set it to music.
+Before Obol she was in Lyre Squad. All the others in it died when the old capital fell. Her eyes were damaged by the corruption that day. It's a cruel arrangement: she lost the sight of everything that's alive and ordinary, and kept it for the place that took her friends.
 
-She and the group's captain have known each other since they were children, and they squabble without a break. It's how the two of them talk. If one of them ever stopped, the other would call an ambulance.
+The title comes from a court. A blind witness is a weak witness, so nobody has to listen. But she was there. She remembers voices, footsteps and the order in which they stopped. In a chapter about files that have been blacked out, she's the one record that can't be shredded.
 
-It's a small, wise idea that a grudge needs proper care. You only hold one against somebody who matters to you. If it's looked after, it stays what it is: a list of things that you want to have out with each other one day. The bad ones are those which nobody's writing down. New Eridu has a whole Hollow full of them.
+She's gentle with those around her, and brings them things to eat with an uncertain taste. It's how somebody behaves who counts, each evening, whether everyone's come back. For her, Obol isn't a posting. It's a second chance, and she doesn't expect a third.

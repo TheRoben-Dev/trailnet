@@ -2,13 +2,13 @@
 id: lore-020
 topic: shorts
 order: 150
-title: "The Path to Becoming a Hero"
-summary: "Miyabi's mother told her what a hero is for. Then she asked her to prove it."
+title: "Only the Finest"
+summary: "The Sons of Calydon, in the chapter that's theirs."
 gameVersion: "3.2"
-video: { id: "MSncQJ-pRbM", seconds: 359 }
+video: { id: "cte-F_cebsI", seconds: 83 }
 sources:
-  - label: "The official video and its description, published 2024-12-14"
-    url: https://www.youtube.com/watch?v=MSncQJ-pRbM
+  - label: "The official video and its description, published 2024-09-27"
+    url: https://www.youtube.com/watch?v=cte-F_cebsI
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,15 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40601
-refs: ["char:1091"]
+requires: q40401
+refs: ["char:1151", "char:1171", "char:1071", "char:1281", "char:1161"]
 ---
-This is the other film about Miyabi, and the quieter one. It goes back to her childhood, and to the night when the old capital fell.
-
-Her mother had always taught her that heroes are born to protect others. She carried Tailless, the cursed sword of the Hoshimi family. On that night she handed it to her daughter, and asked her to end her life with it.
+The scene comes from the fourth chapter, in which you get to know the Outer Ring. The Sons of Calydon are bikers, couriers and, when they have to be, brawlers, and they've made you their Proxy for the Tour de Inferno. Its description doesn't say where in the chapter it belongs.
 
 ## What it means for the story
 
-You've known Miyabi as somebody who counts training as a hobby and says little. After this film her silence sounds different. The blade that she's famous for has cost her the most important person in her life, and she draws it every working day.
+Up to then you've known New Eridu from the inside: licenses, ministries, corporations. Out here nobody has a license. What counts is whether people ride with you. The city calls it lawless. After a few days with Lucy, Burnice, Piper, Lighter and Caesar you'd call it strict.
 
-Tailless takes something from whoever holds it. The Hoshimi have passed it on for generations, and it has devoured many of them. That she can control it isn't only talent. She has already given what it would ask for.
+*Only the finest* sounds like an advertisement, and Lucy in particular would mean it as one. She comes from a very rich family, dropped most of her name and kept the manners. For her, what's fine isn't what's expensive. It's what somebody chose and looks after: an engine, a boar, a gang.
 
-And it answers the question that the fifth chapter leaves open, of why she can't be bought or frightened. Those who tried offered her fame, or threatened to take it away. What her mother left her with is a definition. A hero protects. It says nothing about being thanked, and nothing about being happy.
+It's also a good moment to have a laugh with them. They ride for the rule over the Old Oil Field, and in Pompey's camp somebody was cheating from the beginning. That's the other sort of finest: people who had everything, and still didn't trust a fair race.

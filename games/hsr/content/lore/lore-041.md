@@ -2,29 +2,29 @@
 id: lore-041
 topic: shorts
 order: 410
-title: "Trek: The Weight of the Earth"
-summary: "Dan Heng carries a world on his back, and for once he chose it."
+title: "Dear March 7th"
+summary: "A letter from the one who has been wearing her face."
 gameVersion: "4.8"
-video: { id: "Msj-hOY9u0A", seconds: 148 }
+video: { id: "bWzgwpiesoE", seconds: 158 }
 sources:
-  - label: "The official video and its description, published 2025-09-23"
-    url: https://www.youtube.com/watch?v=Msj-hOY9u0A
+  - label: "The official video and its description, published 2025-09-18"
+    url: https://www.youtube.com/watch?v=bWzgwpiesoE
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1043677
-refs: ["char:1414"]
+refs: ["char:1413"]
 ---
-The developers advise watching this after version 3.6, and that's where it stands here. It's about Dan Heng, who went back into Amphoreus by himself and took on the Coreflame of Earth.
+Evernight looks exactly like March 7th and is certainly not her. This film is a letter from the one to the other, and it's written with great affection, by someone who has just stolen a good deal.
 
-In the story you saw the outcome: the horned dragon, Georios's burden, and a new name for him, Permansor Terrae.
+You've got March back by now. That makes it easier to read it kindly.
 
 ## What it means for the story
 
-It belongs next to *Ichor of Two Dragons*. There, he was running from a life that he hadn't lived. Everyone wanted a dragon from him, and he had one answer: no.
+March 7th was found in the ice without a past. She has always joked about it, and always gone on looking. It turns out that the past was with her the entire time, and that it had been keeping an eye on her. Evernight is what lies on the other side of that ice: the one who remembers, so that March doesn't have to.
 
-Here somebody needs one again. This time it's his friends, and nobody forces him. In the Grove he's confronted with everything the dragon has ever been: Dan Feng, the High-Cloud Quintet, and further back the ancestor Terravox and his wars. He doesn't deny them any longer. He listens, takes what he can use, and stays Dan Heng.
+Her methods were awful. She wanted Era Nova for herself, and would've kept you all in a sea of memories to protect one person. But look at what she wanted it for. She'd seen what hunts for that body across the stars, the Garden among them. The cheerful girl with the camera was the thing she was guarding.
 
-It's a lovely turn that the power is Earth. The Vidyadhara are people of the water, and he's always been one who leaves: a passenger, an archivist, a man with a packed bag. To hold up the ground so that others can walk home means standing still. A trek is a long way on foot, with a load. He's the one doing the carrying, and he knows for whom.
+In the end March spoke to her face to face, and Evernight went back to sleep. It isn't quite a victory. It's more like an agreement between two people who share a room. There's a letter on the table, and it hasn't been answered yet.

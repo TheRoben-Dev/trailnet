@@ -2,32 +2,28 @@
 id: lore-006
 topic: shorts
 order: 60
-title: "Exodus of the Five Dragons"
-summary: "Why the Vidyadhara live on the Xianzhou ships, and what they left behind to do it."
+title: "The Jepella Rebellion: Scene 47"
+summary: "Kafka at work, on one of the entries in her very long wanted notice."
 gameVersion: "4.8"
-video: { id: "5XBXReAfDOM", seconds: 182 }
+video: { id: "D9yIlGpgCus", seconds: 180 }
 sources:
-  - label: "The official video and its description, published 2023-08-26"
-    url: https://www.youtube.com/watch?v=5XBXReAfDOM
+  - label: "The official video and its description, published 2023-08-12"
+    url: https://www.youtube.com/watch?v=D9yIlGpgCus
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1021702
-refs: ["char:1213"]
 ---
-The Vidyadhara are the horned people of the Luofu, who are reborn from an egg instead of growing old. This film is about how they came to be there: five dragon lines, and a home they left.
+The Corporation's wanted notice for Kafka is long, and the Jepella Rebellion is the last item on the list of things she's certainly guilty of. This film stages it as a scene from a play, with a number, as if someone had written it down beforehand.
 
-It's ancient history by the time you arrive. You've seen what remains of it yourself, when Dan Heng parted the sea over Scalegorge Waterscape.
+Someone had. It happens before you meet her on the Luofu, where she waited for you, calmly, to be caught.
 
 ## What it means for the story
 
-That sunken place was the reason for the bargain. The Vidyadhara gave up their own waters so that the Ambrosial Arbor could be sealed beneath them, and their high elder has been the seal's guardian ever since. It's a sacrifice their hosts like to praise and don't always repay.
+The Stellaron Hunters don't improvise. Elio sees the future and writes it out as a script, and the Hunters perform it. Kafka is the best of his actors. She can whisper a command into somebody's mind and have it obeyed, and she's described as a person who doesn't feel fear.
 
-Two consequences run through everything on the Luofu.
+That explains the calm. If you know the lines, and have never been afraid, a rebellion is a matter of being in the right place on time. You saw the same thing on the Luofu: Fu Xuan looked into her past for proof of a crime and found that Kafka had come to prevent one.
 
-- **The number never grows.** The Vidyadhara are reborn, but they have no children. Every one who's truly lost is lost for good, which is why their preceptors are so frightened, and so ruthless.
-- **An elder isn't really a person to them.** He's an office with a power attached, handed from one life to the next. When Dan Heng says that he's not the one they're waiting for, he's refusing the oldest arrangement his people have.
-
-Without this history his refusal looks like modesty. With it, it's closer to a rebellion.
+It should also worry you. *You* are in that script. She was there when you opened your eyes on the space station, and she told you to make a choice that you wouldn't regret. It's good advice. It may also have been a cue.

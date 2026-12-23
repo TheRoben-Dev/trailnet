@@ -2,13 +2,13 @@
 id: lore-018
 topic: shorts
 order: 130
-title: "Desert Melody"
-summary: "Caesar King rides ahead, because somebody has to and because she likes it."
+title: "A Frightful Night"
+summary: "It's dark, something is moving, and it has a tail."
 gameVersion: "3.2"
-video: { id: "-8zsNS5FNEI", seconds: 175 }
+video: { id: "wwKD0yZQC3g", seconds: 105 }
 sources:
-  - label: "The official video and its description, published 2024-09-23"
-    url: https://www.youtube.com/watch?v=-8zsNS5FNEI
+  - label: "The official video and its description, published 2024-09-08"
+    url: https://www.youtube.com/watch?v=wwKD0yZQC3g
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40401
-refs: ["char:1071"]
+requires: q100303000
+refs: ["char:1261"]
 ---
-Caesar leads the Sons of Calydon, a gang of bikers in the Outer Ring, the dry country beyond the city. The film is a song about the road and about the people whom she takes along.
+A short animated film about Jane Doe that borrows its manners from horror movies. In those, somebody is alone in a building at night, and they aren't alone at all.
 
-It goes with the fourth chapter, the *Tour de Inferno*, in which you rode with her for the throne of the Outer Ring.
+It goes with the third chapter and with *Under Arrest*, and shows the same person from the other side: as she looks to those she's after.
 
 ## What it means for the story
 
-She was raised by Big Daddy, who led the gang before her. In the fourth chapter you saw what this is worth out there. The Outer Ring has no police and hardly any law. It has promises. A leader is someone whose word holds, and Caesar has never learned to give hers with a reservation.
+In a horror film the interesting question is always who you're with. The gangsters whom Jane goes after are frightening people. They have territory, weapons, and friends in high places. Then one evening they hear a noise, and find out what it's like to be somebody's prey.
 
-That's her strength and her weak point. She trusts anyone she's accepted, completely, and someone made use of it. She also finds it hard to say when she's afraid. Being called King is a joke about her name, until people start to lean on it.
+She likes that part. It's in her file as a bad habit that she plays tricks on people, and that they're not all harmless. It'd be too simple to say that it's all in the line of duty. Undercover work asks you to become something that criminals trust. The film asks, with a wink, how much of it she had to learn.
 
-The city looks down on the Outer Ring. New Eridu threw away what it couldn't use, and those people live from it. The story needed this trip. It's the first time that you see the miracle from the outside, from where the bill is paid.
+Public Security has a use for someone like that, and is a little ashamed of it. Zhu Yuan wants to arrest people. Jane makes them wish that somebody would.

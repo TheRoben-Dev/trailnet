@@ -2,29 +2,29 @@
 id: lore-030
 topic: shorts
 order: 300
-title: "Mind the Swelter, Watch the Furnace"
-summary: "Yunli hates cursed swords. Her family makes the best swords in the Alliance."
+title: "The Herta's Magic Kitchen"
+summary: "The greatest witch in the universe tries to bake a cake."
 gameVersion: "4.8"
-video: { id: "Ez87fOmla8g", seconds: 153 }
+video: { id: "P-kgat5C1JY", seconds: 177 }
 sources:
-  - label: "The official video and its description, published 2024-07-25"
-    url: https://www.youtube.com/watch?v=Ez87fOmla8g
+  - label: "The official video and its description, published 2025-01-09"
+    url: https://www.youtube.com/watch?v=P-kgat5C1JY
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: [m2022308, m1034109]
-refs: ["char:1221"]
+requires: m1040114
+refs: ["char:1401", "char:1303"]
 ---
-Yunli comes from the Zhuming, the ship of smiths, and she's the granddaughter of its general, Huaiyan. She hunts cursed swords and destroys them. This film shows the furnace that both of them come from.
+The Herta, the real one and not a puppet, and Ruan Mei are in a kitchen. There are forty-two kinds of magic to choose from. The aim is a cake.
 
-It's set before the Wardance, where you met her as the girl who picked a quarrel with Yanqing over how a blade should be treated.
+You met her properly when she shut down her own space station to have a word with Nous. This is what the same two geniuses are like on a day when nothing is at stake.
 
 ## What it means for the story
 
-A cursed sword isn't simply bad. It's something made with great skill and too much longing, until the blade wants things for itself. The ones that Yunli hunts came from her own home, and one of them came from her own father. She knows what a smith looks like when he can't stop.
+Members of the Genius Society hardly ever work together. They've been chosen by the same Aeon, one after another over ages, and most of them never meet. That Herta, Ruan Mei, Screwllum and Stephen built the Simulated Universe together is remarkable. Films like this one show why it holds: they aren't exactly friends, but they've found people who aren't bored by them.
 
-That's why her argument with Yanqing isn't childish. He collects swords because he loves them. She has seen what may happen when somebody loves a sword too much. Both of them are right, and it takes Hoolay's attack for them to find out that you can be right side by side.
+It's also a portrait of Herta's sort of magic. In her case the word isn't quite a joke. She's solved so many problems, so completely, that the results look like spells to everyone else, and she sees no reason to correct them. A cake is a fair opponent. It can't be impressed.
 
-It says something about Huaiyan too. The kindly old man with the jokes is responsible for the forge that all of this came out of. He lets his granddaughter smash its mistakes. It may be the closest that he comes to an apology.
+Enjoy the calm. The next question that she becomes interested in is Amphoreus, and there the ingredients can defend themselves.

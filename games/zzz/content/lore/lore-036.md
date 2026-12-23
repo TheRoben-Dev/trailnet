@@ -2,13 +2,13 @@
 id: lore-036
 topic: shorts
 order: 310
-title: "Rainy Night Monologue"
-summary: "Promeia carries out the sentence. The handcuffs are for herself."
+title: "When Birds Sing"
+summary: "Vivian cries, and then it happens. She decided to use the time in between."
 gameVersion: "3.2"
-video: { id: "_FGukgxZtE4", seconds: 134 }
+video: { id: "m0Qire8nMUg", seconds: 105 }
 sources:
-  - label: "The official video and its description, published 2026-05-04"
-    url: https://www.youtube.com/watch?v=_FGukgxZtE4
+  - label: "The official video and its description, published 2025-04-17"
+    url: https://www.youtube.com/watch?v=m0Qire8nMUg
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q41931
-refs: ["char:1541"]
+requires: q40701
+refs: ["char:1331"]
 ---
-Promeia is a judge of Krampus, like Dialyn, and her exact opposite. Dialyn finds out the truth. Promeia is the one who's sent when it's been found. She hardly talks, and this film lets her.
+Vivian belongs to Mockingbird, a band of thieves with excellent manners. She's also your greatest admirer, which can be a little exhausting. The film is about what she was before.
 
-It goes with the second epilogue of the season, when she crossed your path.
+It goes with the second part of *Bury Your Tears With the Past*, in which Mockingbird's leader settled an old account.
 
 ## What it means for the story
 
-She used to be a Sweeper. When someone was considered corrupted beyond help, she was the one who came. She was told that there was no other way, and she was very reliable. Whether each of them was really lost is a question that she can no longer put to anyone.
+When she cries, she sees other people's misfortune before it comes. Nobody thanked her for it. To those around her she was the one who brought the disaster. An Exaltist called Landon raised her and found her useful. So as a child she learned that she was a curse, from people who earned something by it.
 
-That's what the handcuffs are about. No court has put them on her. She's sentenced herself, because nobody else had thought of accusing her, and to her that was the worst thing about it: that it had all been legal.
+What changed it was very small. She wrote to a stranger on the Inter-Knot, a proxy by the name of Phaethon, and got a serious answer. It was one evening's work for you, and you've probably forgotten it. She's built her life on it.
 
-She's a counterpart to so many in this story. Trigger, Seed and Yixuan have lost people when there was nothing to be done. Promeia was what was being done. The city got rid of a problem that way, and she was left with all the names. A monologue is a conversation in which nobody answers. On rainy nights she goes on anyhow, and that may be the difference between her and those who gave the orders.
+You can laugh about the shrine and the fan club. But she's one of the few who show what Phaethon really was. It wasn't a legend with a perfect record. It was somebody who replied. In a city where most are saved by accident, or for money, that's what she's looking for when she looks for you.

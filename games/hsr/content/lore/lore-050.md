@@ -2,29 +2,29 @@
 id: lore-050
 topic: shorts
 order: 500
-title: "Beyond the Chorus"
-summary: "Robin looks for a song that isn't sung by everyone at once."
+title: "Beginner's Guide"
+summary: "How a child with level 0 became Silver Wolf."
 gameVersion: "4.8"
-video: { id: "0sYwFEhy5Xk", seconds: 264 }
+video: { id: "FArOcK-HzXo", seconds: 267 }
 sources:
-  - label: "The official video and its description, published 2026-08-20"
-    url: https://www.youtube.com/watch?v=0sYwFEhy5Xk
+  - label: "The official video and its description, published in April 2026"
+    url: https://www.youtube.com/watch?v=FArOcK-HzXo
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1054506
-refs: ["char:1512", "char:1313", "char:1314"]
+requires: m1054110
+refs: ["char:1506"]
 ---
-Robin comes to the coast on what's supposed to be a holiday, as Robin • Summeretto. Behind her is a hard time in Penacony. The film shows what it cost, with her brother Sunday in it, and with Jade, who always turns up when someone is wishing for something.
+On Punklorde everybody gets a cartridge at birth. It's an identity card, and it also sets how far you can ever rise. The girl in this story was an orphan, and hers said zero.
 
-It fits in around the time of your stay in Astropolis, when you ran into Robin and Aventurine there.
+She found a blank one. A blank one can be leveled up. The film is about what she did with it, and belongs with *Scene 999: GAME NOT OVER*, which came out at the same time.
 
 ## What it means for the story
 
-After the Charmony Festival she was left with the pieces. The Family condemned her brother, divided his power among the other houses, and wanted her to sing as if it had all been in tune. People came to her in tears and asked whether Harmony had abandoned them. She had no answer that she herself believed.
+A guide for beginners explains the rules. Hers starts with the discovery that the rules had been set by somebody, and that this somebody hadn't thought of her. It's where all her hacking comes from. For others it's a crime or a sport. For her it was the only door.
 
-A chorus is beautiful because every voice gives something up. After Penacony she knows how that can be misused. The dream of the Order was also a choir, a flawless one, and no one could leave it. So her question isn't about music alone. It's whether there's a Harmony in which one may sing something different.
+She got to 99, the highest level there is, and disappeared. Seen from outside, that's a legend. Seen from inside, it's a player who has finished the game and has nobody to tell. Then Elio asked whether she'd join, and the game called Punklorde was over. The next was called the cosmos.
 
-It helps that she's asking it out loud, on the road, and not in a church. She's still a follower of the Path. She just wants to hear what it sounds like when others start the tune.
+In Planarcadia she's holding a new cartridge, with power from an Aeon on it. You know now why she can't leave it alone. Somebody has once again told her where the limit is.

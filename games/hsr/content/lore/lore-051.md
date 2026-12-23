@@ -2,29 +2,29 @@
 id: lore-051
 topic: shorts
 order: 510
-title: "Deep Waters"
-summary: "Inside the Corporation it's never clear who is fishing and who's the bait."
+title: "Scene 999: GAME NOT OVER"
+summary: "Silver Wolf, Kafka and a game that refuses to end."
 gameVersion: "4.8"
-video: { id: "pzXW1FydqnE", seconds: 242 }
+video: { id: "paFelc1vM1k", seconds: 236 }
 sources:
-  - label: "The official video and its description, published 2026-09-05"
-    url: https://www.youtube.com/watch?v=pzXW1FydqnE
+  - label: "The official video and its description, published 2026-04-16"
+    url: https://www.youtube.com/watch?v=paFelc1vM1k
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1054506
-refs: ["char:1314"]
+requires: m1054110
+refs: ["char:1506"]
 ---
-A return to the Ten Stonehearts, after *Stoneheart's Oath Ring*. Then they were voting about one of their own. This time the water has got deeper, and Jade is in the middle of it.
+One more scene from Elio's script, with the highest number yet. It's about Silver Wolf, the hacker among the Stellaron Hunters, and it goes back to Punklorde, the world that she treated as a game until she'd played it through.
 
-It belongs with the chapter in Astropolis, the capital of the Corporation, where the fate of Planarcadia was decided by a committee.
+It leads straight to the Silver Wolf you've met in Planarcadia, the one who has reached level 999.
 
 ## What it means for the story
 
-You've experienced for yourself how things work there. A whole world was about to be eaten. Six department heads voted on it, and it was a tie. There was nobody evil in the room. There were interests, and everyone had a good reason for theirs.
+The way she tells it, she joined the Hunters as one joins a server. There was a new map, a few strong co-op partners, and an administrator called Elio. She hands Kafka and the others a console each and asks if they want to play a round. It sounds like a joke, and it's also the closest she gets to saying that she isn't alone any more.
 
-The Stonehearts live in that water. Each of them was given a stone by Diamond, and with it a share of the Amber Lord's power, to act for a company in which departments fight each other harder than they fight any enemy. Loyalty there is real, but it always has an address. To Diamond? The Corporation? The wall that it was all meant for?
+The scene stands between two Paths. Finality says that all things end, and Elio reads his script from there. Elation says that the fun can always go on. Silver Wolf has been given a piece of the second in order to work for the first. *Game over* is the one message that she's never accepted.
 
-Jade's gift is that she asks this of others and lets no one ask it of her. Keep an eye on what each of the Stonehearts does when there's nothing in it for them. It doesn't happen often. When it does you've learned more than from any contract.
+You'll notice that the Hunters have become easier to like by now. Keep in mind that she's in Planarcadia for a reason. Somebody wrote it down. Whether she's following the script or playing with it is something that she'll hardly tell you.

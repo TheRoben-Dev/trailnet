@@ -2,13 +2,13 @@
 id: lore-019
 topic: shorts
 order: 190
-title: "A Moment Among the Stars: Non-Zero-Sum Game"
-summary: "In some games everybody can win. Aventurine is still looking for one."
+title: "A Moment Among the Stars: Inherently Unjust Destiny"
+summary: "What a boy on Sigonia was told about luck."
 gameVersion: "4.8"
-video: { id: "gsGHRwJNmDU", seconds: 44 }
+video: { id: "8AaPHNlrwFU", seconds: 77 }
 sources:
-  - label: "The official video and its description, published 2024-04-16"
-    url: https://www.youtube.com/watch?v=gsGHRwJNmDU
+  - label: "The official video and its description, published 2024-04-10"
+    url: https://www.youtube.com/watch?v=8AaPHNlrwFU
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
@@ -17,14 +17,14 @@ status: draft
 requires: m1031801
 refs: ["char:1304"]
 ---
-Forty-four seconds, and a title from mathematics. In a zero-sum game, whatever you win someone else has lost. A non-zero-sum game leaves room for something else.
+A short look at the childhood of the man who calls himself Aventurine. His name was Kakavasha, and he was born an Avgin on Sigonia, a desert world with no mercy for his people.
 
-It belongs beside *Inherently Unjust Destiny*, and after Aventurine's great performance in Penacony.
+You've met him as a gambler with a bright coat and a brighter smile. When he walked across his stage in the Clock Studios Theme Park, this was one of the voices that walked with him.
 
 ## What it means for the story
 
-Everything in his life has been the first kind. He was sold, and his price was another man's profit. He won his freedom with a gamble, and then a seat among the Ten Stonehearts with a bigger one. The Corporation is built on the belief that somebody always pays.
+His family believed that he was blessed. He was born when the rain came, and he always won. He lost his parents, his sister and then every last one of his people, and he was still winning. Luck of that sort isn't a gift, once you see it from his side. It means that you're the one who's left.
 
-And yet his great scheme in Penacony wasn't that. He wanted a way in for the Corporation, and the Express needed the truth about the dream. By letting himself be cut down he got both. You were used, and you were also helped. He knew that he was doing both.
+It explains how he plays. Most gamblers risk what they can afford to lose. He stakes himself, every time, because he has never been sure that he deserves to have kept that. If the dice ever fall the other way it would at least settle the question.
 
-That makes him more interesting than a villain with a sad past. He's someone who has learned one set of rules by heart, and keeps testing whether there's another. Dr. Ratio, who claims to find him unbearable, slipped him a note for the moment when all was lost. It's worth remembering that he kept it, and read it.
+So his plan in Penacony wasn't as reckless as it looked, and it was sadder. He needed someone to strike him down in front of everybody. He was sure it would work out, since it always had, and he was hoping a little that it wouldn't.

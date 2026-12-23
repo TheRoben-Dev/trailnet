@@ -2,13 +2,13 @@
 id: lore-014
 topic: shorts
 order: 140
-title: "A Moment Among the Stars: Sparkling Tricks"
-summary: "Less than a minute with Sparkle, which is about as long as it's safe."
+title: "Sparkle: Behind the Curtain"
+summary: "There was a girl with no name, a troupe, and a mask. Which of them is Sparkle?"
 gameVersion: "4.8"
-video: { id: "cRcAoPrw1R0", seconds: 55 }
+video: { id: "IpuQvbTwCWU", seconds: 168 }
 sources:
-  - label: "The official video and its description, published 2024-02-28"
-    url: https://www.youtube.com/watch?v=cRcAoPrw1R0
+  - label: "The official video and its description, published 2024-02-24"
+    url: https://www.youtube.com/watch?v=IpuQvbTwCWU
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
@@ -17,12 +17,14 @@ status: draft
 requires: m1030701
 refs: ["char:1306"]
 ---
-A very short portrait of Sparkle, one of the Masked Fools who are loose in Penacony. You've had the pleasure: hers was the riddle that sent you looking for the wrong person.
+A film about where Sparkle comes from, as far as anyone can tell. It takes place long before Penacony.
+
+The game's own version of it goes like this. An orphan watched a travelling troupe, day after day, and above all one performer, a woman with black hair in two tails. One evening she went backstage. The performer gave her a mask and said that if others believe you're Sparkle, then you are.
 
 ## What it means for the story
 
-The Masked Fools follow Aha, the Elation. They don't want money or power, and it makes them much harder to deal with than people who do. Sparkle wants to be amused. She'll help you, betray you and warn you about it, all in the same afternoon, and each of them for the same reason.
+So *Sparkle* is a role. The one you know may be the second to play it, or the tenth. That sounds like a loss, of a real name and a real face. She'd say it's the opposite: somebody who had nothing was given permission to be anyone at all.
 
-Everything she says in Penacony is worth remembering for that reason. A liar has something to hide, so you can work out the truth by asking what they gain. Sparkle gains nothing. She mixes truth and nonsense because of the face you make while you sort them.
+It makes her more than a troublemaker. In Penacony people pay to forget who they are for a night. Sparkle did it once, permanently, and never went back.
 
-In a place like the Dreamscape, where everyone is selling a pleasant illusion and swears that it's real, she's nearly the honest one. She tells you to your face that it's a trick.
+It's also a warning about method. She can wear any face, and she does. From the moment you know that she's in the Dreamscape, nobody you meet there is certain to be who they look like, and that includes the ones you trust.

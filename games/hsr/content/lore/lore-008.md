@@ -2,29 +2,31 @@
 id: lore-008
 topic: shorts
 order: 80
-title: "Cloud Knights Martial Doctrine: On Swords"
-summary: "A lesson by a teacher whose name was taken out of the book."
+title: "Ichor of Two Dragons"
+summary: "Dan Feng raised a cup with four friends. Dan Heng is the one who's still paying for it."
 gameVersion: "4.8"
-video: { id: "gUXPNtSYmdk", seconds: 144 }
+video: { id: "M6jvUuarJbg", seconds: 343 }
 sources:
-  - label: "The official video and its description, published 2023-10-05"
-    url: https://www.youtube.com/watch?v=gUXPNtSYmdk
+  - label: "The official video and its description, published 2023-08-28"
+    url: https://www.youtube.com/watch?v=M6jvUuarJbg
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1021702
-refs: ["char:1212"]
+refs: ["char:1213", "char:1205", "char:1212"]
 ---
-It's presented as a lesson in swordsmanship. The teacher is Jingliu, once the Sword Champion of the Luofu and the reason the Cloud Knights are feared at all.
+Five friends drink together: Yingxing, Baiheng, Jingliu, Jing Yuan and Dan Feng, the High-Cloud Quintet. Everything else in this film happens after that toast, and none of it is as happy.
 
-There's a sword she describes to every beginner: three feet and seven inches long, with a weight you can feel. The one she carries now is as long, and weighs nothing. It's made of ice.
+It moves between two lives. One is Dan Feng, the high elder, who's judged for the use of a forbidden art. The verdict is a forced rebirth and banishment for ever. The other is Dan Heng, who wakes up with nothing but that verdict, and with Blade on his trail. In the end he gets on a train.
 
 ## What it means for the story
 
-That difference is her whole life in one detail. An ordinary sword has a weight because there's a person on the other end of it who has to decide to lift it. Jingliu comes from Cangcheng, a Xianzhou ship that was destroyed, and learned to fight so that it would never happen again. She became so good that nothing slowed her down. Then mara took hold of her, and there was nobody left who could.
+You learned on the Luofu that Dan Heng has the old elder's power. The film shows the part he doesn't talk about: he was punished as a child, for the acts of someone he can't remember being.
 
-Her name has been wiped from the records. The doctrine is still taught. Every Cloud Knight who learns those steps is being trained by a traitor, and most of them have no idea.
+The question it asks is whether they're the same person. The Luofu says yes, and so does Blade, who has every reason to want it to be so. Dan Heng gives his own answer. Dan Feng is his past, and isn't coming with him into his future.
 
-One person does. Jing Yuan was her student, and he had to be the one who stood in her way. When he teaches Yanqing with so much patience, and so many warnings, it's because he knows precisely how this lesson can end.
+That makes the ending matter more than the fights. On the Express no one asks for an elder. March 7th asks for a smile, for a photo. It may be the first time that anybody wanted something from him that Dan Feng couldn't have given.
+
+It also explains Blade a little. He's what became of Yingxing. He wasn't granted a new life in which to forget.

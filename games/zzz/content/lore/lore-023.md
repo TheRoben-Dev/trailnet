@@ -2,13 +2,13 @@
 id: lore-023
 topic: shorts
 order: 180
-title: "Death and Rebirth"
-summary: "Before there was Anby Demara, there was Soldier 0."
+title: "Oni Guardian"
+summary: "Yanagi does the paperwork for four people. There's a reason why she's armed."
 gameVersion: "3.2"
-video: { id: "rokzdR3JRR4", seconds: 184 }
+video: { id: "_-E2gjaiMhI", seconds: 265 }
 sources:
-  - label: "The official video and its description, published 2025-03-10"
-    url: https://www.youtube.com/watch?v=rokzdR3JRR4
+  - label: "The official video and its description, published 2024-11-04"
+    url: https://www.youtube.com/watch?v=_-E2gjaiMhI
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,15 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40651
-refs: ["char:1381", "char:1041"]
+requires: q40601
+refs: ["char:1221"]
 ---
-You've been through *Bury Your Tears With the Past*, so you know what Anby had kept from you. She was the first of the Silver Squad, clones whom the Defense Force had made in order to have soldiers that never say no. The film shows her as Soldier 0.
+Tsukishiro Yanagi is the deputy chief of Section 6. She plans the missions, writes the reports, and makes sure that Soukaku gets something to eat. The film is about what lies under so much order.
+
+It fits with the fifth chapter, in which Section 6 stood at the center of the storm.
 
 ## What it means for the story
 
-Both words in the title are meant exactly. Silver Squad was wiped from the files, and with it everyone in it. What walked out had no name, no papers and no notion of how one buys a hamburger. Nicole gave her the rest.
+There's oni blood in her too. Soukaku has the horns and the hunger, so it's plain to see. In Yanagi you'd hardly know. She's put it away as neatly as everything else, and only lets it out when there's nothing left to file.
 
-The hardest part of it is Soldier 11, who was called Harin, and was one of her sisters. Anby made sure that she would live. Harin only knew that she'd been left. They served the same city for years on two sides of a silence, and neither one knew how to break it. The army had taught them everything apart from that.
+That's why she's Soukaku's guardian, and not because a form says so. Once, somebody intended to use this child as a weapon. Yanagi knows what it's like to have such a thing inside, and what it takes to stay a person around it. She teaches it without lectures, with sandwiches and regular bedtimes.
 
-It changes a good deal about the first chapters. Anby's odd questions about films and food weren't a quirk. She was learning, on her own and as an adult, what others are given as children. And it changes how one looks at New Eridu, which was founded on a miracle and defended by people whom it had made to be used up.
+Section 6 is full of people whom the city needs and fears a little. Miyabi carries a sword that nobody ought to carry. Harumasa hides how ill he is. Yanagi keeps an eye on all of them, and gets asked whether the report is ready. It's ready. It has been since yesterday.

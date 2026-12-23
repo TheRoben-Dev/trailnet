@@ -2,29 +2,29 @@
 id: lore-042
 topic: shorts
 order: 420
-title: "Amphoreus' Saga of Heroes"
-summary: "All of those who carried a flame, in one place."
+title: "Trek: The Weight of the Earth"
+summary: "Dan Heng carries a world on his back, and for once he chose it."
 gameVersion: "4.8"
-video: { id: "A-rk1-hrdq0", seconds: 221 }
+video: { id: "Msj-hOY9u0A", seconds: 148 }
 sources:
-  - label: "The official video and its description, published 2025-09-24"
-    url: https://www.youtube.com/watch?v=A-rk1-hrdq0
+  - label: "The official video and its description, published 2025-09-23"
+    url: https://www.youtube.com/watch?v=Msj-hOY9u0A
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1043677
-refs: ["char:1401", "char:1402", "char:1403", "char:1404", "char:1405", "char:1406", "char:1407", "char:1408", "char:1409", "char:1410", "char:1412", "char:1413", "char:1414"]
+refs: ["char:1414"]
 ---
-The Chrysos Heirs, one after another: Aglaea, Tribbie, Anaxa, Hyacine, Mydei, Cipher, Castorice, Phainon, Hysilens and Cerydra. Two are among them who weren't born there, March 7th and Dan Heng.
+The developers advise watching this after version 3.6, and that's where it stands here. It's about Dan Heng, who went back into Amphoreus by himself and took on the Coreflame of Earth.
 
-Its place is where the story finally brings them together, when all twelve Coreflames are returned and Era Nova is completed.
+In the story you saw the outcome: the horned dragon, Georios's burden, and a new name for him, Permansor Terrae.
 
 ## What it means for the story
 
-You've met them out of order. Some had been dead for a thousand years when you arrived, some died in front of you, and a few you only knew as statues or as a name in somebody's sorrow. The saga puts them side by side, as if they'd been one company all along. In a way they were. Each only saw a stretch of the road, and handed on the flame.
+It belongs next to *Ichor of Two Dragons*. There, he was running from a life that he hadn't lived. Everyone wanted a dragon from him, and he had one answer: no.
 
-It has to be weighed against what you know of Amphoreus. All of this was a calculation, in the service of Irontomb. Its heroes were supposed to be numbers in it. If the saga is right, then they stopped being that at some point, without anybody deciding it, just by caring what became of each other.
+Here somebody needs one again. This time it's his friends, and nobody forces him. In the Grove he's confronted with everything the dragon has ever been: Dan Feng, the High-Cloud Quintet, and further back the ancestor Terravox and his wars. He doesn't deny them any longer. He listens, takes what he can use, and stays Dan Heng.
 
-That's the actual stake of the last act. It isn't about whether a world can be saved from a monster. It's whether people who were invented have a right to a tomorrow. The film has made up its mind. It gives each of them a name and a verse.
+It's a lovely turn that the power is Earth. The Vidyadhara are people of the water, and he's always been one who leaves: a passenger, an archivist, a man with a packed bag. To hold up the ground so that others can walk home means standing still. A trek is a long way on foot, with a load. He's the one doing the carrying, and he knows for whom.

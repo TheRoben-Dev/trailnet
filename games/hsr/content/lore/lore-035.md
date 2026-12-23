@@ -2,29 +2,29 @@
 id: lore-035
 topic: shorts
 order: 350
-title: "The Long Night of Serenity"
-summary: "In Aidonia it always snowed. Castorice was the one who couldn't touch anyone."
+title: "The First Dawn of Destiny"
+summary: "The Flame-Chase Journey began long before you heard of it. These were the first to set out."
 gameVersion: "4.8"
-video: { id: "ASoKhMbUFV0", seconds: 448 }
+video: { id: "br-FKJnXdrY", seconds: 182 }
 sources:
-  - label: "The official video and its description, published 2025-03-30"
-    url: https://www.youtube.com/watch?v=ASoKhMbUFV0
+  - label: "The official video and its description, published 2025-02-20"
+    url: https://www.youtube.com/watch?v=br-FKJnXdrY
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: m1040310
-refs: ["char:1407"]
+requires: m1040213
+refs: ["char:1402", "char:1403"]
 ---
-Before she came to Okhema, Castorice was the Holy Maiden of Aidonia, a land of snow that worships death. Whatever she touches dies. There, that was regarded as a holy gift, and they found a use for it.
+Amphoreus is ruled by Titans who have gone mad or fallen silent, and the Chrysos Heirs take their Coreflames, one at a time, to bring about a new world. This film goes back to the beginning of that journey.
 
-The film is about those years. You know how her road went on, because you walked the last part of it with her, along the River of Souls.
+You've just seen some of it yourself, when the power of time let you witness how Tribios took the Coreflame of Passage in Janusopolis.
 
 ## What it means for the story
 
-Aidonia didn't treat her as a monster. That would've been easier. It put her in a tower, bowed to her, and had her carry out death as a kindness. She was a child who looked down on others having a snowball fight. She wasn't told that she was lonely. She was told that she was sacred.
+The story you're told in Okhema is a clean one, with a prophecy and a line of heroes. The beginning wasn't clean. Tribios was a priestess who took a god's place. It broke her into many small selves who could carry the message, and there are fewer of them each time you count. You were at the funeral of one.
 
-It explains how gentle she is, and how careful. She keeps a step away from everybody, and remembers each of those she's had to let go. When she embraced you at the end of the underworld's story, it was the first time that she could hold someone without killing them.
+So becoming a demigod isn't a reward. Each Coreflame costs its bearer something they can't get back, and those who came first paid without any sign that it would work.
 
-And she stayed there. Somebody has to look after the dead of Amphoreus, and she took it on by choice. She was the maiden of death once because others had decided it. Now there's a difference, and for her it's the whole of it.
+It throws a light on Aglaea as well. She has led the journey for so long that her own feelings are wearing away, and people call her cold. She's the last who remembers how it began, and what was promised to those who didn't live to see it. She can't stop halfway. It would mean that they had died for nothing.

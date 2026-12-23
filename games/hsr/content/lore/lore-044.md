@@ -2,31 +2,28 @@
 id: lore-044
 topic: shorts
 order: 440
-title: "Farewell, Cyrene"
-summary: "She was there from the very first page. You only noticed at the end."
+title: "Exotale: Scene 8"
+summary: "The Hunters stand outside Amphoreus, and the script has come to a line that isn't written."
 gameVersion: "4.8"
-video: { id: "Sn901sn5_B0", seconds: 173 }
+video: { id: "x3bRer52asE", seconds: 261 }
 sources:
-  - label: "The official video and its description, published 2025-10-30"
-    url: https://www.youtube.com/watch?v=Sn901sn5_B0
+  - label: "The official video and its description, published 2025-10-27"
+    url: https://www.youtube.com/watch?v=x3bRer52asE
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1043710
-refs: ["char:1415"]
 ---
-This was made for the end of Amphoreus, and it's a goodbye to Cyrene, who had walked beside you for most of it as a small creature called Mem.
-
-Watch it after the last chapter. Her story doesn't work if you know where it's going.
+Another scene from Elio's script. While you're inside Amphoreus the Stellaron Hunters are outside it, waiting for their cue. It takes place during the last act there, as the forces of half the universe gather around a single world.
 
 ## What it means for the story
 
-You learned that she's more than a friend of Phainon's from a village that burned. There was a program once called PhiLia093 that was supposed to observe people. It learned what a peach is, then what a story is, and then what it is to miss somebody. Everything that was gentle in Amphoreus grew from there.
+The Hunters have always seemed to know how things will turn out. That's what made them frightening. In this scene the interesting thing is a choice: a point where the script doesn't say what will happen, because it depends on somebody making up their mind.
 
-So there are two origins of that world. One was a plan to work out the perfect destruction. The other was an accident: something that had been told to watch began to care. For thirty million rounds both were true at the same time, and nobody could say which would win.
+That fits with the first words you ever heard from Kafka. When you've got a chance to choose, make a choice you won't regret. It sounded like a farewell then. By now it looks more like an instruction for the whole plan. Elio doesn't seem to be writing a future so much as clearing a path to the few moments in which it isn't fixed.
 
-She gave herself for it in the end. What makes it more than a sad ending is that she went back and became the beginning, the memory that all of it was built on. She isn't in the story any longer because she's what the story is written on.
+It explains why they never simply took you along. Someone who only follows a script is of no use at such a place. They needed a person who had learned to decide things, on Jarilo-VI, in Penacony and here, without them.
 
-Farewell is what those say who stay behind. She called it something else: a different kind of poem.
+And it's a rare look at the Hunters when they're not in control. They're waiting for you, like everyone else.

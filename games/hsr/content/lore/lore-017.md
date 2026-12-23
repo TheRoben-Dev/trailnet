@@ -2,13 +2,13 @@
 id: lore-017
 topic: shorts
 order: 170
-title: "Kyoden: A Cleave Across the Transient World"
-summary: "Twelve swords were made to save Izumo. Then two more."
+title: "Rondo Across Countless Kalpas"
+summary: "A world called Izumo fought its gods for so long that only the fight was left."
 gameVersion: "4.8"
-video: { id: "Z3aWHMg92_U", seconds: 242 }
+video: { id: "e5xueJq4Lwc", seconds: 309 }
 sources:
-  - label: "The official video and its description, published 2024-03-21"
-    url: https://www.youtube.com/watch?v=Z3aWHMg92_U
+  - label: "The official video and its description, published 2024-03-18"
+    url: https://www.youtube.com/watch?v=e5xueJq4Lwc
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
@@ -17,14 +17,14 @@ status: draft
 requires: m1031801
 refs: ["char:1308"]
 ---
-A companion to *Rondo Across Countless Kalpas*, told like an old legend. Izumo forged twelve swords to defend itself, the Sentinels, with names such as Truth, Sky and Maw. When they weren't enough, there were two others: Origin and End.
+Acheron says that she's a Galaxy Ranger, which isn't true, and that she forgets things, which is. This is about what she can't put down: Izumo, the world she's from, and its twin Takamagahara, from where the gods came to destroy it.
+
+It all happened long ago. Neither world exists any more. When you see her walk through the dream in Penacony with a sword she won't draw, this is what she's walking away from.
 
 ## What it means for the story
 
-It's worth counting. Twelve swords for a world that still thinks of itself as something to protect. Two for one that has stopped expecting to survive, and has started to think about how the story closes.
+*Kalpa* means an age of the world, and a rondo is a melody that keeps coming back. The people of Izumo made swords out of what had been sent to kill them, and gave them to those who could bear it. It worked, again and again. Each victory cost a little of what they'd been trying to save.
 
-The game keeps the maker's account of this as well, with most of it blacked out. What can be read is that somebody handed a blade they'd made to a girl, and hoped. In the end the swords won, and there was no one left for them to defend.
+That's Nihility, and it's worse than defeat. IX, its Aeon, doesn't attack anyone. It simply is, and whoever comes too close stops seeing the point. Acheron went closer than anyone and came out on the other side as something that no longer has a name.
 
-The sword Acheron carries through Penacony comes from this history. It explains why she strikes with the sheath and leaves the blade inside. A weapon like that isn't made for a fight between people. When she did draw it, at the end of Aventurine's performance, it cut through the dream itself.
-
-*Transient world* is an old expression for the life we live, floating and soon over. Izumo's legend says that you can cut through that too. It doesn't say it was a good idea.
+But she still walks. In Penacony she asks you what you'd do if you knew how the journey ends. Coming from her it isn't a philosophical question. She has seen the end, and went on to see who else was on the road.

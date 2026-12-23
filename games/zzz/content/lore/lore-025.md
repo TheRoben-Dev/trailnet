@@ -2,13 +2,13 @@
 id: lore-025
 topic: shorts
 order: 200
-title: "When Birds Sing"
-summary: "Vivian cries, and then it happens. She decided to use the time in between."
+title: "Section 6 Unknown Footage"
+summary: "A recording from a Hollow. The signal breaks off."
 gameVersion: "3.2"
-video: { id: "m0Qire8nMUg", seconds: 105 }
+video: { id: "33sgh7TGuBQ", seconds: 100 }
 sources:
-  - label: "The official video and its description, published 2025-04-17"
-    url: https://www.youtube.com/watch?v=m0Qire8nMUg
+  - label: "The official video and its description, published 2024-12-04"
+    url: https://www.youtube.com/watch?v=33sgh7TGuBQ
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,19 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q40701
-refs: ["char:1331"]
+requires: q40601
+refs: ["char:1221", "char:1201", "char:1131", "char:1091"]
 ---
-Vivian belongs to Mockingbird, a band of thieves with excellent manners. She's also your greatest admirer, which can be a little exhausting. The film is about what she was before.
+*Unknown Area, Signal Disconnected...* is all that the title gives you. Yanagi, Soukaku, Harumasa and Miyabi go into a Hollow to clear it, as they do every week, and it turns into something else. Note that it has flashing pictures in it.
 
-It goes with the second part of *Bury Your Tears With the Past*, in which Mockingbird's leader settled an old account.
+It was published two weeks before the fifth chapter, as a warning of what was to come. It's locked until you've finished it.
 
 ## What it means for the story
 
-When she cries, she sees other people's misfortune before it comes. Nobody thanked her for it. To those around her she was the one who brought the disaster. An Exaltist called Landon raised her and found her useful. So as a child she learned that she was a curse, from people who earned something by it.
+It's made like a found recording, and it uses what you already know: these four don't get frightened. So you look at their faces, and only Miyabi seems to have noticed something. She doesn't say what.
 
-What changed it was very small. She wrote to a stranger on the Inter-Knot, a proxy by the name of Phaethon, and got a serious answer. It was one evening's work for you, and you've probably forgotten it. She's built her life on it.
+After *A Storm of Falling Stars* you understand it better. The danger to Section 6 didn't come out of a Hollow. It came from an office, with a uniform on, and it was aimed at her. And the sword that she carries has a curse on it.
 
-You can laugh about the shrine and the fan club. But she's one of the few who show what Phaethon really was. It wasn't a legend with a perfect record. It was somebody who replied. In a city where most are saved by accident, or for money, that's what she's looking for when she looks for you.
+There's also a hint about Harumasa, who jokes about being ill until people no longer ask. It's a good idea to ask.
+
+What exactly happened in that place isn't explained. I'd take it as a mood more than as a piece of evidence.

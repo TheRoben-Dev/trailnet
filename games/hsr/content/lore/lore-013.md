@@ -2,29 +2,30 @@
 id: lore-013
 topic: shorts
 order: 130
-title: "Sparkle: Behind the Curtain"
-summary: "There was a girl with no name, a troupe, and a mask. Which of them is Sparkle?"
+title: "A Night of Ever-Flame: Scene 33"
+summary: "Another numbered scene, in a burning house, and this time the guests are the monsters."
 gameVersion: "4.8"
-video: { id: "IpuQvbTwCWU", seconds: 168 }
+video: { id: "8eWVW8ml9G4", seconds: 186 }
 sources:
-  - label: "The official video and its description, published 2024-02-24"
-    url: https://www.youtube.com/watch?v=IpuQvbTwCWU
+  - label: "The official video and its description, published 2024-01-18"
+    url: https://www.youtube.com/watch?v=8eWVW8ml9G4
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1030701
-refs: ["char:1306"]
 ---
-A film about where Sparkle comes from, as far as anyone can tell. It takes place long before Penacony.
+The Ever-Flame Mansion is a company of Destruction's followers, led by Duke Inferno. With him are Akash the Tuner, Dubra the Scribe, Caterina the Shacklebound, and Constance, who is called the Dahlia. They burn what they visit. The Stellaron Hunters come to call.
 
-The game's own version of it goes like this. An orphan watched a travelling troupe, day after day, and above all one performer, a woman with black hair in two tails. One evening she went backstage. The performer gave her a mask and said that if others believe you're Sparkle, then you are.
+It happens some time before Penacony, and it has a scene number like the Hunters' other work. Elio wrote this evening as well.
 
 ## What it means for the story
 
-So *Sparkle* is a role. The one you know may be the second to play it, or the tenth. That sounds like a loss, of a real name and a real face. She'd say it's the opposite: somebody who had nothing was given permission to be anyone at all.
+You usually see the Destruction as an army: the Antimatter Legion, endless and without faces. This is a different sort of follower. The members of the Mansion have manners, names and a taste for drama, and chose this. It's a reminder that Nanook doesn't have to conquer anyone. There are always people who are glad to be asked.
 
-It makes her more than a troublemaker. In Penacony people pay to forget who they are for a night. Sparkle did it once, permanently, and never went back.
+It's also one of the few times you can see what the Hunters are for. On paper they're terrorists who collect Stellarons. Look at whom they fight and it becomes harder to say which side they're on.
 
-It's also a warning about method. She can wear any face, and she does. From the moment you know that she's in the Dreamscape, nobody you meet there is certain to be who they look like, and that includes the ones you trust.
+## The one with the flower's name {requires="m1033808" hint="About one of the guests, much later."}
+
+Constance is the guest to remember. She left the Destruction, joined the Memokeepers, and betrayed them too. By the time she turned up in Penacony again, the mansion had burned down, and nearly every memory of her with it.

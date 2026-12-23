@@ -2,13 +2,13 @@
 id: lore-040
 topic: shorts
 order: 350
-title: "Clockwork Knight"
-summary: "Roxy has a heart made of porcelain and metal, and a schedule to match."
+title: "A Perfect Day to Head Down the Mountain"
+summary: "Yixuan is a grandmaster. She'd like a bite to eat before we begin."
 gameVersion: "3.2"
-video: { id: "s-y-Vc1dVkU", seconds: 156 }
+video: { id: "B8qkTG12DJU", seconds: 227 }
 sources:
-  - label: "The official video and its description, published 2026-09-28"
-    url: https://www.youtube.com/watch?v=s-y-Vc1dVkU
+  - label: "The official video and its description, published 2025-06-04"
+    url: https://www.youtube.com/watch?v=B8qkTG12DJU
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q42306
-refs: ["char:1621", "char:1611"]
+requires: q40821
+refs: ["char:1371"]
 ---
-Roxy Ifrita Pryce runs the Flint Workshop. Claret Flint has the ideas there. Roxy makes sure that there's still a roof over them. The film is about her, and about what's ticking in her chest.
+Yixuan is the thirteenth High Preceptor of Yunkui Summit, a school that has fought corruption since long before there was Ether science. In this film she comes down from her mountain, in a very good mood.
 
-It goes with the third chapter of the third season, the latest that TrailNet knows.
+It goes with the first chapter of the second season, when she comes to Waifei Peninsula and becomes your teacher.
 
 ## What it means for the story
 
-Her heart was replaced by one that's made of Porcelloy. It keeps her alive on one condition: it needs the blood of a Flint. So she depends on Claret in a way that no contract could describe, and Claret on her, if you ask who has done the accounts and the cooking all these years.
+She arrives just when your old life has stopped working. The account that made you Phaethon is gone, and one of you has something in the eyes that no doctor understands. Yixuan takes a look, asks a few questions and enrolls you both. It's the first time in years that someone has offered you help and not a contract.
 
-One could make something sinister of it. A noble house, a servant, a debt that can't ever be paid off: Roscaelifer has more than enough of those. The two of them have made a friendship of it. It can't always be easy to tell apart what one owes and what one gives. Perhaps that's why she works so much more than is good for her.
+Yunkui Summit also changes the scale of things. So far everything in this story was about eleven years, about one city and those who govern it. Her school has methods, names and quarrels that are much older. It has seen Hollows as something to be lived with and driven out, never as a resource. You could've done with that opinion earlier.
 
-She thinks of herself as ordinary, next to all those geniuses. Clockwork isn't brilliant either. It just doesn't stop. In a city that's in love with the extraordinary, she's the one who winds up all the others. It would be good if someone did it for her once in a while.
+The good mood is real, and it's also a discipline. What it rests on is told in the other film about her, *For My Yixuan*.

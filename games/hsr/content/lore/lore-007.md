@@ -2,31 +2,32 @@
 id: lore-007
 topic: shorts
 order: 70
-title: "Ichor of Two Dragons"
-summary: "Dan Feng raised a cup with four friends. Dan Heng is the one who's still paying for it."
+title: "Exodus of the Five Dragons"
+summary: "Why the Vidyadhara live on the Xianzhou ships, and what they left behind to do it."
 gameVersion: "4.8"
-video: { id: "M6jvUuarJbg", seconds: 343 }
+video: { id: "5XBXReAfDOM", seconds: 182 }
 sources:
-  - label: "The official video and its description, published 2023-08-28"
-    url: https://www.youtube.com/watch?v=M6jvUuarJbg
+  - label: "The official video and its description, published 2023-08-26"
+    url: https://www.youtube.com/watch?v=5XBXReAfDOM
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1021702
-refs: ["char:1213", "char:1205", "char:1212"]
+refs: ["char:1213"]
 ---
-Five friends drink together: Yingxing, Baiheng, Jingliu, Jing Yuan and Dan Feng, the High-Cloud Quintet. Everything else in this film happens after that toast, and none of it is as happy.
+The Vidyadhara are the horned people of the Luofu, who are reborn from an egg instead of growing old. This film is about how they came to be there: five dragon lines, and a home they left.
 
-It moves between two lives. One is Dan Feng, the high elder, who's judged for the use of a forbidden art. The verdict is a forced rebirth and banishment for ever. The other is Dan Heng, who wakes up with nothing but that verdict, and with Blade on his trail. In the end he gets on a train.
+It's ancient history by the time you arrive. You've seen what remains of it yourself, when Dan Heng parted the sea over Scalegorge Waterscape.
 
 ## What it means for the story
 
-You learned on the Luofu that Dan Heng has the old elder's power. The film shows the part he doesn't talk about: he was punished as a child, for the acts of someone he can't remember being.
+That sunken place was the reason for the bargain. The Vidyadhara gave up their own waters so that the Ambrosial Arbor could be sealed beneath them, and their high elder has been the seal's guardian ever since. It's a sacrifice their hosts like to praise and don't always repay.
 
-The question it asks is whether they're the same person. The Luofu says yes, and so does Blade, who has every reason to want it to be so. Dan Heng gives his own answer. Dan Feng is his past, and isn't coming with him into his future.
+Two consequences run through everything on the Luofu.
 
-That makes the ending matter more than the fights. On the Express no one asks for an elder. March 7th asks for a smile, for a photo. It may be the first time that anybody wanted something from him that Dan Feng couldn't have given.
+- **The number never grows.** The Vidyadhara are reborn, but they have no children. Every one who's truly lost is lost for good, which is why their preceptors are so frightened, and so ruthless.
+- **An elder isn't really a person to them.** He's an office with a power attached, handed from one life to the next. When Dan Heng says that he's not the one they're waiting for, he's refusing the oldest arrangement his people have.
 
-It also explains Blade a little. He's what became of Yingxing. He wasn't granted a new life in which to forget.
+Without this history his refusal looks like modesty. With it, it's closer to a rebellion.

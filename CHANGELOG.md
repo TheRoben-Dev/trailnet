@@ -4,7 +4,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
-- The developers' own short films are in the Lore tab, 53 for Star Rail and 35 for Zenless Zone Zero, in the order of the story. Each one has a text on
+- The developers' own short films and story scenes are in the Lore tab, 60 for Star Rail and 55 for Zenless Zone Zero, in the order of the story. Each one has a text on
   where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
 - Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.
 - Zenless: the link back to Lore above a story can be seen again.

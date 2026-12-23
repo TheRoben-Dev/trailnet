@@ -2,31 +2,28 @@
 id: lore-039
 topic: shorts
 order: 390
-title: "Hark! There's Revelry Atop the Divine Mountain"
-summary: "After thirty million lifetimes Phainon gets a single chance to hit back."
+title: "Fables About the Stars, Part 2"
+summary: "Four ways for everything to end, and one god who looks forward to it."
 gameVersion: "4.8"
-video: { id: "xQbetWZS-zs", seconds: 288 }
+video: { id: "io9W-dvBTog", seconds: 306 }
 sources:
-  - label: "The official video and its description, published 2025-07-01"
-    url: https://www.youtube.com/watch?v=xQbetWZS-zs
+  - label: "The official video and its description, published 2025-06-23"
+    url: https://www.youtube.com/watch?v=io9W-dvBTog
   - label: "The game's own mission log and character stories"
     url: https://gitlab.com/Dimbreath/turnbasedgamedata
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: m1040505
-refs: ["char:1408"]
 ---
-You've reached the end of Phainon's road, and learned that he's Khaslana, the Flame Reaver. He carried the Coreflames through more than thirty million cycles so that Era Nova wouldn't be completed. This film is what he does with all that fire.
+The second of the *Fables About the Stars* is about endings. It speaks of a theory of four apocalypses, of the omens that go before them, and of Nanook, the Destruction.
 
-He goes for Nanook. It happens at the very end of the chapter, while you're carried on into the new world.
+It came out just before the story in which you learned what's really growing inside Amphoreus. It makes the most sense right after that.
 
 ## What it means for the story
 
-Between him and the Aeon stands Zephyro, one of the Lord Ravagers. He gets past. He strikes the Destruction itself, and leaves a scratch on its face.
+Before, the Destruction may have seemed the simplest of the Paths: it breaks things. The fable gives it an argument. The universe is running down. One day all stars will be out and everything will have the same temperature, and nothing will ever happen again. If that's the end in any case, Nanook says, then what lives on is the mistake.
 
-A scratch sounds like very little. But no mortal gets to touch an Aeon. This one came from inside a simulation, from a world which, as far as the universe is concerned, was never real. Everything he was made of had been meant as a weapon for the one he struck with it.
+You've met the result. Irontomb is a Lord Ravager who's still being born, and Amphoreus is its cradle: a world run as a calculation, thirty million times over, to work out how to destroy everything that thinks. Neither Titans nor heroes were the point of it. They were the working.
 
-And he pays for it. Irontomb takes him in. That's why his place in the story isn't finished, and why it's now yours too. The Deliverer was never a single person. It's a task, and he held on to it until there was somebody he could hand it to.
-
-The title has a bitter sound. The gods are having a feast on their mountain. Someone has just come in without an invitation.
+Against that stands Phainon, who saw all of those rounds and said no each time. The theory allows for four ways in which things end. It has no line for someone who won't agree to any of them.

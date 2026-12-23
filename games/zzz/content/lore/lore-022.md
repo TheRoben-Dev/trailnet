@@ -2,13 +2,13 @@
 id: lore-022
 topic: shorts
 order: 170
-title: "This Starlit Night"
-summary: "The most famous voice in New Eridu, on an evening when she'd rather be anyone."
+title: "Flickering Candlelight"
+summary: "The first time that you see Section 6 at work, and it isn't enough."
 gameVersion: "3.2"
-video: { id: "RUtcNdWbpUM", seconds: 245 }
+video: { id: "Rp9YEFcwBiQ", seconds: 69 }
 sources:
-  - label: "The official video and its description, published 2025-01-21"
-    url: https://www.youtube.com/watch?v=RUtcNdWbpUM
+  - label: "The official video and its description, published in July 2024"
+    url: https://www.youtube.com/watch?v=Rp9YEFcwBiQ
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -17,16 +17,16 @@ author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 requires: q40601
-refs: ["char:1311"]
+refs: ["char:1091"]
 ---
-Astra Yao is the biggest star the city has. The film is about her voice, and about the woman who's behind it when the lights are out.
+You're in Hollow Zero for your license when everything goes wrong, and suddenly there are four people from Hollow Special Operations around you. This is the scene in which Hoshimi Miyabi draws her sword.
 
-It came out between the great battle of the fifth chapter and whatever comes next, and that's when it's best watched: the city has survived, and wants to sing.
+It belongs to the early days of your work in the Hollow. It stays locked here until the third chapter is done, since its exact place isn't fixed.
 
 ## What it means for the story
 
-New Eridu needs stars nearly as much as it needs Void Hunters. After the days of *A Storm of Falling Stars* the sirens have stopped, and people have to be told that they can go out again. A concert does it better than a statement from the mayor.
+It was a clean cut, you're told, and it should have been over. It felt more like chalk on a blackboard. The opponent is Nineveh, and it hardly takes notice.
 
-Astra knows that, and takes it seriously. She also knows that she's worth a lot to those who sell her. She's guarded round the clock, mostly by Evelyn, her manager, who's rather more than a manager. A cage can have very good acoustics.
+It's a clever way to introduce the strongest swordswoman in the city. Others would've shown her winning. You see that there's something she can't cut, and that she doesn't lose her nerve. So you know two things at once: how good she is, and how deep Hollow Zero goes.
 
-What makes her likeable is that she wants to know. She sneaks out to a video shop, asks silly questions and walks into Hollows, which nobody would insure. Her songs are about ordinary life, and she's had to steal every bit of it. When she sings of a starlit night, it's a thing that she's seen mostly through a car window.
+A candle that flickers hasn't gone out. You could say that about the light that Section 6 brings into the place, and also about New Eridu, which has built itself right next to the dark. And you could say it about Miyabi. What it costs her to carry that sword is something you find out much later.

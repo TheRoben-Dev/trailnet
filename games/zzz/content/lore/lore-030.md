@@ -2,13 +2,13 @@
 id: lore-030
 topic: shorts
 order: 250
-title: "No Strange Happenings in Lumina Square"
-summary: "Seed goes to town. Officially, nothing happened."
+title: "This Starlit Night"
+summary: "The most famous voice in New Eridu, on an evening when she'd rather be anyone."
 gameVersion: "3.2"
-video: { id: "QKJj_AUOMTY", seconds: 171 }
+video: { id: "RUtcNdWbpUM", seconds: 245 }
 sources:
-  - label: "The official video and its description, published 2025-09-01"
-    url: https://www.youtube.com/watch?v=QKJj_AUOMTY
+  - label: "The official video and its description, published 2025-01-21"
+    url: https://www.youtube.com/watch?v=RUtcNdWbpUM
   - label: "The game's own agent files"
     url: https://github.com/malu-no996/ZenlessData
   - label: "Chapter summaries: ZZZ Lore"
@@ -16,17 +16,17 @@ sources:
 author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
-requires: q41344
-refs: ["char:1461"]
+requires: q40601
+refs: ["char:1311"]
 ---
-The lighter film about Seed, and the title sounds like the last sentence of a report that somebody had to write afterwards. She's off duty in Lumina Square, among people who go shopping.
+Astra Yao is the biggest star the city has. The film is about her voice, and about the woman who's behind it when the lights are out.
 
-It fits in anywhere around the third chapter of the season. After *Love, Death & Constructs* you'll look at it differently.
+It came out between the great battle of the fifth chapter and whatever comes next, and that's when it's best watched: the city has survived, and wants to sing.
 
 ## What it means for the story
 
-She grew up among soldiers and machines, with a construct for a father. She knows how to strip a gun and how to sleep standing up. She has no idea what one does on a free afternoon. So she observes the civilians as if they were a phenomenon, and takes part.
+New Eridu needs stars nearly as much as it needs Void Hunters. After the days of *A Storm of Falling Stars* the sirens have stopped, and people have to be told that they can go out again. A concert does it better than a statement from the mayor.
 
-Obol Squad consists of people for whom the ordinary world is foreign territory. Soldier 11 doesn't know what to call you. Trigger can't see the shop windows. Seed finds all of it interesting, and maybe she's the one with the best chance of getting there.
+Astra knows that, and takes it seriously. She also knows that she's worth a lot to those who sell her. She's guarded round the clock, mostly by Evelyn, her manager, who's rather more than a manager. A cage can have very good acoustics.
 
-It's what the squad is fighting for, after all, though no one ever puts it like that: a square in which nothing strange happens. If a report from there has nothing worse in it than Seed on her day off, it was a good day.
+What makes her likeable is that she wants to know. She sneaks out to a video shop, asks silly questions and walks into Hollows, which nobody would insure. Her songs are about ordinary life, and she's had to steal every bit of it. When she sings of a starlit night, it's a thing that she's seen mostly through a car window.
