@@ -86,11 +86,11 @@ function Shown({ game, stats }: { game: Game; stats: Stats }): JSX.Element {
 
 function Key({ wrong, saved }: { wrong: boolean; saved(): void }): JSX.Element {
   const [key, setKey] = useState("");
-  const [failed, fail] = useState(false);
+  const [failed, fail] = useState<"refused" | "admin" | null>(null);
   const save = async (): Promise<void> => {
-    fail(false);
+    fail(null);
     const response = await fetch("/api/games/fortnite/key", { method: "POST", headers: { "Content-Type": "application/json", "X-TrailNet": "1" }, body: JSON.stringify({ key: key.trim() }) }).catch(() => null);
-    if (response?.ok) saved(); else fail(true);
+    if (response?.ok) saved(); else fail(response?.status === 403 ? "admin" : "refused");
   };
   return (
     <div class="suggest">
@@ -100,7 +100,7 @@ function Key({ wrong, saved }: { wrong: boolean; saved(): void }): JSX.Element {
         <label class="grow">Key<input type="password" autocomplete="off" value={key} onInput={(e) => setKey(e.currentTarget.value)} /></label>
         <button disabled={!key.trim()}>Save the key</button>
       </form>
-      {failed && <Notice kind="bad">The server didn't take that key. Check that you copied all of it.</Notice>}
+      {failed && <Notice kind="bad">{failed === "admin" ? "Only an admin of this TrailNet can save the key. Ask them to do it on this page." : "The server didn't take that key. Check that you copied all of it."}</Notice>}
     </div>
   );
 }

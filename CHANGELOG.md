@@ -4,6 +4,10 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Accounts with a PIN. Make your profile the admin under Settings, Accounts, and add the others there. Everyone then signs in, and the server
+  only gives them their own profile. Until you do that, everything works as before.
+- Profiles you already have keep their progress, and stay locked until the admin gives them a PIN.
+- Wrong PINs make the next try wait longer and longer. If the admin's PIN is lost, `trailnetctl reset-pin` on the server gives a new one.
 - The developers' own short films and story scenes are in the Lore tab, 60 for Star Rail and 55 for Zenless Zone Zero, in the order of the story. Each one has a text on
   where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
 - Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.
