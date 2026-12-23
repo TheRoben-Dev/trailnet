@@ -697,6 +697,8 @@ test("Warframe: things are ticked, found and counted, offline too", async ({ con
   await page.getByRole("checkbox", { name: "E Prime is done", exact: true }).check();
   await expect(standing).toContainText("3,976 more mastery");
   await page.getByRole("link", { name: "Drops" }).first().click();
+  // The page before it has a search field of the same name.
+  await expect(page.getByRole("heading", { name: "Drops", level: 1 })).toBeVisible();
   await page.getByLabel("Search", { exact: true }).fill("rhino prime chassis");
   await page.getByRole("link", { name: "Rhino Prime Chassis Blueprint" }).click();
   await expect(page.locator("main")).toContainText("Part of Rhino Prime");
