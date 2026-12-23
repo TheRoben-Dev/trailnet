@@ -417,11 +417,11 @@ test("guides: search, topics and going back to the same list", async ({ context,
   await expect(page.getByText("No guide you can read yet fits that")).toBeVisible();
 });
 
-// In parts, because there are too many pages for one test's time limit.
+// One part for each game, because there are too many pages for one test's time limit.
 const gameOf = (path: string): string => path.split("/")[1]!;
-const PARTS: [string, string[]][] = [["Star Rail", PAGES.filter((p) => gameOf(p) === "hsr")], ["Zenless", PAGES.filter((p) => gameOf(p) === "zzz")], ["other", PAGES.filter((p) => !["hsr", "zzz"].includes(gameOf(p)))]];
+const PARTS = [...new Set(PAGES.map(gameOf))].map((game) => [game, PAGES.filter((p) => gameOf(p) === game)] as const);
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) for (const [part, pages] of PARTS) {
-  test(`${name}: every ${part} page is accessible and fits`, async ({ browser, request }) => {
+  test(`${name}: every page of ${part || "TrailNet"} is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
