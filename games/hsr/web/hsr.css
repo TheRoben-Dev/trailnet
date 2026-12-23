@@ -69,6 +69,17 @@
     .gain { margin-right: .9rem; display: inline-block; margin-top: .35rem; } }
   .gain { color: var(--good); font-weight: 600; white-space: nowrap; } .fixes .gain, .stop-head .gain { background: color-mix(in oklab, var(--good) 14%, transparent); border-radius: 99rem; padding: .05rem .75rem; } .sums { margin-top: 1.5rem; } .suggest h2 { font-size: 1.25rem; margin: .8rem 0 .2rem; }
 
+  .pace { display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: baseline; margin: .3rem 0; b { font: 700 2.4rem/1.1 var(--head); } }
+  .pace-goal { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .growth { display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); > * { min-width: 0; } }
+  .past { list-style: none; padding: 0; margin: .5rem 0; li { display: flex; gap: 1rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); &:last-child { border: 0; } > b { flex: none; min-width: 2.2rem; text-align: right; font: 650 1.3rem var(--head); } } small { display: block; color: var(--muted); font-size: .92rem; } .num { margin-left: .4rem; } }
+  .changed { margin: 1rem 0; h2 { font-size: 1.25rem; margin: 0; } ul { display: grid; gap: .3rem 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); } small { display: block; color: var(--muted); } }
+  .climb { margin: 1rem 0; > p { display: flex; justify-content: space-between; margin: .2rem 0 0 2rem; color: var(--muted); font-size: .88rem; } }
+  .climb-plot { position: relative; height: 9rem; margin-left: 2rem; svg { width: 100%; height: 100%; display: block; }
+    i { position: absolute; width: 1.5rem; height: 1.5rem; translate: -50% -50%; display: grid; place-items: center; &::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--raise); }
+      > span { position: absolute; z-index: 1; bottom: 100%; padding: .2rem .7rem; border-radius: 99rem; background: var(--lift); border: 1px solid var(--line-strong); font: 500 .88rem var(--body); white-space: nowrap; opacity: 0; pointer-events: none; } &:hover { z-index: 1; > span { opacity: 1; } } &.start > span { left: 0; } &.end > span { right: 0; } } }
+  .climb-scale { position: absolute; right: 100%; margin-right: .5rem; translate: 0 -50%; color: var(--muted); font-size: .85rem; } .climb-area { fill: var(--accent); opacity: .13; }
+
   /* Farm next: stops along a marked trail */
   .chips button:has(.picture) { padding-left: .4rem; &[aria-pressed=false] .picture { filter: grayscale(1); } }
   .stops { padding: 0; list-style: none; counter-reset: stop; position: relative; display: grid; gap: 1.1rem; --rail: clamp(2.6rem, 6vw, 4.2rem); padding-left: var(--rail);

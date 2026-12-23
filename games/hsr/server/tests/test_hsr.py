@@ -54,8 +54,18 @@ def test_builds() -> None:
     acheron = data["characters"]["1308"]
     assert acheron["mains"]["rope"] == ["AttackAddedRatio"] and acheron["cone"] == "23024"
     assert acheron["variants"][0]["sets"][0]["names"] == ["Pioneer Diver of Dead Waters"]
+    speeds = {cid: c["variants"][0]["speed"] for cid, c in data["characters"].items() if c["variants"] and c["variants"][0]["speed"]}
+    assert speeds["1409"] == 200 and acheron["variants"][0]["speed"] is None and all(100 <= s <= 200 for s in speeds.values())
     # Announced but unreleased characters are in the source. They must not get through.
     assert "1514" not in data["released"] and "1514" not in json.dumps(data["characters"])
+
+
+def test_an_unreadable_speed_target_only_loses_the_target() -> None:
+    files = read("optimizer")
+    path = next(p for p, s in files.items() if "threshold: 200" in s)
+    files[path] = files[path].replace("threshold: 200", "threshold: fastest(200)")
+    data = builds.normalize({k: v.encode() for k, v in files.items()})
+    assert data["problems"] == {} and data["characters"]["1409"]["variants"][0]["speed"] is None
 
 
 def test_one_unreadable_character_does_not_lose_the_rest() -> None:

@@ -21,7 +21,7 @@ SHARED = ("src/lib/constants/constants.ts", "src/lib/scoring/scoringConstants.ts
 GAME_DATA = "src/data/game_data.json"
 SLOTS = {"Body": "body", "Feet": "feet", "PlanarSphere": "sphere", "LinkRope": "rope"}
 SIMULATIONS = {"simulation": "dps", "supportSimulation": "support", "healSimulation": "heal", "shieldSimulation": "shield"}
-PARSER_VERSION = 2
+PARSER_VERSION = 3
 
 # The optimizer's stat names, as the game's own property ids.
 STATS = {
@@ -150,8 +150,19 @@ def character(
             "sets": tagged(own["relicSets"], everything["relicSets"]),
             "planars": tagged(own["ornamentSets"], everything["ornamentSets"]),
             "teams": teams(everything, released, cones),
+            "speed": speed(simulation, scope),
         })
     return {"weights": weights, "mains": parts, "cone": cone if cone in cones else None, "variants": variants}
+
+
+def speed(simulation: Any, scope: dict[str, Any]) -> float | None:
+    """The speed the source won't score a build below. Few characters have one, and it's not worth losing the rest over."""
+    try:
+        marks = obj(simulation, scope, {"hardBreakpoints"}).get("hardBreakpoints") or []
+        return max((float(m["threshold"]) for m in marks if m["stat"] == scope["Stats"]["SPD"]), default=None)
+    except (Unsupported, KeyError, TypeError, ValueError) as error:
+        log.warning("a speed target could not be read: %s", error)
+        return None
 
 
 def tagged(own: list[Any], every: list[Any]) -> list[dict[str, Any]]:

@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { Facts } from "@core/types";
 import { finished, published, seeFor } from "../../../web/tests/data";
 import { plan } from "./farm";
+import { past, remember, steps } from "./history";
 import { calendar, timeLeft, type News, type NewsItem } from "./news";
-import { check, idealSubs, maxRoll, pickBuild, scoreSlot, wears } from "./score";
+import { check, idealSubs, maxRoll, pickBuild, rate, scoreSlot, scoreSpeed, wears } from "./score";
 import { pack, unpack, type Account } from "./showcase";
-import { baseStats, show, statSheet } from "./stats";
+import { have, need, nextStep, reaches, speedFor, STEPS, turns } from "./speed";
+import { baseStats, show, speedOf, statSheet } from "./stats";
 import { isHidden, type Cone, type Files, type SafeCharacter, type View } from "./types";
 import { entities, makeView, ownKey } from "./view";
 
@@ -120,9 +122,9 @@ describe("a real showcase", () => {
 });
 
 describe("scores", () => {
-  const { gear, cones } = imported;
+  const { gear } = imported;
   const build = pickBuild(acheron)!;
-  const result = check(gear, cones, acheron, build, acheron.shown!);
+  const result = check(imported, acheron, build, acheron.shown!);
   it("matches a relic worked out by hand", () => {
     // Feet: ATK% at +15 gives 40. CRIT DMG has 2 rolls with 1 step: 2 × 5.184% + 0.648% = 11.016%, or 1.7 of the best
     // 6.48% roll. Its weight is 1, and SPD, DEF and HP% have none. The best possible feet have CRIT Rate, CRIT DMG and
@@ -154,7 +156,7 @@ describe("scores", () => {
   });
   it("handles missing relics", () => {
     const march = imported.characters.get("1001")!;
-    const empty = check(gear, cones, march, pickBuild(march)!, march.shown!);
+    const empty = check(imported, march, pickBuild(march)!, march.shown!);
     expect(empty.fixes.filter((f) => f.kind === "missing").length).toBe(6);
     expect(empty.total).toBeCloseTo(5 * 20 / 80, 9);
     expect(empty.fixes.some((f) => f.kind === "cone")).toBe(true);
@@ -170,13 +172,100 @@ describe("scores", () => {
     for (const c of imported.characters.values()) {
       for (const b of [c.build, c.enhanced]) {
         if (!b) continue;
-        const r = check(gear, cones, c as SafeCharacter, b, acheron.shown!);
+        const r = check(imported, c as SafeCharacter, b, acheron.shown!);
         expect(r.total).toBeGreaterThanOrEqual(0);
         expect(r.total).toBeLessThanOrEqual(100);
       }
     }
   });
   it("needs weights to have an ideal", () => expect(idealSubs(gear, {}, "HPDelta")).toBe(0));
+});
+
+describe("speed", () => {
+  it("knows the breakpoints", () => {
+    // turns × 10,000 ÷ the action value of that many cycles, which is 150, 250 or 350.
+    expect(STEPS.map(speedFor)).toEqual([120, 133.334, 142.858, 160, 171.429, 200]);
+    for (const s of STEPS) expect([turns(speedFor(s), s.cycles), turns(speedFor(s) - 0.1, s.cycles)]).toEqual([s.turns, s.turns - 1]);
+    expect([nextStep(133.4)?.turns, nextStep(250)]).toEqual([5, null]);
+  });
+  it("never rounds a miss into a hit", () => {
+    expect([have(133.29), need(133.334), need(120), reaches(133.3, 133.334), reaches(133.4, 133.334)]).toEqual(["133.2", "133.4", "120", false, true]);
+  });
+  it("gives half the points for getting closer and the rest for arriving", () => {
+    expect([scoreSpeed(100, 100, 120), scoreSpeed(100, 110, 120), scoreSpeed(100, 119.9, 120), scoreSpeed(100, 120, 120), scoreSpeed(125, 125, 120)])
+      .toEqual([0, 2.5, expect.closeTo(4.975, 9) as number, 10, 10]);
+  });
+  const { now, base } = speedOf(acheron, acheron.shown!, imported.cones.get("23024"), imported.sets)!;
+  const plain = rate(imported, acheron)!;
+  it("changes nothing without a target", () => {
+    expect(plain.speed).toBeNull();
+    expect(rate(imported, { ...acheron, speedGoal: 0 })).toEqual(plain);
+  });
+  it("counts a target from the player, and a miss becomes something to fix", () => {
+    const aim = (speedGoal: number): ReturnType<typeof check> => rate(imported, { ...acheron, speedGoal })!;
+    const hit = aim(Math.floor(now)), miss = aim(200);
+    const relics = plain.slots.reduce((a, s) => a + s.score, 0) / 600;
+    expect(hit.total).toBeCloseTo(plain.total - 10 * relics + 10, 9);
+    expect(miss.speed!.points).toBeCloseTo((5 * (now - base)) / (200 - base), 9);
+    expect(miss.fixes.find((f) => f.kind === "speed")!.gain).toBeGreaterThan(5);
+    expect(hit.fixes.some((f) => f.kind === "speed")).toBe(false);
+  });
+  it("uses the source's target until the player picks another", () => {
+    const build = { ...acheron.build!, variants: acheron.build!.variants.map((v) => ({ ...v, speed: 160 })) };
+    expect(rate(imported, { ...acheron, build })!.speed!.want).toBe(160);
+    expect(rate(imported, { ...acheron, build, speedGoal: 120 })!.speed!.want).toBe(120);
+    expect(rate(imported, { ...acheron, build, speedGoal: 0 })!.speed).toBeNull();
+    expect(view({ ...DONE, ...pack(account), "spd/1308": 142.858 }).characters.get("1308")!.speedGoal).toBe(142.858);
+  });
+});
+
+describe("build history", () => {
+  const at = (n: number): string => new Date(Date.UTC(2026, 11, 1) + n * 86_400_000).toISOString();
+  /** Acheron's import on a day, with her feet at some level. */
+  const day = (n: number, level: number): Record<string, string> => {
+    const packed = JSON.parse(pack(account)["show/1308"] as string) as unknown[];
+    (packed[6] as [string, number][])[3]![1] = level;
+    packed[7] = at(n);
+    return { "show/1308": JSON.stringify(packed) };
+  };
+  const play = (days: [number, number][], uid = "700000001"): Facts => days.reduce<Facts>((facts, [n, level]) => {
+    const now = day(n, level);
+    return Object.fromEntries(Object.entries({ ...facts, uid, ...now, ...remember(facts, now) }).filter(([, v]) => v !== null));
+  }, { uid });
+  const kept = (facts: Facts): string[] => past(facts, "1308", raw.gear).map((s) => s.at);
+
+  it("keeps a version once something about it changes", () => {
+    expect(kept(play([[1, 0], [2, 0], [3, 15], [4, 15]]))).toEqual([at(2)]);
+    expect(kept(play([[1, 0], [2, 6], [3, 15]]))).toEqual([at(1), at(2)]);
+  });
+  it("ignores an older answer, and anything added after the time", () => {
+    const now = play([[5, 9]]);
+    expect(remember(now, day(4, 3))).toEqual({});
+    const more = JSON.stringify([...JSON.parse(day(6, 9)["show/1308"]!) as unknown[], "traces"]);
+    expect(remember(now, { "show/1308": more })).toEqual({});
+  });
+  it("shows what each import changed", () => {
+    const facts = { ...DONE, ...play([[1, 0], [2, 15]]) }, v = view(facts);
+    const [first, second] = steps(v, v.characters.get("1308")!, facts);
+    // 40 main stat points for levels 0 to 15, on one relic of six that share 75 points.
+    expect(second!.gain).toBeCloseTo((40 * 0.75) / 6, 9);
+    expect([first!.gain, second!.slots, second!.other]).toEqual([null, [{ slot: "feet", from: 15, to: 55 }], []]);
+  });
+  it("keeps the first and the newest when it's full, and thins out the middle", () => {
+    const facts = play(Array.from({ length: 40 }, (_, i) => [i, i % 2 ? 15 : 3]));
+    const list = kept(facts);
+    expect([list.length, list[0], list.at(-1)]).toEqual([20, at(0), at(38)]);
+  });
+  it("doesn't mix two accounts", () => {
+    const mine = play([[1, 0], [2, 6]]), now = day(3, 15);
+    const theirs = { ...mine, uid: "700000009", ...now, ...remember(mine, now) };
+    expect(kept(theirs)).toEqual([]);
+    expect(kept({ ...theirs, uid: "700000001" })).toEqual([at(1), at(2)]);
+  });
+  it("survives damaged facts", () => {
+    expect(remember({ "show/1308": "{" }, day(1, 1))).toEqual({});
+    expect(past({ uid: "1", "past/1/1308/5": "nope" }, "1308", raw.gear)).toEqual([]);
+  });
 });
 
 describe("farm next", () => {

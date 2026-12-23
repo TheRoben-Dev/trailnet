@@ -1,4 +1,4 @@
-import { check, MAIN, pickBuild, POINTS, SUBS, TARGET, type Check } from "./score";
+import { MAIN, POINTS, rate, SUBS, TARGET, type Check } from "./score";
 import { isHidden, SLOTS, type SafeCharacter, type SetChoice, type Slot, type View } from "./types";
 
 export interface Need { character: string; set: string; slots: Slot[]; gain: number; wearing: boolean }
@@ -25,9 +25,8 @@ export function plan(view: View, skip: ReadonlySet<string> = new Set()): Plan {
   const locked = new Set<string>();
   for (const c of view.characters.values()) {
     if (!c.shown || skip.has(c.id)) continue;
-    const build = pickBuild(c);
-    if (!build) { unscored.push(c.id); continue; }
-    const result = check(view.gear, view.cones, c, build, c.shown);
+    const result = rate(view, c);
+    if (!result) { unscored.push(c.id); continue; }
     const cheap = result.fixes.filter((f) => f.kind === "upgrade");
     if (cheap.length > 0) upgrades.push({ character: c.id, slots: cheap.map((f) => f.slot!), gain: sum(cheap.map((f) => f.gain)) });
     if (!result.variant) { unscored.push(c.id); continue; }
@@ -52,7 +51,7 @@ export function plan(view: View, skip: ReadonlySet<string> = new Set()): Plan {
 }
 
 function shortfall(c: SafeCharacter, result: Check, set: string, slots: Slot[], planar: boolean, parts: number): Need {
-  const per = POINTS.relics / SLOTS.length / 100;
+  const { per } = result;
   const complete = planar ? result.planarSet : result.relicSet;
   const gaps = result.slots.filter((s) => slots.includes(s.slot)).map((s) => {
     // Leveling a relic you already have isn't farming, so a right main stat counts as if it were finished.

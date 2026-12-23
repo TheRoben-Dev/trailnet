@@ -13,6 +13,7 @@ guide to what to fix first, not a damage number.
 | An accepted planar set | 5 |
 | Character level, of 80 | 5 |
 | Light cone level, of 80, if it matches the Path | 5 |
+| Reaching a speed target, only if there is one | 10, taken from the relics, which then have 65 |
 
 If the source has no set recommendation, those 15 points move to the relics.
 
@@ -36,6 +37,23 @@ relic scores 54.6.
 100 isn't a goal, as it needs every upgrade to land perfectly. The line at **70** is a finished main stat with half of
 ideal substats. Past it, better relics are rare.
 
+## Speed
+
+Everyone acts each 10,000 ÷ SPD action value. A fight's first cycle is 150 action value long and later ones 100, so only
+some speeds give an extra turn: 120, 133.4, 142.9, 160, 171.5 and 200. The build check shows the turns you get now and the
+next step.
+
+A few characters have a speed the source won't score them below (`hardBreakpoints`). That's their target until you pick
+another, or none. Everyone else starts without one, and then speed changes nothing in the total.
+
+With a target, 5 points are for the way from base speed to the target, and 5 for reaching it, because being just short
+gives no extra turn.
+
+**Example.** Base 100, target 120, now 110. Halfway gives 2.5 of 10, and the fix is worth 7.5.
+
+It's the speed outside battle. The source also counts a character's own buffs in battle, so for someone who speeds
+themselves up a lower target can be enough.
+
 ## What to fix first
 
 Each fix is worth the points it could add to the total, and the list is sorted by that.
@@ -46,7 +64,7 @@ Each fix is worth the points it could add to the total, and the list is sorted b
 | Wrong main stat | All 40 main stat points |
 | Level the relic | The main stat points still missing |
 | Weak substats, on a finished relic only | The distance to half of ideal |
-| Set, level, light cone | The points still missing |
+| Set, level, light cone, speed | The points still missing |
 
 ## Several valid builds
 
@@ -62,10 +80,17 @@ main stat that only needs leveling is listed separately, as that costs no farmin
 
 Drop odds are left out, because there is no official number. Places you haven't unlocked aren't shown.
 
+## Build history
+
+When an import differs from the one before, the earlier version of that character is kept. Up to 20 per character stay: the
+first, the latest, and the rest spread out over time. All of them are scored by today's recommendation and speed target, so
+a change in the score is always a change in the gear.
+
 ## Limits
 
-- Scores compare gear with one opinion. They ignore speed breakpoints, team buffs and Eidolons, and every weight
-  is one number for all situations.
+- Scores compare gear with one opinion. They ignore team buffs and Eidolons, and every weight is one number for
+  all situations.
+- Farm next doesn't look for speed. It only sees the points that relics and sets can still add.
 - The light cone part looks only at Path and level. The source doesn't rank light cones.
-- Four fifths for a 4★ relic, the 70 line and the split 75/10/5/5/5 are judgment calls. They're
+- Four fifths for a 4★ relic, the 70 line, the 10 points for speed and the split 75/10/5/5/5 are judgment calls. They're
   constants at the top of `games/hsr/web/score.ts`.

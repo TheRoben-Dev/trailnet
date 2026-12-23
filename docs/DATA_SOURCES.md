@@ -34,6 +34,7 @@ announced for 2026-12-23.
 - **Where the data is:** one file per character, `src/lib/conditionals/character/<group>/<Name>.ts`.
   - `scoring().stats`: substat weights from 0 to 1.
   - `scoring().parts`: accepted main stats for body, feet, sphere and rope.
+  - `simulation().hardBreakpoints`: only the entries for SPD, as a speed target. Unreadable ones are left out.
   - `simulation().relicSets`, `.ornamentSets`: sets the optimizer accepts. Entries spread from
     `scoringConstants.ts` are alternatives, which TrailNet marks as such.
   - `simulation().substats`: substat order. `simulation().teammates`: the reference team.

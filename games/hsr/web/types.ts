@@ -29,6 +29,7 @@ export interface Gear {
 interface RawSetChoice { sets: string[]; alternative: boolean; pairs?: string[]; pairStats?: string[] }
 interface RawVariant {
   role: Role; substats: string[]; sets: RawSetChoice[]; planars: RawSetChoice[]; teams: { id: string; cones: string[] }[][];
+  speed?: number | null;
 }
 export type Role = "dps" | "support" | "heal" | "shield";
 export const ROLES: Record<Role, string> = { dps: "Damage", support: "Support", heal: "Healing", shield: "Shielding" };
@@ -77,7 +78,7 @@ export function isHidden(value: unknown): value is Hidden {
   return typeof value === "object" && value !== null && (value as { t?: unknown }).t === "hidden";
 }
 export interface SetChoice { sets: Seen<string>[]; alternative: boolean; pairStats?: string[]; pairs?: string[] }
-export interface Variant { role: Role; substats: string[]; sets: SetChoice[]; planars: SetChoice[]; teams: Team[] }
+export interface Variant { role: Role; substats: string[]; sets: SetChoice[]; planars: SetChoice[]; teams: Team[]; speed: number | null }
 export interface Team { members: Seen<{ id: string; cones: string[] }>[]; owned: number; jobs: Job[] }
 export interface Build {
   weights: Record<string, number>; mains: Partial<Record<Slot, string[]>>; cones: Seen<string>[]; variants: Variant[];
@@ -95,6 +96,8 @@ export interface Shown {
 }
 export interface SafeCharacter extends Character {
   id: string; owned: boolean; level?: number; eidolon?: number; cone?: string; rank?: number; shown: Shown | null;
+  /** The speed the player wants. 0 means none, and without it the source's own target counts. */
+  speedGoal?: number;
   build: Build | null; enhanced: Build | null; job: Job;
 }
 export interface SafeSet extends GearSet { places: Seen<string>[] }

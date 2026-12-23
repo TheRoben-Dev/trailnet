@@ -71,7 +71,7 @@ export class Planner {
       const build = currentBuild(c);
       return {
         c, person: person(c), job: c.job, level: c.shown?.level ?? c.level ?? null, known: mentions.get(c.id) ?? 0,
-        build: c.shown && build ? check(view.gear, view.cones, c, build, c.shown).total : null,
+        build: c.shown && build ? check(view, c, build, c.shown).total : null,
       };
     });
   }

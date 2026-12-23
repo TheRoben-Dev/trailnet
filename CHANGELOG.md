@@ -4,6 +4,10 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Speed targets: the build check shows how many turns a character gets, the next speed worth having, and what's missing to a
+  target you pick. A few characters come with one from the source. A missed target costs points and shows up in Fix first.
+- Build history: each refresh that changes something keeps the version before it. The build check shows how the score moved
+  and which relics did it.
 - Pull planner: pick the banners you're saving for, enter what you have and earn, and see your chance on each. It carries your
   pull count and guarantee from one banner to the next, and also takes banners that aren't announced yet.
 - Banners and their dates come from the game's own notices, light cones included, instead of a file kept by hand.
