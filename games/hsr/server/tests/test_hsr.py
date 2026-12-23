@@ -153,6 +153,16 @@ def test_showcase_is_normalized() -> None:
     assert people["1001"]["cone"] is None and people["1001"]["relics"] == []
 
 
+def test_a_real_showcase_is_read_completely() -> None:
+    result, _ = lookup(read("showcase-real"))
+    people = {c["id"]: c for c in result.data["characters"]}
+    assert {i: (c["level"], c["eidolon"], len(c["relics"])) for i, c in people.items()} == {
+        "1308": (80, 1, 6), "1309": (80, 1, 6), "1407": (80, 0, 6), "1303": (80, 0, 6),
+    }  # Eidolon 0 isn't in the answer at all.
+    assert people["1308"]["cone"] == {"id": "21044", "level": 80, "ascension": 6, "rank": 5}
+    assert people["1308"]["relics"][3]["subs"][0] == {"id": "2", "count": 2, "step": 3}
+
+
 @pytest.mark.parametrize(("status", "code"), [(400, "invalid_id"), (404, "not_found"), (424, "maintenance"), (429, "rate_limited")])
 def test_clear_answers_are_final(status: int, code: str) -> None:
     with pytest.raises(AccountError) as error:

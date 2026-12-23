@@ -118,23 +118,26 @@ def update_state(**changes: object) -> dict:
     return state
 
 
-def run(*args: str, env: dict[str, str] | None = None, timeout: int = 900, check: bool = True) -> str:
+def run(*args: str, env: dict[str, str] | None = None, timeout: int = 900, check: bool = True, show: bool = False) -> str:
+    """With `show`, the output goes straight to the terminal or the journal instead of being returned."""
     result = subprocess.run(
         args, env={**os.environ, **(env or {})}, timeout=timeout, text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, check=False,
+        stdout=None if show else subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, check=False,
     )
+    if show and check and result.returncode != 0:
+        raise Failure(f"exited with {result.returncode}")
     if check and result.returncode != 0:
         tail = " / ".join(result.stdout.strip().splitlines()[-4:])
         raise Failure(f"{' '.join(args[:4])} … exited with {result.returncode}: {tail[-600:]}")
     return result.stdout
 
 
-def compose(release: Path, *args: str, check: bool = True) -> str:
+def compose(release: Path, *args: str, check: bool = True, show: bool = False) -> str:
     env = {k: v for k, v in config().items() if k in {"TRAILNET_PORT"}}
     env.update(TRAILNET_VAR=str(VAR), TRAILNET_ETC=str(ETC))
     return run(
         "docker", "compose", "-p", "trailnet", "--env-file", str(release / "image.env"),
-        "-f", str(release / "compose.yaml"), *args, env=env, check=check,
+        "-f", str(release / "compose.yaml"), *args, env=env, check=check, show=show,
     )
 
 
@@ -509,10 +512,18 @@ def auto_enabled() -> bool:
         os.close(fd)
 
 
-def sync() -> None:
-    release = CURRENT.resolve()
-    compose(release, "run", "--rm", "--no-deps", "sync", "sync", check=False)
-    update_state(syncedAt=time.time())
+def sync() -> bool:
+    log("syncing game data")
+    try:
+        compose(CURRENT.resolve(), "run", "--rm", "--no-deps", "sync", "sync", show=True)
+        worked = True
+    except (Failure, OSError, subprocess.SubprocessError) as error:
+        log(f"the sync had problems, and sources that failed keep their last good data: {error}")
+        worked = False
+    update_state(syncedAt=time.time(), syncedBy=installed(), syncFailed=not worked)
+    if worked:
+        log("game data is up to date")
+    return worked
 
 
 def tick() -> None:
@@ -534,7 +545,13 @@ def tick() -> None:
             allowed = auto_enabled() and in_window(c["TRAILNET_UPDATE_WINDOW"], datetime.now()) and not broken
             if wants_update or allowed:  # "Update now" may retry a release that failed before.
                 update(release)
-    if now - read_json(STATE).get("syncedAt", 0) >= float(c["TRAILNET_SYNC_HOURS"]) * 3600:
+    state = read_json(STATE)
+    # A new version can bring new sources, so it syncs at once. The version is compared here and not at the end of an
+    # update, because the update is still run by the old tool.
+    hours = float(c["TRAILNET_SYNC_HOURS"])
+    if state.get("syncFailed"):
+        hours = min(hours, 1)
+    if state.get("syncedBy") != installed() or now - state.get("syncedAt", 0) >= hours * 3600:
         sync()
 
 
@@ -629,7 +646,7 @@ def main() -> int:
                 if release and not update(release):
                     log(f"running {installed()}")
             elif args.command == "sync":
-                sync()
+                return 0 if sync() else 1
             elif args.command == "backup":
                 log(str(backup(BACKUPS / f"manual-{datetime.now(UTC):%Y%m%dT%H%M%SZ}")))
             elif args.command == "restore":

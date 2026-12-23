@@ -11,7 +11,7 @@ interface Updates {
 }
 
 export function UpdatesPage(): JSX.Element {
-  const { games } = useApp();
+  const { games, refresh } = useApp();
   const [state, setState] = useState<Updates | null>(null);
   const [failed, setFailed] = useState(false);
   const [changelog, setChangelog] = useState("");
@@ -30,6 +30,12 @@ export function UpdatesPage(): JSX.Element {
     const timer = setInterval(() => void load(), 5000);
     return () => clearInterval(timer);
   }, []);
+  // The app looks for new game data every 10 minutes. Here it should show up while someone is waiting for it.
+  useEffect(() => {
+    void refresh();
+    const timer = setInterval(() => void refresh(), 15_000);
+    return () => clearInterval(timer);
+  }, [refresh]);
   const post = async (action: string, body?: unknown): Promise<void> => {
     await fetch(`/api/updates/${action}`, {
       method: "POST", headers: { "X-TrailNet": "1", "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}),
@@ -76,8 +82,8 @@ export function UpdatesPage(): JSX.Element {
         <div key={g.manifest.id}>
           <h3>{g.manifest.name}</h3>
           <ul class="history">{g.index.sources.map((s) => (
-            <li key={s.name} class={s.stale ? "bad" : ""}><strong>{s.label}</strong>
-              <span class="muted">{s.syncedAt ? `Synced ${ago(s.syncedAt)}` : "Never synced"}</span>
+            <li key={s.name} class={s.stale && s.checkedAt ? "bad" : ""}><strong>{s.label}</strong>
+              <span class="muted">{s.syncedAt ? `Synced ${ago(s.syncedAt)}` : s.checkedAt ? "Never synced" : "New, waiting for its first sync"}</span>
               {s.error && <span>Last attempt failed: {s.error}</span>}</li>
           ))}</ul>
         </div>

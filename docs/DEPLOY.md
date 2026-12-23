@@ -51,7 +51,7 @@ and a new `tailscale serve` command.
 | `TRAILNET_PORT` | 8420 | Port on 127.0.0.1 |
 | `TRAILNET_CHECK_HOURS` | 6 | How often to look for a release |
 | `TRAILNET_UPDATE_WINDOW` | 00:00-24:00 | When automatic updates may start, in server time |
-| `TRAILNET_SYNC_HOURS` | 12 | How often to sync game data |
+| `TRAILNET_SYNC_HOURS` | 12 | How often to sync game data. It also syncs within minutes of an update, and an hour after a sync with problems |
 | `TRAILNET_BACKUP_HOUR` | 4 | Hour of the daily backup |
 | `TRAILNET_BACKUP_KEEP` | 14 | How many backups of each kind to keep |
 | `TRAILNET_HEALTH_TIMEOUT` | 120 | Seconds a new version gets to become healthy |

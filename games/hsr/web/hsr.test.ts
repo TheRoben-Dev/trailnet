@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Facts } from "@core/types";
 import { finished, published, seeFor } from "../../../web/tests/data";
@@ -5,8 +6,8 @@ import { plan } from "./farm";
 import { calendar, timeLeft, type News, type NewsItem } from "./news";
 import { check, idealSubs, maxRoll, pickBuild, scoreSlot, wears } from "./score";
 import { pack, unpack, type Account } from "./showcase";
-import { show, statSheet } from "./stats";
-import { isHidden, type Files, type SafeCharacter, type View } from "./types";
+import { baseStats, show, statSheet } from "./stats";
+import { isHidden, type Cone, type Files, type SafeCharacter, type View } from "./types";
 import { entities, makeView, ownKey } from "./view";
 
 const files = published("games/hsr");
@@ -83,6 +84,38 @@ describe("imported stats", () => {
     const atk = (c[0] + c[1] * 79 + l[0] + l[1] * 79) * (1 + 0.28 + 0.432 + 0.432 + 3 * 0.03456 + 3 * 0.00432) + 352.8 + 2 * 16.935;
     expect(sheet.ATK).toBe(String(Math.floor(atk)));
     expect(sheet["CRIT DMG"]).toBe(show(0.5 + 0.24 + 0.36 + 0.648 + (3 + 4 + 2 + 2) * 0.05184 + (2 + 5 + 1 + 2) * 0.00648, true));
+  });
+});
+
+describe("a real showcase", () => {
+  type Flat = { _flat: { props: { value: number }[] } };
+  const answer = JSON.parse(readFileSync(new URL("../server/tests/fixtures/showcase-real-480.json", import.meta.url), "utf8")) as
+    { detailInfo: { avatarDetailList: { avatarId: number; equipment: Flat; relicList: Flat[] }[] } };
+  const packed = pack(files.realShowcase as Account);
+  const real = view({ ...DONE, ...packed }).characters.get("1308")!;
+  // Boundless Choreo isn't in the saved data. These are its values at level 80 in the same answer, and 16% CRIT Rate at S5.
+  const [hp, atk, def] = answer.detailInfo.avatarDetailList.find((c) => c.avatarId === 1308)!.equipment._flat.props.map((p): [number, number] => [p.value, 0]);
+  const cone = { path: real.path, base: Array(7).fill({ hp, atk, def }), stats: Array(5).fill({ CriticalChanceBase: 0.16 }) } as unknown as Cone;
+
+  it("gets the same value as Enka for every main stat and substat", () => {
+    for (const c of answer.detailInfo.avatarDetailList) {
+      const shown = unpack(packed[`show/${c.avatarId}`], raw.gear)!;
+      expect(shown.unknown).toBe(0);
+      const ours = shown.relics.map((r) => [r.main.value, ...r.subs.map((s) => s.value)]);
+      const theirs = c.relicList.map((r) => r._flat.props.map((p) => p.value));
+      expect(ours.map((r) => r.length)).toEqual(theirs.map((r) => r.length));
+      ours.flat().forEach((value, i) => expect(value / theirs.flat()[i]!).toBeCloseTo(1, 4));
+    }
+  });
+  it("adds up to the sheet worked out by hand", () => {
+    const sheet = Object.fromEntries(statSheet(real, real.shown!, cone, imported.sets).map((l) => [l.label, show(l.value, l.percent)]));
+    // ATK: (698.544 + 476.28) × (1 + 0.9806 relics + 0.28 traces + 0.12 set) + 543.319 = 3340.1
+    expect(sheet).toMatchObject({ HP: "3348", ATK: "3340", DEF: "945", SPD: "133", "CRIT Rate": "60.6%", "CRIT DMG": "97.3%", "Break Effect": "27.8%" });
+  });
+  it("scores a relic as worked out by hand", () => {
+    // SPD shoes at +15: 40. One CRIT DMG roll, and 40.22 flat ATK = 3.42% of 1174.8 = 0.79 rolls. 60 × 1.79 / 8 = 13.44.
+    const feet = real.shown!.relics.find((r) => r.slot === "feet")!;
+    expect(scoreSlot(imported.gear, pickBuild(real)!, baseStats(real, real.shown!, cone), "feet", feet).score).toBeCloseTo(53.44, 2);
   });
 });
 

@@ -39,7 +39,8 @@ export function Shell(): JSX.Element {
   const [, id, section, ...params] = path.split("/").map(decodeURIComponent);
   const game = app.games.find((g) => g.manifest.id === id);
   const accent = game?.manifest.theme.accent;
-  const failing = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
+  const stale = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
+  const failing = stale.filter((s) => s.syncedAt), missing = stale.filter((s) => !s.syncedAt);
 
   return (
     <div class="shell" style={accent ? { "--accent": accent } : undefined}>
@@ -68,6 +69,12 @@ export function Shell(): JSX.Element {
         {failing.length > 0 && (
           <Notice kind="warn">
             Some data may be out of date: {failing.map((s) => s.label).join(", ")}. The last good copy is shown.{" "}
+            <A to="/settings/updates">Details</A>
+          </Notice>
+        )}
+        {missing.length > 0 && (
+          <Notice kind="warn">
+            Some data hasn't arrived yet: {missing.map((s) => s.label).join(", ")}.{" "}
             <A to="/settings/updates">Details</A>
           </Notice>
         )}

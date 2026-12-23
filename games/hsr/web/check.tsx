@@ -219,7 +219,7 @@ function Fixes({ result, game, c, build, select }: { result: Check; game: Game; 
       case "missing": return <>Equip something in <strong>{place}</strong>.</>;
       case "main": return <>Swap <strong>{place}</strong> for one with {build.mains[f.slot!]?.map((p) => statName(gear, p)).join(" or ")}. Yours has {statName(gear, s!.relic!.main.property)}.</>;
       case "upgrade": return s!.relic!.level < s!.relic!.max ? <>Level <strong>{place}</strong> from +{s!.relic!.level} to +{s!.relic!.max}.</> : <>Replace <strong>{place}</strong> with a 5★ relic.</>;
-      case "subs": return <>Look for a <strong>{place}</strong> with better substats. Yours has {s!.useful.toFixed(1)} useful rolls of {s!.ideal.toFixed(1)}.</>;
+      case "subs": return <>Look for better substats on the <strong>{place}</strong>. Yours has {s!.useful.toFixed(1)} useful rolls of {s!.ideal.toFixed(1)}.</>;
       case "relicSet": return <>Complete a recommended relic set:<Choice choice={first(result.variant!.sets)} game={game} pieces={4} /></>;
       case "planarSet": return <>Complete a recommended planar set:<Choice choice={first(result.variant!.planars)} game={game} pieces={2} /></>;
       case "level": return <>Raise {c.name} from level {c.shown!.level} to {MAX_LEVEL}.</>;

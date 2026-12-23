@@ -5,22 +5,22 @@
   characters: ["1514"]
   from: 2026-12-23T03:00:00Z
   to: 2027-01-31T19:59:00Z
-  source: { label: "HoYoverse, Version 4.8 preview, dates read from a secondary report", url: "https://www.hoyolab.com/article/47867192" }
-  checked: 2026-12-22
+  source: { label: "HoYoverse, in-game notice for Version 4.8 Phase I", url: "https://hsr.hoyoverse.com/en-us/news" }
+  checked: 2026-12-23
 - id: b480-astra
   type: collabCharacter
   characters: ["1515"]
   from: 2026-12-23T03:00:00Z
   to: 2027-01-31T19:59:00Z
-  source: { label: "HoYoverse, Version 4.8 preview, dates read from a secondary report", url: "https://www.hoyolab.com/article/47867192" }
-  checked: 2026-12-22
+  source: { label: "HoYoverse, in-game notice for Version 4.8 Phase I", url: "https://hsr.hoyoverse.com/en-us/news" }
+  checked: 2026-12-23
 - id: b480-robin
   type: character
   characters: ["1512"]
   from: 2026-12-23T03:00:00Z
   to: 2027-01-13T10:59:00Z
-  source: { label: "HoYoverse, Version 4.8 preview, dates read from a secondary report", url: "https://www.hoyolab.com/article/47867192" }
-  checked: 2026-12-22
+  source: { label: "HoYoverse, in-game notice for Version 4.8 Phase I", url: "https://hsr.hoyoverse.com/en-us/news" }
+  checked: 2026-12-23
 - id: b480-aventurine
   type: character
   characters: ["1513"]
