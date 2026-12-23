@@ -3,6 +3,7 @@ showcase-made-up file.
 
 enka-store-3.4       EnkaNetwork/API-docs, store/zzz on 2026-12-23: English names only, without skins and colours
 zenlessdata-3.2      ZenlessData on 2026-12-23: the tables and texts the adapters read, without other agents and items
+notices-3.4          the game's notice board on 2026-12-23, with some notices cut short and pictures left out
 showcase-made-up     written by hand after Enka's documentation, because there is no permission for a real account
 """
 
@@ -37,6 +38,8 @@ def inputs(game: Any) -> dict[str, Any]:
     for name in ("builds", "upgrades"):
         module = part(game, name)
         out[name] = module.normalize({t: part(game, "tables").unwrap(raw["tables"][t], t) for t in module.KNOWN}, raw["text"])
+    notices = read("notices")
+    out["news"] = part(game, "news").normalize(notices["list"], notices["content"])
     quests = part(game, "quests")
     out["quests"] = quests.normalize(raw["tables"][quests.ORDER]["X"], raw["text"])
     return out

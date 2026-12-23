@@ -6,6 +6,7 @@ moment everywhere, given in UTC+8, and the server's own time. Both are turned in
 
 from __future__ import annotations
 
+import html
 import re
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta, timezone
@@ -186,7 +187,7 @@ def normalize(listing: dict[str, Any], content: dict[str, Any]) -> dict[str, Any
         listed += [a for group in listing["data"]["pic_list"] for kind in group["type_list"] for a in kind["list"]]
         items = []
         for a in listed:
-            title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", a["title"])).strip()
+            title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", a["title"]))).strip()
             if not title or not bodies.get(a["ann_id"]):
                 continue  # A poster without any text.
             reader = Reader(server)
@@ -272,24 +273,27 @@ def tagger(roster: dict[str, Any], quests: dict[str, Any], terms: dict[str, Any]
 def events(blocks: list[Node], asks: re.Pattern[str]) -> list[Node]:
     """The version notes list every event with its dates. Endgame seasons have only the dates, under their name."""
     out: list[Node] = []
-    name, current = "", None
+    name, said, current = "", "", None
     for b in blocks:
         if b["t"] == "h":
-            name, current = plain(b["c"]), None
+            name, said, current = plain(b["c"]), "", None
         for line in lines(b) if b["t"] in ("p", "ul") else ():
             text = plain(line).strip()
             times = [n["at"] for n in flat(line) if n["t"] == "time"]
             season = re.fullmatch("\u23f1 [–-] \u23f1", text) is not None
-            if text.startswith("Event Period:") or season:
+            if text.startswith(("Event Period:", "Event Duration:")) or season:
                 ending = re.sub(r"^.*? [–-] ", "", text)
-                current = {"name": name, "after": after(text), "from": times[0] if len(times) > 1 else None, "to": times[-1] if times else None}
+                current = {"name": name, "after": after(text), "from": times[0] if len(times) > 1 else None, "to": times[-1] if times else None,
+                           "about": said}
                 if not times:
                     current["until"] = ending
                 out.append(current)
             elif current and (level := asks.search(text)):
                 current["level"] = int(level[1])
             elif b["t"] == "ul" and len(b["items"]) == 1:
-                name = text
+                name, said = text, ""
+            else:
+                said += f"{text} "
     return out
 
 
@@ -299,7 +303,10 @@ def after(text: str) -> str | None:
 
 
 def releases(source: dict[str, Any]) -> dict[str, str]:
-    """When each version starts: its notice gives the start of the maintenance and how long it takes."""
+    """When each version starts: its notice gives the start of the maintenance and how long it takes. A game whose
+    notices say it in another way puts the answer in the source itself."""
+    if "releases" in source:
+        return dict(source["releases"])
     out = {}
     for item in source["items"]:
         version = re.search(r"Version (\d+\.\d+)", item["title"])
@@ -363,6 +370,8 @@ def build(source: dict[str, Any], rules: dict[str, Any], roster: dict[str, Any],
             calendar.append({"news": item["id"], "name": entry["title"], "from": started.get(since, item["from"]), "to": ends})
         if kind.get("events"):
             for e in events(item["blocks"], asks):
+                if sale.search(e.pop("about")):
+                    continue
                 since = e.pop("after") or ""
                 e["from"] = e["from"] or started.get(since, item["from"])
                 calendar.append({**e, "news": item["id"], "name": {"text": e["name"], **mark(e["name"], not roster["characters"])}})

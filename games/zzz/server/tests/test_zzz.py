@@ -18,8 +18,8 @@ from zzz_saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-account, builds, dataset, news, resources, tables, upgrades = (
-    part(GAME, n) for n in ("account", "builds", "dataset", "news", "resources", "tables", "upgrades"))
+account, builds, dataset, news, resources, tables, upgrades, warps = (
+    part(GAME, n) for n in ("account", "builds", "dataset", "news", "resources", "tables", "upgrades", "warps"))
 
 
 def load(name: str) -> Any:
@@ -144,6 +144,61 @@ def test_lookup_failures_are_told_apart(status: int, code: str) -> None:
     with pytest.raises(AccountError) as e:
         asyncio.run(run())
     assert e.value.code == code
+
+
+def test_news_dates(files: dict[str, Any]) -> None:
+    data = files["news"]
+    calendar = {e["name"]["text"]: e for e in data["calendar"]}
+    # Server time is UTC+1 in Europe, and the update began at 06:00 UTC+8 and took five hours.
+    assert (data["version"], files["roster"]["gameVersion"]) == ("3.4", "3.4")
+    dream = calendar["Lost in a Theatrical Dream"]
+    assert (dream["from"], dream["to"], dream["level"]) == ("2026-12-02T03:00:00Z", "2027-01-12T02:59:00Z", 20)
+    assert calendar["Operation Maximum Decibels"]["from"] == "2026-12-23T09:00:00Z"
+    assert calendar["Potential Hypothesis: Thundering Feather"]["to"] == "2027-01-12T21:59:00Z"  # 05:59 UTC+8 the day after.
+
+
+def test_news_never_sells(saved: dict[str, Any], files: dict[str, Any]) -> None:
+    text = json.dumps(files["news"], ensure_ascii=False).lower()
+    assert "1359" in {i["id"] for i in saved["news"]["items"]}
+    assert [w for w in ("monochrome", "city fund", "top-up", "thank-you gift", "purchas", "discount") if w in text] == []
+
+
+def test_news_hides_the_story(files: dict[str, Any]) -> None:
+    last = dataset.notices.newest(files["progress"])
+    shown = json.dumps([x for i in files["news"]["items"] for x in [i["title"], *i["blocks"]] if not x.get("req") and not x.get("refs")], ensure_ascii=False)
+    assert last in json.dumps(files["news"]) and "Reach Inter-Knot Lv. 20" in shown
+    assert [n for n in ("Finality", "Lindverne", "Roscaelifer", "Kafka") if n in shown] == []
+
+
+def test_channels_come_from_the_notices(files: dict[str, Any], saved: dict[str, Any]) -> None:
+    found = [b for b in files["banners"] if "news" in b]
+    assert {(*b.get("characters", []), *b.get("cones", [])) for b in found} == {("1601",), ("14160",), ("1661",), ("14166",)}
+    # The ids written by hand stay, because players' choices are stored under them.
+    assert {b["id"] for b in found} == {"b340-sunbringer", "b340-sunbringer-engine", "b340-robin", "b340-robin-engine"}
+    assert all((b["from"], b["to"]) == ("2026-12-02T03:00:00Z", "2027-01-12T13:59:00Z") for b in found)
+    # A channel the data doesn't know keeps its name behind the newest story, and an id that gives nothing away.
+    data = copy.deepcopy(saved)
+    del data["resources"]["agents"]["1601"]
+    new = next(b for b in GAME.server.build(data, load)["banners"] if b.get("name") == "Sunbringer")
+    assert new["req"] == dataset.notices.newest(data["quests"]) and "unbringer" not in new["id"]
+
+
+def test_two_agents_in_one_sentence_and_a_second_phase() -> None:
+    text = ("The Signal Search Event period is as follows: 2027/01/01 12:00 (server time) – 2027/01/12 14:59 (server time).",
+            "the reception rate for the limited S-Rank Agents Soldier 0 - Anby (Electric - Attack) and Alice (Physical - Anomaly) are significantly boosted!")
+    listing = {"retcode": 0, "data": {"timezone": 1, "pic_list": [], "list": [
+        {"list": [{"ann_id": 1, "title": "V3.4 Limited-Time Channels II", "start_time": "2026-12-30 12:00:00", "end_time": "2027-01-12 14:59:59"}]}]}}
+    data = news.normalize(listing, {"retcode": 0, "data": {"pic_list": [], "list": [{"ann_id": 1, "content": "".join(f"<p>{t}</p>" for t in text)}]}})
+    assert [(w["name"], w["path"], w["from"], w["to"]) for w in warps.read(data)] == [
+        ("Soldier 0 - Anby", "Attack", "2027-01-01T11:00:00Z", "2027-01-12T13:59:00Z"), ("Alice", "Anomaly", "2027-01-01T11:00:00Z", "2027-01-12T13:59:00Z")]
+
+
+def test_news_rejects_a_changed_schema() -> None:
+    raw = read("notices")
+    del raw["list"]["data"]["list"][0]["list"][0]["end_time"]
+    for listing, content in ((raw["list"], raw["content"]), (read("notices")["list"], {"retcode": 0})):
+        with pytest.raises(SourceError):
+            news.normalize(listing, content)
 
 
 def test_no_account_is_sent_to_the_notice_board() -> None:

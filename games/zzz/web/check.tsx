@@ -228,7 +228,7 @@ function Fixes({ result, game, c, build, select }: { result: Check; game: Game; 
       case "missing": return <>Equip something as <strong>{place}</strong>.</>;
       case "main": return <>Swap <strong>{place}</strong> for one with {statList(gear, build.mains[f.slot!] ?? [])}. Yours has {statName(gear, s!.disc!.main.property)}.</>;
       case "upgrade": return s!.disc!.rarity < BEST ? <>Replace <strong>{place}</strong> with an S-Rank disc.</> : <>Level <strong>{place}</strong> from +{s!.disc!.level} to +{MAX_DISC}.</>;
-      case "subs": return <>Look for better substats on the <strong>{place}</strong>. Yours has {s!.useful} useful rolls of {s!.ideal}.</>;
+      case "subs": return <>Look for better substats on <strong>{place}</strong>. Yours has {s!.useful} useful rolls of {s!.ideal}.</>;
       case "sets": return <>Complete a recommended pair of sets:<Pair pair={result.pair!} game={game} /></>;
       case "level": return <>Raise {c.name} from level {c.shown!.level} to {MAX_LEVEL}.</>;
       case "cone": return !c.shown!.cone ? <>Equip a W-Engine.</> : result.fits ? <>Raise the W-Engine from level {c.shown!.cone.level} to {MAX_LEVEL}.</> : <>Use {/^A/.test(c.path) ? "an" : "a"} {c.path} W-Engine. This one's effect doesn't work for {c.name}.</>;

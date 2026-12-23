@@ -13,7 +13,6 @@ from trailnet_shared import notices
 from . import upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
-NEWS = "https://zenless.hoyoverse.com/en-us/news"
 Data = dict[str, Any]
 
 

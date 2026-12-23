@@ -104,7 +104,7 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
       ...[sets, items].flatMap((t) => Object.values(t).filter((x) => x.req && !see(x.req)).map((x) => x.name)),
     ];
     let seen = "";
-    for (const path of ["", "/agents", "/agents/1191", "/agents/1371", "/agents/1601", "/gear/set-32500", "/gear/set-33100", "/gear/cone-14137", "/check", "/farm", "/teams", "/upgrades/1191", "/upgrades/1371", "/warps", "/pulls", "/news",
+    for (const path of ["", "/agents", "/agents/1191", "/agents/1371", "/agents/1601", "/gear/set-32500", "/gear/set-33100", "/gear/cone-14137", "/check", "/farm", "/teams", "/upgrades/1191", "/upgrades/1371", "/warps", "/pulls", "/news", "/news/266", "/news/1373", "/news/267",
       "/progress", "/guides", ...zzz.guides.guides.map((g) => `/guides/${g.id}`)]) {
       await visit(page, `/zzz${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
