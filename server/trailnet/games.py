@@ -8,6 +8,7 @@ import re
 import sys
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,7 @@ import httpx
 from .files import read_json
 
 log = logging.getLogger("trailnet.games")
-CAPABILITIES = {"roster", "build-check", "account-import", "pull-calculator", "farming", "team-builder", "guides", "news", "progress"}
+CAPABILITIES = {"roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "team-builder", "guides", "news", "progress"}
 
 
 class SourceError(Exception):
@@ -49,6 +50,37 @@ class AccountResult:
     ttl: int
 
 
+class Player:
+    """One profile's facts for one game, and what it may see. The same rules as `makeSee` in web/src/core/redact.ts."""
+
+    def __init__(self, facts: dict[str, Any], progress: dict[str, Any], show: dict[str, bool]):
+        self.facts, self.show = facts, show
+        self.done = {p["id"] for p in progress["points"] if facts.get(f"q/{p['id']}") is True}
+
+    def see(self, req: Any, scope: str = "story") -> bool:
+        return req is None or self.show.get(scope, False) or self.met(req)
+
+    def met(self, req: Any) -> bool:
+        if isinstance(req, str):
+            return req in self.done
+        if isinstance(req, dict) and isinstance(req.get("all"), list):
+            return bool(req["all"]) and all(self.met(r) for r in req["all"])
+        return isinstance(req, dict) and isinstance(req.get("any"), list) and any(self.met(r) for r in req["any"])
+
+
+@dataclass(frozen=True)
+class Reminder:
+    """Something with a date. `key` stays the same for the same thing, and `name` is shown as it is, so it can't be a spoiler."""
+
+    key: str
+    kind: str
+    name: str
+    verb: str
+    at: datetime
+    url: str
+    starts: bool = False
+
+
 @dataclass(frozen=True)
 class ServerModule:
     """`build` turns synced sources and repo content into the JSON files the web module reads."""
@@ -58,6 +90,7 @@ class ServerModule:
     account: Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]] | None = None
     account_id: str = r"[0-9]{1,20}"
     assets: Callable[[dict[str, Any]], dict[str, str]] | None = None
+    reminders: Callable[[dict[str, Any], Player], list[Reminder]] | None = None
 
 
 @dataclass(frozen=True)

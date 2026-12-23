@@ -51,8 +51,10 @@ export interface Rates {
   types: Record<string, WarpType>;
 }
 interface RawBanner {
-  id: string; type: string; characters?: string[]; cones?: string[]; from: string; to: string;
-  source: { label: string; url?: string }; checked: string; local?: boolean;
+  id: string; type: string; characters?: string[]; cones?: string[]; from: string; /** null: no end announced. */ to: string | null;
+  /** Instead of characters or cones, for one that isn't in the synced data yet. */ name?: string; req?: Req | null;
+  /** The notice it was read from. Without one it was entered by hand, and `checked` says when. */ news?: string; checked?: string;
+  source: { label: string; url?: string }; local?: boolean;
 }
 export interface Activity {
   id: string; kind: "endgame" | "echo" | "cavern"; name: string; from?: string; to?: string;
@@ -100,8 +102,8 @@ export interface SafeCharacter extends Character {
 }
 export interface SafeSet extends GearSet { places: Seen<string>[] }
 export interface Banner {
-  id: string; type: string; name: Seen<string>; featured: string | null; from: string; to: string;
-  source: { label: string; url?: string }; checked: string; local: boolean;
+  id: string; type: string; kind: "character" | "cone"; name: Seen<string>; featured: string | null; from: string; to: string | null;
+  source: { label: string; url?: string }; news?: string; checked?: string; local: boolean;
 }
 export interface View {
   gameVersion: string | null; characters: Map<string, SafeCharacter>; hiddenCharacters: number;

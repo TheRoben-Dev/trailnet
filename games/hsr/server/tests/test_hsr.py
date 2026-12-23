@@ -17,8 +17,8 @@ from saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-resources, builds, quests, account, activities, news = (
-    part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities", "news"))
+resources, builds, quests, account, activities, news, warps = (
+    part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities", "news", "warps"))
 
 
 @pytest.fixture(scope="module")
@@ -264,6 +264,45 @@ def test_news_rejects_a_changed_schema() -> None:
         news.validate(news.normalize(listing, bodies))
 
 
+def test_banners_come_from_the_notices(saved: dict[str, Any]) -> None:
+    banners = GAME.server.build(saved, content)["banners"]
+    assert len({b["id"] for b in banners}) == len(banners)
+    by_id = {b["id"]: b for b in banners}
+    robin = by_id["b480-robin"]  # The hand-written id, with what the notice says.
+    assert (robin["characters"], robin["from"], robin["to"], robin["news"]) == (["1512"], "2026-12-23T03:00:00Z", "2027-01-13T10:59:00Z", "1433")
+    # The notice says that these collaboration characters share the normal counter. Fate's have their own.
+    assert by_id["b480-ellen"]["type"] == "character"
+    cone = next(b for b in banners if b.get("cones") == ["23063"])
+    assert cone["type"] == "cone" and cone["to"] == robin["to"]
+    fate = [b for b in banners if b.get("news") == "1480"]
+    assert {b["type"] for b in fate} == {"collabCharacter", "collabCone"} and all(b["to"] is None for b in fate)
+    # What our data doesn't know waits for the newest story, as in the news. A banner no notice has yet stays as it was entered.
+    assert all(b["req"] == "m1054705" for b in banners if "name" in b)
+    assert by_id["b480-aventurine"]["checked"] and "news" not in by_id["b480-aventurine"]
+    assert not {"Natasha", "Pela", "Hanya"} & {b.get("name") for b in banners}
+
+
+def test_a_local_banner_wins_over_the_notice(saved: dict[str, Any]) -> None:
+    mine = {"id": "mine", "type": "character", "characters": ["1512"], "from": "2026-12-23T03:00:00Z", "to": "2027-01-10T00:00:00Z", "local": True}
+    built = GAME.server.build(saved, lambda name: [mine] if name == "banners" else content(name))["banners"]
+    assert [b["id"] for b in built if b.get("characters") == ["1512"]] == ["mine"]
+
+
+def test_banners_outlast_their_notice_and_keep_their_id(saved: dict[str, Any]) -> None:
+    first = warps.read(saved["news"])
+    ellen, robin, fate = (next(w for w in first if w["name"].startswith(n)) for n in ("Ellen", "Robin", "Saber"))
+    before, later = {"warps": first}, warps.moment("2027-01-20T00:00:00Z")
+    # Phase one's notice is gone, but its longer banners still run. One without an end can't be kept safely.
+    assert {w["name"] for w in warps.remember([], before, set(), later)} >= {"Ellen", "Astra Yao"}
+    assert not {robin["id"], fate["id"]} & {w["id"] for w in warps.remember([], before, set(), later)}
+    # If the notice is still there without the banner, it was withdrawn.
+    assert warps.remember([], before, {"1433"}, later) == []
+    moved = {**ellen, "id": "w-new", "to": "2027-02-03T19:59:00Z"}
+    assert [(w["id"], w["to"]) for w in warps.remember([moved], before, {"1433", "1480"}, later)] == [(ellen["id"], moved["to"])]
+    rerun = {**ellen, "id": "w-new", "from": "2027-08-01T03:00:00Z", "to": "2027-08-21T03:00:00Z"}
+    assert "w-new" in {w["id"] for w in warps.remember([rerun], before, set(), later)}
+
+
 def test_news_sends_no_account() -> None:
     listing, bodies = board()
     seen = []
@@ -273,8 +312,10 @@ def test_news_sends_no_account() -> None:
         return httpx.Response(200, json=listing if request.url.path.endswith("getAnnList") else bodies)
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
-        news.validate(news.fetch(client, None))
-    assert len(seen) == 2 and all(r.url.params["uid"] == "1" and "cookie" not in r.headers for r in seen)
+        fresh = warps.fetch(client, None)
+        news.validate(fresh)
+        assert warps.fetch(client, fresh)["warps"] == fresh["warps"] != []
+    assert len(seen) == 4 and all(r.url.params["uid"] == "1" and "cookie" not in r.headers for r in seen)
 
 
 def test_activities(saved: dict[str, Any]) -> None:

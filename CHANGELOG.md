@@ -8,7 +8,13 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   target you pick. A few characters come with one from the source. A missed target costs points and shows up in Fix first.
 - Build history: each refresh that changes something keeps the version before it. The build check shows how the score moved
   and which relics did it.
+- Pull planner: pick the banners you're saving for, enter what you have and earn, and see your chance on each. It carries your
+  pull count and guarantee from one banner to the next, and also takes banners that aren't announced yet.
+- Banners and their dates come from the game's own notices, light cones included, instead of a file kept by hand.
+- Fixed: Ellen and Astra Yao share the normal pull count and guarantee. The calculator treated them as a separate collaboration.
 - Teams keeps showing the current endgame cycle when the game data already lists several later ones.
+- Reminders: one notification a day, at the time you choose, about events that are about to end, endgame resets and warps
+  you planned or marked. Switch them on per device under Settings, Reminders. They never name anything beyond your trail.
 
 ## 0.2.1 (2026-12-23)
 

@@ -91,7 +91,7 @@ export interface GameIndex {
 export interface DataIndex { generatedAt: string | null; appVersion: string; games: Record<string, GameIndex> }
 
 export type Capability =
-  | "roster" | "build-check" | "account-import" | "pull-calculator" | "farming" | "team-builder" | "guides"
+  | "roster" | "build-check" | "account-import" | "pull-calculator" | "pull-planner" | "farming" | "team-builder" | "guides"
   | "news" | "progress";
 export interface Manifest {
   id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
@@ -123,6 +123,10 @@ export interface GameModule<V = unknown> {
   entities(files: Record<string, unknown>, facts: Facts): Entity[];
   gameVersion(files: Record<string, unknown>): string | null;
   trackers: Tracker[];
+  /** What the server half can remind of. Each is on unless the fact `remind/<key>` is false. */
+  reminders?: { key: string; label: string; about: string }[];
+  /** Lets the player mark single things to be reminded of. Shown below those. */
+  Marks?: ComponentType<{ game: GameContext<V> }>;
   /** The module's part of the game's home screen. */
   Summary?: ComponentType<{ game: GameContext<V> }>;
   /** Extra controls on the progress page, such as marking owned characters. */

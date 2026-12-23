@@ -2,7 +2,9 @@ import { defineGame, type Req, type Tracker } from "@core/types";
 import { CheckPage } from "./check";
 import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
+import { Marks } from "./marks";
 import { NewsPage } from "./newspage";
+import { PlannerPage } from "./planner-page";
 import { OwnedPicker, Roster } from "./roster";
 import { Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
@@ -24,6 +26,7 @@ export default defineGame<View>({
     { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
     { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage, about: "Your real odds before you warp" },
+    { path: "pulls", title: "Pull planner", capability: "pull-planner", nav: true, component: PlannerPage, about: "What you can afford on the banners ahead" },
     { path: "news", title: "News", capability: "news", nav: true, component: NewsPage, about: "Events, warps and version notes" },
   ],
   view: makeView,
@@ -36,6 +39,11 @@ export default defineGame<View>({
     open("caverns", "Cavern of Corrosion", { any: ["m4010125", LATER] }), open("simulated", "Simulated Universe", { any: ["m4030001", LATER] }),
     open("divergent", "Divergent Universe", "m1021501"), open("forgotten", "Forgotten Hall", LATER),
   ],
+  reminders: [
+    { key: "events", label: "Events about to end", about: "Events with a date in the game's notices, from your Trailblaze Level." },
+    { key: "endgame", label: "Endgame resets", about: "Memory of Chaos, Pure Fiction and Apocalyptic Shadow, once you've unlocked them." },
+  ],
+  Marks,
   Summary,
   Setup: OwnedPicker,
 });

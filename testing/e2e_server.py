@@ -32,7 +32,7 @@ def main() -> None:
         os.environ["TRAILNET_GAMES"] = str(games_dir)
         os.environ.setdefault("TRAILNET_STATIC", str(ROOT / "web/dist-e2e"))
     import uvicorn
-    from trailnet import app
+    from trailnet import app, push
     from trailnet.config import Config
     from trailnet.db import migrate
     from trailnet.files import now_iso, write_json
@@ -71,6 +71,11 @@ def main() -> None:
         account.get = get
     if not publish(config, games):
         raise SystemExit("the fixtures could not be published")
+
+    async def send(*_: object) -> None:
+        """Browser tests must never reach a real push service."""
+
+    push.Sender.send = send
     app.load_games = lambda _: games  # The app must use the module whose lookups were replaced above.
     uvicorn.run(app.create_app(config), host="127.0.0.1", port=port, log_level="warning")
 
