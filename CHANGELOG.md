@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.9.0 (2026-12-23)
 
 - Fortnite, with the island as it is now. Tick off the places you've been, and let the drop picker choose where to land. Write down how each
   match went, and it shows which places work for you.
