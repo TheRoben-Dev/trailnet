@@ -1,3 +1,4 @@
+import { Icon } from "@core/icons";
 import { A } from "@core/router";
 import type { Hidden } from "@core/types";
 import { Notice, Redacted, useTitle } from "@core/ui";
@@ -24,12 +25,12 @@ function Sheet({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
   return (
     <section class={`sheet e-${c.element.toLowerCase()}`}>
       <header class="sheet-head">
-        <Picture kind="preview" id={c.id} name={c.name} size={220} class="portrait" />
+        <Picture kind="preview" id={c.id} name={c.name} size={320} class="portrait hero-art" />
         <div>
           <h1>{c.name}</h1>
           <p class="sheet-tags"><Stars n={c.rarity} /> <span class="element">{c.element}</span> <span>{c.path}</span></p>
           <Mine game={game} c={c} />
-          {c.shown && <p><A to={`/hsr/check/${c.id}`}>Open the build check</A></p>}
+          {c.shown && <p><A to={`/hsr/check/${c.id}`} class="button primary">Open the build check</A></p>}
         </div>
       </header>
       {c.partial && <Notice kind="warn">This character is newer than the data source. Stats and images appear after a later sync.</Notice>}
@@ -41,7 +42,7 @@ function Sheet({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
       )}
       {!build && <Empty>No data. The recommendation source has nothing readable for this character.</Empty>}
       {build && <Recommendations game={game} build={build} />}
-      {guides.length > 0 && <><h2>Guides</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>)}</ul></>}
+      {guides.length > 0 && <><h2>Guides</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><span class="badge"><Icon name="guides" /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>)}</ul></>}
       {build && <Credit game={game} name="builds" />}
       {!build && <Credit game={game} name="resources" />}
     </section>
@@ -58,7 +59,7 @@ function Mine({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
   );
   return (
     <div class="mine">
-      <label class="check"><input type="checkbox" checked={c.owned} onChange={(e) => game.set({ [ownKey(c.id)]: e.currentTarget.checked ? true : null })} /><span>I own this character</span></label>
+      <label class="check switch"><input type="checkbox" checked={c.owned} onChange={(e) => game.set({ [ownKey(c.id)]: e.currentTarget.checked ? true : null })} /><span>I own this character</span></label>
       {c.owned && (
         <div class="mine-fields">
           {number("Level", "level", 80, 1, c.level)}
@@ -110,7 +111,7 @@ function Recommendations({ game, build }: { game: Game; build: Build }): JSX.Ele
   );
 }
 
-function Part({ title, children }: { title: string; children: ComponentChildren }): JSX.Element { return <div class="part"><h2>{title}</h2>{children}</div>; }
+function Part({ title, children }: { title: string; children: ComponentChildren }): JSX.Element { return <div class="part panel"><h2>{title}</h2>{children}</div>; }
 
 function Choices({ list, pieces, game }: { list: SetChoice[]; pieces: number; game: Game }): JSX.Element {
   const first = list.filter((c) => !c.alternative), rest = list.filter((c) => c.alternative);
@@ -137,7 +138,7 @@ function TeamRow({ team, game }: { team: Team; game: Game }): JSX.Element {
       {team.members.map((m, i) => {
         if (isHidden(m)) return <span key={i} class="member"><Redacted node={m} game={game} inline /></span>;
         const c = game.view.characters.get(m.id)!;
-        return <A key={i} to={`/hsr/characters/${m.id}`} class="member"><Picture kind="character" id={m.id} name={c.name} size={48} /><span>{c.name}<small>{c.owned ? "Owned" : "Not owned"}</small></span></A>;
+        return <A key={i} to={`/hsr/characters/${m.id}`} class="member"><Picture kind="character" id={m.id} name={c.name} size={52} class="round" /><span>{c.name}<small>{c.owned ? "Owned" : "Not owned"}</small></span></A>;
       })}
     </div>
   );

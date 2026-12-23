@@ -26,7 +26,7 @@ export function GearPage({ game, params }: PageProps<View>): JSX.Element {
         <div><h1>{found.name}</h1><p class="muted">{cone ? <><Stars n={cone.rarity} /> Light cone · {cone.path}</> : set!.kind === "relic" ? "Relic set" : "Planar ornament"}</p></div></header>
       {set && (
         <>
-          <dl class="effects">{set.effects.map((e, i) => <div key={i}><dt>{(i + 1) * 2} pieces</dt><dd>{e}</dd></div>)}</dl>
+          <dl class="effects panel">{set.effects.map((e, i) => <div key={i}><dt>{(i + 1) * 2} pieces</dt><dd>{e}</dd></div>)}</dl>
           <h2>Where it drops</h2>
           {set.places.length > 0 ? <ul>{set.places.map((p, i) => <li key={i}>{isHidden(p) ? <Redacted node={p} game={game} inline /> : p}</li>)}</ul> : <p class="empty">No data.</p>}
         </>
@@ -40,6 +40,6 @@ export function GearPage({ game, params }: PageProps<View>): JSX.Element {
 }
 
 function Users({ list }: { list: SafeCharacter[] }): JSX.Element {
-  return <div class="team">{list.map((c) => <A key={c.id} to={`/hsr/characters/${c.id}`} class="member"><Picture kind="character" id={c.id} name={c.name} size={48} /><span>{c.name}</span></A>)}</div>;
+  return <div class="team">{list.map((c) => <A key={c.id} to={`/hsr/characters/${c.id}`} class="member"><Picture kind="character" id={c.id} name={c.name} size={52} class="round" /><span>{c.name}</span></A>)}</div>;
 }
 

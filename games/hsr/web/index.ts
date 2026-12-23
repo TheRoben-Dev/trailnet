@@ -16,11 +16,11 @@ const open = (key: string, label: string, req?: Req): Tracker => ({ key: `open/$
 
 export default defineGame<View>({
   pages: [
-    { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage },
-    { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage },
-    { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster },
+    { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage, about: "See what holds each character back" },
+    { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage, about: "Where your Trailblaze Power does the most" },
+    { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
-    { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage },
+    { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage, about: "Your real odds before you warp" },
   ],
   view: makeView,
   entities,

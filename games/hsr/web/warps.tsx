@@ -57,7 +57,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
   return (
     <section>
       <h1>Pull calculator</h1>
-      <p class="lead">Your exact chances from where you are now. Everything is calculated on this device, so it works offline.</p>
+      <p class="lead">Your real odds from where you are now, worked out on this device. Works offline too.</p>
       <div class="warp">
         <form class="warp-form" onSubmit={(e) => e.preventDefault()}>
           <Banners game={game} current={banner} choose={(b) => game.set({
@@ -67,7 +67,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
             <option value="character">A character</option><option value="cone">A light cone</option>
             <option value="character-cone">The character first, then the light cone</option><option value="cone-character">The light cone first, then the character</option>
           </select></label>
-          <label class="check"><input type="checkbox" checked={collab} onChange={(e) => set("collab", e.currentTarget.checked || null)} />
+          <label class="check switch"><input type="checkbox" checked={collab} onChange={(e) => set("collab", e.currentTarget.checked || null)} />
             <span>Collaboration warp<small>These keep their own pull count and guarantee.</small></span></label>
           {targets.map((t) => (
             <fieldset key={t.kind + t.type.pityGroup}><legend>{t.type.label}</legend>
@@ -79,7 +79,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
                   : <><Pick label="You have" value={t.owned} first={-1} last={4} name={(n) => (n < 0 ? "Not owned" : `Superimposition ${n + 1}`)} change={(v) => set(`owned/cone${suffix}`, v)} />
                     <Pick label="You want" value={t.target} first={0} last={4} name={(n) => `Superimposition ${n + 1}`} change={(v) => set(`target/cone${suffix}`, v)} /></>}
               </div>
-              <label class="check"><input type="checkbox" checked={t.state.guaranteed} onChange={(e) => set(`sure/${t.type.pityGroup}`, e.currentTarget.checked || null)} />
+              <label class="check switch"><input type="checkbox" checked={t.state.guaranteed} onChange={(e) => set(`sure/${t.type.pityGroup}`, e.currentTarget.checked || null)} />
                 <span>My last 5★ here wasn't the featured one<small>Then the next one is guaranteed to be featured.</small></span></label>
             </fieldset>
           ))}
@@ -95,7 +95,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
           </fieldset>
           <details open={advanced} onToggle={(e) => setAdvanced(e.currentTarget.open)}><summary>Advanced</summary>
             {targets.map((t) => t.type.featuredAlternative && (
-              <label class="check" key={t.kind}><input type="checkbox" checked={alternative} onChange={(e) => set("alt", e.currentTarget.checked || null)} />
+              <label class="check switch" key={t.kind}><input type="checkbox" checked={alternative} onChange={(e) => set("alt", e.currentTarget.checked || null)} />
                 <span>Use a {t.type.featuredAlternative.value * 100}% featured chance instead of the official {t.type.featured.value * 100}%
                   <small>{t.type.featuredAlternative.status}. {t.type.featuredAlternative.note}. Source: {rates.sources[t.type.featuredAlternative.source]?.label}.</small></span></label>
             ))}
@@ -154,9 +154,11 @@ function Results({ targets, outcome, pulls, funds, rates, name }: {
   const rows: [string, number][] = [["50%", pullsNeeded(all, 0.5)], ["75%", pullsNeeded(all, 0.75)], ["90%", pullsNeeded(all, 0.9)], ["Guaranteed", most]];
   return (
     <div class="warp-results">
+      <div class="outcome">
       <p class="chance" role="status"><b class="num">{percent(chance)}</b><span>chance of {what} with your {pulls} {pulls === 1 ? "pull" : "pulls"}</span></p>
       <p>{chance >= 1 ? `You have enough for ${what}, even with the worst luck.`
         : `With the worst luck you'd need ${most - pulls} more ${most - pulls === 1 ? "pull" : "pulls"}, ${most} in total.`}</p>
+      </div>
       <Curve curve={all} pulls={pulls} marks={rows} />
       <div class="scroll-x" tabIndex={0} role="region" aria-label="Pulls needed"><table>
         <thead><tr><th scope="col">Chance</th><th scope="col">Pulls</th><th scope="col">Stellar Jade</th><th scope="col">Still missing</th></tr></thead>
