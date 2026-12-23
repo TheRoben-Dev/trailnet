@@ -2,11 +2,15 @@ import type { Entity, Facts, Hidden, Req, See } from "@core/types";
 import { image, type ImageKind } from "./images";
 import { base, unpack } from "./showcase";
 import type {
-  Banner, Build, Files, Gear, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
+  Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
 } from "./types";
 
 export const ownKey = (id: string, detail?: "level" | "eidolon" | "cone" | "rank"): string => `own/${id}${detail ? `/${detail}` : ""}`;
 const hidden = (kind: string, id: string): Hidden => ({ t: "hidden", key: `${kind}:${id}` });
+
+/** Someone in this many times more teams of others than teams of their own is a supporter. */
+const HELPER = 5;
+const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0);
 
 /** A tag that says who or what may be shown. Data without one is open, and null means the same. */
 function tag(req: Req | null | undefined): Req | undefined { return req ?? undefined; }
@@ -51,12 +55,23 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     sets: c.sets.map((id) => (sets.has(id) ? id : hidden("set", id))), alternative: c.alternative,
     ...(c.pairStats ? { pairStats: c.pairStats, pairs: (c.pairs ?? []).filter((id) => sets.has(id)) } : {}),
   });
+  const guest = new Map<string, number>();
+  for (const m of Object.values(builds).flatMap((b) => b.variants.flatMap((v) => v.teams.flat()))) guest.set(base(m.id), (guest.get(base(m.id)) ?? 0) + 1);
+  const job = (id: string): Job => {
+    const variants = [id, `${id}b1`].flatMap((k) => builds[k]?.variants ?? []), roles = variants.map((v) => v.role);
+    const path = roster.characters[id]?.path;
+    if (path === "Abundance" || path === "Preservation" || roles.includes("heal") || roles.includes("shield")) return "sustain";
+    if (path === "Harmony" || roles.includes("support") || !roles.includes("dps")) return "support";
+    // The source simulates some characters for their own damage, but nearly always plays them to help another.
+    return (guest.get(id) ?? 0) >= HELPER * sum(variants.map((v) => v.teams.length)) ? "support" : "damage";
+  };
   const team = (members: { id: string; cones: string[] }[]): Team => ({
     members: members.map((m) => {
       const id = base(m.id);
       return charSeen(id) ? { id, cones: m.cones.filter((c) => cones.has(c)) } : hidden("char", id);
     }),
     owned: members.filter((m) => mine.characters.has(base(m.id))).length,
+    jobs: members.map((m) => job(base(m.id))),
   });
   /** Light cones the source pairs with a character: its default, then those used when it's in a team. */
   const conesOf = new Map<string, Set<string>>();
@@ -89,7 +104,7 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     characters.set(id, {
       ...c, id, owned: facts[ownKey(id)] === true, ...number("level"), ...number("eidolon"), ...number("rank"),
       ...(typeof cone === "string" && cones.has(cone) ? { cone } : {}),
-      shown: mine.shown.get(id) ?? null, build: build(id), enhanced: build(`${id}b1`),
+      shown: mine.shown.get(id) ?? null, build: build(id), enhanced: build(`${id}b1`), job: job(id),
     });
   }
 
@@ -102,9 +117,11 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
       from: b.from, to: b.to, source: b.source, checked: b.checked, local: b.local === true,
     };
   });
+  const activities = (files.activities ?? []).filter((a) => see(tag(a.req))).map(({ req: _, ...a }): Activity => a);
   const clean = (s: string): string => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
   return {
     gameVersion: roster.gameVersion, characters, hiddenCharacters, cones, sets, gear, rates: files.rates, banners,
+    activities, hiddenActivities: (files.activities ?? []).length - activities.length,
     missing: {
       names: roster.missing.filter((id) => characters.has(id)).map((id) => characters.get(id)!.name),
       hidden: roster.missing.filter((id) => !characters.has(id)).length,

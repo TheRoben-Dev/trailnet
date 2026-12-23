@@ -16,7 +16,7 @@ from saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-resources, builds, quests, account = (part(GAME, n) for n in ("resources", "builds", "quests", "account"))
+resources, builds, quests, account, activities = (part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities"))
 
 
 @pytest.fixture(scope="module")
@@ -174,3 +174,52 @@ def test_the_second_source_is_only_for_outages() -> None:
 def test_empty_showcase_is_not_an_error() -> None:
     result, _ = lookup({"detailInfo": {"uid": 700000002, "level": 30}, "ttl": 60})
     assert result.data["characters"] == [] and result.data["level"] == 30
+
+
+def test_activities(saved: dict[str, Any]) -> None:
+    data = saved["activities"]
+    activities.validate(data)
+    assert set(data["cycles"]) == {"moc", "pf", "as"} and all(len(c["stages"]) >= 4 for v in data["cycles"].values() for c in v)
+    farmed = {f["id"]: f for f in data["farmed"]}
+    assert farmed["1303"]["weak"] == ["Lightning", "Wind", "Imaginary"] and farmed["1303"]["listed"]  # The game calls Lightning "Thunder".
+    # The game lists nothing for the newest cavern. All 7 enemies are weak to Wind and Quantum, and 1 to Fire.
+    assert farmed["1217"]["weak"] == ["Wind", "Quantum"] and not farmed["1217"]["listed"]
+    raw = read("activities")
+    del raw["ChallengeMazeConfig"][0]["DamageType1"]
+    with pytest.raises(SourceError):
+        activities.normalize(raw)
+
+
+def test_only_a_cycle_that_has_started_is_published(saved: dict[str, Any]) -> None:
+    import yaml
+
+    def load(name: str) -> Any:
+        return yaml.safe_load((GAME.content / f"{name}.yaml").read_text("utf-8"))
+
+    cycle = saved["activities"]["cycles"]["moc"][-1]
+    later = {**cycle, "id": "9999", "from": "2999-01-01T04:00:00+00:00", "to": "2999-02-01T04:00:00+00:00"}
+    data = {**saved["activities"], "cycles": {**saved["activities"]["cycles"], "moc": [cycle, later]}}
+    built = GAME.server.build({**saved, "activities": data}, load)["activities"]
+    assert next(a for a in built if a["id"] == "moc")["to"] == cycle["to"]
+    # Every place has a spoiler tag, and one nobody tagged stays hidden.
+    assert len(built) == 30 and all(a["req"] != "!untagged" for a in built)
+    echoes = {**saved["resources"]["echoes"], "110501": "Echo of War: Somewhere New"}
+    built = GAME.server.build({**saved, "resources": {**saved["resources"], "echoes": echoes}}, load)["activities"]
+    assert next(a for a in built if a["id"] == "1301")["req"] == "!untagged"
+    assert GAME.server.build({k: v for k, v in saved.items() if k != "activities"}, load)["activities"] == []
+
+
+def test_activities_are_only_fetched_after_a_change(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw, seen = read("activities"), []
+    monkeypatch.setattr(activities, "PAUSE", 0)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.path)
+        if request.url.path.endswith("/commits"):
+            return httpx.Response(200, json=[{"id": "c0ffee"}])
+        return httpx.Response(200, json=raw[request.url.path.split("/")[-1].removesuffix(".json")])
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        first = activities.fetch(client, None)
+        assert len(seen) == len(activities.TABLES) + 1
+        assert activities.fetch(client, first) is first and len(seen) == len(activities.TABLES) + 2

@@ -16,7 +16,7 @@ FILES = (
 )
 SLOTS = {"HEAD": "head", "HAND": "hands", "BODY": "body", "FOOT": "feet", "NECK": "sphere", "OBJECT": "rope"}
 TRAILBLAZER = "{NICKNAME}"
-SCHEMA = 2  # Raise this when the normalized shape changes, so data saved by an older version is fetched again.
+SCHEMA = 3  # Raise this when the normalized shape changes, so data saved by an older version is fetched again.
 
 
 def get(client: httpx.Client, path: str) -> Any:
@@ -86,6 +86,10 @@ def normalize(raw: dict[str, Any], info: dict[str, Any]) -> dict[str, Any]:
             }
             for sid, s in raw["relic_sets"].items()
         }
+        echoes = {
+            iid: found[0] for iid, i in raw["items"].items()
+            if (found := [p for p in places(i.get("come_from") or []) if p.startswith("Echo of War: ")]) and len(found) == 1
+        }
         relics = {
             rid: {"set": r["set_id"], "slot": SLOTS[r["type"]], "rarity": r["rarity"], "name": r["name"],
                   "main": r["main_affix_id"], "sub": r["sub_affix_id"], "max": r["max_level"]}
@@ -103,7 +107,7 @@ def normalize(raw: dict[str, Any], info: dict[str, Any]) -> dict[str, Any]:
         raise SourceError(f"unexpected schema: {type(error).__name__} {error}") from error
     return {
         "gameVersion": ".".join(info["version"].split(".")[:2]), "timestamp": info["timestamp"], "schema": SCHEMA,
-        "characters": characters, "lightCones": cones, "sets": sets, "relics": relics, "main": main, "sub": sub,
+        "characters": characters, "lightCones": cones, "sets": sets, "echoes": echoes, "relics": relics, "main": main, "sub": sub,
         "properties": {p: {"name": v["name"], "percent": v["percent"]} for p, v in raw["properties"].items()},
     }
 
