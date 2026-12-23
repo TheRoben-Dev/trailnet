@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.10.0 (2026-12-23)
 
 - A new start page. Every game's card has the same shape, with a picture from the game and two lines on what matters now, such as where to farm,
   who you can pull or what's in the shop.
