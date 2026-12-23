@@ -1,0 +1,552 @@
+{
+ "PlayerInfo": {
+  "ShowcaseDetail": {
+   "AvatarList": [
+    {
+     "Id": 1191,
+     "Level": 60,
+     "PromotionLevel": 6,
+     "TalentLevel": 1,
+     "CoreSkillEnhancement": 6,
+     "IsHidden": false,
+     "SkillLevelList": [
+      {
+       "Index": 0,
+       "Level": 11
+      },
+      {
+       "Index": 1,
+       "Level": 11
+      },
+      {
+       "Index": 2,
+       "Level": 8
+      },
+      {
+       "Index": 3,
+       "Level": 11
+      },
+      {
+       "Index": 5,
+       "Level": 7
+      },
+      {
+       "Index": 6,
+       "Level": 8
+      }
+     ],
+     "Weapon": {
+      "Id": 14119,
+      "Level": 60,
+      "BreakLevel": 5,
+      "UpgradeLevel": 1
+     },
+     "EquippedList": [
+      {
+       "Slot": 1,
+       "Equipment": {
+        "Id": 32541,
+        "Uid": 1,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 1,
+          "PropertyValue": 550
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 3,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 3,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 2,
+          "PropertyValue": 300
+         },
+         {
+          "PropertyId": 23203,
+          "PropertyLevel": 1,
+          "PropertyValue": 9
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 2,
+       "Equipment": {
+        "Id": 32542,
+        "Uid": 2,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 12103,
+          "PropertyLevel": 1,
+          "PropertyValue": 79
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 4,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 2,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 13102,
+          "PropertyLevel": 1,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 1,
+          "PropertyValue": 300
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 3,
+       "Equipment": {
+        "Id": 32543,
+        "Uid": 3,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 13103,
+          "PropertyLevel": 1,
+          "PropertyValue": 46
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 2,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 4,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 2,
+          "PropertyValue": 112
+         },
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 1,
+          "PropertyValue": 300
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 4,
+       "Equipment": {
+        "Id": 32544,
+        "Uid": 4,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 1,
+          "PropertyValue": 600
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 5,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 2,
+          "PropertyValue": 300
+         },
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 1,
+          "PropertyValue": 112
+         },
+         {
+          "PropertyId": 23203,
+          "PropertyLevel": 1,
+          "PropertyValue": 9
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 5,
+       "Equipment": {
+        "Id": 31045,
+        "Uid": 5,
+        "Level": 12,
+        "BreakLevel": 4,
+        "MainPropertyList": [
+         {
+          "PropertyId": 31703,
+          "PropertyLevel": 1,
+          "PropertyValue": 750
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 2,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 1,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 12103,
+          "PropertyLevel": 2,
+          "PropertyValue": 19
+         },
+         {
+          "PropertyId": 13102,
+          "PropertyLevel": 2,
+          "PropertyValue": 480
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 6,
+       "Equipment": {
+        "Id": 31046,
+        "Uid": 6,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 1,
+          "PropertyValue": 750
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 1,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 2,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 11102,
+          "PropertyLevel": 3,
+          "PropertyValue": 300
+         },
+         {
+          "PropertyId": 31203,
+          "PropertyLevel": 3,
+          "PropertyValue": 9
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "Id": 1011,
+     "Level": 50,
+     "PromotionLevel": 5,
+     "TalentLevel": 4,
+     "CoreSkillEnhancement": 3,
+     "IsHidden": false,
+     "SkillLevelList": [
+      {
+       "Index": 0,
+       "Level": 6
+      },
+      {
+       "Index": 1,
+       "Level": 8
+      },
+      {
+       "Index": 2,
+       "Level": 3
+      },
+      {
+       "Index": 3,
+       "Level": 5
+      },
+      {
+       "Index": 5,
+       "Level": 4
+      },
+      {
+       "Index": 6,
+       "Level": 3
+      }
+     ],
+     "Weapon": {
+      "Id": 13101,
+      "Level": 50,
+      "BreakLevel": 4,
+      "UpgradeLevel": 3
+     },
+     "EquippedList": [
+      {
+       "Slot": 1,
+       "Equipment": {
+        "Id": 31241,
+        "Uid": 7,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 1,
+          "PropertyValue": 550
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 1,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 1,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 13102,
+          "PropertyLevel": 4,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 23203,
+          "PropertyLevel": 2,
+          "PropertyValue": 9
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 2,
+       "Equipment": {
+        "Id": 31242,
+        "Uid": 8,
+        "Level": 9,
+        "BreakLevel": 3,
+        "MainPropertyList": [
+         {
+          "PropertyId": 12103,
+          "PropertyLevel": 1,
+          "PropertyValue": 79
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 2,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 2,
+          "PropertyValue": 112
+         },
+         {
+          "PropertyId": 13102,
+          "PropertyLevel": 2,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 1,
+          "PropertyValue": 300
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 4,
+       "Equipment": {
+        "Id": 31244,
+        "Uid": 9,
+        "Level": 15,
+        "BreakLevel": 5,
+        "MainPropertyList": [
+         {
+          "PropertyId": 13102,
+          "PropertyLevel": 1,
+          "PropertyValue": 1200
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 20103,
+          "PropertyLevel": 2,
+          "PropertyValue": 240
+         },
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 2,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 2,
+          "PropertyValue": 112
+         },
+         {
+          "PropertyId": 12103,
+          "PropertyLevel": 2,
+          "PropertyValue": 19
+         }
+        ]
+       }
+      },
+      {
+       "Slot": 5,
+       "Equipment": {
+        "Id": 31045,
+        "Uid": 10,
+        "Level": 0,
+        "BreakLevel": 0,
+        "MainPropertyList": [
+         {
+          "PropertyId": 31803,
+          "PropertyLevel": 1,
+          "PropertyValue": 750
+         }
+        ],
+        "RandomPropertyList": [
+         {
+          "PropertyId": 21103,
+          "PropertyLevel": 1,
+          "PropertyValue": 480
+         },
+         {
+          "PropertyId": 12102,
+          "PropertyLevel": 1,
+          "PropertyValue": 300
+         },
+         {
+          "PropertyId": 11103,
+          "PropertyLevel": 1,
+          "PropertyValue": 112
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "Id": 1031,
+     "Level": 40,
+     "PromotionLevel": 4,
+     "TalentLevel": 2,
+     "CoreSkillEnhancement": 1,
+     "IsHidden": false,
+     "SkillLevelList": [
+      {
+       "Index": 0,
+       "Level": 1
+      },
+      {
+       "Index": 1,
+       "Level": 5
+      },
+      {
+       "Index": 2,
+       "Level": 1
+      },
+      {
+       "Index": 3,
+       "Level": 3
+      },
+      {
+       "Index": 5,
+       "Level": 2
+      },
+      {
+       "Index": 6,
+       "Level": 1
+      }
+     ],
+     "Weapon": {
+      "Id": 14102,
+      "Level": 40,
+      "BreakLevel": 3,
+      "UpgradeLevel": 1
+     },
+     "EquippedList": []
+    },
+    {
+     "Id": 1131,
+     "Level": 30,
+     "PromotionLevel": 3,
+     "TalentLevel": 0,
+     "CoreSkillEnhancement": 0,
+     "IsHidden": true,
+     "SkillLevelList": [
+      {
+       "Index": 0,
+       "Level": 1
+      },
+      {
+       "Index": 1,
+       "Level": 1
+      },
+      {
+       "Index": 2,
+       "Level": 1
+      },
+      {
+       "Index": 3,
+       "Level": 1
+      },
+      {
+       "Index": 5,
+       "Level": 1
+      },
+      {
+       "Index": 6,
+       "Level": 1
+      }
+     ],
+     "EquippedList": []
+    }
+   ]
+  },
+  "SocialDetail": {
+   "ProfileDetail": {
+    "Uid": 1500000001,
+    "Nickname": "Example",
+    "Level": 47
+   }
+  }
+ },
+ "uid": "1500000001",
+ "ttl": 60
+}

@@ -1,7 +1,7 @@
 # Design guide
 
 How TrailNet looks, and how to build something new that belongs. The code is in `web/src/styles.css` (shared) and
-`games/<id>/web/*.css` (one game). If this guide and the code disagree, fix whichever is wrong in the same change.
+`games/<id>/web/*.css` (one game), with `games/shared/web/*.css` for what games share. If this guide and the code disagree, fix whichever is wrong in the same change.
 
 ## The idea
 
@@ -26,7 +26,7 @@ Always use the variables. Write new colours in `oklch()`, and mix with `color-mi
 | `--accent`, `--on-accent` | links, the selected thing, the main button, and text on them. Each game sets its own accent. |
 | `--sun` | the lamp, described above. Outside a game it's also the accent. |
 | `--good`, `--warn`, `--bad` | finished or gained, take care, failed. Never the only sign: add a word, number or icon. |
-| `--el` | a Star Rail character's element, set by `e-<element>`. Tints the space around that character. |
+| `--el` | a character's or agent's element, set by `e-<element>`. Tints the space around that character. |
 
 Tint a surface by mixing 5 to 25% of a colour into `--raise`. Text needs 4.5:1 contrast, large text and control edges 3:1.
 
@@ -66,7 +66,7 @@ Use these before making something new.
 | A score from 0 to 100 | `Ring` |
 | Hidden content | `Redacted`. Never write your own marker. |
 | Where data comes from | `Provenance` |
-| Star Rail: picture, face with score, stars, set, cone | `Picture`, `Face`, `Stars`, `SetLink`, `ConeLink` in `games/hsr/web/parts.tsx` |
+| Star Rail: picture, face with score, stars, set, cone | `Picture`, `Face`, `Stars`, `SetLink`, `ConeLink` in `games/hsr/web/parts.tsx`. ZZZ has its own in `games/zzz/web/parts.tsx`, with `Rank` instead of `Stars` |
 
 ## Navigation
 

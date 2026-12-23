@@ -4,11 +4,9 @@ import { Notice, Redacted, useTitle, when } from "@core/ui";
 import type { ComponentChildren, JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
 import { Mark, remindable } from "./marks";
-import type { Game } from "./parts";
-import { isHidden, type Banner, type Rates, type View, type WarpType } from "./types";
+import { isHidden, type Banner, type Kind, type PullGame, type PullView, type Rates, type WarpType, type Words } from "./types";
 import { copiesNeeded, inOrder, pullsFrom, pullsNeeded, rule, shortfall, within, worstCase, type Funds, type Goal } from "./warp";
 
-type Kind = "character" | "cone";
 const ORDERS = { character: ["character"], cone: ["cone"], "character-cone": ["character", "cone"], "cone-character": ["cone", "character"] } as const;
 type Order = keyof typeof ORDERS;
 export const percent = (p: number): string => (p >= 1 ? "100%" : p > 0.999 ? ">99.9%" : p > 0 && p < 0.001 ? "<0.1%" : `${(p * 100).toFixed(1)}%`);
@@ -23,14 +21,18 @@ export function bannerState(b: Banner, now = Date.now()): "running" | "soon" | "
   return now < Date.parse(b.from) ? "soon" : b.to !== null && now > Date.parse(b.to) ? "over" : "running";
 }
 
+export const upper = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
+/** "an agent", but "a light cone". */
+export const a = (noun: string): string => `${/^[aeio]/i.test(noun) ? "an" : "a"} ${noun}`;
+
 /** A name for a list, where nothing can be pressed to reveal it. */
-export function bannerName(b: Banner, all: Banner[]): string {
+export function bannerName(b: Banner, all: Banner[], words: Words): string {
   if (!isHidden(b.name)) return b.name;
   const hidden = all.filter((o) => o.kind === b.kind && isHidden(o.name));
-  return `A ${b.kind === "cone" ? "light cone" : "character"} beyond your trail (${hidden.indexOf(b) + 1})`;
+  return `${upper(a(words.one[b.kind]))} beyond your trail (${hidden.indexOf(b) + 1})`;
 }
 
-export function WarpPage({ game }: PageProps<View>): JSX.Element {
+export function WarpPage({ game, words }: PageProps<PullView> & { words: Words }): JSX.Element {
   useTitle("Pull calculator");
   const { facts, view } = game;
   const { rates } = view;
@@ -38,14 +40,14 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
   const number = (key: string, fallback: number): number => (typeof facts[`warp/${key}`] === "number" ? facts[`warp/${key}`] as number : fallback);
   const set = (key: string, value: Value): void => game.set({ [`warp/${key}`]: value });
   const order = (typeof facts["warp/order"] === "string" && facts["warp/order"] in ORDERS ? facts["warp/order"] : "character") as Order;
-  const collab = facts["warp/collab"] === true;
+  const canCollab = rates.types.collabCharacter !== undefined;
+  const collab = canCollab && facts["warp/collab"] === true;
   const alternative = facts["warp/alt"] === true;
   const banner = view.banners.find((b) => b.id === facts["warp/banner"]);
   const named = banner && !isHidden(banner.name) ? { kind: banner.kind, name: banner.name } : undefined;
-  const who = banner?.featured ? view.characters.get(banner.featured) : undefined;
   // What the profile says is only a starting point. A value typed here wins, and belongs to the chosen banner.
   const suffix = banner ? `/${banner.id}` : "";
-  const profileOwned = who?.owned ? who.eidolon ?? 0 : -1;
+  const profileOwned = banner?.featured && banner.kind === "character" ? words.owned(game, banner.featured) : -1;
   const kinds: readonly Kind[] = ORDERS[order];
   const targets = kinds.map((kind) => {
     const [, type] = typeFor(rates, kind, collab);
@@ -67,40 +69,36 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
   return (
     <section>
       <h1>Pull calculator</h1>
-      <p class="lead">Your real odds from where you are now, worked out on this device. Works offline too. Saving for more than one banner? <A to="/hsr/pulls">Plan them together</A>.</p>
+      <p class="lead">Your real odds from where you are now, worked out on this device. Works offline too. Saving for more than one banner? <A to={`${words.base}/pulls`}>Plan them together</A>.</p>
       <div class="warp">
         <form class="warp-form" onSubmit={(e) => e.preventDefault()}>
-          <Banners game={game} current={banner} choose={(b) => game.set({
+          <Banners game={game} words={words} current={banner} choose={(b) => game.set({
             "warp/banner": b?.id ?? null, ...(b ? { "warp/collab": b.type.startsWith("collab") ? true : null, "warp/order": b.kind } : {}),
           })} />
           <label>What are you pulling for?<select value={order} onChange={(e) => set("order", e.currentTarget.value)}>
-            <option value="character">A character</option><option value="cone">A light cone</option>
-            <option value="character-cone">The character first, then the light cone</option><option value="cone-character">The light cone first, then the character</option>
+            <option value="character">{upper(a(words.one.character))}</option><option value="cone">{upper(a(words.one.cone))}</option>
+            <option value="character-cone">The {words.one.character} first, then the {words.one.cone}</option><option value="cone-character">The {words.one.cone} first, then the {words.one.character}</option>
           </select></label>
-          <label class="check switch"><input type="checkbox" checked={collab} onChange={(e) => set("collab", e.currentTarget.checked || null)} />
-            <span>Collaboration warp<small>These keep their own pull count and guarantee.</small></span></label>
+          {canCollab && <label class="check switch"><input type="checkbox" checked={collab} onChange={(e) => set("collab", e.currentTarget.checked || null)} />
+            <span>{words.collab.label}<small>{words.collab.note}</small></span></label>}
           {targets.map((t) => (
             <fieldset key={t.kind + t.type.pityGroup}><legend>{t.type.label}</legend>
               <div class="fields">
-                <Num label="Pulls since your last 5★" value={t.state.pity} max={t.type.hardPity.value - 1} change={(v) => set(`pity/${t.type.pityGroup}`, v)} />
-                {t.kind === "character"
-                  ? <><Pick label="You have" value={t.owned} first={-1} last={6} name={(n) => (n < 0 ? "Not owned" : `Eidolon ${n}`)} change={(v) => set(`owned/character${suffix}`, v)} />
-                    <Pick label="You want" value={t.target} first={0} last={6} name={(n) => `Eidolon ${n}`} change={(v) => set(`target/character${suffix}`, v)} /></>
-                  : <><Pick label="You have" value={t.owned} first={-1} last={4} name={(n) => (n < 0 ? "Not owned" : `Superimposition ${n + 1}`)} change={(v) => set(`owned/cone${suffix}`, v)} />
-                    <Pick label="You want" value={t.target} first={0} last={4} name={(n) => `Superimposition ${n + 1}`} change={(v) => set(`target/cone${suffix}`, v)} /></>}
+                <Num label={`Pulls since your last ${words.top}`} value={t.state.pity} max={t.type.hardPity.value - 1} change={(v) => set(`pity/${t.type.pityGroup}`, v)} />
+                <Pick label="You have" value={t.owned} first={-1} last={words.most[t.kind]} name={(n) => (n < 0 ? "Not owned" : words.copies(t.kind, n))} change={(v) => set(`owned/${t.kind}${suffix}`, v)} />
+                <Pick label="You want" value={t.target} first={0} last={words.most[t.kind]} name={(n) => words.copies(t.kind, n)} change={(v) => set(`target/${t.kind}${suffix}`, v)} />
               </div>
               <label class="check switch"><input type="checkbox" checked={t.state.guaranteed} onChange={(e) => set(`sure/${t.type.pityGroup}`, e.currentTarget.checked || null)} />
-                <span>My last 5★ here wasn't the featured one<small>Then the next one is guaranteed to be featured.</small></span></label>
+                <span>My last {words.top} here wasn't the featured one<small>Then the next one is guaranteed to be featured.</small></span></label>
             </fieldset>
           ))}
           <details class="help"><summary>Where do I find these?</summary>
-            <p>In the game, open Warp, choose the banner, then View Details and Records. The records list your pulls, newest first. Count the pulls above your latest 5★. This count is often called pity.</p>
-            <p>If that 5★ was the featured one, leave the box unticked. If it was any other, tick it. Records only reach back a limited time and can lag behind by an hour or so.</p></details>
+            {words.records.map((text) => <p key={text}>{text}</p>)}</details>
           <fieldset><legend>What you have</legend>
             <div class="fields">
-              <Num label="Stellar Jade" value={funds.jade} max={9_999_999} change={(v) => set("jade", v)} />
-              <Num label="Special Passes" value={funds.passes} max={99_999} change={(v) => set("passes", v)} />
-              <Num label="Jade you expect to earn before it ends" value={funds.income} max={999_999} change={(v) => set("income", v)} />
+              <Num label={words.currency} value={funds.jade} max={9_999_999} change={(v) => set("jade", v)} />
+              <Num label={words.passes} value={funds.passes} max={99_999} change={(v) => set("passes", v)} />
+              <Num label={`${upper(words.money)} you expect to earn before it ends`} value={funds.income} max={999_999} change={(v) => set("income", v)} />
             </div>
           </fieldset>
           <details open={advanced} onToggle={(e) => setAdvanced(e.currentTarget.open)}><summary>Advanced</summary>
@@ -109,11 +107,11 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
                 <span>Use a {t.type.featuredAlternative.value * 100}% featured chance instead of the official {t.type.featured.value * 100}%
                   <small>{t.type.featuredAlternative.status}. {t.type.featuredAlternative.note}. Source: {rates.sources[t.type.featuredAlternative.source]?.label}.</small></span></label>
             ))}
-            <p class="muted">Undying Starlight refunds aren't counted. They would add a few pulls to what you have.</p></details>
+            <p class="muted">{words.refund}</p></details>
         </form>
-        <Results targets={targets} outcome={outcome} pulls={pulls} funds={funds} rates={rates} named={named} />
+        <Results targets={targets} outcome={outcome} pulls={pulls} funds={funds} rates={rates} named={named} words={words} />
       </div>
-      <RateSources rates={rates} types={targets.map((t) => t.type)} />
+      <RateSources words={words} rates={rates} types={targets.map((t) => t.type)} />
     </section>
   );
 }
@@ -128,12 +126,12 @@ export function Pick({ label, value, first, last, name, change }: { label: strin
     {Array.from({ length: last - first + 1 }, (_, i) => <option key={i} value={String(first + i)}>{name(first + i)}</option>)}</select></label>;
 }
 
-function Banners({ game, current, choose }: { game: Game; current: Banner | undefined; choose(b: Banner | null): void }): JSX.Element {
+function Banners({ game, words, current, choose }: { game: PullGame; words: Words; current: Banner | undefined; choose(b: Banner | null): void }): JSX.Element {
   const list = game.view.banners.filter((b) => bannerState(b) !== "over" || b.id === current?.id);
   const option = (b: Banner): JSX.Element => (
-    <option key={b.id} value={b.id}>{bannerName(b, list)}{bannerState(b) === "soon" ? " (not started)" : bannerState(b) === "over" ? " (ended)" : ""}</option>
+    <option key={b.id} value={b.id}>{bannerName(b, list, words)}{bannerState(b) === "soon" ? " (not started)" : bannerState(b) === "over" ? " (ended)" : ""}</option>
   );
-  const groups = ([["Characters", "character"], ["Light cones", "cone"]] as const).map(([label, kind]) => ({ label, banners: list.filter((b) => b.kind === kind) }));
+  const groups = (["character", "cone"] as const).map((kind) => ({ label: upper(words.many[kind]), banners: list.filter((b) => b.kind === kind) }));
   return (
     <>
       <label>Banner<select value={current?.id ?? ""} onChange={(e) => choose(list.find((b) => b.id === e.currentTarget.value) ?? null)}>
@@ -147,29 +145,29 @@ function Banners({ game, current, choose }: { game: Game; current: Banner | unde
             : bannerState(current) === "soon" ? `Starts ${when(current.from)}.`
               : current.to === null ? "No end date announced." : `Ends ${when(current.to)}.`}{" "}
           {current.to !== null && "Times are for the Europe server. "}
-          {current.news && game.view.news?.items.some((n) => n.id === current.news) ? <>From <A to={`/hsr/news/${current.news}`}>the game's own notice</A>.</>
+          {current.news && game.view.news?.items.some((n) => n.id === current.news) ? <>From <A to={`${words.base}/news/${current.news}`}>the game's own notice</A>.</>
             : <>Source: {current.source.url ? <a href={current.source.url} rel="noreferrer" target="_blank">{current.source.label}</a> : current.source.label}{current.checked && `, checked ${current.checked}`}.</>}
           {current.local && " Set on your server."}</p>
       )}
-      {current && remindable(current) && <Mark game={game} banner={current} label="Remind me when this warp starts and before it ends" />}
+      {current && remindable(current) && <Mark game={game} banner={current} label={`Remind me when this ${words.warp} starts and before it ends`} />}
     </>
   );
 }
 
 interface Target { kind: Kind; type: WarpType; owned: number; target: number; goal: Goal }
 type Named = { kind: Kind; name: string } | undefined;
-function noun(t: Target, named: Named): string {
+function noun(t: Target, named: Named, words: Words): string {
   const name = named?.kind === t.kind ? named.name : undefined;
-  return t.kind === "character" ? `${name ?? "the character"}${t.target > 0 ? ` at Eidolon ${t.target}` : ""}` : `${name ?? "the light cone"}${t.target > 0 ? ` at Superimposition ${t.target + 1}` : ""}`;
+  return `${name ?? `the ${words.one[t.kind]}`}${t.target > 0 ? ` at ${words.copies(t.kind, t.target)}` : ""}`;
 }
 
-function Results({ targets, outcome, pulls, funds, rates, named }: {
-  targets: Target[]; outcome: { now: ReturnType<typeof inOrder>; swapped: ReturnType<typeof inOrder> | null }; pulls: number; funds: Funds; rates: Rates; named: Named;
+function Results({ targets, outcome, pulls, funds, rates, named, words }: {
+  targets: Target[]; outcome: { now: ReturnType<typeof inOrder>; swapped: ReturnType<typeof inOrder> | null }; pulls: number; funds: Funds; rates: Rates; named: Named; words: Words;
 }): JSX.Element {
   const { all, steps } = outcome.now;
   const chance = within(all, pulls);
   const most = targets.reduce((n, t) => n + worstCase(t.goal.rule, t.goal.state, t.goal.copies), 0);
-  const what = targets.map((t) => noun(t, named)).join(" and ");
+  const what = targets.map((t) => noun(t, named, words)).join(" and ");
   if (most === 0) return <div class="warp-results"><Notice>You already have {what}. Pick a higher target to see the chances.</Notice></div>;
   const rows: [string, number][] = [["50%", pullsNeeded(all, 0.5)], ["75%", pullsNeeded(all, 0.75)], ["90%", pullsNeeded(all, 0.9)], ["Guaranteed", most]];
   return (
@@ -181,23 +179,23 @@ function Results({ targets, outcome, pulls, funds, rates, named }: {
       </div>
       <Curve curve={all} pulls={pulls} marks={rows} />
       <div class="scroll-x" tabIndex={0} role="region" aria-label="Pulls needed"><table>
-        <thead><tr><th scope="col">Chance</th><th scope="col">Pulls</th><th scope="col">Stellar Jade</th><th scope="col">Still missing</th></tr></thead>
+        <thead><tr><th scope="col">Chance</th><th scope="col">Pulls</th><th scope="col">{words.currency}</th><th scope="col">Still missing</th></tr></thead>
         <tbody>{rows.map(([label, n]) => {
           const missing = shortfall(n, funds, rates);
           return <tr key={label}><th scope="row">{label}</th><td class="num">{n}</td><td class="num">{(n * rates.jadePerPull.value).toLocaleString()}</td>
-            <td class="num">{missing.pulls === 0 ? <span class="good-text">Covered</span> : `${missing.pulls} pulls, ${missing.jade.toLocaleString()} Jade`}</td></tr>;
+            <td class="num">{missing.pulls === 0 ? <span class="good-text">Covered</span> : `${missing.pulls} pulls, ${missing.jade.toLocaleString()} ${upper(words.money)}`}</td></tr>;
         })}</tbody></table></div>
       {outcome.swapped && targets.length === 2 && (
-        <Order targets={targets} pulls={pulls} named={named} now={[within(steps[0]!, pulls), within(steps[1]!, pulls)]}
+        <Order targets={targets} pulls={pulls} named={named} words={words} now={[within(steps[0]!, pulls), within(steps[1]!, pulls)]}
           swapped={[within(outcome.swapped.steps[1]!, pulls), within(outcome.swapped.steps[0]!, pulls)]} both={chance} />
       )}
     </div>
   );
 }
 
-function Order({ targets, pulls, named, now, swapped, both }: { targets: Target[]; pulls: number; named: Named; now: number[]; swapped: number[]; both: number }): JSX.Element {
-  const names = targets.map((t) => noun(t, named));
-  const kinds = targets.map((t) => (t.kind === "character" ? "Character" : "Light cone"));
+function Order({ targets, pulls, named, words, now, swapped, both }: { targets: Target[]; pulls: number; named: Named; words: Words; now: number[]; swapped: number[]; both: number }): JSX.Element {
+  const names = targets.map((t) => noun(t, named, words));
+  const kinds = targets.map((t) => upper(words.one[t.kind]));
   return (
     <>
       <h2>Does the order matter?</h2>
@@ -245,7 +243,7 @@ function Curve({ curve, pulls, marks }: { curve: Float64Array; pulls: number; ma
   );
 }
 
-function RateSources({ rates, types }: { rates: Rates; types: WarpType[] }): JSX.Element {
+function RateSources({ words, rates, types }: { words: Words; rates: Rates; types: WarpType[] }): JSX.Element {
   const row = (label: string, v: { value?: number | boolean; status: string; source: string }, text: string): ComponentChildren => {
     const source = rates.sources[v.source];
     return <tr key={label}><th scope="row">{label}</th><td class="num">{text}</td><td>{v.status}</td><td>{source?.url ? <a href={source.url} rel="noreferrer" target="_blank">{source.label}</a> : source?.label}</td></tr>;
@@ -257,8 +255,8 @@ function RateSources({ rates, types }: { rates: Rates; types: WarpType[] }): JSX
         <div key={t.label} class="scroll-x" tabIndex={0} role="region" aria-label={t.label}><h3>{t.label}</h3><table>
           <thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
           <tbody>
-            {row("5★ base rate", t.base, pc(t.base.value))}{row("5★ rate including pity", t.consolidated, pc(t.consolidated.value))}
-            {row("5★ guaranteed by", t.hardPity, `pull ${t.hardPity.value}`)}{row("Featured share of 5★", t.featured, pc(t.featured.value))}
+            {row(`${words.top} base rate`, t.base, pc(t.base.value))}{row(`${words.top} rate including pity`, t.consolidated, pc(t.consolidated.value))}
+            {row(`${words.top} guaranteed by`, t.hardPity, `pull ${t.hardPity.value}`)}{row(`Featured share of ${words.top}`, t.featured, pc(t.featured.value))}
             {row("Rising rate before that", t.softPity, `from pull ${t.softPity.start}, +${pc(t.softPity.step)} each`)}
           </tbody></table></div>
       ))}

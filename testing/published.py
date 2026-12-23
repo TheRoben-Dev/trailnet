@@ -1,13 +1,13 @@
 """Prints a game's published files as JSON, built from saved data. Used by the web tests."""
 
+import importlib
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "server"), str(ROOT / "games/hsr/server/tests")]
+sys.path[:0] = [str(ROOT / "server"), *(str(p) for p in ROOT.glob("games/*/server/tests"))]
 
-from saved import inputs, read  # noqa: E402
 from trailnet.files import dumps  # noqa: E402
 from trailnet.games import load_game  # noqa: E402
 from trailnet.guides import compile_guides  # noqa: E402
@@ -21,12 +21,16 @@ def load(name: str) -> object:
     return yaml.safe_load((game.content / f"{name}.yaml").read_text("utf-8"))
 
 
-files = game.server.build(inputs(game) if game.id == "hsr" else {}, load)
+# The module with a game's saved data, and the showcases in it. The invented game has neither.
+SAVED = {"hsr": "saved", "zzz": "zzz_saved"}
+SHOWCASES = {"hsr": {"showcase": "showcase-made-up", "realShowcase": "showcase-real"}, "zzz": {"showcase": "showcase-made-up"}}
+saved = importlib.import_module(SAVED[game.id]) if game.id in SAVED else None
+files = game.server.build(saved.inputs(game) if saved else {}, load)
 points = {p["id"] for p in files["progress"]["points"]}
 files["guides"] = {"guides": compile_guides([game.content / "guides"], game.id, points)[0]}
-if game.id == "hsr":
+if saved:
     files["overrides"] = {}
     account = sys.modules[game.server.account.__module__]
-    for key, name in {"showcase": "showcase-made-up", "realShowcase": "showcase-real"}.items():
-        files[key] = {**account.enka(read(name)).data, "fetchedAt": "2026-12-22T12:00:00Z", "stale": False}
+    for key, name in SHOWCASES[game.id].items():
+        files[key] = {**account.enka(saved.read(name)).data, "fetchedAt": "2026-12-22T12:00:00Z", "stale": False}
 sys.stdout.buffer.write(dumps(json.loads(dumps(files))))

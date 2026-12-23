@@ -7,7 +7,7 @@ import { Credit, Empty, Picture, tone, type Game } from "./parts";
 import { ELEMENTS } from "./roster";
 import { Planner, SIZE, type Part, type Pick, type Squad } from "./teams";
 import { isHidden, JOBS, type Activity, type View } from "./types";
-import "./teams.css";
+import "../../shared/web/teams.css";
 
 const GROUPS: Record<Activity["kind"], string> = { endgame: "Endgame", echo: "Echo of War bosses", cavern: "Caverns of Corrosion" };
 const ANY = "any";

@@ -1,5 +1,7 @@
 # Data sources
 
+Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero).
+
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
 
@@ -176,3 +178,67 @@ under Notices: version notes, events, warps and mission descriptions.
   matched the values Enka calculates itself.
 - **The optimizer's file list:** the build environment couldn't use GitHub's API for that repository. The "Live sources" workflow
   on GitHub runs the complete sync against every real source, weekly and after each change to an adapter.
+
+# Zenless Zone Zero
+
+Checked on 2026-12-23 by fetching each source and reading real responses. Game version on that day: 3.4.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Agents, W-Engines, drive discs, stats, images | EnkaNetwork/API-docs, `store/zzz` | `resources` | Works, has 3.4 |
+| Recommended sets, main stats, substats, skill order, partners | ZenlessData: the game's own recommendations | `builds` | Works, at 3.2 |
+| Costs, EXP, bosses, Routine Cleanup stages | ZenlessData | `upgrades` | Works, at 3.2 |
+| Story chapters | ZenlessData | `quests` | Works, at 3.2 |
+| News, events, channel dates | HoYoverse's in-game notice board | `news` | Works, no stated terms |
+| Player showcase | Enka.Network | on request | Only run on made-up answers so far |
+| How much a run drops, weaknesses in Shiyu Defense and Deadly Assault | none found | the player | No permitted source |
+
+## EnkaNetwork/API-docs
+
+- **Content used:** `avatars`, `weapons`, `equipments`, `property` and `locs` (English) from `store/zzz`, and images from
+  `enka.network/ui/zzz/`. The repository documents those addresses for this use. The small portrait on the Agents page has
+  no documented address. It's the same name with `IconRoleSelect`, and all 65 agents had one.
+- **License:** none stated for the data. The content belongs to COGNOSPHERE.
+- **Stats:** base, growth per level, promotions and Core Skill, in the form the documentation explains. TrailNet adds them up as
+  described there. A W-Engine's values were compared with the game's.
+
+## ZenlessData
+
+The repository `malu-no996/ZenlessData` on GitHub mirrors the client's configuration tables. The rule about game files is read as for Star
+Rail: nothing on your devices is touched.
+
+- **Why it, for builds:** the game recommends drive discs and skills for each agent on their own screen, and those recommendations are in
+  the tables. The open-source tools found instead credit a guide site, so they're out.
+- **Column names** are scrambled in every version. The adapters find a column by a few rows whose values are known (`KNOWN` in each file).
+  If a row no longer matches, the sync fails and the last good copy stays.
+- **Partners:** who sets off an Additional Ability is read from the ability's text. The table doesn't say who has a Defensive Assist, so
+  TrailNet counts Defense agents only.
+- **License:** none stated, asks for credit. Ids, numbers, names and the ability's condition are used, and no dialogue.
+- **Freshness:** the GitHub copy is at 3.2, so agents from 3.3 and 3.4 have stats but no recommendation, costs or partners yet. The
+  original is on another site, whose robots.txt keeps programs away from raw files, so TrailNet doesn't use it.
+
+## Notices and channels
+
+The same kind of board as Star Rail's, at `https://sg-announcement-static.hoyoverse.com/common/nap_global/announcement/api/`, with the
+same precautions: two requests per sync and `uid=1`.
+
+- **Times** are written out, with "(server time)" or "(UTC+8)" behind them. TrailNet uses the Europe server.
+- **Channels:** `games/zzz/server/warps.py` reads one period per notice and a sentence for each featured agent or W-Engine.
+- **Robin and Kafka** are guests from Star Rail. The 3.4 notice says that Robin's channel shares the count of all Exclusive Channels, and the
+  calculator treats Kafka's the same until its notice is out.
+- **The second half of 3.4** isn't on the board yet. Alice's and Kafka's dates in `games/zzz/content/banners.yaml` come from secondary reports, and
+  the file says so.
+- **Left out:** store notices, the City Fund, events that reward topping up, and lines about prices.
+
+## Channel rates
+
+| Value | Agent | W-Engine | Status |
+|---|---|---|---|
+| Base S-Rank rate | 0.6% | 1% | official |
+| Rate including the guarantee | 1.6% | 2% | official |
+| Guaranteed S-Rank | 90 | 80 | official |
+| Featured share | 50% | 75% | official |
+| Soft pity curve | from 74, +6 points a pull | from 65, +6 points a pull | community estimate |
+
+The percentages are on the in-game details page, which has no public URL. The file links to a page that quotes it. That the count carries over
+is in HoYoverse's own notice.

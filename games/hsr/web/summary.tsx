@@ -3,9 +3,9 @@ import type { JSX } from "preact";
 import { Import, imported, Lineup } from "./check";
 import { plan } from "./farm";
 import { Icon } from "@core/icons";
-import { calendar, timeLeft } from "./news";
+import { calendar, timeLeft } from "../../shared/web/news";
 import { Picture, type Game } from "./parts";
-import { bannerState } from "./warps";
+import { bannerState } from "../../shared/web/warps";
 import { isHidden } from "./types";
 
 export function Summary({ game }: { game: Game }): JSX.Element {

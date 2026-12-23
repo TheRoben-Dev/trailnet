@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { finished, published } from "../tests/data";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -196,7 +196,7 @@ test("a new source is waiting, not failed, and shows up once it has synced", asy
     await route.fulfill({ response, json: index });
   });
   const page = await openAs(context, await profile(request, "New source"), "/settings/updates");
-  const source = page.locator("li", { hasText: "HoYoverse in-game notices" });
+  const source = page.locator("li", { hasText: "HoYoverse in-game notices" }).first(); // Star Rail comes first.
   await expect(source).toContainText("waiting for its first sync");
   await expect(source).not.toContainText("failed");
   await visit(page, "/hsr");
@@ -215,16 +215,38 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
 });
 
 const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
-  "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
+  "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
+  "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
+  "/zzz/progress", "/zzz/guides"];
+
+test("ZZZ: an import gives scores, places to farm and a squad, offline", async ({ context, request }) => {
+  const p = await profile(request, "Proxy", { zzz: finished(zzz.progress, "q40601") });
+  const page = await openAs(context, p, "/zzz/check");
+  await page.getByLabel(/UID/).first().fill("1500000001");
+  await page.getByRole("button", { name: /Import|Load/ }).first().click();
+  await expect(page.locator("main")).toContainText("Loaded 3 agents");
+  await context.setOffline(true);
+  await page.locator('main a[href="/zzz/check/1191"]').first().click();
+  await expect(page.getByRole("heading", { name: "Ellen" }).first()).toBeVisible();
+  await expect(page.locator("main")).toContainText("88");
+  await page.getByRole("link", { name: "Farm next" }).first().click();
+  await expect(page.locator(".stop").first()).toContainText("60 Battery Charge a run");
+  await page.getByRole("link", { name: "Teams" }).first().click();
+  await expect(page.locator(".squad-members li")).toHaveCount(3);
+  await page.getByLabel("Squads").selectOption("2");
+  await expect(page.getByText("No full squad is left for this")).toBeVisible();
+});
+
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
   test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
     const { pack } = await import("../../games/hsr/web/showcase");
+    const squad = (await import("../../games/zzz/web/showcase")).pack(zzz.showcase as Parameters<typeof import("../../games/zzz/web/showcase").pack>[0]);
     const acheron = JSON.parse(pack(showcase)["show/1308"] as string) as unknown[];
     const older = { "spd/1308": 160, ...Object.fromEntries([60, 70].map((level) => [`past/0/1308/${level}`, JSON.stringify(acheron.with(0, level).with(7, `2026-11-${level - 50}T12:00:00Z`))])) };
-    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2, ...pack(showcase), ...older }, lanternfall: finished(lantern.progress, "arrive") });
+    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2, ...pack(showcase), ...older }, zzz: { ...finished(zzz.progress, "q40601"), ...squad }, lanternfall: finished(lantern.progress, "arrive") });
     const page = await openAs(context, p);
     for (const path of PAGES) {
       await visit(page, path);

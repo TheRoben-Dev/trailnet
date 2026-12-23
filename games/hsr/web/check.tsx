@@ -4,9 +4,9 @@ import { ago, Notice, Ring, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Changed, Growth } from "./growth";
-import { remember } from "./history";
+import { remember } from "../../shared/web/history";
 import { Choice, ConeLink, Credit, Empty, Face, Picture, statName, statValue, tone, type Game } from "./parts";
-import { Profile } from "./profile";
+import { Profile } from "../../shared/web/profile";
 import { check, MAX_LEVEL, pickBuild, POINTS, rate, SPEED, TARGET, type Check, type Fix, type SlotScore } from "./score";
 import { base, ERRORS, pack, type Account } from "./showcase";
 import { need, reaches } from "./speed";
@@ -174,7 +174,7 @@ function Report({ game, c, shown }: { game: Game; c: SafeCharacter; shown: Shown
       </header>
       {shown.unknown > 0 && <Notice kind="warn">{shown.unknown} equipped {shown.unknown === 1 ? "relic is" : "relics are"} newer than the data, so {shown.unknown === 1 ? "it counts" : "they count"} as empty here.</Notice>}
       {build.overridden && <Notice>Part of this recommendation is set by hand in TrailNet instead of synced.</Notice>}
-      <Profile slots={result.slots} selected={slot} select={(s) => setSlot(s === slot ? null : s)} />
+      <Profile slots={result.slots.map((s) => ({ key: s.slot, name: SLOT_NAMES[s.slot].replace("Planar ", "").replace("Link ", ""), score: s.relic ? s.score : null }))} target={TARGET} label="Relic slots" selected={slot} select={(s) => setSlot(s === slot ? null : s)} />
       {open ? <Explain score={open} game={game} /> : <p class="muted">Pick a hill to see how its score adds up.</p>}
       <div class="columns">
         <div class="part panel"><h2>Fix first</h2><Fixes result={result} game={game} c={c} build={build} select={setSlot} /></div>

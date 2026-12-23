@@ -58,8 +58,10 @@ test("reminders: choices are kept, and a warp marked in the calculator is marked
   const page = await openAs(context, p);
   await page.clock.setFixedTime("2026-12-24T12:00:00Z");
   await visit(page, "/settings/reminders");
-  await expect(page.locator("main")).toContainText("A character beyond your trail (1)");
-  await expect(page.locator("main")).not.toContainText("Robin");
+  // Zenless Zone Zero has Robin as a guest, so only Star Rail's part has to hide them.
+  const rail = page.locator("main section > div", { has: page.getByRole("heading", { name: "Honkai: Star Rail" }) });
+  await expect(rail).toContainText("A character beyond your trail (1)");
+  await expect(rail).not.toContainText("Robin");
   await page.getByLabel("Time of day").selectOption("9");
   await page.getByLabel("Notice of at least").selectOption("5");
   await page.getByRole("checkbox", { name: /Endgame resets/ }).click();

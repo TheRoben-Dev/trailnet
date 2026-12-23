@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { published } from "../../../web/tests/data";
-import { MOST, planned, planOdds, pullsBy, type PlanGoal } from "./planner";
+import { MOST, planned, planOdds, pullsBy, type PlanGoal } from "../../shared/web/planner";
 import type { Banner, Files } from "./types";
-import { cumulative, hazard, pullsFor, rule, within, worstCase, type State } from "./warp";
+import { cumulative, hazard, pullsFor, rule, within, worstCase, type State } from "../../shared/web/warp";
 
 const { rates } = published("games/hsr") as unknown as Files;
 const character = rule(rates.types.character!), cone = rule(rates.types.cone!);

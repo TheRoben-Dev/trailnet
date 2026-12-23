@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import type { Facts } from "@core/types";
 import { finished, published, seeFor } from "../../../web/tests/data";
 import { plan } from "./farm";
-import { past, remember, steps } from "./history";
-import { calendar, timeLeft, type News, type NewsItem } from "./news";
+import { past, remember } from "../../shared/web/history";
+import { steps } from "./history";
+import { calendar, timeLeft, type News, type NewsItem } from "../../shared/web/news";
 import { check, idealSubs, maxRoll, pickBuild, rate, scoreSlot, scoreSpeed, wears } from "./score";
 import { pack, unpack, type Account } from "./showcase";
 import { have, need, nextStep, reaches, speedFor, STEPS, turns } from "./speed";
@@ -233,7 +234,7 @@ describe("build history", () => {
     const now = day(n, level);
     return Object.fromEntries(Object.entries({ ...facts, uid, ...now, ...remember(facts, now) }).filter(([, v]) => v !== null));
   }, { uid });
-  const kept = (facts: Facts): string[] => past(facts, "1308", raw.gear).map((s) => s.at);
+  const kept = (facts: Facts): string[] => past(facts, "1308", (v) => unpack(v, raw.gear)).map((s) => s.at);
 
   it("keeps a version once something about it changes", () => {
     expect(kept(play([[1, 0], [2, 0], [3, 15], [4, 15]]))).toEqual([at(2)]);
@@ -265,7 +266,7 @@ describe("build history", () => {
   });
   it("survives damaged facts", () => {
     expect(remember({ "show/1308": "{" }, day(1, 1))).toEqual({});
-    expect(past({ uid: "1", "past/1/1308/5": "nope" }, "1308", raw.gear)).toEqual([]);
+    expect(past({ uid: "1", "past/1/1308/5": "nope" }, "1308", (v) => unpack(v, raw.gear))).toEqual([]);
   });
 });
 

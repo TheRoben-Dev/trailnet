@@ -1,0 +1,43 @@
+# How notices from the game's own board are sorted and what they may show. The rules are the same as in
+# games/hsr/content/news.yaml. The first kind that matches the title wins.
+kinds:
+  # TrailNet never urges anyone to spend.
+  - { match: "in the Store|City Fund|Purchas|Thank-You Gift|Top-?up|Limited Gift", label: Store, safeTitle: Store, story: true, skip: true }
+  - { match: "^Version [\\d.]+ .*Update", label: Version, safeTitle: Update notes, story: true, events: true }
+  - { match: "Limited-Time Channel|Signal Search|Outstanding Partner", label: Channel, safeTitle: Channels, story: false, ends: true, calendar: true }
+  - { match: "^New Story", label: Story, safeTitle: A new story, story: true }
+  - { match: "Event Details|Event$", label: Event, safeTitle: An event, story: true, ends: true }
+  - { match: "Visual Experience Upgrade FAQ|Social Media|Fair Use", label: Notice, safeTitle: A notice, story: false }
+other: { label: Notice, safeTitle: A notice, story: true }
+
+# The account level a line asks for, and the greeting that opens a notice.
+level: "(?:Requirements: )?Reach Inter-Knot (?:Level|Lv\\.?) (\\d+)(?! before|\\d)"
+greeting: "Dear Proxies,"
+
+# ⏱ stands for a time.
+safe:
+  - "Only shown as a picture in the game\\."
+  - "Update Start Time|Compensation Details|How to Update|New Content|Optimizations?( & Adjustments)?|Bug Fixes"
+  - "\\d+\\. (New (Characters|W-Engines|Bangboo|Story|Area|Outfits|Events|Gameplay)|Others)"
+  - "Event (Duration|Rewards|Details)|Requirements|Availability|Reward Details:?|Gameplay Details:?"
+  - "⏱|It will take about \\w+ hours to complete\\."
+  - "(Server Update|Issue Fix) Compensation|Compensation: Polychrome ×\\d+"
+  - "Requirements: Reach Inter-Knot Lv\\. \\d+ before ⏱\\."
+  - "Please log in to the game and claim the compensation before ⏱\\."
+  - "The dev team will issue the compensation via in-game mail after the update has been completed\\. The mail will expire after 30 days, so don't forget to claim the attachments\\."
+  - "((Event Duration|Availability): )?(After the Version [\\d.]+ update|Permanently available after the Version [\\d.]+ update\\.?|⏱)( [–—-] ⏱)?"
+  - "(Requirements: )?Reach Inter-Knot Lv\\. \\d+( and complete Main Story Chapter 1 - Intermission to participate)?"
+
+# Lines about paid offers are left out, and so are events whose description has one.
+sale: "Monochrome|\\bBundle|\\bPack\\b|discount|top-?up|purchas|Limited Gift|Special Supply|Outfit Price|Inter-Knot Membership|City Fund|Thank-You Gift|lucky draw"
+
+# Places and systems a notice may name, and when they stop being a spoiler. Agents, W-Engines, drive discs and parts of
+# the story are found by their own names.
+terms:
+  "Shiyu Defense": q100302000
+  "Deadly Assault": q100303000
+  "Hollow Zero": q100301000
+  "Waifei Peninsula": q40821
+  "Yunkui Summit": q40821
+  "Miasma": q40821
+  "Roscaelifer": q42133

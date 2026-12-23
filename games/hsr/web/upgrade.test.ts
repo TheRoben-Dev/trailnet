@@ -3,11 +3,11 @@ import type { Facts } from "@core/types";
 import { finished, published, seeFor } from "../../../web/tests/data";
 import { pack, type Account } from "./showcase";
 import { isHidden, type SafeCharacter } from "./types";
-import {
-  current, dropKey, fill, haveKey, least, loadPlan, need, opensAt, powerFor, preset, reachable, savePlan, stops, unlock, type Plan, type Stage,
-} from "./upgrade";
+import { dropKey, fill, haveKey, powerFor, unlock, type Plan, type Stage } from "../../shared/web/upgrade";
+import { kit } from "./upgrade";
 import { makeView, ownKey } from "./view";
 
+const { current, least, loadPlan, need, opensAt, preset, reachable, savePlan, stops } = kit;
 const files = published("games/hsr");
 const story = finished(files.progress, ...files.progress.points.filter((p) => p.kind === "main").map((p) => p.id));
 const view = (facts: Facts) => makeView(files, { see: seeFor(files.progress, facts), facts, revealed: new Set() });
@@ -36,7 +36,7 @@ describe("what an upgrade costs", () => {
     expect(items.get("2")).toBe(385_000 + coneExp / 2);
   });
   it("costs the same in one go or in steps", () => {
-    const all = reachable({ now: fresh, goal: preset("all", fresh, cost) }, cost).goal, half = reachable({ now: fresh, goal: preset("eight", fresh, cost) }, cost).goal;
+    const all = reachable({ now: fresh, goal: preset("all", fresh, cost) }, cost).goal, half = reachable({ now: fresh, goal: preset("middle", fresh, cost) }, cost).goal;
     const whole = need(up, cost, fresh, all), first = need(up, cost, fresh, half), second = need(up, cost, half, all);
     for (const [id, n] of whole.items) expect((first.items.get(id) ?? 0) + (second.items.get(id) ?? 0)).toBe(n);
   });
