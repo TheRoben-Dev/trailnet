@@ -89,7 +89,15 @@ test("reminders: the service worker shows what arrives, also when it can't be re
   await cdp.send("ServiceWorker.enable");
   const registrationId = await registered;
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-  const shown = (): Promise<unknown> => page.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map((n) => [n.title, n.body, n.data as unknown]));
+  // Asking Chrome for the list right after a push can make it forget the notification, so the worker keeps its own.
+  const worker = context.serviceWorkers()[0]!;
+  await worker.evaluate(() => {
+    const { registration } = globalThis as unknown as { registration: ServiceWorkerRegistration }, show = registration.showNotification.bind(registration);
+    const list: unknown[] = [];
+    registration.showNotification = async (title: string, options?: NotificationOptions) => { await show(title, options); list.push([title, options?.body, options?.data as unknown]); };
+    Object.assign(globalThis, { list });
+  });
+  const shown = (): Promise<unknown> => worker.evaluate(() => (globalThis as unknown as { list: unknown[] }).list);
   const push = (data: string): Promise<unknown> => cdp.send("ServiceWorker.deliverPushMessage", { origin: new URL(baseURL ?? page.url()).origin, registrationId, data });
   await push(JSON.stringify({ title: "Gift of Odyssey", body: "Ends Sun 31 Jan at 03:59", url: "/hsr/news/1498" }));
   await expect.poll(shown).toEqual([["Gift of Odyssey", "Ends Sun 31 Jan at 03:59", { url: "/hsr/news/1498" }]]);
