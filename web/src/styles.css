@@ -301,6 +301,10 @@
     .scene { height: 32rem; i:nth-child(n) { width: 150%; } i:nth-child(3) { right: -75%; } i:nth-child(1) { left: -60%; } i:nth-child(4) { left: 0; } }
     .search-open { min-width: 0; padding: 0; width: 2.75rem; justify-content: center; kbd { display: none; } > span { position: absolute; clip-path: inset(50%); } }
     .sync.synced { position: absolute; clip-path: inset(50%); }
+    /* There's no room beside the name: the long one gets its own line, and the short ones that come and go keep only their dot. */
+    .top { display: grid; grid-template-columns: minmax(max-content, 1fr) auto auto minmax(0, max-content); } .profile { grid-area: 1 / 4; min-width: 0; }
+    .sync.offline { grid-area: 2 / 1 / auto / -1; justify-self: end; }
+    .sync:is(.pending, .paused) { width: .5rem; overflow: hidden; white-space: nowrap; &::before { flex: none; } }
     /* Within reach of a thumb. The labels may sit a little into the space iPhones keep free for the home indicator. */
     .tabs:not(.sub) { position: fixed; z-index: 6; inset: auto 0 0; width: auto; gap: 0; border-radius: var(--round-l) var(--round-l) 0 0; border-width: 1px 0 0; background: var(--raise); backdrop-filter: none;
       padding: .5rem max(.5rem, env(safe-area-inset-right)) var(--under) max(.5rem, env(safe-area-inset-left));

@@ -5,6 +5,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 ## Unreleased
 
 - A new icon: a potion. If TrailNet is on your home screen, remove it and add it again to see it there.
+- On phones, the search button no longer covers the TrailNet name while you're offline.
 
 ## 0.8.0 (2026-12-23)
 
