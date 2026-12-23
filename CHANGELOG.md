@@ -7,6 +7,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Upgrades: pick a character and a goal, and see the materials, EXP and Credits it still takes, less what you already have.
   Trailblaze Power is estimated from runs you count yourself, because no official source says how much they drop.
 - Imports now keep the level of every trace. Refresh yours once to fill them in.
+- Teams keeps showing the current endgame cycle when the game data already lists several later ones.
 
 ## 0.2.1 (2026-12-23)
 

@@ -1,10 +1,9 @@
 """Saved upstream responses, trimmed to what the adapters read. Nothing in them is made up except the
-showcase-made-up file and what is named below.
+showcase-made-up file.
 
 starrailres-4.7      Mar-7th/StarRailRes, AGPL-3.0: 20 characters and the light cones they need, every relic set
 optimizer-6be966a    fribbels/hsr-optimizer, MIT: the source files the adapter reads
 activities-470       turnbasedgamedata: the last two endgame cycles, and every cavern and boss with its enemies' weaknesses
-                     The Apocalyptic Shadow group and schedule rows are stand-ins until the source can be read again
 upgrades-470         turnbasedgamedata: level curves, synthesis recipes and the Trailblaze Power runs cost
 missions-470         turnbasedgamedata: the first missions, up to the end of the Xianzhou Luofu story
 showcase-real-480    Enka.Network on 2026-12-23: four characters, without the account's ID, name and texts
