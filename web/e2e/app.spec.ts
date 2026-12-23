@@ -4,7 +4,7 @@ import { finished, published } from "../tests/data";
 import { madeUpSave } from "../tests/nms-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -236,6 +236,7 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/
   "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress",
   "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress",
   "/gtavi", "/gtavi/map", "/gtavi/map/hoops", "/gtavi/checklist", "/gtavi/achievements", "/gtavi/progress", "/gtavi/guides", "/gtavi/guides/guide-001",
+  "/gtav", "/gtav/map", "/gtav/map/jumps", "/gtav/checklist", "/gtav/garage", "/gtav/garage/adder", "/gtav/sync", "/gtav/lore", `/gtav/lore/${gtav.lore.entries![0]!.id}`, "/gtav/achievements", "/gtav/progress", "/gtav/guides", "/gtav/guides/guide-001",
   "/ark", "/ark/creatures", "/ark/creatures/rex", "/ark/creatures/umbra", "/ark/nursery", "/ark/tames", "/ark/guardians", "/ark/sync", "/ark/lore", `/ark/lore/${ark.lore.entries![0]!.id}`, "/ark/achievements", "/ark/progress"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
@@ -535,7 +536,7 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(6);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(7);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
@@ -640,7 +641,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });

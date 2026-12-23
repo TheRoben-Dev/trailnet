@@ -40,7 +40,7 @@ def test_steam_addresses_and_failures() -> None:
 
     async def ask(status: int, text: str = "") -> Any:
         async with httpx.AsyncClient(transport=httpx.MockTransport(lambda _: httpx.Response(status, text=text))) as client:
-            return await steam.lookup(client, "made-up", 1174180)
+            return await steam.lookup(client, "made-up", (1174180,))
 
     for status, code in ((429, "rate_limited"), (503, "unavailable")):
         with pytest.raises(AccountError) as error:
@@ -62,7 +62,7 @@ def test_a_game_with_a_name_in_its_address_still_answers_as_xml(target: str, cod
 
     async def ask() -> Any:
         async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as client:
-            return await steam.lookup(client, "made-up", 480)
+            return await steam.lookup(client, "made-up", (480,))
 
     if code is None:
         assert "achievement1" in asyncio.run(ask()).data["achievements"] and len(asked) == 2
@@ -76,3 +76,22 @@ def test_a_date_steam_does_not_know_is_left_out() -> None:
     one = '<achievement closed="1"><apiname>{}</apiname><unlockTimestamp>{}</unlockTimestamp></achievement>'
     text = f"<playerstats><achievements>{one.format('OLD', 1)}{one.format('NEW', 1700086400)}</achievements></playerstats>"
     assert steam.read(text)["achievements"] == {"old": None, "new": "2023-11-15"}
+
+
+def test_editions_of_a_game_count_together() -> None:
+    other = STEAM.replace("<apiname><![CDATA[achievement2]]>", "<apiname><![CDATA[bonus]]>").replace("1700086400", "1600000000")
+
+    def ask(answers: dict[str, str]) -> Any:
+        async def run() -> Any:
+            async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=answers[r.url.path.split("/")[-2]]))) as client:
+                return (await steam.lookup(client, "made-up", (480, 490))).data
+        return asyncio.run(run())
+
+    both = ask({"480": STEAM, "490": other})
+    assert {"achievement2", "bonus"} <= both["achievements"].keys() and both["achievements"]["achievement1"] == "2020-09-13"
+    # Whoever has only one edition gets what that one says.
+    one = ask({"480": "<html>No stats are available at this time</html>", "490": STEAM})
+    assert "achievement1" in one["achievements"] and one["source"]["url"].endswith("/490/")
+    with pytest.raises(AccountError) as error:
+        ask(dict.fromkeys(("480", "490"), "<html>No stats are available at this time</html>"))
+    assert error.value.code == "private"

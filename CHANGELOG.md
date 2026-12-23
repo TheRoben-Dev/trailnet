@@ -4,6 +4,12 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Grand Theft Auto V and GTA Online, with a map of San Andreas: stunt jumps, bridges, spaceship parts, action figures, playing cards and more. Tick off what
+  you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
+- Garage: every vehicle of GTA V and Online by kind or name, and which of them are yours.
+- Steam fills in GTA V's 77 achievements, from Legacy or Enhanced, and suggests how far you are in the story. A PC save does too: TrailNet reads only its name.
+- Lore from Los Santos: the news on the radio and the web, what people post, a letter in fifty pieces and a holy book, opened as you play.
+- GTA V's pages look like the money from a bank job: engraved green banknotes, held together by a gold paper strap.
 - Accounts with a PIN. Make your profile the admin under Settings, Accounts, and add the others there. Everyone then signs in, and the server
   only gives them their own profile. Until you do that, everything works as before.
 - Profiles you already have keep their progress, and stay locked until the admin gives them a PIN.

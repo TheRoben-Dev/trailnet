@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets, 
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), gtav = published("games/gtav");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -275,6 +275,29 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(gtavi.pr
     seen += await everything(page) + await search(page, LEONIDA);
     const text = seen.replaceAll("&amp;", "&");
     expect([...LEONIDA.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
+  });
+}
+
+const ANDREAS = ["Letter scraps", "Spaceship parts", "Nuclear waste", "Submarine pieces", "Epsilon tracts", "A Mystery, Solved", "From Beyond the Stars", "Waste Management"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(gtav.progress, "c3m07"), ["Letter scraps", "Spaceship parts", "Nuclear waste", "A Mystery, Solved", "From Beyond the Stars", "Waste Management"]],
+  ["finished", finished(gtav.progress, "c6m02", "m08"), ANDREAS]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Grand Theft Auto V names`, async ({ context, request }) => {
+    // The texts here are invented and all alike, so every fifth is enough to see that a page keeps quiet.
+    const some = gtav.lore.entries!.filter((_, n) => n % 5 === 0).map((e) => `/lore/${e.id}`);
+    const page = await openAs(context, await profile(request, name, { gtav: { ...facts, "map/on": "scraps,spaceship,waste,submarine,tracts" } }));
+    const missions = gtav.progress.points.filter((m) => facts[`q/${m.id}`] !== true && !m.requires.every((r) => facts[`q/${r}`] === true)).map((m) => m.title);
+    let seen = "";
+    for (const path of ["", "/map", "/map/scraps", "/map/waste", "/map/tracts", "/checklist", "/garage", "/sync", "/progress", "/achievements", "/guides", ...gtav.guides.guides.map((g) => `/guides/${g.id}`), "/lore", ...some]) {
+      await visit(page, `/gtav${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, ANDREAS);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...ANDREAS.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
     expect(open.filter((n) => !text.includes(n))).toEqual([]);
   });
 }

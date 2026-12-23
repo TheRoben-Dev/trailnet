@@ -21,7 +21,7 @@ CAPABILITIES = {
     "roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder",
     "guides", "lore", "news", "progress", "map", "checklist", "finder", "achievements",
     "drop-picker", "item-shop", "live", "mastery", "drops", "recipes", "recipe-planner", "portals", "bases",
-    "creatures", "nursery",
+    "creatures", "nursery", "garage",
 }
 
 SHARED = "trailnet_shared"
@@ -116,9 +116,10 @@ class Game:
     server: ServerModule
 
     @property
-    def steam(self) -> int | None:
-        """The game's app on Steam. With it, the core reads achievements from a public profile."""
-        return self.manifest.get("steam")
+    def steam(self) -> tuple[int, ...]:
+        """The game's app on Steam, or its apps when it's sold as several editions. With one, the core reads achievements from a public profile."""
+        apps = self.manifest.get("steam", [])
+        return tuple(apps) if isinstance(apps, list) else (apps,)
 
     @property
     def content(self) -> Path:
@@ -171,8 +172,9 @@ def load_game(path: Path) -> Game:
     unknown = set(manifest.get("capabilities", [])) - CAPABILITIES
     if unknown:
         raise ValueError(f"{path}: unknown capabilities {sorted(unknown)}")
-    if "steam" in manifest and type(manifest["steam"]) is not int:
-        raise ValueError(f"{path}: steam must be the number of the game's app on Steam")
+    apps = manifest.get("steam", [])
+    if any(type(app) is not int for app in (apps if isinstance(apps, list) else [apps])):
+        raise ValueError(f"{path}: steam must be the number of the game's app on Steam, or a list of them")
     return Game(str(game), str(manifest["name"]), path, manifest, _load_server(path, str(game)))
 
 

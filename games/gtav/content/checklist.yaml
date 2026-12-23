@@ -1,0 +1,75 @@
+# What the game counts for 100%, and a few sets that only an achievement asks for. Numbers only, checked on 2026-12-23 against two lists that agree
+# on them: https://gta.wiki/w/100%25_Completion_in_GTA_V and https://github.com/iskwipi/gtav-hunder, which went by PowerPyx, GTABase and IGN.
+# `layers` counts what is ticked on the map, and `points` finished missions: any one of them, or with `goal` that many.
+checked: "2026-12-23"
+source: { label: GTA Wiki, url: "https://gta.wiki/w/100%25_Completion_in_GTA_V" }
+groups:
+  - id: missions
+    name: Missions and events
+    items:
+      - { id: story, name: Finish the story, goal: 1, points: [end1, end2, end3], note: "All 69 story missions count, whichever ending you pick." }
+      - { id: tonya, name: "Favors for Tonya", goal: 5, points: [f01, f02, f03, f04, f05], req: c1m03 }
+      - { id: hao, name: "Shift Work for Hao", goal: 1, points: [f06], req: f01 }
+      - { id: beverly, name: "Photos for Beverly", goal: 6, points: [f07, f08, f09, f10, f11, f12], req: f01 }
+      - { id: barry, name: "Franklin's jobs for Barry", goal: 4, points: [f15, f16, f17, f18], req: f01 }
+      - { id: omega, name: "Omega's search", goal: 2, points: [f13, f14], req: c3m01 }
+      - { id: dom, name: "Jumps with Dom", goal: 4, points: [f19, f20, f21, f22], req: c4m06 }
+      - { id: maryann, name: "Franklin's race against Mary-Ann", goal: 1, points: [f23], req: c4m09 }
+      - { id: letter, name: "The writer of the letter", goal: 1, points: [f24], req: c1m03 }
+      - { id: events, name: Random events, goal: 14, note: "Red and blue dots that appear while you drive. There are about 60, and any 14 will do." }
+  - id: hobbies
+    name: Hobbies and pastimes
+    items:
+      - { id: range, name: Shooting range, goal: 6, note: "All three challenges with each of the six kinds of weapon. Bronze is enough." }
+      - { id: flight, name: Flight school lessons, goal: 12, note: "Bronze is enough." }
+      - { id: street, name: Street races, goal: 5, note: "Franklin only, from 8 in the evening until 5 in the morning. Third place or better." }
+      - { id: offroad, name: Off-road races, goal: 6, note: "Third place or better." }
+      - { id: sea, name: Sea races, goal: 4, note: "Third place or better." }
+      - { id: triathlon, name: Triathlons, goal: 3, note: "Third place or better." }
+      - { id: parachute, name: Parachute jumps, goal: 13, note: "The game counts them as two goals: from a helicopter, and from high ground." }
+      - { id: golf, name: "Golf: nine holes at par or better", goal: 1 }
+      - { id: tennis, name: "Tennis: win a match", goal: 1, note: "A match of one game counts. Franklin doesn't play." }
+      - { id: darts, name: "Darts: win a game", goal: 1 }
+      - { id: dance, name: "A private dance at the Vanilla Unicorn", goal: 1 }
+  - id: collect
+    name: Collectibles and stunts
+    items:
+      - { id: scraps, name: Letter scraps, goal: 50, layers: [scraps], req: c1m03 }
+      - { id: spaceship, name: Spaceship parts, goal: 50, layers: [spaceship], req: c3m01 }
+      - { id: jumps, name: Stunt jumps, goal: 25, layers: [jumps], req: c1m02 }
+      - { id: bridges, name: Flights under a bridge, goal: 25, layers: [bridges] }
+      - { id: knives, name: Knife flights, goal: 8, layers: [knives] }
+  - id: life
+    name: Life in Los Santos
+    items:
+      - { id: property, name: Buy properties, goal: 5, note: "Garages, helipads and docks don't count, and neither does the Vanilla Unicorn." }
+      - { id: website, name: Buy a vehicle from a website, goal: 1, note: "The cheapest bicycle counts." }
+      - { id: chop, name: Walk Chop and play fetch, goal: 1, req: c1m08 }
+      - { id: booty, name: A booty call, goal: 1 }
+      - { id: company, name: Paid company, goal: 1 }
+      - { id: holdup, name: Hold up a store, goal: 1 }
+      - { id: cinema, name: See a film, goal: 1 }
+      - { id: friendfilm, name: See a film with a friend, goal: 1 }
+      - { id: friendbar, name: Visit a bar with a friend, goal: 1 }
+      - { id: friendclub, name: Visit the strip club with a friend, goal: 1 }
+      - { id: frienddarts, name: Play darts with a friend, goal: 1 }
+  - id: beyond
+    name: Beyond 100%
+    items:
+      - { id: alljumps, name: All stunt jumps, goal: 50, layers: [jumps], req: c1m02, note: "For the achievement “Show Off”." }
+      - { id: allflights, name: All bridges and knife flights, goal: 65, layers: [bridges, knives], note: "For the achievement “Close Shave”." }
+      - { id: gold, name: Gold medals on missions, goal: 70, note: "For the achievement “Solid Gold, Baby!”. Strangers and freaks count too, and you can replay a mission from the pause menu." }
+      - { id: waste, name: Nuclear waste, goal: 30, layers: [waste], req: c3m07, note: "For the achievement “Waste Management”." }
+      - { id: submarine, name: Submarine pieces, goal: 30, layers: [submarine], req: c3m16 }
+      - { id: rampages, name: Rampages, goal: 5, points: [t04, t05, t06, t07, t08], req: c2m03, note: "For the achievement “Red Mist”. Trevor only." }
+      - { id: tracts, name: Epsilon tracts, goal: 10, layers: [tracts], req: m08 }
+      - { id: mosaics, name: Monkey mosaics, goal: 50, layers: [mosaics], req: c1m02 }
+      - { id: peyote, name: Peyote plants, goal: 27, layers: [peyote], req: c1m02 }
+  - id: online
+    name: Collections in GTA Online
+    items:
+      - { id: figures, name: Action figures, goal: 100, layers: [figures] }
+      - { id: cards, name: Playing cards, goal: 54, layers: [cards] }
+      - { id: jammers, name: Signal jammers, goal: 50, layers: [jammers] }
+      - { id: organics, name: LD Organics, goal: 100, layers: [organics] }
+      - { id: props, name: Movie props, goal: 10, layers: [props] }

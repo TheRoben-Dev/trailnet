@@ -22,7 +22,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
 `farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `drop-picker`, `item-shop`, `live`, `mastery`, `drops`, `recipes`,
-`recipe-planner`, `portals`, `bases`, `creatures`, `nursery`, `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+`recipe-planner`, `portals`, `bases`, `creatures`, `nursery`, `garage`, `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
 
 ## The theme
 
@@ -52,7 +52,7 @@ manual: Why it can't be automatic, shown to the player     # only for a game wit
 version: "4.7"                                             # or list: { label, url, checked } for a list kept by hand
 ```
 
-3. If the game's Steam version has achievements, put its app id in `game.json` as `"steam": 1174180`, and use Steam's own names for them as ids, in lower
+3. If the game's Steam version has achievements, put its app id in `game.json` as `"steam": 1174180` (or a list, when it's sold as several editions with the same achievements), and use Steam's own names for them as ids, in lower
    case. Then they fill in by themselves for whoever connects a profile. A Steam profile is connected once for all games.
 
 An item can have `req` (what has to be finished), `refs` (entries that have to be known, such as `char:1308`) and `secret: true` (the game itself hides
