@@ -19,7 +19,7 @@ STEAM = 1085660
 
 def story(raw: Data) -> Data:
     chapters = [{"id": c["id"], "title": c["title"], "order": n, "kind": c["kind"]} for n, c in enumerate(raw["chapters"])]
-    points = []
+    points: list[Data] = []
     for c in raw["chapters"]:
         before: list[str] = []
         for p in c["points"]:
