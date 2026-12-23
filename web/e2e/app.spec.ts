@@ -208,6 +208,16 @@ test("a new source is waiting, not failed, and shows up once it has synced", asy
   await expect(source).toContainText("Synced", { timeout: 20_000 });
 });
 
+test("updates: a failed check says why and when the server tries again", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Limit"), "/");
+  await page.route("**/api/updates", (route) => route.fulfill({ json: {
+    installed: "0.9.0", latest: "0.9.0", auto: true, pending: [], lastCheck: new Date().toISOString(), history: [],
+    lastError: "update check failed: GitHub has had too many requests from this network and asks to wait", retryAt: new Date(Date.now() + 1_800_000).toISOString(),
+  } }));
+  await visit(page, "/settings/updates");
+  await expect(page.getByText("Couldn't check for updates: GitHub has had too many requests")).toContainText(/tries again by itself around .*\d:\d\d.* still running 0\.9\.0/);
+});
+
 test("updates: the buttons ask the host and nothing else", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Updates"), "/settings/updates");
   await page.getByRole("button", { name: "Check now" }).click();

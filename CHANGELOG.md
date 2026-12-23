@@ -2,6 +2,12 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Looking for updates and downloading them no longer runs into GitHub's limit of 60 requests an hour for your whole network.
+- When a check for updates fails, the Updates page says why and when it tries again, instead of saying that an update didn't work. It tries again within
+  minutes, or when GitHub says it may, and not hours later.
+
 ## 0.10.0 (2026-12-23)
 
 - A new start page. Every game's card has the same shape, with a picture from the game and two lines on what matters now, such as where to farm,
