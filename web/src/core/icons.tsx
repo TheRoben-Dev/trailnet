@@ -29,6 +29,7 @@ const PATHS: Record<string, string> = {
   "recipe-planner": "M9 4H6v16.5h12V4h-3M9 3h6v3H9V3ZM9 11h6M9 15h4",
   portals: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5l4 4.5-4 4.5L8 12l4-4.5Z",
   bases: "M3 19.5h18M5.5 19.5V14a6.5 6.5 0 0 1 13 0v5.5M10 19.5V15h4v4.5M12 7.5V4",
+  garage: "M4 16.5v-4l2-5.5h12l2 5.5v4M4 12.5h16M4 16.5h16M6.5 16.5v2M17.5 16.5v2M7.5 14.5h.01M16.5 14.5h.01",
   search: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20",
   "team-builder": TEAM,
   team: TEAM,

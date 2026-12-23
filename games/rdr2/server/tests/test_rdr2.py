@@ -123,7 +123,7 @@ def test_missions_follow_each_other(files: dict[str, Any]) -> None:
 
 def test_every_achievement_steam_knows_is_listed(files: dict[str, Any]) -> None:
     items = {i["id"]: i for i in files["achievements"]["items"]}
-    assert list(items) == [f"achievement{n}" for n in range(1, 52)] and GAME.steam == 1174180
+    assert list(items) == [f"achievement{n}" for n in range(1, 52)] and GAME.steam == (1174180,)
     # What proves a chapter is over names it only after that chapter, or after the mission before.
     order = {p["id"]: p["order"] for p in files["progress"]["points"]}
     for name, point in files["steam"]["story"].items():

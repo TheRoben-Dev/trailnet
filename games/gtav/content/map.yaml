@@ -1,0 +1,64 @@
+# What the map shows. The markers come from three projects when the server syncs (see server/collectibles.py), and the ground is drawn from the game's own
+# road network (see server/ground.py). One unit is 20 metres. The names are the game's own, placed at the middle of the districts it uses, or by eye
+# where a district is very large.
+groups:
+  - { id: total, name: Counts for 100% }
+  - { id: extra, name: Worth a detour }
+  - { id: online, name: GTA Online }
+layers:
+  - { id: scraps, group: total, name: Letter scraps, one: Letter scrap, icon: scrap, hue: 85, start: true, req: c1m03, note: "All 50 make one letter. Only Franklin can hand it over, but anyone can pick them up." }
+  - { id: spaceship, group: total, name: Spaceship parts, one: Spaceship part, icon: ufo, hue: 150, start: true, req: c3m01, note: "They appear once Franklin has met Omega in the desert." }
+  - { id: jumps, group: total, name: Stunt jumps, one: Stunt jump, icon: jump, hue: 40, start: true, req: c1m02, tick: Landed, note: "25 of the 50 count for 100%, and all 50 for the achievement “Show Off”. The marker is the ramp." }
+  - { id: bridges, group: total, name: Under the bridge, one: Bridge, icon: bridge, hue: 220, tick: Flown, note: "Fly under 25 of the 50 for 100%. A helicopter counts too." }
+  - { id: knives, group: total, name: Knife flights, one: Knife flight, icon: knife, hue: 20, tick: Flown, note: "Fly between two buildings with the wings upright. 8 of the 15 count for 100%." }
+  - { id: waste, group: extra, name: Nuclear waste, one: Barrel of nuclear waste, icon: barrel, hue: 110, req: c3m07, note: "Buy the Sonar Collections Dock at Paleto Cove first. The barrels lie on the seabed, and its submarine finds them." }
+  - { id: submarine, group: extra, name: Submarine pieces, one: Submarine piece, icon: anchor, hue: 250, req: c3m16, note: "For Michael, after meeting Abigail at the dock. They lie on the seabed." }
+  - { id: tracts, group: extra, name: Epsilon tracts, one: Epsilon tract, icon: tract, hue: 195, req: m08, note: "For Michael. They appear after the last mission for the Epsilon Program." }
+  - { id: mosaics, group: extra, name: Monkey mosaics, one: Monkey mosaic, icon: monkey, hue: 310, req: c1m02, tick: Photographed, note: "Not in the first version of the game for PlayStation 3 and Xbox 360. Take a picture of each with your phone." }
+  - { id: peyote, group: extra, name: Peyote plants, one: Peyote plant, icon: plant, hue: 130, req: c1m02, tick: Eaten, note: "Not in the first version of the game for PlayStation 3 and Xbox 360. The last six are under water, and each turns you into an animal." }
+  - { id: figures, group: online, name: Action figures, one: Action figure, icon: figure, hue: 5, note: "Each pays money and RP. The last two appear only after the other 98, and all 100 give the Impotent Rage outfit." }
+  - { id: cards, group: online, name: Playing cards, one: Playing card, icon: card, hue: 60, note: "Each pays casino chips, and all 54 give the High Roller outfit." }
+  - { id: jammers, group: online, name: Signal jammers, one: Signal jammer, icon: jammer, hue: 270, tick: Destroyed, note: "Shoot them. All 50 bring in a hacker for The Diamond Casino Heist." }
+  - { id: organics, group: online, name: LD Organics, one: LD Organics package, icon: leaf, hue: 140, note: "White packages that Lamar wants back. Take all 100 to LD Organics in Chamberlain Hills." }
+  - { id: props, group: online, name: Movie props, one: Movie prop, icon: film, hue: 340, note: "For Solomon Richards. Three of the ten are in vehicles, which can also appear somewhere else." }
+places:
+  - { name: Blaine County, x: 214, y: 312, size: state }
+  - { name: Los Santos, x: 150, y: 508, size: state }
+  - { name: Alamo Sea, x: 238, y: 212 }
+  - { name: Altruist Camp, x: 142, y: 164 }
+  - { name: Bolingbroke Penitentiary, x: 293, y: 280 }
+  - { name: Chumash, x: 40, y: 353 }
+  - { name: Davis, x: 206, y: 492 }
+  - { name: Del Perro Pier, x: 108, y: 471 }
+  - { name: Downtown Vinewood, x: 219, y: 399 }
+  - { name: El Burro Heights, x: 263, y: 516 }
+  - { name: El Gordo Lighthouse, x: 371, y: 151 }
+  - { name: Elysian Island, x: 201, y: 554 }
+  - { name: Fort Zancudo, x: 98, y: 253 }
+  - { name: Galileo Observatory, x: 179, y: 354 }
+  - { name: Grapeseed, x: 285, y: 170 }
+  - { name: Harmony, x: 228, y: 277 }
+  - { name: Humane Labs, x: 377, y: 224 }
+  - { name: Kortz Center, x: 88, y: 397 }
+  - { name: Land Act Dam, x: 283, y: 410 }
+  - { name: La Mesa, x: 241, y: 487 }
+  - { name: Little Seoul, x: 166, y: 452 }
+  - { name: Los Santos International Airport, x: 133, y: 562 }
+  - { name: Mirror Park, x: 255, y: 442 }
+  - { name: Mount Chiliad, x: 225, y: 130 }
+  - { name: Mount Gordo, x: 336, y: 113 }
+  - { name: Paleto Bay, x: 191, y: 92 }
+  - { name: Palomino Highlands, x: 312, y: 484 }
+  - { name: Pillbox Hill, x: 194, y: 443 }
+  - { name: Raton Canyon, x: 146, y: 196 }
+  - { name: Richman, x: 118, y: 404 }
+  - { name: Rockford Hills, x: 158, y: 416 }
+  - { name: Sandy Shores, x: 291, y: 224 }
+  - { name: Sandy Shores Airfield, x: 287, y: 246 }
+  - { name: Stab City, x: 204, y: 225 }
+  - { name: Strawberry, x: 203, y: 475 }
+  - { name: Tataviam Mountains, x: 325, y: 395 }
+  - { name: Terminal, x: 251, y: 563 }
+  - { name: Vespucci Beach, x: 140, y: 487 }
+  - { name: Vinewood Hills, x: 200, y: 374 }
+  - { name: Wind farm, x: 315, y: 315 }

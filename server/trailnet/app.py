@@ -141,10 +141,10 @@ class Accounts:
         self.failures = {k: v for k, v in self.failures.items() if k[0] != game}
 
     async def steam(self, game: str, who: str) -> dict[str, Any]:
-        app = self.games[game].steam
-        if app is None or not re.fullmatch(steam.ID, who):
+        apps = self.games[game].steam
+        if not apps or not re.fullmatch(steam.ID, who):
             raise AccountError("invalid_id", 400)
-        return await self._lookup(STEAM, f"{app}/{who.lower()}", partial(steam.lookup, app=app), who)
+        return await self._lookup(STEAM, f"{apps[0]}/{who.lower()}", partial(steam.lookup, apps=apps), who)
 
     async def live(self, game: str) -> dict[str, Any]:
         """The same answer for everybody. It has its own lock and back-off, so a limit on accounts doesn't stop it."""
