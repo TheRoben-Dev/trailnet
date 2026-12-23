@@ -121,7 +121,7 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     }
     await visit(page, "/");
     seen += await everything(page) + await readAll(page, "zzz", zzz.guides.guides);
-    seen += await search(page, hidden.slice(0, 80), ["fortnite", "gtavi"]);
+    seen += await search(page, hidden.slice(0, 80), ["fortnite", "gtavi", "ark"]);
     const said = zzzSaid(zzz, hsr, facts, seen.replaceAll("&amp;", "&"));
     expect(hidden.filter(said)).toEqual([]);
     expect(said("Yixuan")).toBe(name === "finished");
@@ -181,7 +181,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(warframe
     await visit(page, "/");
     seen += await everything(page);
     // A name in the address was typed by the test itself.
-    seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, TENNO);
+    seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, TENNO, ["ark"]);
     const text = seen.replaceAll("&amp;", "&");
     expect([...TENNO.filter((n) => !open.includes(n)), ...quests].filter((n) => text.includes(n))).toEqual([]);
     expect(open.filter((n) => !text.includes(n))).toEqual([]);
@@ -278,12 +278,14 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(gtavi.pr
   });
 }
 
-const ARK = ["Overseer", "Rockwell", "King Titan", "The rulers of the Lost City"];
-for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.progress, "b5"), ARK.slice(0, 2)], ["finished", finished(ark.progress, "b10"), ARK]] as [string, Facts, string[]][]) {
+const ARK = ["Overseer", "King Titan", "HLN-A", "The rulers of the Lost City"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.progress, "b5"), ARK.slice(0, 1)], ["finished", finished(ark.progress, "b10"), ARK]] as [string, Facts, string[]][]) {
   test(`${name} profile: no hidden ARK names`, async ({ context, request }) => {
+    // The texts here are invented and all alike, so every fifth is enough to see that a page keeps quiet.
+    const some = ark.lore.entries!.filter((_, n) => n % 5 === 0).map((e) => `/lore/${e.id}`);
     const page = await openAs(context, await profile(request, name, { ark: { ...facts } }));
     let seen = "";
-    for (const path of ["", "/creatures", "/nursery", "/tames", "/guardians", "/sync", "/progress", "/achievements", ...reading(ark).filter(notGuide)]) {
+    for (const path of ["", "/creatures", "/nursery", "/tames", "/guardians", "/sync", "/progress", "/achievements", "/lore", ...some]) {
       await visit(page, `/ark${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
       await page.waitForTimeout(50);

@@ -8,6 +8,7 @@
     @media (width <= 34rem) { grid-template-columns: 1fr 1fr; strong { font-size: .95rem; } } }
   .ark-hero { display: grid; gap: 1rem 2.2rem; align-items: center; margin-top: .9rem; .ark-specimen { width: min(15rem, 62vw); } h1 { margin-top: 0; } @media (width > 48rem) { grid-template-columns: 17rem 1fr; .ark-specimen { width: 17rem; } } }
   .ark-rates { background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); padding: 0 1.1rem; margin: 1.2rem 0; > summary { flex-wrap: wrap; gap: .2rem .6rem; > .muted { margin-left: auto; font: 500 .95rem var(--body); } } .ark-rate { margin: 0 0 .3rem; strong { font: 600 1.3rem var(--head); } } }
+  .ark-stats dd small { font: 400 .9rem var(--body); }
   .ark-level { display: block; max-width: 9rem; }
   .ark-best { display: flex; gap: 1.1rem; align-items: flex-start; strong { font: 650 1.6rem/1.2 var(--head); } p { margin: .3rem 0 0; } }
   .ark-food :is(td, thead th:not(:first-child)) { white-space: nowrap; }

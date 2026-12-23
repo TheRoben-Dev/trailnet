@@ -7,7 +7,7 @@ from trailnet_shared import steam_news
 
 from trailnet.games import ServerModule, Source
 
-from . import upstream
+from . import notes, rates, upstream
 from .dataset import STEAM, assets, build, reminders
 
 
@@ -22,6 +22,9 @@ module = ServerModule(
                "MIT, names by Studio Wildcard", upstream.fetch_creatures, upstream.validate_creatures),
         Source("pictures", "Ark Species Images: creatures", f"https://github.com/{upstream.PICTURES}", "MIT, creatures by Studio Wildcard",
                upstream.fetch_pictures, upstream.validate_pictures),
+        Source("lore", "ARK Official Community Wiki: explorer notes", notes.PAGE, "CC BY-NC-SA 4.0, texts by Studio Wildcard", notes.fetch, notes.validate),
+        Source("rates", "Studio Wildcard: rates of the official servers", f"{rates.BASE}/{rates.FILES['official']}", "content by Studio Wildcard",
+               rates.fetch, rates.validate),
         Source("news", "Steam: announcements", steam_news.page(STEAM), "content by Studio Wildcard", fetch_news, steam_news.validate),
     ],
     build=build,

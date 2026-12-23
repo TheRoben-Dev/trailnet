@@ -504,7 +504,8 @@ Checked on 2026-12-23, with the game's values at 97.0.1.
 | Guardians and artifacts | Gamesomg, compared with other lists | repo file | Names, places and what's needed |
 | Achievements | Steam's list | repo file | Names, and goals in our own words |
 | Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
-| Server rates | Studio Wildcard's posts | `content/rates.yaml` | The usual ones. Players type in others |
+| Server rates | `cdn2.arkdedicated.com/asa`, the files the official servers read | `rates` | Works |
+| Lore: explorer notes | The ARK Official Community Wiki, ark.wiki.gg | `lore` | Works, 845 notes |
 | Player progress | Files the game exports, and Steam | | See below |
 
 ## ARK Smart Breeding
@@ -524,6 +525,18 @@ player's own creature in the browser.
 Export Data on a creature writes `DinoExport_<id>.ini` in `ShooterGame/Saved/DinoExports`. It has the creature's class, level, stats, colours, imprint, mutations and age. It also
 has the names of its tamer and tribe, which TrailNet doesn't keep. The layout was taken from ARK Smart Breeding's reader. **It hasn't been tried with a file from the game itself yet.**
 
+## Explorer notes
+
+- **License:** the wiki is CC BY-NC-SA 4.0, and the notes themselves are Studio Wildcard's. Each server downloads them for its own players. They aren't in this repository, whose fixtures are invented.
+- One request asks which pages changed. Only then are the 19 pages downloaded, in one more.
+- Notes in Latin, Chinese and hieroglyphs come with the wiki's English translation, and that's the one shown.
+- `content/entries.yaml` puts them in sets of ten or so, and says after which guardian each set opens. Names in `content/spoilers.yaml` make a single note wait longer.
+- Left out: the notes of Genesis Part 2 and its Chronicles, which aren't in this game yet, and notes the wiki lists as not canon.
+
+## Rates of the official servers
+
+`dynamicconfig.ini` for the usual servers, and one more file each for Small Tribes, Arkpocalypse and Conquest. Studio Wildcard changes them for events, so they're read at every sync.
+
 Not used: save files (the player's own server only, hundreds of megabytes), and anything about other people's servers. The game has no public page or API with a player's creatures.
 
-By hand after a big update: `updates.yaml`, `checklist.yaml`, `achievements.yaml` and `story.yaml`.
+By hand after a big update: `updates.yaml`, `checklist.yaml`, `achievements.yaml`, `story.yaml` and `entries.yaml`.

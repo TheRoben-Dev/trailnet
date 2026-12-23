@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 import yaml
 
@@ -16,9 +17,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 from ark_saved import inputs, part, raw
 
 from trailnet.games import Player, SourceError, load_game
+from trailnet.lore import compile_lore
 
 GAME = load_game(Path(__file__).parents[2])
-upstream, dataset = part(GAME, "upstream"), part(GAME, "dataset")
+upstream, notes, rates = part(GAME, "upstream"), part(GAME, "notes"), part(GAME, "rates")
 
 
 def load(name: str) -> Any:
@@ -110,3 +112,62 @@ def test_reminders_for_young_ones(files: dict[str, Any]) -> None:
              "baby/d": json.dumps({"of": "nobody", "grown": 1}), "baby/e": None, "tame/a": "{}"}
     found = GAME.server.reminders(files, Player(facts, files["progress"], {}))
     assert [(r.key, r.kind, r.name, r.at) for r in found] == [("baby/a", "nursery", "Rex", grown), ("baby/b", "nursery", "Tinder", grown)]
+
+
+def test_lore(files: dict[str, Any]) -> None:
+    points = {p["id"] for p in files["progress"]["points"]}
+    shelves, texts, problems = compile_lore(GAME.content / "lore", points, None, files["entries"])
+    assert problems == [] and len(shelves["entries"]) == len(load("entries")) == len(files["entries"])
+    assert {e["topic"] for e in shelves["entries"]} == {s["id"] for s in shelves["shelves"]}
+    first = next(e for e in shelves["entries"] if e["title"] == "Helena's notes: sunrise")
+    # The set is open from the start, and only the note with a name from later waits.
+    said = json.dumps(texts[first["id"]])
+    assert "req" not in first and said.count('"gate"') == 1 and '"req": "b7"' in said and "Note 10" in said
+
+
+PAGE = """intro {{Include}}
+==Island notes==
+{{Explorer Note
+| title = One
+| transcript = Salve.
+| translation = Hello [[The Island|island]].<br/><br/>''Second'' {{ItemLink|Rex|text=a}} part = whole.
+| location = {{Loc|map=X|at=1, 2}} on [[A|B]]
+}}
+{{Explorer Note
+| title = Two
+| text = <small>[Left Pane]</small><br/>A stone. <nowiki>[</nowiki>sighs.<nowiki>]</nowiki>
+}}
+== Empty ==
+nothing
+"""
+
+
+def test_notes_are_read_out_of_a_wiki_page() -> None:
+    assert notes.written(PAGE) == {"Island notes": ["Hello island.\n\nSecond  part = whole.", "A stone. [sighs.]"]}
+
+
+def test_notes_are_only_downloaded_again_when_a_page_changed() -> None:
+    asked: list[str] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked.append(request.url.params["rvprop"])
+        pages = [{"title": f"Explorer Notes/{w}", "revisions": [{"revid": 5, "slots": {"main": {"content": PAGE}}}]} for w in notes.WRITERS]
+        return httpx.Response(200, json={"query": {"pages": pages}})
+
+    with httpx.Client(transport=httpx.MockTransport(answer)) as client:
+        first = notes.fetch(client, None)
+        assert notes.fetch(client, first) is first and asked == ["ids|content", "ids"]
+        notes.fetch(client, {**first, "versions": {}})
+        assert asked[2:] == ["ids", "ids|content"]
+    with pytest.raises(SourceError):
+        notes.validate(first)
+
+
+def test_rates_of_the_official_servers(files: dict[str, Any]) -> None:
+    text = "TamingSpeedMultiplier=4.5\r\nEggHatchSpeedMultiplier=4.0\nBabyMatureSpeedMultiplier=4.0\nBabyCuddleIntervalMultiplier=0.6\nbEnable=True\n"
+    assert rates.rates(text) == {"tame": 4.5, "hatch": 4, "grow": 4, "cuddle": 0.6}
+    with pytest.raises(SourceError):
+        rates.rates("TamingSpeedMultiplier=4.5")
+    # Those that haven't been read aren't offered with made-up numbers.
+    assert [(s["id"], s["tame"]) for s in files["rates"]] == [("official", 1), ("small", 4.5), ("single", 2.5)]
+    assert [s["id"] for s in GAME.server.build({}, load)["rates"]] == ["official", "single"]

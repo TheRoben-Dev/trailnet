@@ -74,7 +74,7 @@ export function ServerRates({ game }: { game: Game }): JSX.Element {
         {RATES.map(([key, name]) => (own ? <label key={key}>{name}<NumberField min={0.001} max={1000} step="any" inputMode="decimal" value={String(view.rates[key])} onChange={(e) => { const n = Number(e.currentTarget.value); game.set({ [rateKey(key)]: n > 0 ? Math.min(1000, n) : 1 }); }} /></label>
           : <p key={key} class="ark-rate"><small>{name}</small><strong class="num">{times(view.rates[key])}</strong></p>))}
       </div>
-      <p class="muted">Official servers change their rates for events. If yours differ, pick “My own” and type them in.</p>
+      <p class="muted">Official servers change their rates for events. TrailNet reads today's from Studio Wildcard. Is yours somebody else's? Pick “My own” and type them in.</p>
     </details>
   );
 }

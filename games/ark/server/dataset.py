@@ -12,7 +12,9 @@ from urllib.parse import quote
 from trailnet_shared import steam_news
 
 from trailnet.games import Player, Reminder
+from trailnet.lore import Terms
 
+from . import notes, rates
 from .upstream import IMAGES, picture
 
 Data = dict[str, Any]
@@ -55,7 +57,8 @@ def build(sources: dict[str, Data], load: Callable[[str], Any]) -> Data:
     return {
         "creatures": {"version": synced.get("version"), "items": items},
         "checklist": load("checklist"),
-        "rates": load("rates"),
+        "rates": rates.merged(load("rates"), sources.get("rates", {})),
+        "entries": notes.entries(sources.get("lore", {}).get("notes", {}), load("entries"), Terms(load("spoilers"))),
         "news": news(sources.get("news", {}).get("items", []), load("updates")),
         "achievements": load("achievements"),
         "progress": story(load("story")),

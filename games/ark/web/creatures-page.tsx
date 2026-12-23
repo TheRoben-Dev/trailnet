@@ -60,7 +60,7 @@ function OnePage({ game, of }: { game: Game; of: Creature }): JSX.Element {
       <Taming game={game} of={of} />
       {of.raise && <Raising game={game} of={of} />}
       <h2>Wild stats</h2>
-      <dl class="facts">{of.stats.map((s, n) => s && <div key={STATS[n]}><dt>{STATS[n]}</dt><dd class="num">{amount(n === 5 ? s[0] * 100 : s[0], n)}</dd><small>+{amount(s[0] * s[1] * (n === 5 ? 100 : 1), n)} a level</small></div>)}</dl>
+      <dl class="facts ark-stats">{of.stats.map((s, n) => s && <div key={STATS[n]}><dt>{STATS[n]}</dt><dd class="num">{amount(n === 5 ? s[0] * 100 : s[0], n)}<small>+{amount(s[0] * s[1] * (n === 5 ? 100 : 1), n)} a level</small></dd></div>)}</dl>
       <p class="muted">At level 1, and what each wild level in a stat adds.</p>
       {guides.length > 0 && <><h2>Read more</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><strong>{g.title}</strong><small>{g.summary}</small></A></li>)}</ul></>}
       {source(game, "creatures")}

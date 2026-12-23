@@ -31,6 +31,7 @@ ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
 | Grand Theft Auto VI: names of the trophies | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/gtavi/content/achievements.yaml` |
 | ARK: Survival Ascended: creatures, taming, breeding and food | [ARK Smart Breeding](https://github.com/cadon/ARKStatsExtractor), Copyright (c) 2015 cadon | MIT, below, game content by Studio Wildcard | An excerpt as a test fixture, and its formulas in `games/ark/web/calc.ts` |
 | ARK: Survival Ascended: pictures of creatures | [species-images](https://github.com/arkutils/species-images), Copyright (c) 2025 arkutils contributors | MIT, below, game content by Studio Wildcard | A list of names as a test fixture |
+| ARK: Survival Ascended: explorer notes | [ARK Official Community Wiki](https://ark.wiki.gg/wiki/Explorer_Notes) | CC BY-NC-SA 4.0, texts by Studio Wildcard | Nothing. The test fixtures are invented |
 | ARK: Survival Ascended: names of the achievements | Steam's public list | Names by Studio Wildcard, descriptions written for TrailNet | `games/ark/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |

@@ -1,7 +1,7 @@
 {
   "id": "ark",
   "name": "ARK: Survival Ascended",
-  "capabilities": ["creatures", "nursery", "roster", "checklist", "account-import", "achievements", "progress"],
+  "capabilities": ["creatures", "nursery", "roster", "checklist", "account-import", "achievements", "lore", "progress"],
   "steam": 2399830,
   "theme": { "accent": "#e9ab78" },
   "notice": "It is not affiliated with or endorsed by Studio Wildcard. ARK: Survival Ascended and its names, texts and pictures are property of Studio Wildcard."
