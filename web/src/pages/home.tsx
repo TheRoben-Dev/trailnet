@@ -22,7 +22,7 @@ export function Home(): JSX.Element {
       </header>
       <ul class="games">
         {games.map((g) => (
-          <li key={g.manifest.id} style={{ "--accent": g.manifest.theme.accent }}>
+          <li key={g.manifest.id} data-game={g.manifest.id} style={{ "--accent": g.manifest.theme.accent }}>
             <h2><A to={`/${g.manifest.id}`}>{g.manifest.name}</A></h2>
             <Status game={g} />
             <nav aria-label={g.manifest.name}>{sections(g).map((s) => <A key={s.to} to={s.to}><Icon name={s.icon} />{s.title}</A>)}</nav>

@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { useApp, type Hit, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A, navigate, usePath } from "../core/router";
@@ -41,12 +41,18 @@ export function Shell(): JSX.Element {
 
   const [, id, section, ...params] = path.split("/").map(decodeURIComponent);
   const game = app.games.find((g) => g.manifest.id === id);
-  const accent = game?.manifest.theme.accent;
+  const theme = game?.manifest;
+  // On the root, so that the page behind the shell and everything above it follow the game too.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (theme) { root.dataset.game = theme.id; root.style.setProperty("--accent", theme.theme.accent); } else { delete root.dataset.game; root.style.removeProperty("--accent"); }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(root).backgroundColor);
+  }, [theme]);
   const stale = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
   const failing = stale.filter((s) => s.syncedAt), missing = stale.filter((s) => !s.syncedAt);
 
   return (
-    <div class="shell" style={accent ? { "--accent": accent } : undefined}>
+    <div class="shell">
       <a class="skip" href="#main">Skip to content</a>
       <Scene />
       <header class="top">
@@ -85,7 +91,7 @@ export function Shell(): JSX.Element {
         <Route path={path} game={game} id={id} section={section} params={params} />
       </main>
       <footer class="foot">
-        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games or any other maker of the games it covers."}</p>
+        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games, Epic Games or any other maker of the games it covers."}</p>
         <p><A to="/settings/about">Credits and licenses</A></p>
       </footer>
       {searching && <Search onClose={() => setSearching(false)} />}
@@ -221,7 +227,7 @@ function Search({ onClose }: { onClose(): void }): JSX.Element {
       />
       <ul id="hits" role="listbox" aria-label="Results">
         {hits.map((h, i) => (
-          <li key={h.to} id={`hit-${i}`} role="option" aria-selected={i === active} onClick={() => go(h)}>
+          <li key={h.to} id={`hit-${i}`} role="option" data-to={h.to} aria-selected={i === active} onClick={() => go(h)}>
             {h.icon && <img src={h.icon} alt="" width="36" height="36" loading="lazy" />}
             <span><strong>{h.title}</strong><small>{h.snippet ?? h.label}</small></span>
           </li>

@@ -219,7 +219,8 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/lanternfall/lore/lore-001", "/zzz/lore/lore-001",
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
-  "/zzz/progress", "/zzz/guides", "/hsr/achievements", "/zzz/achievements", "/rdr2/achievements", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001"];
+  "/zzz/progress", "/zzz/guides", "/hsr/achievements", "/zzz/achievements", "/rdr2/achievements", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001",
+  "/fortnite", "/fortnite/map", "/fortnite/map/landmarks", "/fortnite/drop", "/fortnite/shop", "/fortnite/checklist", "/fortnite/stats", "/fortnite/achievements", "/fortnite/guides", "/fortnite/guides/guide-002"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -253,6 +254,7 @@ test("RDR2: what's ticked on the map counts on the checklist, offline and with o
 test("RDR2: tapping, dragging and zooming the map", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Tap"), "/rdr2/map/carvings/1");
   await expect(page.locator(".map-card")).toContainText("Rock carving 1");
+  await page.locator(".map-frame").evaluate((e) => e.scrollIntoView({ block: "center" })); // All of it has to be in the window.
   const frame = (await page.locator(".map-frame").boundingBox())!, middle = [frame.x + frame.width / 2, frame.y + frame.height / 2] as const;
   await page.mouse.click(middle[0] + 90, middle[1] + 90);
   await expect(page.locator(".map-card")).toBeHidden();
@@ -385,8 +387,11 @@ test("guides: search, topics and going back to the same list", async ({ context,
   await expect(page.getByText("No guide you can read yet fits that")).toBeVisible();
 });
 
-for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
-  test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
+// In parts, because there are too many pages for one test's time limit.
+const gameOf = (path: string): string => path.split("/")[1]!;
+const PARTS: [string, string[]][] = [["Star Rail", PAGES.filter((p) => gameOf(p) === "hsr")], ["Zenless", PAGES.filter((p) => gameOf(p) === "zzz")], ["other", PAGES.filter((p) => !["hsr", "zzz"].includes(gameOf(p)))]];
+for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) for (const [part, pages] of PARTS) {
+  test(`${name}: every ${part} page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
@@ -396,7 +401,7 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
     const older = { "spd/1308": 160, ...Object.fromEntries([60, 70].map((level) => [`past/0/1308/${level}`, JSON.stringify(acheron.with(0, level).with(7, `2026-11-${level - 50}T12:00:00Z`))])) };
     const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2, ...pack(showcase), ...older }, zzz: { ...finished(zzz.progress, "q40601"), ...squad }, lanternfall: finished(lantern.progress, "arrive") });
     const page = await openAs(context, p);
-    for (const path of PAGES) {
+    for (const path of pages) {
       await visit(page, path);
       if (path === "/hsr/check/1308") await page.locator(".peaks button").nth(3).click();
       const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -550,4 +555,50 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   await page.locator(".tabs .more").click();
   await expect(page.getByRole("dialog").getByRole("link")).toHaveText(["Achievements", "Progress"]);
   await context.close();
+});
+
+test("Fortnite: a landing is picked and logged, and a visited place counts on the checklist", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Jumper"), "/fortnite/drop");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Pick a place" }).click();
+  const place = (await page.locator(".fn-pick strong").textContent())!;
+  await expect(page.locator(".map-pin.chosen")).toHaveCount(1);
+  await page.getByLabel(/Your placement/).fill("7");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".fn-table tbody tr")).toHaveText([`${place}17.00`]);
+  await page.getByText("Places you never want").click();
+  await page.locator(".fn-avoid").getByRole("checkbox", { name: "Burdies" }).check();
+  await expect(page.locator(".fn-pick")).toContainText(place === "Burdies" ? "14 places" : "13 places");
+  await context.setOffline(false);
+  await visit(page, "/fortnite/map/named");
+  await page.getByRole("button", { name: "Nearest one left" }).click();
+  await page.locator(".map-card").getByRole("checkbox", { name: "Visited" }).check();
+  await visit(page, "/fortnite/checklist");
+  await page.getByText("See the island", { exact: true }).click();
+  await expect(page.getByRole("spinbutton", { name: /Named locations you've visited/ })).toHaveValue("1");
+});
+
+test("Fortnite: the shop can be searched, and a wish stays", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Shopper"), "/fortnite/shop");
+  await page.getByLabel("Search", { exact: true }).fill("kane");
+  await expect(page.locator(".fn-shop li").first()).toContainText("Nightmare Yule Bundle");
+  await page.getByRole("button", { name: "Add to wishlist Nightmare Yule Bundle" }).click();
+  await expect(page.locator(".fn-wishes")).toContainText("In the shop now for 2,100 V-Bucks");
+  await visit(page, "/fortnite");
+  await expect(page.locator(".today")).toContainText("Nightmare Yule Bundle is here");
+});
+
+test("Fortnite: stats ask for the server's key once, and stay when a lookup fails", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Stats"), "/fortnite/stats"), name = page.getByLabel("Your display name");
+  await name.fill("Made Up");
+  await page.getByRole("button", { name: "Show my stats" }).click();
+  await page.getByLabel("Key", { exact: true }).fill("made-up-key");
+  await page.getByRole("button", { name: "Save the key" }).click();
+  await expect(page.locator(".fn-stats")).toContainText("10.0%");
+  await page.getByRole("button", { name: "All time" }).click();
+  await expect(page.locator(".fn-stats")).toContainText("1,000");
+  await name.fill("hermit");
+  await page.getByRole("button", { name: "Refresh" }).click();
+  await expect(page.locator("main")).toContainText("turn on Public Game Stats");
+  await expect(page.locator(".fn-stats")).toContainText("1,000");
 });

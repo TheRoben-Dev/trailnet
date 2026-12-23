@@ -114,8 +114,8 @@ class Accounts:
     """Account lookups with a cache that honours the upstream TTL, one request at a time per game. Steam counts as one more
     game, because its limits cover all of them together."""
 
-    def __init__(self, games: dict[str, Game], user_agent: str):
-        self.games = games
+    def __init__(self, games: dict[str, Game], user_agent: str, key: Callable[[str], str | None] = lambda _: None):
+        self.games, self.key = games, key
         self.client = httpx.AsyncClient(headers={"User-Agent": user_agent}, timeout=20)
         self.cache: dict[tuple[str, str], tuple[float, float, dict[str, Any]]] = {}
         self.failures: dict[tuple[str, str], tuple[float, AccountError]] = {}
@@ -126,7 +126,18 @@ class Accounts:
         module = self.games[game].server
         if module.account is None or not re.fullmatch(module.account_id, account):
             raise AccountError("invalid_id", 400)
-        return await self._lookup(game, account, module.account, account)
+        ask: Lookup = module.account
+        if module.account_key:
+            key = await asyncio.to_thread(self.key, game)
+            if key is None:
+                raise AccountError("no_key", 409)
+            ask = partial(module.account, key=key)
+        return await self._lookup(game, account, ask, account)
+
+    def forget(self, game: str) -> None:
+        """A new key deserves a new try."""
+        self.blocked.pop(game, None)
+        self.failures = {k: v for k, v in self.failures.items() if k[0] != game}
 
     async def steam(self, game: str, who: str) -> dict[str, Any]:
         app = self.games[game].steam
@@ -185,7 +196,7 @@ def create_app(config: Config | None = None) -> Starlette:
     config = config or Config.load()
     store = Store(config.db)
     games = {g.id: g for g in load_games(config.games)}
-    accounts = Accounts(games, config.user_agent)
+    accounts = Accounts(games, config.user_agent, store.service_key)
     published = published_root(config.data)
     sender = Sender(store.push_key(new_key), accounts.client)
     reminders = Reminders(config, store, games, sender)
@@ -294,6 +305,18 @@ def create_app(config: Config | None = None) -> Starlette:
             return fresh(await lookup(game, request.path_params["account"]))
         except AccountError as error:
             return problem(error.code, error.status, retryAfter=error.retry_after)
+
+    async def service_key(request: Request) -> Response:
+        """Takes the key and never shows it again."""
+        game, key = request.path_params["game"], (await body(request)).get("key")
+        if game not in games or not games[game].server.account_key:
+            return problem("not_found", 404)
+        if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,200}", key):
+            return problem("invalid_key", 400)
+        writable()
+        await asyncio.to_thread(store.save_service_key, game, key)
+        accounts.forget(game)
+        return fresh({})
 
     async def push_key(_: Request) -> Response:
         return fresh({"key": sender.public})
@@ -404,6 +427,7 @@ def create_app(config: Config | None = None) -> Starlette:
         ("/api/profiles/{id}/exchange", exchange, ["POST"]),
         ("/api/games/{game}/account/{account}", account, ["GET"]),
         ("/api/games/{game}/steam/{account}", account, ["GET"]),
+        ("/api/games/{game}/key", service_key, ["POST"]),
         ("/api/push", push_key, ["GET"]),
         ("/api/push/{action}", push_device, ["POST"]),
         ("/api/updates", updates, ["GET"]),

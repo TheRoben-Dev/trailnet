@@ -4,6 +4,18 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Fortnite, with the island as it is now. Tick off the places you've been, and let the drop picker choose where to land. Write down how each
+  match went, and it shows which places work for you.
+- Today's item shop with prices and when each offer ends. Put things on your wishlist to hear when they're about to leave. Your server
+  fetches the new shop shortly after it changes at midnight UTC.
+- Your public Fortnite stats by display name, for this season and all time. No login. Your server needs a free key from Fortnite-API.com, which you enter
+  once on the Stats page.
+- A checklist for Infinite: Season 1, 46 Save the World trophies to tick by hand, and 12 guides to the season. The guides are drafts: written by AI and not
+  reviewed by a person yet. Epic publishes no achievements or quest progress, so nothing there fills in by itself.
+- Every game's pages now look like that game. Star Rail is an astronomer's instrument with orbit rings and brass dials, Zenless Zone Zero a
+  machine with keys, tape and block meters, Red Dead Redemption 2 a survey map with red paint and notices on old paper, and Fortnite a loading
+  screen with slanted blue bands and yellow buttons.
+- In the build check, a score no longer covers the "Finished" label.
 - A new icon: a potion. If TrailNet is on your home screen, remove it and add it again to see it there.
 - On phones, the search button no longer covers the TrailNet name while you're offline.
 

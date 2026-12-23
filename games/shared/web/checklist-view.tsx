@@ -7,7 +7,7 @@ import "./checklist.css";
 
 const finished = (g: Goal): boolean => reached(g) === g.goal;
 
-export function Checklist({ groups, set }: { groups: GoalGroup[]; set(id: string, value: number | null): void }): JSX.Element {
+export function Checklist({ groups, set, note = "The game weighs its goals, so its own percentage will differ from this count." }: { groups: GoalGroup[]; note?: string; set(id: string, value: number | null): void }): JSX.Element {
   const all = groups.flatMap((g) => g.goals), done = all.filter(finished).length;
   const first = groups.find((g) => !g.goals.every(finished))?.id;
   return (
@@ -15,7 +15,7 @@ export function Checklist({ groups, set }: { groups: GoalGroup[]; set(id: string
       <div class="panel aims-top">
         <Ring score={all.length ? (done / all.length) * 100 : 0} size="6.5rem"><b class="num">{done}</b></Ring>
         <div><h2>{done === all.length ? "Every goal reached" : `${done} of ${all.length} goals reached`}</h2>
-          <p class="muted">The game weighs its goals, so its own percentage will differ from this count.</p></div>
+          <p class="muted">{note}</p></div>
       </div>
       {groups.map((g) => <Group key={g.id} group={g} set={set} open={g.id === first} />)}
     </>

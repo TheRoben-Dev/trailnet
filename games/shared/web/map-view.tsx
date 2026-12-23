@@ -103,7 +103,8 @@ export function MapView({ ground, places, layers = EMPTY, markers = EMPTY, heat,
   // The same drawing is reused while the map moves, so only the window onto it changes.
   const drawn = useMemo(() => (
     <g>
-      <path class="map-land" d={ground.land} fill-rule="evenodd" />
+      {ground.picture && <image href={ground.picture} x={ground.left} y={ground.top} width={ground.width} height={ground.height} />}
+      {ground.land && <path class="map-land" d={ground.land} fill-rule="evenodd" />}
       {ground.roads && <path class="map-roads" d={ground.roads} />}
       {ground.rails && <path class="map-rails" d={ground.rails} />}
     </g>
@@ -112,10 +113,10 @@ export function MapView({ ground, places, layers = EMPTY, markers = EMPTY, heat,
   const zoomed = near > 5 ? 2 : near > 2.2 ? 1 : 0;
   const names = useMemo(() => (
     <g class="map-names">
-      {places.filter((p) => (p.size === "state" ? zoomed < 2 : p.size === "town" || zoomed > 0)).map((p) => (
+      {places.filter((p) => (p.size === "state" ? zoomed < 2 : p.size === "town" || p.size === "pin" || zoomed > 0)).map((p) => (
         <g key={p.name} transform={`translate(${p.x} ${p.y})`}><g class={`map-fixed ${p.size ?? "spot"}`}>
-          {p.size !== "state" && <circle r={p.size === "town" ? 3 : 2} />}
-          <text y={p.size === "state" ? 0 : -7}>{p.name}</text>
+          {p.size !== "state" && p.size !== "pin" && <circle r={p.size === "town" ? 3 : 2} />}
+          <text y={p.size === "state" ? 0 : p.size === "pin" ? 27 : -7}>{p.name}</text>
         </g></g>
       ))}
     </g>

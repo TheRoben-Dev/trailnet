@@ -1,6 +1,6 @@
 # Data sources
 
-Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero) and [Red Dead Redemption 2's](#red-dead-redemption-2).
+Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2) and [Fortnite's](#fortnite).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -320,3 +320,36 @@ Rockstar's own tiles are not used, committed or loaded. The ground is drawn from
 
 Graves name who dies, so they need the end of the main story. The south-west opens then too, and is hidden until that point with everything in it.
 Later missions stay hidden one after the other. The game allows some in another order, and sources disagree on where Chapter 5 ends.
+
+# Fortnite
+
+Checked on 2026-12-23, game version 44.10, Infinite: Season 1.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Map picture, places and their coordinates | Fortnite-API.com `/v1/map` | `map` | Works, no key |
+| Item shop, prices, end dates, pictures | Fortnite-API.com `/v2/shop` | `shop` | Works, no key |
+| A player's matches, wins and eliminations | Fortnite-API.com `/v2/stats/br/v2` | on request | Needs a free key, see "Player data" |
+| Season dates, map scale | Epic's news, and measured on the map | repo file | By hand, every season |
+| Longer quests of the season | Guides, compared | repo file | By hand, every season |
+| Save the World trophies | Two public lists, compared | repo file | Names, and goals in our own words. Not compared with Epic's own page |
+| Achievements and quest progress of a player | none found | the player | Epic publishes neither |
+
+## Fortnite-API.com
+
+- **License:** none stated. A community service that is not Epic's. Names and pictures belong to Epic Games.
+- **The shop** changes at 00:00 UTC, so the host tool syncs once more after 00:10 UTC. A first sync downloads about 270 pictures. Pictures
+  that are no longer in the shop are deleted after two weeks. Album art of jam tracks comes from another host and isn't loaded.
+- **The map picture** is downloaded by your server, never committed. `content/season.yaml` holds its middle and width in the game's units. They come
+  from fitting nine place names printed on Epic's own labelled map, all within one of its 2048 pixels.
+
+## When a season ends
+
+Update `season.yaml`, `checklist.yaml` and the guides. Places that would land outside the new picture are left out, the server's log says so, and the scale has to be
+measured again. The shop, the picture and the names update by themselves.
+
+## Player data
+
+- By display name on Epic, PlayStation or Xbox, for this season and all time. The player needs "Public Game Stats" on in Fortnite. No login.
+- The server's owner enters a key from dash.fortnite-api.com once, in the app. It stays in the server's database and is never sent back to a browser.
+- **Not tested live:** only the refusal without a key was seen. The rest follows the service's documentation and runs against invented answers.

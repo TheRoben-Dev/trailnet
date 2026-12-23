@@ -20,6 +20,7 @@ log = logging.getLogger("trailnet.games")
 CAPABILITIES = {
     "roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder",
     "guides", "lore", "news", "progress", "map", "checklist", "finder", "achievements",
+    "drop-picker", "item-shop",
 }
 
 SHARED = "trailnet_shared"
@@ -88,13 +89,18 @@ class Reminder:
 
 @dataclass(frozen=True)
 class ServerModule:
-    """`build` turns synced sources and repo content into the JSON files the web module reads."""
+    """`build` turns synced sources and repo content into the JSON files the web module reads.
+
+    With `account_key`, the lookup service wants a key of its own. The player enters it once in the app, and `account` gets it as `key`.
+    `prune` is for images that keep changing, such as a shop's: those no longer named are deleted after two weeks."""
 
     build: Callable[[dict[str, dict[str, Any]], Callable[[str], Any]], dict[str, Any]]
     sources: list[Source] = field(default_factory=list)
-    account: Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]] | None = None
+    account: Callable[..., Awaitable[AccountResult]] | None = None
     account_id: str = r"[0-9]{1,20}"
+    account_key: bool = False
     assets: Callable[[dict[str, Any]], dict[str, str]] | None = None
+    prune: bool = False
     reminders: Callable[[dict[str, Any], Player], list[Reminder]] | None = None
 
 

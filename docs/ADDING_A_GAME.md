@@ -8,6 +8,7 @@ games/<id>/
   game.json            id, name, capabilities, theme accent, legal notice
   server/__init__.py   module = ServerModule(...)
   web/index.ts         export default defineGame({...})
+  web/theme.css        how the game's pages look, required
   content/             YAML files, guides/*.md and lore/*.md
 ```
 
@@ -20,8 +21,21 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
-`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`,
+`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `drop-picker`, `item-shop`,
 `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+
+## The theme
+
+Every game's pages look like that game. `web/theme.css` is loaded by itself, and the build stops without it. [DESIGN.md](DESIGN.md#themes) says how
+to make one, and `games/hsr/web/theme.css` is a full example. The smallest is in `testing/games/lanternfall`. The frame is always:
+
+```css
+@import "@fontsource-variable/<font>/wght.css";   /* optional, added to web/package.json and THIRD_PARTY_NOTICES.md */
+@layer theme {
+  [data-game=<id>] { --bg: …; --raise: …; --lift: …; --line: …; --line-strong: …; --round-l: …; }   /* also the card on the start page */
+  :root[data-game=<id>] { .scene { … } h1 { … } .tabs { … } }                                        /* the game's own pages */
+}
+```
 
 ## Achievements
 
@@ -56,6 +70,9 @@ group, a double id or an unknown progress point.
 - `MapPage` in `map-page.tsx` takes a `MapData`: the ground as SVG paths in the game's own units, places, and layers of markers with a line
   icon and a hue. It brings zooming, filters, ticking off, "Nearest one left", keyboard use and the list. Ticks are the facts
   `map/<layer>/<id>`, so give a marker an id that never changes. `MapView` in `map-view.tsx` is the map alone, also for areas (`heat`).
+- The ground can also be a picture that your server downloads (`ground.picture`), as `games/fortnite/web/view.ts` does. The adapter then has to
+  place the markers on it, and check that they land inside: a new season brings a new picture and maybe another scale. Places of size `pin` write
+  their name under a marker, and a layer's `tick` renames "Found".
 - `Checklist` in `checklist-view.tsx` takes groups of goals. A goal has what the player entered (`goal/<id>`) and what is `counted` from
   elsewhere, such as ticks on the map.
 - `view` leaves out what the player may not see and gives only the number in `hidden`. Draw the ground from data you may use. Never commit
@@ -70,8 +87,10 @@ group, a double id or an unknown progress point.
 - `build(sources, load)`: turns synced data and `load("name")`, which reads `content/name.yaml` with local overrides, into the JSON files
   for the web half. Has to work with no synced data at all.
 - `account(client, id)`: looks up a public account. The core adds caching, one request at a time, and back-off. Raise `AccountError`
-  for answers the player should see.
-- `assets(sources)`: image names and where to download them. Use neutral ids as names, never titles.
+  for answers the player should see. If the service wants a key, set `account_key=True`: the player enters it once in the app, the server keeps it, and
+  `account(client, id, key)` gets it. Raise `bad_key` when it's refused. A key never goes in the repository.
+- `assets(sources)`: image names and where to download them. Use neutral ids as names, never titles. With `prune=True`, pictures that
+  are no longer named get deleted after two weeks, for things like a shop that changes every day.
 - `reminders(files, player)`: everything with a date that a player may want to hear about, as a list of `Reminder`. The core picks
   what is due and sends it. `player.see(requirement)` follows the same rules as in the web half. A name is sent as it is, so use a
   neutral one, or leave the entry out, when it refuses.

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import gzip
+import os
+import time
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -11,7 +13,7 @@ import pytest
 from trailnet.config import Config
 from trailnet.files import read_json
 from trailnet.games import Game, Source, load_games
-from trailnet.sync import publish, published_root, sync_game
+from trailnet.sync import _prune_assets, publish, published_root, sync_game
 
 
 def published(config: Config, name: str) -> Any:
@@ -117,3 +119,13 @@ def test_a_local_file_wins_and_is_labelled(config: Config, text: str, used: str)
         assert keepers == [{"id": "k9", "name": "Local", "craft": "Tin", "local": True}]
     else:
         assert keepers[0]["name"] == "Osk"
+
+
+def test_images_nobody_names_are_deleted_after_a_while(tmp_path: Path) -> None:
+    for name, days in (("shop/new.png", 30), ("shop/old.png", 30), ("shop/recent.png", 3)):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(b"x")
+        os.utime(path, (time.time() - days * 86400,) * 2)
+    _prune_assets(tmp_path, {"shop/new.png"})
+    assert {p.name for p in tmp_path.rglob("*.png")} == {"new.png", "recent.png"}

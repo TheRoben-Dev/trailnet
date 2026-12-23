@@ -1,0 +1,55 @@
+# The 46 trophies of the PlayStation version. Xbox has the same without the last one. All of them belong to Save the World: Battle Royale has none.
+# Names compared on 2026-12-23 in two lists, https://worthplaying.com/article/2017/7/14/news/104342-fortnite-all-achievements-and-trophies-revealed/
+# and https://mentalmars.com/game-news/fortnite-achievement-list/. Both date from 2017, and Epic's own page wasn't compared.
+list: { label: Worthplaying's list, url: "https://worthplaying.com/article/2017/7/14/news/104342-fortnite-all-achievements-and-trophies-revealed/", checked: "2026-12-23" }
+manual: These are the console trophies of Save the World. Epic doesn't publish who has them, so tick them yourself.
+groups:
+  - { id: story, name: "Save the World: story" }
+  - { id: long, name: "Save the World: training and long hauls" }
+items:
+  - { id: gunsmith, group: story, name: "Gunsmith", about: "Craft your first weapon" }
+  - { id: husks, group: story, name: "Take Out Those Husks", about: "Protect the survivors" }
+  - { id: rocket, group: story, name: "Some Sort of Rocket", about: "Finish your first mission" }
+  - { id: storm, group: story, name: "Shelter from the Storm", about: "Finish Homebase Storm Shield Defense 1" }
+  - { id: constructor, group: story, name: "Constructor Leadership", about: "Unlock the Constructor hero" }
+  - { id: outlander, group: story, name: "Outlandish!", about: "Unlock the Outlander hero" }
+  - { id: ninja, group: story, name: "Dragon Slash!", about: "Unlock the Ninja hero" }
+  - { id: science, group: story, name: "Before and After Science", about: "Finish “Before and After Science”" }
+  - { id: lightning, group: story, name: "Ride the Lightning", about: "Finish “Ride the Lightning”" }
+  - { id: hired, group: story, name: "Hired Gun", about: "Unlock and slot your first Storm Shield Defender" }
+  - { id: man, group: story, name: "Man on a Mission", about: "Unlock and slot your first Mission Defender" }
+  - { id: data, group: story, name: "Retrieve the Data", about: "Finish “Retrieve the Data”" }
+  - { id: rescue, group: story, name: "Rescue the Survivors", about: "Finish “Rescue the Survivors”" }
+  - { id: shield, group: story, name: "Can You Feel that Shield Power?", about: "Finish Homebase Storm Shield Defense 6" }
+  - { id: stonewood, group: story, name: "Launch the Rocket", about: "Finish every main quest in Stonewood" }
+  - { id: troll, group: story, name: "Epic Troll Stash", about: "Finish “Epic Troll Stash”" }
+  - { id: plank, group: story, name: "Walk the Plank!", about: "Finish Plankerton Storm Shield Defense 1" }
+  - { id: swirls, group: story, name: "Two Swirls", about: "Finish “Two Swirls”" }
+  - { id: ray, group: story, name: "Ray.README", about: "Finish “Ray.README”" }
+  - { id: inside, group: story, name: "Wow, I'm Inside!", about: "Finish “Six Minutes”" }
+  - { id: rifty, group: story, name: "Gotta Get Rifty", about: "Finish “Rifty Business”" }
+  - { id: skelter, group: story, name: "Shelter Skelter", about: "Finish “Shelter Skelter”" }
+  - { id: liberation, group: story, name: "Liberation!", about: "Finish “The Battle of Plank Harbor”" }
+  - { id: gain, group: story, name: "Crank Up the Gain", about: "Finish Plankerton Storm Shield Defense 6" }
+  - { id: planks, group: story, name: "Many Planks", about: "Finish every main quest in Plankerton" }
+  - { id: future, group: story, name: "Future Days", about: "Finish Canny Valley Storm Shield Defense 1" }
+  - { id: quad, group: story, name: "Quad Squad", about: "Finish “Quad Squad”" }
+  - { id: amped, group: story, name: "Amped for Expansion", about: "Finish Canny Valley Storm Shield Defense 6" }
+  - { id: uncanny, group: story, name: "Uncanny!", about: "Finish every main quest in Canny Valley" }
+  - { id: night, group: story, name: "Into the Night", about: "Finish Twine Peaks Storm Shield Defense 1" }
+  - { id: tied, group: story, name: "All Tied Up", about: "Finish Twine Peaks Storm Shield Defense 6" }
+  - { id: oops, group: story, name: "… Oops.", about: "Finish “I'm Probably Dead”" }
+  - { id: superhero, group: long, name: "Become a Superhero", about: "Finish “Hero Training – Stage 2”" }
+  - { id: survivor, group: long, name: "Survivor Specialist", about: "Finish “Survivor Training – Stage 2”" }
+  - { id: defender, group: long, name: "Proven Defender", about: "Finish “Defender Training – Stage 2”" }
+  - { id: darwin, group: long, name: "Darwin Rewards", about: "Finish “Weapon/Trap Evolution”" }
+  - { id: together, group: long, name: "All Together Now", about: "Finish the daily quest “All Together Now”" }
+  - { id: teeth, group: long, name: "Evil Things with Crazy Teeth", about: "Finish “Toxic Treasures – Stage 10”" }
+  - { id: builder, group: long, name: "Talented Builder", about: "Build 500,000 structures in successful missions" }
+  - { id: gnome, group: long, name: "Go Gnome!", about: "Destroy 100 garden gnomes in successful missions" }
+  - { id: angel, group: long, name: "Guardian Angel", about: "Save 10,000 survivors in successful missions" }
+  - { id: loot, group: long, name: "Loot Legend", about: "Loot 300 treasure chests in successful missions" }
+  - { id: explorer, group: long, name: "World Explorer", about: "Fully explore 1,500 zones in successful missions" }
+  - { id: horrors, group: long, name: "Unspeakable Horrors", about: "Defeat 20,000 Mist Monsters in successful missions" }
+  - { id: others, group: long, name: "Plays Well with Others", about: "Finish 1,000 Play With Others missions" }
+  - { id: hero, group: long, name: "Hero of the Storm", about: "Earn all the other trophies (PlayStation only)" }

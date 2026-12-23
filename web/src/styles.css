@@ -2,7 +2,7 @@
  * TrailNet is a trail at blue hour: indigo dark, soft violet light, amber on whatever matters.
  * Everything that moves sits behind prefers-reduced-motion, and newer CSS only ever adds to a page that works without it.
  */
-@layer base, parts, pages, game;
+@layer base, parts, pages, game, theme;
 
 @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
 
