@@ -1,4 +1,5 @@
 import type { Hidden, Req } from "@core/types";
+import type { News, RawNews } from "./news";
 
 export type Slot = "head" | "hands" | "body" | "feet" | "sphere" | "rope";
 export const SLOTS: Slot[] = ["head", "hands", "body", "feet", "sphere", "rope"];
@@ -64,7 +65,7 @@ export interface Files {
     gameVersion: string | null; characters: Record<string, Raw<Character>>; cones: Record<string, Raw<Cone>>;
     sets: Record<string, Raw<GearSet> & { places: RawPlace[] }>; missing: string[];
   };
-  gear: Gear; builds: Record<string, RawBuild>; rates: Rates; banners: RawBanner[]; overrides: Record<string, string>;
+  gear: Gear; builds: Record<string, RawBuild>; rates: Rates; banners: RawBanner[]; news?: RawNews | null; overrides: Record<string, string>;
   activities?: Raw<Activity>[];
 }
 
@@ -101,7 +102,7 @@ export interface Banner {
 }
 export interface View {
   gameVersion: string | null; characters: Map<string, SafeCharacter>; hiddenCharacters: number;
-  cones: Map<string, Cone>; sets: Map<string, SafeSet>; gear: Gear; rates: Rates; banners: Banner[];
+  cones: Map<string, Cone>; sets: Map<string, SafeSet>; gear: Gear; rates: Rates; banners: Banner[]; news: News | null;
   activities: Activity[]; hiddenActivities: number;
   missing: { names: string[]; hidden: number }; unreadable: string[]; overrides: Record<string, string>;
   /** Finds a character by its full name, so a player can add one that's still hidden from them. */

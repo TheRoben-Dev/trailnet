@@ -131,7 +131,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
 });
 
 const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
-  "/hsr/gear/set-117", "/hsr/warps", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
+  "/hsr/gear/set-117", "/hsr/warps", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
   test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
@@ -150,6 +150,26 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
     await context.close();
   });
 }
+
+test("news: the calendar, one hidden part revealed, and offline", async ({ context, request }) => {
+  const p = await profile(request, "News", { hsr: { ...MIDWAY, level: 15 } });
+  const page = await openAs(context, p);
+  await page.clock.setFixedTime("2026-12-24T12:00:00Z");
+  await visit(page, "/hsr/news");
+  const events = page.locator(".events > li");
+  await expect(events.first()).toContainText("19days left");
+  await expect(events.filter({ hasText: "Containment Starts With a Roll" })).toContainText("Trailblaze Level 21, you're at 15");
+  await expect(page.locator("main")).not.toContainText("Film Reel");
+  await context.setOffline(true);
+  await page.getByRole("link", { name: /^A new mission/ }).click();
+  await expect(page.getByText("Trailblaze Level ≥ 21")).toBeVisible();
+  await expect(page.getByText("Finality")).toHaveCount(0);
+  await page.getByRole("button", { name: "Reveal once" }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name: "Reveal once" }).click();
+  await expect(page.getByText("The phantom of Finality")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Film Reel");
+  await expect(page.locator("main")).not.toContainText("Now, Lay Laughter");
+});
 
 test("keyboard: skip link, search and results", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Keys", { hsr: { ...MIDWAY } }), "/hsr");

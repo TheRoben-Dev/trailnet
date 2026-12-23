@@ -9,6 +9,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - A friendlier look in blue and purple, with soft light that follows the time of day, portraits everywhere and a new logo.
 - On phones, a game's pages sit in a bar at the bottom of the screen.
 - The start pages show what to do next, and the build check sums up each character in a sentence.
+- A News page with the game's own notices, and every event with the time it has left. Story you haven't reached stays hidden.
 
 ## 0.1.0 (2026-12-22)
 
