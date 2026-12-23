@@ -1,0 +1,34 @@
+/* Red Dead Redemption 2: a survey map and a printed notice. Dark leather brown, ink rules, wood type, red. */
+@import "@fontsource-variable/rokkitt/wght.css";
+@layer theme {
+  [data-game=rdr2] {
+    --bg: oklch(0.185 0.018 45); --raise: oklch(0.235 0.022 48); --lift: oklch(0.305 0.028 50);
+    --line: oklch(0.4 0.035 55); --line-strong: oklch(0.66 0.05 65);
+    --text: oklch(0.945 0.028 82); --muted: oklch(0.8 0.04 74); --on-accent: oklch(0.17 0.03 35);
+    --sun: oklch(0.83 0.11 78);
+    --head: "Rokkitt Variable", Rockwell, Georgia, serif;
+    --round-s: .15rem; --round: .2rem; --round-l: .25rem;
+    --shade: 0 .6rem 1.4rem -.8rem oklch(0.08 0.02 40 / .9);
+    /* A thick line and a thin one, as under a headline in an old newspaper. */
+    --rule: linear-gradient(var(--line-strong) 0 3px, transparent 3px 5px, var(--line-strong) 5px 6px);
+  }
+  :root[data-game=rdr2] {
+    .scene { --a: oklch(0.34 0.09 35); --b: oklch(0.32 0.055 60); --c: oklch(0.37 0.12 28); --d: oklch(0.28 0.05 45);
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--line-strong); mask: url("./contours.svg") 50% 0 / max(100%, 80rem) auto no-repeat; opacity: .34; }
+      &::after { opacity: .26; } }
+    h1, h2, h3, h4, legend { font-weight: 700; letter-spacing: .005em; line-height: 1; }
+    h1 { font-weight: 800; font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.2rem); text-transform: uppercase; }
+    h2 { font-size: 1.8rem; } h3 { font-size: 1.4rem; }
+    .eyebrow { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
+    main > section > h2 { padding-top: 1.1rem; background: var(--rule) 0 0 / 100% 6px no-repeat; }
+    .hero h1 { padding-bottom: 1.2rem; background: linear-gradient(90deg, var(--accent), transparent) 0 100% / min(22rem, 80%) 4px no-repeat; }
+    :is(.panel, .card, .map, .chapter, .trackers) { border: 1px solid var(--line-strong); outline: 1px solid var(--line); outline-offset: -5px; }
+    :is(.list, .shortcuts) a { border-width: 0 0 1px; border-color: var(--line-strong); }
+    :is(button, .button, .tabs a) { font-size: 1.12rem; }
+    :is(button, .button):not(.link, .redacted-inline, .more) { border-radius: var(--round-s); }
+    .badge { border-radius: 0; background: none; border-block: 3px double var(--accent); }
+    .tags > :is(span, li) { border-radius: var(--round-s); }
+    @media (width > 48rem) { .tabs { border-radius: 0; background: var(--raise); border-width: 1px 0; border-color: var(--line-strong); box-shadow: none; :is(a, .more), &::before { border-radius: var(--round-s); } } }
+    @media (width <= 48rem) { .tabs:not(.sub) { border-radius: 0; border-top: 3px double var(--line-strong); > :is(a, button) { font-size: .92rem; .icon { border-radius: var(--round-s); } } &::before { border-radius: var(--round-s); } } }
+  }
+}

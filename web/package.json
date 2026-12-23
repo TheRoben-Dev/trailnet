@@ -14,8 +14,11 @@
     "screenshots": "npm run -s build && playwright test -c screenshots.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/rokkitt": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

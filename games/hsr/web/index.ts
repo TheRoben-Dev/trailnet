@@ -10,6 +10,7 @@ import { UpgradePage } from "./upgrades";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
 import "../../shared/web/gacha.css";
+import "./theme.css";
 
 /** Shown once the first world is finished, so nobody learns about a system too early. */
 const LATER = "m1011503";

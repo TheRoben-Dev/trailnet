@@ -1,0 +1,53 @@
+/* Zenless Zone Zero: a video shop's own machine. Black plastic, chunky keys that travel, meters in blocks and a screen with lines. */
+@import "@fontsource-variable/archivo/wdth.css";
+@layer theme {
+  [data-game=zzz] {
+    --bg: oklch(0.175 0.006 110); --raise: oklch(0.235 0.007 110); --lift: oklch(0.31 0.009 110);
+    --line: oklch(0.38 0.01 110); --line-strong: oklch(0.65 0.015 110);
+    --text: oklch(0.97 0.012 105); --muted: oklch(0.82 0.014 105); --on-accent: oklch(0.2 0.03 115);
+    --sun: oklch(0.8 0.155 58); --edge: oklch(0.1 0.004 110);
+    --head: "Archivo Variable", "Arial Black", system-ui, sans-serif;
+    --round-s: .5rem; --round: .8rem; --round-l: 1.1rem;
+    --shade: 0 0 0 2px var(--edge), 0 5px 0 2px var(--edge), inset 0 2px 0 oklch(1 0 0 / .08);
+    --key: inset 0 2px 0 oklch(1 0 0 / .16), inset 0 -4px 0 oklch(0 0 0 / .32), 0 0 0 2px var(--edge);
+    --vents: repeating-linear-gradient(90deg, var(--edge) 0 4px, transparent 4px 9px) right 1.2rem top .55rem / 49px 7px no-repeat;
+    font-stretch: 108%;
+  }
+  :root[data-game=zzz] {
+    .scene { --a: oklch(0.33 0.05 125); --b: oklch(0.28 0.03 150); --c: oklch(0.36 0.075 95); --d: oklch(0.26 0.02 110);
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 0 0 / 11px 11px; mask: linear-gradient(200deg, black, transparent 55%); opacity: .3; } }
+    h1, h2, h3, h4, legend { font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; }
+    h1 { font-weight: 900; font-stretch: 125%; line-height: 1; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.8rem); }
+    .eyebrow { display: table; padding: .15rem .6rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .85rem; margin-bottom: .1rem; }
+    /* The two slanted bars that mark a heading, like a tape's label. */
+    main > section > h2 { display: flex; align-items: center; gap: .7rem; &::before { content: ""; flex: none; width: 1.5rem; height: 1.05rem; background: linear-gradient(105deg, var(--accent) 0 38%, transparent 39% 52%, var(--accent) 53% 90%, transparent 91%); } }
+
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers) { border: 2px solid var(--line); background: var(--vents), linear-gradient(oklch(1 0 0 / .035), transparent 5rem), var(--raise); }
+    :is(.list, .shortcuts) a, .chapter, .facts > div, .toc { border-width: 2px; }
+
+    /* Keys: they stand up, and go down when pressed or chosen. */
+    :is(button, .button):not(.link, .redacted-inline, .more, .peaks *, .search-open) { border: 0; border-radius: var(--round-s); box-shadow: var(--key); font-weight: 700; padding-bottom: .65rem;
+      &:active:not(:disabled), &[aria-pressed=true] { box-shadow: inset 0 3px 5px oklch(0 0 0 / .4), 0 0 0 2px var(--edge); padding-block: .6rem .5rem; } }
+    .badge { border-radius: .6rem; background: var(--edge); box-shadow: inset 0 0 0 2px var(--line), inset 0 0 12px color-mix(in oklab, var(--accent) 22%, transparent); }
+    .ring { --band: .55rem; border-radius: 50%; &::before { mask: repeating-conic-gradient(black 0 13deg, transparent 0 18deg), radial-gradient(closest-side, transparent calc(100% - var(--band)), black calc(100% - var(--band) + 1px)); mask-composite: intersect; } }
+    .bar { height: .8rem; border-radius: 3px; padding: 2px; background: var(--edge); i { border-radius: 1px; mask: repeating-linear-gradient(90deg, black 0 8px, transparent 8px 11px); } }
+    .chips button { box-shadow: var(--key); }
+    input:not([type=checkbox], [type=radio], [type=range], [type=file]), select { background: var(--edge); border-width: 2px; }
+    /* Agents are on a screen. */
+    :is(.sheet-head, .report-head)::after, .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, oklch(0 0 0 / .2) 2px 4px); z-index: -1; }
+    .tile { border-width: 2px; .tile-text { background: linear-gradient(transparent, color-mix(in oklab, var(--el) 9%, oklch(0.17 0.006 110 / .95)) 52%); } }
+
+    .tabs { padding: .5rem; background: var(--raise); backdrop-filter: none; border: 2px solid var(--line);
+      &::before { display: none; }
+      :is(a, .more) { font-weight: 700; font-stretch: 104%; background: var(--lift); box-shadow: var(--key); padding-bottom: .65rem;
+        &[aria-current] { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 3px 5px oklch(0 0 0 / .35), 0 0 0 2px var(--edge); } } }
+    @media (width > 48rem) { .tabs { gap: .4rem; border-radius: var(--round); :is(a, .more) { border-radius: var(--round-s); } } }
+    @media (width <= 48rem) {
+      .tabs:not(.sub) { gap: .3rem; padding-inline: max(.35rem, env(safe-area-inset-left)); border-width: 2px 0 0; border-radius: 0; box-shadow: 0 -2px 0 var(--edge);
+        > :is(a, button) { min-height: 3.35rem; padding-top: .15rem; background: var(--lift); font-stretch: 80%; font-weight: 700; .icon { width: 1.5rem; height: 1.75rem; padding: 0; }
+          &:hover .icon { background: none; }
+          &[aria-current] { background: var(--accent); color: var(--on-accent); .icon { background: none; color: inherit; } } } }
+    }
+  }
+}

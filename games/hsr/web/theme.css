@@ -1,0 +1,38 @@
+/* Star Rail: an astronomer's instrument. Night-blue ground, hairlines, graduated rings and a little brass. */
+@import "@fontsource-variable/jost/wght.css";
+@layer theme {
+  [data-game=hsr] {
+    --bg: oklch(0.185 0.04 268); --raise: oklch(0.235 0.045 266); --lift: oklch(0.3 0.055 266);
+    --line: oklch(0.37 0.05 266); --line-strong: oklch(0.64 0.07 266);
+    --sun: oklch(0.86 0.095 86); --brass: oklch(0.8 0.075 84);
+    --head: "Jost Variable", "Century Gothic", system-ui, sans-serif;
+    --round-s: .45rem; --round: .7rem; --round-l: 1rem;
+    /* Tick marks along a ruler: every fifth one is longer. */
+    --ruler: repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 40px) 0 0 / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 8px) 0 0 / 100% 5px no-repeat;
+  }
+  :root[data-game=hsr] {
+    .scene { --a: oklch(0.34 0.12 272); --b: oklch(0.33 0.11 250); --c: oklch(0.36 0.12 300); --d: oklch(0.3 0.09 262);
+      &::before { content: ""; position: absolute; z-index: 1; width: 74rem; aspect-ratio: 1; right: -23rem; top: -30rem; background: linear-gradient(120deg, var(--accent), var(--brass)); mask: url("./orbits.svg") center / contain no-repeat; opacity: .5; } }
+    @media (width <= 48rem) { .scene::before { width: 46rem; right: -21rem; top: -13rem; opacity: .6; } }
+    h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
+    h1 { letter-spacing: -.015em; }
+    .eyebrow { color: var(--brass); font-weight: 500; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; }
+    main > section > h2, .part > h2 { padding-bottom: .85rem; background: var(--ruler) 0 100% / 100% 9px no-repeat; mask: linear-gradient(black, black) 0 0 / 100% calc(100% - 9px) no-repeat, linear-gradient(90deg, black, transparent min(24rem, 90%)) 0 100% / 100% 9px no-repeat; }
+    main > section > h2 { background: var(--ruler); background-position: 0 100%; }
+
+    /* A second hairline inside each panel, like the frame around a chart. */
+    :is(.panel, .card, .outcome, .explain, .chapter, .warp-form fieldset, .trackers) { position: relative;
+      &::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in oklab, var(--brass) 26%, transparent); border-radius: calc(var(--round-l) - 4px); pointer-events: none; mask: conic-gradient(black 25%, transparent 0 50%, black 0 75%, transparent 0); } }
+    .chapter::after { display: none; }
+    .badge { border-radius: 50%; background: none; border: 1px solid color-mix(in oklab, var(--accent) 60%, transparent); outline: 4px dotted transparent; position: relative;
+      &::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1.6deg, transparent 0 15deg); mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2.5px)); opacity: .75; } }
+    :is(.list, .shortcuts) a { gap: .1rem 1.2rem; }
+    .ring { --band: .3rem; &::after { content: ""; position: absolute; inset: calc(var(--band) + 3px); border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1deg, transparent 0 10deg); mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3.5px)); opacity: .6; } }
+    .bar { height: .35rem; }
+    @media (width > 48rem) {
+      .tabs { border-radius: var(--round); :is(a, .more), &::before { border-radius: var(--round-s); } }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) { :root[data-game=hsr] .scene::before { animation: hsr-turn 600s linear infinite; } }
+  @keyframes hsr-turn { to { rotate: 1turn; } }
+}
