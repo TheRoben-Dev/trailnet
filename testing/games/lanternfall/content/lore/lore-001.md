@@ -10,6 +10,7 @@ author: Test
 reviewed: 2026-12-23
 status: reviewed
 spoilerFree: true
+video: { id: lampfilm-01, seconds: 125 }
 related: [lore-002]
 refs: ["keeper:k1"]
 ---

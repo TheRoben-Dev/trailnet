@@ -100,6 +100,7 @@ def test_pages_carry_the_security_headers(client: TestClient) -> None:
     reply = client.get("/lanternfall/guides/guide-001")
     assert reply.status_code == 200 and "<title>TrailNet</title>" in reply.text
     assert "default-src 'self'" in reply.headers["content-security-policy"]
+    assert "frame-src https://www.youtube-nocookie.com;" in reply.headers["content-security-policy"]
     assert reply.headers["cache-control"] == "no-cache"
 
 

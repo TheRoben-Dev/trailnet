@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets } from "../tests/data";
+import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets, type Published } from "../tests/data";
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
@@ -9,13 +9,13 @@ const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
 const LANTERN = ["/", ...["", "/keepers", "/achievements", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`)];
 
-/** Guides are read by readAll, which is quicker with this many. */
-const notGuide = (path: string): boolean => !path.startsWith("/guides/");
+/** Guides and the stories written for TrailNet are read by readAll, which is quicker with this many. The game's own texts load later than their page, so they aren't. */
+const slowly = (path: string): boolean => !path.startsWith("/guides/") && !path.startsWith("/lore/lore-");
 const story = hsr.progress.points.filter((p) => p.kind === "main").map((p) => p.id);
 const PROFILES: [string, Facts, Facts, string[]][] = [
   ["new", {}, {}, []],
   ["midway", finished(lantern.progress, "reef"), finished(hsr.progress, "m1021501"),
-    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQCROSSING", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFINALE", "ZQFRIEND", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
+    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQCROSSING", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFILMID", "ZQFINALE", "ZQFRIEND", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
       "ZQLOREBODY", "ZQLOREINLINE", "ZQLORESUMMARY", "ZQLORETITLE", "ZQMISSION", "ZQSECTION", "ZQSHELF", "ZQSIDE", "ZQTIDE", "ZQABOUT"]],
   ["finished", finished(lantern.progress, "ending", "either"), finished(hsr.progress, ...story), EVERY],
 ];
@@ -27,8 +27,8 @@ async function everything(page: Page): Promise<string> {
   return [html.replace(/(?<=")\/assets\/[^"]+/g, ""), await page.locator("body").ariaSnapshot(), await page.title(), page.url()].join("\n");
 }
 
-/** The markup and title of every guide, opened one after another without loading the app again. There are hundreds. */
-async function readAll(page: Page, game: string, guides: { id: string }[]): Promise<string> {
+/** The markup and title of every guide and written story, opened one after another without loading the app again. There are hundreds. */
+async function readAll(page: Page, game: string, { guides, lore }: Published): Promise<string> {
   await visit(page, `/${game}/guides`);
   const pages = await page.evaluate(async (paths) => {
     const read: string[] = [];
@@ -40,9 +40,10 @@ async function readAll(page: Page, game: string, guides: { id: string }[]): Prom
       read.push(`${document.title}\n${document.querySelector("article")?.outerHTML ?? ""}`);
     }
     return read;
-  }, guides.map((g) => `/${game}/guides/${g.id}`));
-  expect(pages.filter((p) => !p.includes("guide-head"))).toEqual([]);
-  // Guides the player can read each show their own title, so a page that never changed would be noticed.
+  }, [...guides.guides.map((g) => `/${game}/guides/${g.id}`), ...lore.stories.map((s) => `/${game}/lore/${s.id}`)]);
+  expect(pages.slice(0, guides.guides.length).filter((p) => !p.includes("guide-head"))).toEqual([]);
+  expect(pages.slice(guides.guides.length).filter((p) => !p.includes('class="story"') || p.includes('aria-busy="true"'))).toEqual([]);
+  // Those the player can read each show their own title, so a page that never changed would be noticed.
   expect(new Set(pages).size).toBeGreaterThan(game === "lanternfall" ? 0 : 20);
   return pages.join("\n");
 }
@@ -87,7 +88,7 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     const hidden = hsrSecrets(hsr, hsrFacts);
     let seen = "";
     const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
-      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/achievements", ...reading(hsr).filter(notGuide)];
+      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/achievements", ...reading(hsr).filter(slowly)];
     for (const path of paths) {
       await visit(page, `/hsr${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
@@ -95,7 +96,7 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
       seen += await everything(page);
     }
     await visit(page, "/");
-    seen += await everything(page) + await readAll(page, "hsr", hsr.guides.guides);
+    seen += await everything(page) + await readAll(page, "hsr", hsr);
     seen += await search(page, hidden.slice(0, 80));
     const text = seen.toLowerCase().replaceAll("&amp;", "&");
     expect(hidden.filter((n) => text.includes(n.toLowerCase()))).toEqual([]);
@@ -113,14 +114,14 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     const hidden = zzzSecrets(zzz, facts);
     let seen = "";
     for (const path of ["", "/agents", "/agents/1191", "/agents/1371", "/agents/1601", "/gear/set-32500", "/gear/set-33100", "/gear/cone-14137", "/check", "/farm", "/teams", "/upgrades/1191", "/upgrades/1371", "/warps", "/pulls", "/news", "/news/266", "/news/1373", "/news/267",
-      "/progress", "/achievements", ...reading(zzz).filter(notGuide)]) {
+      "/progress", "/achievements", ...reading(zzz).filter(slowly)]) {
       await visit(page, `/zzz${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
       await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
     await visit(page, "/");
-    seen += await everything(page) + await readAll(page, "zzz", zzz.guides.guides);
+    seen += await everything(page) + await readAll(page, "zzz", zzz);
     seen += await search(page, hidden.slice(0, 80), ["fortnite", "gtavi", "ark"]);
     const said = zzzSaid(zzz, hsr, facts, seen.replaceAll("&amp;", "&"));
     expect(hidden.filter(said)).toEqual([]);
@@ -166,7 +167,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(warframe
       // These quests are also called what a place, a shop or a thing is.
       .filter((t) => !["Erra", "Tau", "Vox Solaris", "The Archwing", "Patient Zero"].includes(t));
     let seen = "";
-    for (const path of ["", "/fissures", "/mastery", ...items, "/drops", "/drops/thing/forma-blueprint", "/drops/thing/caliban-chassis-blueprint", "/drops/place/amar", "/sync", "/progress", "/achievements", ...reading(warframe).filter(notGuide)]) {
+    for (const path of ["", "/fissures", "/mastery", ...items, "/drops", "/drops/thing/forma-blueprint", "/drops/thing/caliban-chassis-blueprint", "/drops/place/amar", "/sync", "/progress", "/achievements", ...reading(warframe).filter(slowly)]) {
       await visit(page, `/warframe${path}`);
       seen += await everything(page);
       // One choice may take others away, so each is looked up again by its name.
@@ -239,7 +240,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(nms.prog
     const items = (nms as unknown as { things: { items: { id: string; name: string; req?: string }[] } }).things.items.filter((i) => i.req || ["Gold", "Made-up Keepsake", "Glass", "Chromatic Metal"].includes(i.name)).map((i) => `/recipes/${i.id}`);
     const missions = nms.progress.points.filter((q) => facts[`q/${q.id}`] !== true && !q.requires.every((r) => facts[`q/${r}`] === true)).map((q) => q.title);
     let seen = "";
-    for (const path of ["", "/plan", "/portals", "/bases", "/recipes", ...items, "/sync", "/progress", "/achievements", ...reading(nms).filter(notGuide)]) {
+    for (const path of ["", "/plan", "/portals", "/bases", "/recipes", ...items, "/sync", "/progress", "/achievements", ...reading(nms).filter(slowly)]) {
       await visit(page, `/nms${path}`);
       seen += await everything(page);
       for (const chip of path === "/recipes" ? await page.locator("main .chips button").all() : []) { await chip.click(); seen += await everything(page); }

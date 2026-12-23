@@ -308,6 +308,12 @@
     &.opens > p:first-child::first-letter { font: 700 3.5em/.82 var(--head); float: left; padding: .06em .12em 0 0; color: var(--accent); }
     .redacted { font-size: 1.0625rem; line-height: 1.55; }
   }
+  .film { margin: 1rem 0 1.6rem; figcaption { font-size: 1rem; margin-top: .7rem; } }
+  .film-screen { aspect-ratio: 16 / 9; overflow: clip; border: 1px solid var(--line-strong); border-radius: var(--round); background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--accent) 26%, var(--bg)), var(--bg) 75%);
+    > :is(iframe, button) { display: block; width: 100%; height: 100%; border: 0; border-radius: 0; }
+    > button { display: grid; place-content: center; justify-items: center; gap: .8rem; padding: 0; background: none; box-shadow: none; font-weight: 600; &:hover:not(:disabled) .film-play { scale: 1.06; } }
+  }
+  .film-play { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: scale .2s; svg { width: 2.6rem; fill: currentColor; } :disabled > & { filter: grayscale(1); } }
   .to-center { text-align: center; }
   .to-right { text-align: right; }
   .story-toc { border-block: 1px solid var(--line); margin: 1rem 0; ol { margin: 0 0 1rem; } li { padding: .3rem 0; } }
