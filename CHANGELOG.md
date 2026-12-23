@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Teams keeps showing the current endgame cycle when the game data already lists several later ones.
+
 ## 0.2.1 (2026-12-23)
 
 - Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.
