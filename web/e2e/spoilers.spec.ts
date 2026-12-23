@@ -19,6 +19,7 @@ function secrets(facts: Facts): string[] {
     ...Object.values(roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...Object.values(roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...Object.values(roster.sets).flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
+    ...(hsr.banners as { name?: string; req?: Req }[]).filter((b) => b.name && b.req && !see(b.req, "roster")).map((b) => b.name!),
     ...closed.map((p) => p.title).filter((t) => t.length > 5 && ![...open].some((o) => o.includes(t))),
     ...hsr.guides.guides.filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
   ];

@@ -2,6 +2,11 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Banners and their dates come from the game's own notices, light cones included, instead of a file kept by hand.
+- Fixed: Ellen and Astra Yao share the normal pull count and guarantee. The calculator treated them as a separate collaboration.
+
 ## 0.2.1 (2026-12-23)
 
 - Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.

@@ -109,7 +109,7 @@ update (`update-...`) with the command above.
 
 Files under `/etc/trailnet/overrides/<game>/` are laid over the ones in `games/<game>/content/`, and the app labels what came
 from them. An invalid file is ignored and reported. They are read at the next sync, or right away with
-`trailnetctl sync`. For example, a banner that isn't in a release yet:
+`trailnetctl sync`. For example, a banner that the game's notices don't have yet:
 
 ```yaml
 # /etc/trailnet/overrides/hsr/banners.yaml   A list replaces the whole list

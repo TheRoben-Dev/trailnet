@@ -1,14 +1,15 @@
-# Entered by hand from HoYoverse's announcements. There is no permitted automatic source (docs/DATA_SOURCES.md).
-# Times are UTC. "Server time" entries use the Europe server (UTC+1), and the app says so.
+# Banners that aren't in the game's own notices yet. The sync reads the rest from there (server/warps.py) and replaces
+# an entry here once a notice has it, keeping its id. Leave an entry in place until it's over, since players' choices
+# are stored under its id. Times are UTC. "Server time" is the Europe server (UTC+1).
 - id: b480-ellen
-  type: collabCharacter
+  type: character
   characters: ["1514"]
   from: 2026-12-23T03:00:00Z
   to: 2027-01-31T19:59:00Z
   source: { label: "HoYoverse, in-game notice for Version 4.8 Phase I", url: "https://hsr.hoyoverse.com/en-us/news" }
   checked: 2026-12-23
 - id: b480-astra
-  type: collabCharacter
+  type: character
   characters: ["1515"]
   from: 2026-12-23T03:00:00Z
   to: 2027-01-31T19:59:00Z

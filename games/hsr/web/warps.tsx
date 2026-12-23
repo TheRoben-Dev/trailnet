@@ -1,3 +1,4 @@
+import { A } from "@core/router";
 import type { PageProps, Value } from "@core/types";
 import { Notice, Redacted, useTitle, when } from "@core/ui";
 import type { ComponentChildren, JSX } from "preact";
@@ -18,7 +19,14 @@ export function typeFor(rates: Rates, kind: Kind, collab: boolean): [string, War
 }
 
 export function bannerState(b: Banner, now = Date.now()): "running" | "soon" | "over" {
-  return now < Date.parse(b.from) ? "soon" : now > Date.parse(b.to) ? "over" : "running";
+  return now < Date.parse(b.from) ? "soon" : b.to !== null && now > Date.parse(b.to) ? "over" : "running";
+}
+
+/** A name for a list, where nothing can be pressed to reveal it. */
+export function bannerName(b: Banner, all: Banner[]): string {
+  if (!isHidden(b.name)) return b.name;
+  const hidden = all.filter((o) => o.kind === b.kind && isHidden(o.name));
+  return `A ${b.kind === "cone" ? "light cone" : "character"} beyond your trail (${hidden.indexOf(b) + 1})`;
 }
 
 export function WarpPage({ game }: PageProps<View>): JSX.Element {
@@ -32,6 +40,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
   const collab = facts["warp/collab"] === true;
   const alternative = facts["warp/alt"] === true;
   const banner = view.banners.find((b) => b.id === facts["warp/banner"]);
+  const named = banner && !isHidden(banner.name) ? { kind: banner.kind, name: banner.name } : undefined;
   const who = banner?.featured ? view.characters.get(banner.featured) : undefined;
   // What the profile says is only a starting point. A value typed here wins, and belongs to the chosen banner.
   const suffix = banner ? `/${banner.id}` : "";
@@ -61,7 +70,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
       <div class="warp">
         <form class="warp-form" onSubmit={(e) => e.preventDefault()}>
           <Banners game={game} current={banner} choose={(b) => game.set({
-            "warp/banner": b?.id ?? null, ...(b ? { "warp/collab": b.type.startsWith("collab") ? true : null, "warp/order": b.type.toLowerCase().includes("cone") ? "cone" : "character" } : {}),
+            "warp/banner": b?.id ?? null, ...(b ? { "warp/collab": b.type.startsWith("collab") ? true : null, "warp/order": b.kind } : {}),
           })} />
           <label>What are you pulling for?<select value={order} onChange={(e) => set("order", e.currentTarget.value)}>
             <option value="character">A character</option><option value="cone">A light cone</option>
@@ -101,7 +110,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
             ))}
             <p class="muted">Undying Starlight refunds aren't counted. They would add a few pulls to what you have.</p></details>
         </form>
-        <Results targets={targets} outcome={outcome} pulls={pulls} funds={funds} rates={rates} name={who?.name} />
+        <Results targets={targets} outcome={outcome} pulls={pulls} funds={funds} rates={rates} named={named} />
       </div>
       <RateSources rates={rates} types={targets.map((t) => t.type)} />
     </section>
@@ -120,18 +129,25 @@ function Pick({ label, value, first, last, name, change }: { label: string; valu
 
 function Banners({ game, current, choose }: { game: Game; current: Banner | undefined; choose(b: Banner | null): void }): JSX.Element {
   const list = game.view.banners.filter((b) => bannerState(b) !== "over" || b.id === current?.id);
-  const label = (b: Banner, i: number): string => (isHidden(b.name) ? `A character beyond your trail (${i + 1})` : b.name);
+  const option = (b: Banner): JSX.Element => (
+    <option key={b.id} value={b.id}>{bannerName(b, list)}{bannerState(b) === "soon" ? " (not started)" : bannerState(b) === "over" ? " (ended)" : ""}</option>
+  );
+  const groups = ([["Characters", "character"], ["Light cones", "cone"]] as const).map(([label, kind]) => ({ label, banners: list.filter((b) => b.kind === kind) }));
   return (
     <>
       <label>Banner<select value={current?.id ?? ""} onChange={(e) => choose(list.find((b) => b.id === e.currentTarget.value) ?? null)}>
         <option value="">Any, I'll fill it in myself</option>
-        {list.map((b, i) => <option key={b.id} value={b.id}>{label(b, i)}{bannerState(b) === "soon" ? " (not started)" : bannerState(b) === "over" ? " (ended)" : ""}</option>)}
+        {groups.map((g) => g.banners.length > 0 && <optgroup key={g.label} label={g.label}>{g.banners.map(option)}</optgroup>)}
       </select></label>
-      {list.length === 0 && <p class="muted">No current banner is listed. They're added by hand, so this can lag behind the game. The calculator works without one.</p>}
+      {list.length === 0 && <p class="muted">No current banner is listed. They come from the game's own notices at the next sync. The calculator works without one.</p>}
       {current && (
         <p class="provenance">{isHidden(current.name) && <Redacted node={current.name} game={game} inline />}{" "}
-          {bannerState(current) === "over" ? <strong class="warn-text">This banner has ended.</strong> : bannerState(current) === "soon" ? `Starts ${when(current.from)}.` : `Ends ${when(current.to)}.`}{" "}
-          Times can differ per server. Source: {current.source.url ? <a href={current.source.url} rel="noreferrer" target="_blank">{current.source.label}</a> : current.source.label}, checked {current.checked}.
+          {bannerState(current) === "over" ? <strong class="warn-text">This banner has ended.</strong>
+            : bannerState(current) === "soon" ? `Starts ${when(current.from)}.`
+              : current.to === null ? "No end date announced." : `Ends ${when(current.to)}.`}{" "}
+          {current.to !== null && "Times are for the Europe server. "}
+          {current.news && game.view.news?.items.some((n) => n.id === current.news) ? <>From <A to={`/hsr/news/${current.news}`}>the game's own notice</A>.</>
+            : <>Source: {current.source.url ? <a href={current.source.url} rel="noreferrer" target="_blank">{current.source.label}</a> : current.source.label}{current.checked && `, checked ${current.checked}`}.</>}
           {current.local && " Set on your server."}</p>
       )}
     </>
@@ -139,17 +155,19 @@ function Banners({ game, current, choose }: { game: Game; current: Banner | unde
 }
 
 interface Target { kind: Kind; type: WarpType; owned: number; target: number; goal: Goal }
-function noun(t: Target, name?: string): string {
-  return t.kind === "character" ? `${name ?? "the character"}${t.target > 0 ? ` at Eidolon ${t.target}` : ""}` : `the light cone${t.target > 0 ? ` at Superimposition ${t.target + 1}` : ""}`;
+type Named = { kind: Kind; name: string } | undefined;
+function noun(t: Target, named: Named): string {
+  const name = named?.kind === t.kind ? named.name : undefined;
+  return t.kind === "character" ? `${name ?? "the character"}${t.target > 0 ? ` at Eidolon ${t.target}` : ""}` : `${name ?? "the light cone"}${t.target > 0 ? ` at Superimposition ${t.target + 1}` : ""}`;
 }
 
-function Results({ targets, outcome, pulls, funds, rates, name }: {
-  targets: Target[]; outcome: { now: ReturnType<typeof inOrder>; swapped: ReturnType<typeof inOrder> | null }; pulls: number; funds: Funds; rates: Rates; name: string | undefined;
+function Results({ targets, outcome, pulls, funds, rates, named }: {
+  targets: Target[]; outcome: { now: ReturnType<typeof inOrder>; swapped: ReturnType<typeof inOrder> | null }; pulls: number; funds: Funds; rates: Rates; named: Named;
 }): JSX.Element {
   const { all, steps } = outcome.now;
   const chance = within(all, pulls);
   const most = targets.reduce((n, t) => n + worstCase(t.goal.rule, t.goal.state, t.goal.copies), 0);
-  const what = targets.map((t) => noun(t, name)).join(" and ");
+  const what = targets.map((t) => noun(t, named)).join(" and ");
   if (most === 0) return <div class="warp-results"><Notice>You already have {what}. Pick a higher target to see the chances.</Notice></div>;
   const rows: [string, number][] = [["50%", pullsNeeded(all, 0.5)], ["75%", pullsNeeded(all, 0.75)], ["90%", pullsNeeded(all, 0.9)], ["Guaranteed", most]];
   return (
@@ -168,15 +186,15 @@ function Results({ targets, outcome, pulls, funds, rates, name }: {
             <td class="num">{missing.pulls === 0 ? <span class="good-text">Covered</span> : `${missing.pulls} pulls, ${missing.jade.toLocaleString()} Jade`}</td></tr>;
         })}</tbody></table></div>
       {outcome.swapped && targets.length === 2 && (
-        <Order targets={targets} pulls={pulls} name={name} now={[within(steps[0]!, pulls), within(steps[1]!, pulls)]}
+        <Order targets={targets} pulls={pulls} named={named} now={[within(steps[0]!, pulls), within(steps[1]!, pulls)]}
           swapped={[within(outcome.swapped.steps[1]!, pulls), within(outcome.swapped.steps[0]!, pulls)]} both={chance} />
       )}
     </div>
   );
 }
 
-function Order({ targets, pulls, name, now, swapped, both }: { targets: Target[]; pulls: number; name: string | undefined; now: number[]; swapped: number[]; both: number }): JSX.Element {
-  const names = targets.map((t) => noun(t, name));
+function Order({ targets, pulls, named, now, swapped, both }: { targets: Target[]; pulls: number; named: Named; now: number[]; swapped: number[]; both: number }): JSX.Element {
+  const names = targets.map((t) => noun(t, named));
   const kinds = targets.map((t) => (t.kind === "character" ? "Character" : "Light cone"));
   return (
     <>
