@@ -49,7 +49,7 @@ export function FirstRun(): JSX.Element {
     <section class="first-run">
       <header class="hero">
         <h1>Welcome to TrailNet</h1>
-        <p class="lead">Your companion for builds, farming and pulls. It never shows you story you haven't reached.</p>
+        <p class="lead">Your companion for builds, maps, checklists and guides. It never shows you story you haven't reached.</p>
       </header>
       <div class="panel">
       <h2>What should we call you?</h2>

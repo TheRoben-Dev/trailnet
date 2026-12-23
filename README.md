@@ -9,14 +9,14 @@
 
 <p align="center">
   <b>Know what to fix, what to farm and what your odds are.</b><br>
-  For Honkai: Star Rail and Zenless Zone Zero.<br><br>
+  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2.<br><br>
   <a href="#install-on-a-server">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#run-it-from-a-clone">Run it from a clone</a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
 TrailNet brings your builds, farming, pulls and progress together in one app that runs on your own server. Install it on your
 phone and computer, and it keeps working when you're offline.
 
-- **No game login.** Your public UID is enough. TrailNet never asks for a password, cookies or a warp history link.
+- **No game login.** Your public UID or Steam profile is enough. TrailNet never asks for a password, cookies or a warp history link.
 - **Yours alone.** Your profiles stay on your server, reachable only inside your tailnet.
 - **Shows its work.** Every score can be opened to see how it adds up, and every recommendation names its source.
 - **Looks after itself.** Game data and the app update on their own, and a release that fails is rolled back.
@@ -63,11 +63,13 @@ up as you play.
   choose.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
 - **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
+- **Map, checklist and wildlife:** for Red Dead Redemption 2, everything to find and everything that counts for 100%, with progress read from
+  Steam or a PC save.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
-> TrailNet is a fan project and is not affiliated with HoYoverse. The game names and the artwork in the screenshots belong to
-> COGNOSPHERE. TrailNet never suggests spending money.
+> TrailNet is a fan project and is not affiliated with HoYoverse or Rockstar Games. The HoYoverse game names and the
+> artwork in the screenshots belong to COGNOSPHERE. TrailNet never suggests spending money.
 
 ## Install on a server
 

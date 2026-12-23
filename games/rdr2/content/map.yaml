@@ -1,0 +1,94 @@
+# What the map shows. Positions of markers come from RDOMap when the server syncs. Place names stand here because only their
+# positions matter to it: 176 units to the right, 144 down, read from RDOMap's labels (Unlicense).
+# `late` closes off a part of the map: no marker, animal or name in it is shown before the mission in `req`.
+late: { req: c6m21, right: 95, below: 95 }
+groups:
+  - { id: total, name: Counts for 100% }
+  - { id: exotics, name: Exotics }
+  - { id: extra, name: Worth a detour }
+layers:
+  - { id: bones, group: total, name: Dinosaur bones, one: Dinosaur bone, icon: bone, hue: 75, start: true, note: "Deborah MacGuiness in the Heartlands starts this search." }
+  - { id: dreamcatchers, group: total, name: Dreamcatchers, one: Dreamcatcher, icon: dreamcatcher, hue: 200, start: true, note: "They hang in trees, so look up." }
+  - { id: carvings, group: total, name: Rock carvings, one: Rock carving, icon: carving, hue: 40, start: true, note: "Francis Sinclair in Big Valley starts this search." }
+  - { id: legends, group: total, name: Legendary animals, one: Legendary animal, icon: paw, hue: 25, start: true, area: true, note: "Each marker is the middle of a larger area. Five of them count for 100%.",
+      names: { bear: Grizzly bear, big-horn: Bighorn ram, buffalo: Bison, bullgator: Alligator, white-buffalo: White bison, beaver: Beaver, boar: Boar, buck: Buck, cougar: Cougar,
+               coyote: Coyote, elk: Elk, fox: Fox, moose: Moose, panther: Panther, pronghorn: Pronghorn, wolf: Wolf } }
+  - { id: legend-fish, group: total, name: Legendary fish, one: Legendary fish, icon: fish, hue: 230, area: true, note: "Jeremy Gill at Flat Iron Lake starts this search. Each marker is roughly where to fish.",
+      names: { bass-large-mouth: Largemouth bass, bass-rock: Rock bass, bass-small-mouth: Smallmouth bass, bluegill: Bluegill, catfish-bullhead: Bullhead catfish, catfish-channel: Channel catfish,
+               gar-long-nose: Longnose gar, muskie: Muskie, perch: Perch, pickeral-chain: Chain pickerel, pickeral-redfin: Redfin pickerel, pike-northern: Northern pike,
+               salmon-sockeye: Sockeye salmon, sturgeon-lake: Lake sturgeon, trout-steelhead: Steelhead trout } }
+  - { id: sights, group: total, name: Points of interest, one: Point of interest, icon: eye, hue: 310, note: "One is enough for 100%." }
+  - { id: graves, group: total, name: Graves, one: Grave, icon: grave, hue: 285, req: c6m21 }
+  - { id: eggs, group: exotics, name: Alligator eggs, one: Alligator egg, icon: egg, hue: 110 }
+  - { id: orchid-acunas-star, group: exotics, icon: flower, hue: 330 }
+  - { id: orchid-cigar, group: exotics, icon: flower, hue: 90 }
+  - { id: orchid-clamshell, group: exotics, icon: flower, hue: 300 }
+  - { id: orchid-dragons-mouth, group: exotics, icon: flower, hue: 345 }
+  - { id: orchid-ghost, group: exotics, icon: flower, hue: 180 }
+  - { id: orchid-lady-of-the-night, group: exotics, icon: flower, hue: 60 }
+  - { id: orchid-lady-slipper, group: exotics, icon: flower, hue: 320 }
+  - { id: orchid-moccasin-flower, group: exotics, icon: flower, hue: 95 }
+  - { id: orchid-night-scented, group: exotics, icon: flower, hue: 260 }
+  - { id: orchid-queens, group: exotics, icon: flower, hue: 290 }
+  - { id: orchid-rat-tail, group: exotics, icon: flower, hue: 140 }
+  - { id: orchid-sparrows-egg, group: exotics, icon: flower, hue: 160 }
+  - { id: orchid-spider, group: exotics, icon: flower, hue: 120 }
+  - { id: chests, group: extra, name: Wilderness chests, one: Chest, icon: chest, hue: 55, note: "Some appear only later in the story. If one is missing, come back." }
+  - { id: crayfish, group: extra, name: Crayfish holes, one: Crayfish hole, icon: hole, hue: 15 }
+places:
+  - { name: Ambarino, x: 108, y: 31, size: state }
+  - { name: New Hanover, x: 128, y: 57, size: state }
+  - { name: Lemoyne, x: 139, y: 85, size: state }
+  - { name: West Elizabeth, x: 82, y: 73, size: state }
+  - { name: New Austin, x: 38, y: 110, size: state }
+  - { name: Valentine, x: 108.4, y: 53.6, size: town }
+  - { name: Strawberry, x: 84.3, y: 70.0, size: town }
+  - { name: Blackwater, x: 99.7, y: 83.0, size: town }
+  - { name: Rhodes, x: 130.6, y: 83.7, size: town }
+  - { name: Saint Denis, x: 152.7, y: 86.4, size: town }
+  - { name: Annesburg, x: 156.7, y: 43.5, size: town }
+  - { name: Van Horn, x: 156.3, y: 53.7, size: town }
+  - { name: Emerald Ranch, x: 134.8, y: 56.8, size: town }
+  - { name: Lagras, x: 143.8, y: 72.6, size: town }
+  - { name: Wapiti, x: 118.8, y: 29.8, size: town }
+  - { name: Colter, x: 91.0, y: 26.0, size: town }
+  - { name: Manzanita Post, x: 80.8, y: 88.6, size: town }
+  - { name: Armadillo, x: 53.5, y: 104.4, size: town }
+  - { name: Tumbleweed, x: 26.8, y: 109.3, size: town }
+  - { name: MacFarlane's Ranch, x: 72.5, y: 101.5, size: town }
+  - { name: Beecher's Hope, x: 84.6, y: 84.7, req: e1m11 }
+  - { name: Pronghorn Ranch, x: 72.2, y: 55.8, req: c6m21 }
+  - { name: Horseshoe Overlook, x: 108.1, y: 63.3 }
+  - { name: Clemens Point, x: 121.7, y: 82 }
+  - { name: Shady Belle, x: 141, y: 93.5 }
+  - { name: Beaver Hollow, x: 147.4, y: 41.9 }
+  - { name: Fort Riggs, x: 87.5, y: 78.8 }
+  - { name: Cornwall Kerosene & Tar, x: 118.1, y: 52.1 }
+  - { name: Butcher Creek, x: 152, y: 51.9 }
+  - { name: Six Point Cabin, x: 111.4, y: 45.1 }
+  - { name: Hanging Dog Ranch, x: 78.5, y: 51.6 }
+  - { name: Willard's Rest, x: 156.9, y: 29.4 }
+  - { name: Adler Ranch, x: 102.4, y: 22.2 }
+  - { name: Painted Sky, x: 102.3, y: 63.4 }
+  - { name: Carmody Dell, x: 123.4, y: 50.9 }
+  - { name: Old Greenbank Mill, x: 123.4, y: 71.3 }
+  - { name: Catfish Jackson's, x: 131.5, y: 98.4 }
+  - { name: Hagen Orchards, x: 141.6, y: 77.6 }
+  - { name: Canebreak Manor, x: 150.5, y: 70.5 }
+  - { name: Copperhead Landing, x: 155.7, y: 68.2 }
+  - { name: Hill Haven Ranch, x: 133.5, y: 77.4 }
+  - { name: Beryl's Dream, x: 74.7, y: 63.3 }
+  - { name: Wallace Overlook, x: 92.5, y: 55.6 }
+  - { name: Tanner's Reach, x: 73.8, y: 87.6 }
+  - { name: Broken Tree, x: 91.2, y: 84.8 }
+  - { name: Ewing Basin, x: 81.4, y: 43.7 }
+  - { name: Chez Porter, x: 104.9, y: 36.1 }
+  - { name: Black Balsam Rise, x: 156, y: 39 }
+  - { name: Cueva Seca, x: 20.8, y: 106.8 }
+  - { name: Coot's Chapel, x: 60, y: 108.4 }
+  - { name: Ridgewood Farm, x: 37.3, y: 104.4 }
+  - { name: Pleasance House, x: 42.6, y: 100.8 }
+  - { name: Pike's Basin, x: 70.1, y: 99.7 }
+  - { name: Gaptooth Breach, x: 19.4, y: 114.6 }
+  - { name: Rio del Lobo Rock, x: 59.4, y: 117.6 }
+  - { name: Solomon's Folly, x: 26, y: 120 }
