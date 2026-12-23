@@ -386,8 +386,11 @@ test("guides: search, topics and going back to the same list", async ({ context,
   await expect(page.getByText("No guide you can read yet fits that")).toBeVisible();
 });
 
-for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
-  test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
+// In parts, because there are too many pages for one test's time limit.
+const gameOf = (path: string): string => path.split("/")[1]!;
+const PARTS: [string, string[]][] = [["Star Rail", PAGES.filter((p) => gameOf(p) === "hsr")], ["Zenless", PAGES.filter((p) => gameOf(p) === "zzz")], ["other", PAGES.filter((p) => !["hsr", "zzz"].includes(gameOf(p)))]];
+for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) for (const [part, pages] of PARTS) {
+  test(`${name}: every ${part} page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
@@ -397,7 +400,7 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
     const older = { "spd/1308": 160, ...Object.fromEntries([60, 70].map((level) => [`past/0/1308/${level}`, JSON.stringify(acheron.with(0, level).with(7, `2026-11-${level - 50}T12:00:00Z`))])) };
     const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2, ...pack(showcase), ...older }, zzz: { ...finished(zzz.progress, "q40601"), ...squad }, lanternfall: finished(lantern.progress, "arrive") });
     const page = await openAs(context, p);
-    for (const path of PAGES) {
+    for (const path of pages) {
       await visit(page, path);
       if (path === "/hsr/check/1308") await page.locator(".peaks button").nth(3).click();
       const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
