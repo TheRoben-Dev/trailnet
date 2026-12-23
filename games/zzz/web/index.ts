@@ -19,9 +19,9 @@ export default defineGame<View>({
   pages: [
     { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage, about: "See what holds each agent back" },
     { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage, about: "Where your Battery Charge does the most" },
+    { path: "agents", title: "Agents", capability: "roster", nav: true, component: Roster, about: "Builds, W-Engines and partners" },
     { path: "upgrades", title: "Upgrades", capability: "upgrade-planner", nav: true, component: UpgradePage, about: "What an agent still needs, and where to get it" },
     { path: "teams", title: "Teams", capability: "team-builder", nav: true, component: TeamsPage, about: "Who to bring, from the agents you own" },
-    { path: "agents", title: "Agents", capability: "roster", nav: true, component: Roster, about: "Builds, W-Engines and partners" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
     { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage, about: "Your real odds before you pull" },
     { path: "pulls", title: "Pull planner", capability: "pull-planner", nav: true, component: PlannerPage, about: "What you can afford on the channels ahead" },

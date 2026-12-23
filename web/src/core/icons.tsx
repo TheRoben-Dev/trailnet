@@ -24,6 +24,7 @@ const PATHS: Record<string, string> = {
   boss: "M4 8l3.5 3L12 4l4.5 7L20 8l-1.5 10h-13L4 8ZM9 14.5h.01M15 14.5h.01",
   endgame: "M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4c0 3 1 4.5 3.3 5M17 6h3c0 3-1 4.5-3.3 5M12 14v4M8.5 20.5h7",
   quest: "M6 21V4M6 5c4-2.5 7 2.5 12 0v9c-5 2.5-8-2.5-12 0",
+  more: "M5 5h5v5H5V5ZM14 5h5v5h-5V5ZM5 14h5v5H5v-5ZM14 14h5v5h-5v-5Z",
   check: "M5 12.5l4.5 4.5L19 7.5",
 };
 
