@@ -53,6 +53,7 @@ export function Pair({ pair, game }: { pair: Build["sets"][number]; game: Game }
 
 export function Credit({ game, name }: { game: Game; name: string }): JSX.Element {
   const source: SourceStatus | undefined = game.index.sources.find((s) => s.name === name);
-  return <Provenance source={source} version={game.view.gameVersion} />;
+  // Only the notices say which version they are for. The other sources can be behind it and don't tell.
+  return <Provenance source={source} version={name === "news" ? game.view.gameVersion : null} />;
 }
 export function Empty({ children }: { children: ComponentChildren }): JSX.Element { return <p class="empty">{children}</p>; }
