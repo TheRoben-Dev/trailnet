@@ -22,15 +22,15 @@ def load(name: str) -> object:
     return yaml.safe_load((game.content / f"{name}.yaml").read_text("utf-8"))
 
 
-# The module with a game's saved data, and the showcases in it. The invented game has neither.
-SAVED = {"hsr": "saved", "zzz": "zzz_saved"}
+# The module with a game's saved data, and the showcases in it, for games that have those. The invented game has neither.
+SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved"}
 SHOWCASES = {"hsr": {"showcase": "showcase-made-up", "realShowcase": "showcase-real"}, "zzz": {"showcase": "showcase-made-up"}}
 saved = importlib.import_module(SAVED[game.id]) if game.id in SAVED else None
 files = game.server.build(saved.inputs(game) if saved else {}, load)
 points = {p["id"] for p in files["progress"]["points"]}
 files["guides"] = {"guides": compile_guides([game.content / "guides"], game.id, points)[0]}
 files["lore"], files["texts"], _ = compile_lore(game.content / "lore", points, None, files.pop("entries", ()))
-if saved:
+if saved and game.id in SHOWCASES:
     files["overrides"] = {}
     account = sys.modules[game.server.account.__module__]
     for key, name in SHOWCASES[game.id].items():

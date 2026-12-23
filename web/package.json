@@ -7,10 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc && tsc -p tsconfig.sw.json",
-    "lint": "cd .. && web/node_modules/.bin/eslint -c web/eslint.config.js --max-warnings 0 web/src web/tests web/e2e games/*/web testing/games/*/web",
+    "lint": "cd .. && web/node_modules/.bin/eslint -c web/eslint.config.js --max-warnings 0 web/src web/tests web/e2e web/screenshots games/*/web testing/games/*/web",
     "test": "vitest run",
     "build:e2e": "TRAILNET_DIST=dist-e2e TRAILNET_GAME_ROOTS=../games,../testing/games vite build",
-    "e2e": "npm run -s build:e2e && playwright test --trace off"
+    "e2e": "npm run -s build:e2e && playwright test --trace off",
+    "screenshots": "npm run -s build && playwright test -c screenshots.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",

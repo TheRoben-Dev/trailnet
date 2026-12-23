@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { finished, published } from "../tests/data";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -219,7 +219,83 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/lanternfall/lore/lore-001", "/zzz/lore/lore-001",
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
-  "/zzz/progress", "/zzz/guides"];
+  "/zzz/progress", "/zzz/guides", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001"];
+
+test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Nearest one left" }).click();
+  await expect(page.locator(".map-card")).toContainText("Rock carving");
+  await page.locator(".map-card").getByRole("checkbox", { name: "Found" }).check();
+  await page.getByText("Everything on the map, as a list").click();
+  const list = page.locator(".map-list");
+  await expect(list.getByRole("checkbox")).toHaveCount(10);
+  await expect(list.getByRole("checkbox", { checked: true })).toHaveCount(1);
+  await page.getByText("Hide what I've found").click();
+  await list.getByRole("button", { name: /Rock carving 1,/ }).click();
+  await expect(page.locator(".map-card")).toContainText("Rock carving 1");
+  // The arrow keys and plus and minus move the map itself.
+  const seen = () => page.locator(".map-frame svg").getAttribute("viewBox");
+  const before = await seen();
+  await page.locator(".map-frame").focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(seen).not.toBe(before);
+  const wide = Number((await seen())!.split(" ")[2]);
+  await page.keyboard.press("+");
+  await expect.poll(async () => Number((await seen())!.split(" ")[2])).toBeLessThan(wide);
+  await page.getByRole("link", { name: "Checklist" }).first().click();
+  await page.getByText("Collectibles", { exact: true }).click();
+  await expect(page.getByRole("spinbutton", { name: /Rock carvings/ })).toHaveValue("1");
+  await page.getByRole("button", { name: "One more: Rock carvings" }).click();
+  await expect(page.getByRole("spinbutton", { name: /Rock carvings/ })).toHaveValue("2");
+});
+
+test("RDR2: tapping, dragging and zooming the map", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Tap"), "/rdr2/map/carvings/1");
+  await expect(page.locator(".map-card")).toContainText("Rock carving 1");
+  const frame = (await page.locator(".map-frame").boundingBox())!, middle = [frame.x + frame.width / 2, frame.y + frame.height / 2] as const;
+  await page.mouse.click(middle[0] + 90, middle[1] + 90);
+  await expect(page.locator(".map-card")).toBeHidden();
+  await page.mouse.click(...middle);
+  await expect(page.locator(".map-card")).toContainText("Rock carving 1");
+  await page.mouse.move(...middle);
+  await page.mouse.down();
+  await page.mouse.move(middle[0] + 100, middle[1], { steps: 4 });
+  await page.mouse.up();
+  await page.mouse.click(middle[0], middle[1]);
+  await expect(page.locator(".map-card")).toBeHidden();
+  await page.mouse.click(middle[0] + 100, middle[1]);
+  await expect(page.locator(".map-card")).toContainText("Rock carving 1");
+  const top = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => scrollY)).toBe(top);
+});
+
+test("RDR2: Steam and a save both offer to set the progress, and nothing changes before that", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Sync"), "/rdr2/sync");
+  const steam = page.getByLabel(/Your Steam profile/);
+  for (const [who, text] of [["https://example.com/", "isn't a Steam profile"], ["nobody", "no profile with that name"], ["hermit", "Game details"]] as const) {
+    await steam.fill(who);
+    await page.getByRole("button", { name: "Import" }).click();
+    await expect(page.getByRole("alert")).toContainText(text);
+  }
+  await steam.fill("https://steamcommunity.com/id/made-up");
+  await page.getByRole("button", { name: "Import" }).click();
+  await expect(page.locator("main")).toContainText("Banking, the Old American Art. That marks 59 missions");
+  await page.getByRole("button", { name: "Add to the checklist" }).click();
+  const title = "(Autosave) A Really Big Bastard (71.5%) - 07/17/21 22:47:38", bytes = Buffer.alloc(600);
+  bytes.set([0, 0, 0, 4]);
+  bytes.write(title, 4, "utf16le");
+  await page.locator("input[type=file]").setInputFiles({ name: "SRDR30001", mimeType: "application/octet-stream", buffer: bytes });
+  await expect(page.locator("main")).toContainText("71.5%");
+  const missions = finished(rdr2.progress, "e2m09");
+  await expect(page.locator("main")).toContainText(`That marks ${Object.keys(missions).length} missions`);
+  await page.getByRole("button", { name: "Set my progress" }).last().click();
+  await expect(page.locator("main")).toContainText("already includes");
+  await page.getByRole("link", { name: "Map" }).first().click();
+  await expect(page.locator(".map-side")).toContainText("Graves");
+});
 
 test("ZZZ: an import gives scores, places to farm and a squad, offline", async ({ context, request }) => {
   const p = await profile(request, "Proxy", { zzz: finished(zzz.progress, "q40601") });

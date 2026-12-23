@@ -10,6 +10,17 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - A text opens once you've finished the part of the main story it belongs to. What can't be placed in the story isn't shown at all.
 - Mark texts as finished to keep your place on every device. They work offline, and search finds them by title and subject.
 
+## 0.6.0 (2026-12-23)
+
+- Red Dead Redemption 2, the first game with a map instead of builds. It needs no pictures, and its first sync takes seconds.
+- Map: dinosaur bones, dreamcatchers, rock carvings, legendary animals and fish, orchids, chests and more. Filter them, tick them off
+  and let the map find the nearest one left. It works by touch, mouse or keyboard, offline, and there's a list with the same things.
+- Checklist: all goals the game counts for 100%. What you tick on the map and under Wildlife counts along.
+- Wildlife: where 143 animals, birds, fish and plants live, and the best places to look.
+- Sync: read your public Steam achievements, or the name of a PC save, to set your story progress. No login, and the save stays on
+  your computer.
+- Graves, the south-west of the map and later places and missions stay hidden until you've reached them.
+
 ## 0.5.0 (2026-12-23)
 
 - The bar at the bottom on phones no longer scrolls sideways. It has Home, Build check, Farm next, Characters (Agents in Zenless

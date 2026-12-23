@@ -67,6 +67,7 @@ Use these before making something new.
 | Hidden content | `Redacted`. Never write your own marker. |
 | Something long to read slowly | `.story` and `.story-text`, as on a story page: one centred column, larger text, a first letter in the accent when the text opens with a real paragraph, a thin line showing how far you are |
 | Where data comes from | `Provenance` |
+| A map with things to find, a list of goals | `MapPage`, `MapView` and `Checklist` in `games/shared/web`. Marker icons are drawn for TrailNet, in the module |
 | Star Rail: picture, face with score, stars, set, cone | `Picture`, `Face`, `Stars`, `SetLink`, `ConeLink` in `games/hsr/web/parts.tsx`. ZZZ has its own in `games/zzz/web/parts.tsx`, with `Rank` instead of `Stars` |
 
 ## Navigation

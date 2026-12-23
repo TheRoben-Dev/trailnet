@@ -1,6 +1,6 @@
 # Data sources
 
-Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero).
+Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero) and [Red Dead Redemption 2's](#red-dead-redemption-2).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -264,3 +264,44 @@ in this repository, and the test fixtures for it are invented.
 - Five introductions for Zenless (`games/zzz/content/lore`) are written by AI, because the game has no text of its own to read about those
   basics. They are drafts until a person has reviewed them.
 - The texts belong to COGNOSPHERE and HoYoverse. The page says so under each one, with the source and the time of the last sync.
+
+# Red Dead Redemption 2
+
+Checked on 2026-12-23. The game names no version anywhere these sources could tell, so pages say "game version unknown".
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Collectibles, legendary animals and fish, sights | jeanropke/RDOMap | `markers` | Works |
+| Where animals, fish and plants live | jeanropke/RDOMap | `wildlife` | Works, recorded in Red Dead Online |
+| Roads, railways, outline of the land | jeanropke/RDR2CollectorsMap and RDOMap | repo file, by `tools/ground.py` | Works, the outline is an estimate |
+| Missions and their order | Red Dead Wiki and GTABase, compared | repo file | Names and order only |
+| What counts for 100% | Red Dead Wiki, PowerPyx, GamesRadar, compared | repo file | Numbers only |
+| Player progress | Steam's public achievements, or the name of a PC save | on request | See below |
+
+## RDOMap
+
+- **License:** Unlicense, so public domain. Last change 2026-11-14. Its map tiles belong to Rockstar or to other sites and are not used.
+- **Legendary animals and fish** have one marker each, the middle of a larger area. The page says so. RDOMap has 15 legendary fish, the goal is 13.
+- **Wildlife** is recorded in Red Dead Online, which shares the map. Each page says that numbers and spots can differ in the story. The
+  records are reduced to squares of one map unit, and those outside the reachable map are dropped.
+- **Not found under a usable license:** cigarette cards are in an Apache-2.0 project, not added yet. Treasure maps, strangers and rare weapons
+  have no open source, and the sites that have them don't allow reuse.
+
+## Map pictures
+
+Rockstar's own tiles are not used, committed or loaded. The ground is drawn from recorded coordinates.
+
+## Player data
+
+- **Steam:** `steamcommunity.com/id/<name>/stats/1174180/?xml=1`, one request when the player asks, cached for five minutes. No key, no login. Only the
+  ids and dates of unlocked achievements are kept, not the name or picture. They count every playthrough on the account, so the player confirms.
+  How a private profile answers was not seen live. Anything without a list of achievements is reported as private.
+- **PC save:** the first 260 bytes hold the name shown in the game's list of saves, unencrypted. The browser reads them on the player's device, and
+  nothing is uploaded. That the name is the last *finished* mission comes from two independent projects that read saves. The rest of the
+  file is encrypted with a key inside the game's program, so TrailNet doesn't open it.
+- **Consoles:** no public source found. Rockstar's Social Club was not checked in detail.
+
+## Spoilers
+
+Graves name who dies, so they need the end of the main story. The south-west opens then too, and is hidden until that point with everything in it.
+Later missions stay hidden one after the other. The game allows some in another order, and sources disagree on where Chapter 5 ends.

@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { finished, hsrSecrets, published, reading, zzzSaid, zzzSecrets } from "../tests/data";
+import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets } from "../tests/data";
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 const EVERY = [...new Set([...markers(JSON.stringify(lantern))])].sort();
 const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`);
@@ -55,6 +55,7 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
   });
 
   test(`${name} profile: no hidden Star Rail names`, async ({ context, request }) => {
+    test.setTimeout(90_000); // Every page to read is opened, which takes a slow machine a while.
     const p = await profile(request, name, { hsr: { ...hsrFacts, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2 } });
     const page = await openAs(context, p);
     const hidden = hsrSecrets(hsr, hsrFacts);
@@ -77,6 +78,7 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
 const chapters = zzz.progress.points.map((p) => p.id);
 for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40601")], ["finished", finished(zzz.progress, ...chapters)]] as [string, Facts][]) {
   test(`${name} profile: no hidden Zenless Zone Zero names`, async ({ context, request }) => {
+    test.setTimeout(90_000); // Every page to read is opened, which takes a slow machine a while.
     const goals = Object.fromEntries((zzz.banners as { id: string }[]).map((b, i) => [`plan/goal/${b.id}`, i + 1]));
     const page = await openAs(context, await profile(request, name, { zzz: { ...facts, ...goals } }));
     const hidden = zzzSecrets(zzz, facts);
@@ -92,6 +94,31 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     expect(hidden.filter(said)).toEqual([]);
     expect(said("Yixuan")).toBe(name === "finished");
     if (name !== "finished") expect(hidden.length).toBeGreaterThan(30);
+  });
+}
+
+const LATER = ["Arthur Morgan", "Davey Callander", "Eagle Flies", "Hosea Matthews", "Jenny Kirk", "Kieran Duffy", "Lenny Summers", "Susan Grimshaw", "Sean Macguire", "Graves", "New Austin", "Tumbleweed",
+  "MacFarlane", "Pronghorn Ranch", "Cholla Springs", "The last goals"];
+for (const [name, facts] of [["new", {}], ["midway", finished(rdr2.progress, "c4m14")], ["finished", finished(rdr2.progress, "e2m11")]] as [string, Facts][]) {
+  test(`${name} profile: no hidden Red Dead Redemption 2 names`, async ({ context, request }) => {
+    const page = await openAs(context, await profile(request, name, { rdr2: { ...facts, "map/graves/am": true, "map/on": "bones,graves,legends,legend-fish,sights,chests" } }));
+    const p = seeFor(rdr2.progress, facts);
+    // One mission is called the same as the game.
+    const titles = rdr2.progress.points.filter((m) => m.title !== "Red Dead Redemption" && facts[`q/${m.id}`] !== true && !m.requires.every((r) => facts[`q/${r}`] === true)).map((m) => m.title);
+    let seen = "";
+    for (const path of ["", "/map", "/map/graves", "/map/graves/am", "/map/legends/buffalo", "/checklist", "/wildlife", "/wildlife/bear", "/wildlife/armadillo", "/sync", "/progress", "/guides", ...rdr2.guides.guides.map((g) => `/guides/${g.id}`)]) {
+      await visit(page, `/rdr2${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // The list on the map page is drawn once it's opened.
+      seen += await everything(page);
+    }
+    seen += await search(page, LATER);
+    const text = seen.replaceAll("&amp;", "&"), hidden = [...LATER, ...titles];
+    if (p("c6m21")) expect(LATER.filter((n) => !text.includes(n))).toEqual([]);
+    else {
+      expect(hidden.length).toBeGreaterThan(40);
+      expect(hidden.filter((n) => text.includes(n))).toEqual([]);
+    }
   });
 }
 

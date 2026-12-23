@@ -1,7 +1,7 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
-belong to COGNOSPHERE.
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Games.
 
 ## Data
 
@@ -12,7 +12,10 @@ belong to COGNOSPHERE.
 | Star Rail: mission names and order, lore texts | [turnbasedgamedata](https://gitlab.com/Dimbreath/turnbasedgamedata) by Dimbreath | None stated, game content by COGNOSPHERE | `games/hsr/content/quests.yaml` and a test fixture. No lore texts |
 | Zenless Zone Zero: agents, W-Engines, drive discs, images | [API-docs](https://github.com/EnkaNetwork/API-docs) by Enka.Network | None stated, game content by COGNOSPHERE | An excerpt without images, as a test fixture |
 | Zenless Zone Zero: recommendations, costs, story chapters, lore texts | [ZenlessData](https://github.com/malu-no996/ZenlessData) | None stated, asks for credit, game content by COGNOSPHERE | `games/zzz/content/quests.yaml` and a test fixture. No lore texts |
+| Red Dead Redemption 2: markers, animals, plants | [RDOMap](https://github.com/jeanropke/RDOMap) by jeanropke | Unlicense (public domain) | Place names in `games/rdr2/content/map.yaml` and a test fixture |
+| Red Dead Redemption 2: roads, railways and the outline drawn from them | [RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) by jeanropke, and RDOMap | Unlicense (public domain) | `games/rdr2/content/ground.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
+| Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
 Your server downloads everything else directly from these sources.
 
