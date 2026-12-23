@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Star Rail's pages are redrawn after the game's own line art: gold orbits with small planets and moons on them, and a ring seal around every build score.
+
 ## 0.10.0 (2026-12-23)
 
 - A new start page. Every game's card has the same shape, with a picture from the game and two lines on what matters now, such as where to farm,

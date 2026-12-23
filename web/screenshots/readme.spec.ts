@@ -47,7 +47,7 @@ async function open(browser: Browser, request: APIRequestContext, games: Record<
 async function settle(page: Page): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].filter((i) => i.checkVisibility() && i.getBoundingClientRect().top < innerHeight).map((i) => i.decode().catch(() => undefined)));
+    await Promise.all([...document.images].filter((i) => { const box = i.getBoundingClientRect(); return i.checkVisibility() && box.top < innerHeight && box.left < innerWidth; }).map((i) => i.decode().catch(() => undefined)));
   });
 }
 /** Starts the picture at this part of the page, or at the top. A tall window keeps the bar at the top out of it. */
