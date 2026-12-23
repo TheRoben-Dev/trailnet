@@ -204,7 +204,7 @@ function StopCard({ stop, ...shared }: Shared & { stop: Stop }): JSX.Element {
     <div class={`card up-stop ${stop.done ? "done" : ""}`}>
       <h3>{farmed?.title ?? other?.title}</h3>
       {farmed ? (
-        <p class="muted">{names.length > 0 ? `${names.join(", ")}. ` : places.length > 0 ? "In a place beyond your trail. " : ""}{run ? `${run} ${words.power} a run.` : ""}</p>
+        <p class="muted">{names.length > 0 ? `${names.join(", ")}. ` : places.length > 0 ? "In a place beyond your trail. " : farmed.where ? `${farmed.where}. ` : ""}{run ? `${run} ${words.power} a run.` : ""}</p>
       ) : <p class="muted">{other?.text}</p>}
       <ul class="plain">{stop.rows.map((r) => <Line key={r.id} row={r} {...shared} />)}</ul>
       {stop.done ? <p class="up-result good">✓ You have enough</p>

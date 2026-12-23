@@ -41,7 +41,7 @@ export interface UpgradeRules {
   /** The level of nodes in the preset between "next" and "all". */ middle: number;
   credits: string;
   /** Titles name the materials and not the kind of place, because someone new may not have met it yet. In the order they're shown. */
-  farmed: Record<string, { title: string; run: string; /** Materials of several rarities, lowest first. */ tiers?: string[] }>;
+  farmed: Record<string, { title: string; run: string; /** Where, if the materials don't come with places of their own. */ where?: string; /** Materials of several rarities, lowest first. */ tiers?: string[] }>;
   /** Materials that no run gives. */ elsewhere: Record<string, { title: string; text: string }>;
 }
 export interface UpgradeWords {
