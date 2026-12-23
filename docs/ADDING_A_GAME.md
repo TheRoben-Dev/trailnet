@@ -8,7 +8,7 @@ games/<id>/
   game.json            id, name, capabilities, theme accent, legal notice
   server/__init__.py   module = ServerModule(...)
   web/index.ts         export default defineGame({...})
-  content/             YAML files, and guides/*.md
+  content/             YAML files, guides/*.md and lore/*.md
 ```
 
 Games that work alike can share code in `games/shared`: the pull calculator, planner, news, build history and upgrades in `web/`, and notices,
@@ -20,7 +20,34 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
-`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `guides`, `progress`. The app shows only pages whose capability is listed.
+`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`,
+`achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+
+## Achievements
+
+Every game should have them. The core has the page, the ticks, the overview on the start page and the Steam part, so a module has no code for the web:
+
+1. List the capability `achievements`.
+2. Return a file `achievements` from `build`, from a source or from `content/achievements.yaml`:
+
+```yaml
+groups: [{ id: sea, name: Out at sea }]
+items:
+  - { id: crossing, group: sea, name: Dry feet, about: Cross without a boat, req: reef }
+manual: Why it can't be automatic, shown to the player     # only for a game without a source for it
+version: "4.7"                                             # or list: { label, url, checked } for a list kept by hand
+```
+
+3. If the game's Steam version has achievements, put its app id in `game.json` as `"steam": 1174180`, and use Steam's own names for them as ids, in lower
+   case. Then they fill in by themselves for whoever connects a profile. A Steam profile is connected once for all games.
+
+An item can have `req` (what has to be finished), `refs` (entries that have to be known, such as `char:1308`) and `secret: true` (the game itself hides
+it until it's earned). The page counts what it hides and says no more. One the player has is always shown. When the text comes from a game's
+tables, `games/shared/server/achievements.py` finds the names in it and holds back what it can't judge.
+
+A tick made by hand is the fact `ach/<id>`, and what Steam says is `steam/<id>`. They're apart so that neither overwrites the other. A module can read
+`steam/<id>` to suggest story progress, as `games/rdr2/web/sync.tsx` does with `SteamPanel`, but the player has to confirm it. `cli check` fails on a missing
+group, a double id or an unknown progress point.
 
 ## Maps and checklists
 
@@ -120,6 +147,37 @@ After a sync, `cd server && python ../testing/guide_names.py ../.state/data` fin
 before the player may know them. Use a reference such as `{{char:1308}}` instead, or give the guide a `requires`.
 
 The Guides page groups by `topic`, shows the portrait when `refs` has exactly one entry, and also searches the names and labels in `refs`.
+
+## Lore
+
+For a game with a universe worth reading about. Add the `lore` capability and name the shelves in `content/lore/shelves.yaml`:
+
+```yaml
+- { id: jarilo, title: Jarilo-VI, about: The last city in the snow., requires: m1010101 }   # or spoilerFree: true
+```
+
+A shelf's name stays hidden until its own rule is met, whatever stands on it.
+
+**Use the game's own texts first.** Download them as a source, never commit them, and return them from `build` as `entries`:
+
+```python
+from trailnet.lore import Terms, entry, every
+entry(key, shelf, title, summary, [(heading, text, gate), ...], req, refs)   # gate and req: a progress point, {"all": [...]} or None
+```
+
+- `req` is the last part of the main story the text gives away. Leave out a text you can't place, and never guess early.
+- Combine it with `Terms(names).req(text)`, so a text also waits for every character and place it names.
+- Text with the game's markup goes in as it is. `passages` turns it into paragraphs and drops what it doesn't know.
+- Entries are listed in `lore.json`. Their text goes to a file of its own, which the app loads when somebody opens one.
+- Use invented texts for the fixtures.
+
+**Write a story only for what the game has no text about**: `content/lore/lore-NNN.md`, like a guide, with the same tags. `topic` is the shelf,
+`order` its place there, and `requires` or `spoilerFree: true` is always needed.
+
+- Gate a story by the last mission it gives away. A character's name counts too: write `{{char:1308}}`, and the link follows the
+  character's own rule. `web/tests/lore.test.ts` reads every story as a player who has just reached it, and fails on names that are still ahead.
+- Tell it, don't list it. One narrator, short scenes, 350 to 600 words, headings that work as chapter breaks. Read the game's own
+  texts first, and write in your own words. Leave out what they don't say, or make clear that it's a guess or a legend.
 
 ## Check it
 

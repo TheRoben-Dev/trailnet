@@ -5,6 +5,7 @@ import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
 import { ago, useTitle } from "../core/ui";
+import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
 
 const HELLO = { dawn: "Good morning", day: "Hello", dusk: "Good evening", night: "Good evening" };
@@ -28,7 +29,28 @@ export function Home(): JSX.Element {
           </li>
         ))}
       </ul>
+      <Overview games={games} />
     </section>
+  );
+}
+
+/** How far the player is in each game's achievements. The totals count hidden ones too, which gives nothing away. */
+function Overview({ games }: { games: LoadedGame[] }): JSX.Element | null {
+  const shown = games.flatMap((g) => (g.ready && g.achievements ? [{ game: g, a: g.achievements }] : []));
+  if (shown.length === 0) return null;
+  const done = shown.reduce((n, s) => n + s.a.done, 0);
+  return (
+    <><h2>Achievements</h2>
+      <div class="panel earned">
+        <p>{done === 0 ? "None yet. Tick what you have, or let Steam fill them in for games you play there." : <><strong class="num">{done.toLocaleString("en")}</strong> earned across your games</>}</p>
+        <ul>
+          {shown.map(({ game, a }) => (
+            <li key={game.manifest.id} style={{ "--accent": game.manifest.theme.accent, "--share": String(a.total ? a.done / a.total : 0) }}>
+              <A to={`/${game.manifest.id}/achievements`}>{game.manifest.name}</A><span class="muted num">{a.done.toLocaleString("en")} of {a.total.toLocaleString("en")}</span>
+            </li>
+          ))}
+        </ul>
+      </div></>
   );
 }
 
@@ -76,6 +98,7 @@ export function GameHome({ game }: { game: LoadedGame }): JSX.Element {
   const Summary = game.module.Summary;
   const has = game.manifest.capabilities;
   const next = game.progress.data.points.filter((p) => p.kind === "main" && !game.progress.done.has(p.id) && game.progress.available(p));
+  const story = has.includes("lore") ? nextStory(game) : undefined;
   return (
     <section>
       <header class="hero">
@@ -92,12 +115,13 @@ export function GameHome({ game }: { game: LoadedGame }): JSX.Element {
         </div>
       )}
       {game.ready && Summary && <Summary game={game.context} />}
-      {game.ready && has.includes("guides") && game.guides.some((g) => !g.hidden) && (
+      {game.ready && (story || has.includes("guides") && game.guides.some((g) => !g.hidden)) && (
         <><h2>Worth a read</h2>
           <ul class="list">
             {game.guides.filter((g) => !g.hidden).slice(0, 3).map((g) => (
               <li key={g.id}><A to={`/${game.manifest.id}/guides/${g.id}`}><span class="badge"><Icon name={g.topic} /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>
             ))}
+            {story && <StoryCard game={game} story={story} />}
           </ul></>
       )}
       <h2>Everything here</h2>

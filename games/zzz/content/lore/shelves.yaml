@@ -1,0 +1,8 @@
+# The shelves of the Lore page, in reading order. A shelf's name is a spoiler too: it names a place in the story.
+# The first shelf has stories written for TrailNet, because the game has nothing to read about the basics. Everything else
+# comes from the game itself (see entries.yaml).
+- { id: hollows, title: The city and the Hollows, about: "What the black domes are, and how people live next to them.", spoilerFree: true }
+- { id: agents, title: Agent files, about: "What the city knows about them, and what it only suspects.", spoilerFree: true }
+- { id: manual, title: The Hollow manual, about: "Field notes on everything in there that wants you dead.", spoilerFree: true }
+- { id: films, title: Films and records, about: "The tapes on the shelf at Random Play, and the music in every W-Engine.", spoilerFree: true }
+- { id: papers, title: Letters and papers, about: "Journals, reports and notes that someone left behind.", spoilerFree: true }

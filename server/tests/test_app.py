@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 from collections.abc import Iterator
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -10,11 +11,13 @@ import pytest
 from starlette.testclient import TestClient
 
 from trailnet import app as app_module
+from trailnet import steam
 from trailnet.config import Config
 from trailnet.games import AccountError, AccountResult, load_games
 from trailnet.sync import publish
 
 HEAD = {"X-TrailNet": "1"}
+PROFILE = (Path(__file__).parent / "fixtures/steam-made-up.xml").read_text("utf-8")
 P, D = "c" * 32, "d" * 32
 
 
@@ -85,6 +88,14 @@ def test_no_path_leaves_its_directory(client: TestClient, path: str) -> None:
     assert b"SQLite" not in reply.content
 
 
+@pytest.mark.parametrize(("accept", "encoding"), [("gzip, br", "gzip"), ("identity", None)])
+def test_large_texts_are_sent_packed(client: TestClient, accept: str, encoding: str | None) -> None:
+    version = client.get("/data/index.json").json()["games"]["lanternfall"]["texts"]
+    reply = client.get(f"/data/lanternfall/{version}/texts.json", headers={"Accept-Encoding": accept})
+    assert reply.headers.get("content-encoding") == encoding and reply.headers["vary"] == "Accept-Encoding"
+    assert len(reply.json()) == 3
+
+
 def test_pages_carry_the_security_headers(client: TestClient) -> None:
     reply = client.get("/lanternfall/guides/guide-001")
     assert reply.status_code == 200 and "<title>TrailNet</title>" in reply.text
@@ -145,3 +156,24 @@ def test_not_found_is_remembered(upstream: Upstream, client: TestClient) -> None
         assert client.get("/api/games/lanternfall/account/404").json()["error"] == "not_found"
     assert upstream.calls == 1
     assert client.get("/api/games/nothing/account/1").status_code == 404
+
+
+def test_the_steam_answer_is_cached_per_game_and_the_limit_covers_all(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[tuple[int, str]] = []
+
+    async def get(_: httpx.AsyncClient, app: int, who: str) -> str:
+        asked.append((app, who))
+        if who == "busy":
+            raise AccountError("rate_limited", 429, 300)
+        return PROFILE
+
+    monkeypatch.setattr(steam, "get", get)
+
+    def ask(who: str) -> httpx.Response:
+        return client.get(f"/api/games/lanternfall/steam/{who}")
+
+    first = ask("Made-Up")
+    assert first.status_code == 200 and first.json()["achievements"]["achievement1"] == "2023-11-15" and first.json()["stale"] is False
+    assert ask("made-up").status_code == 200 and asked == [(480, "Made-Up")]
+    assert ask("busy").status_code == 429 and ask("someone").status_code == 429 and len(asked) == 2
+    assert ask("a%20b").status_code == 400 and client.get("/api/games/nothing/steam/abc").status_code == 404

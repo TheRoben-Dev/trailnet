@@ -26,12 +26,14 @@ export interface ProgressData { points: Point[]; chapters: Chapter[]; kinds?: Re
 
 export type Inline =
   | { t: "text" | "code"; v: string }
+  | { t: "br" }
   | { t: "b" | "i"; c: Inline[] }
   | { t: "a"; href: string; c: Inline[] }
   | { t: "ref"; kind: string; id: string; c?: Inline[] };
+export type Align = "center" | "right";
 export type Block =
   | { t: "h"; level: number; id: string; c: Inline[] }
-  | { t: "p"; c: Inline[] }
+  | { t: "p"; c: Inline[]; align?: Align }
   | { t: "ul" | "ol"; items: Inline[][] }
   | { t: "table"; head: Inline[][]; rows: Inline[][][] }
   | { t: "img"; alt: string; src: string };
@@ -40,14 +42,14 @@ export interface Hidden { t: "hidden"; key: string; hint?: string; important?: b
 
 interface Gate { t: "gate"; req: Req; hint?: string; important?: boolean }
 export type RawInline =
-  | Extract<Inline, { t: "text" | "code" }>
+  | Extract<Inline, { t: "text" | "code" | "br" }>
   | { t: "b" | "i"; c: RawInline[] }
   | { t: "a"; href: string; c: RawInline[] }
   | { t: "ref"; kind: string; id: string; c?: RawInline[] }
   | (Gate & { c: RawInline[] });
 export type RawBlock =
   | { t: "h"; level: number; id: string; c: RawInline[] }
-  | { t: "p"; c: RawInline[] }
+  | { t: "p"; c: RawInline[]; align?: Align }
   | { t: "ul" | "ol"; items: RawInline[][] }
   | { t: "table"; head: RawInline[][]; rows: RawInline[][][] }
   | { t: "img"; alt: string; src: string }
@@ -61,19 +63,30 @@ export interface GuideMeta {
 export interface RawGuide extends GuideMeta { req?: Req; safeTitle?: string; blocks: RawBlock[] }
 
 export type SafeInline =
-  | Extract<Inline, { t: "text" | "code" }>
+  | Extract<Inline, { t: "text" | "code" | "br" }>
   | { t: "b" | "i"; c: SafeInline[] }
   | { t: "a"; href: string; c: SafeInline[] }
   | { t: "link"; to: string; c: SafeInline[] }
   | Hidden;
 export type SafeBlock =
   | { t: "h"; level: number; id: string; c: SafeInline[] }
-  | { t: "p"; c: SafeInline[] }
+  | { t: "p"; c: SafeInline[]; align?: Align }
   | { t: "ul" | "ol"; items: SafeInline[][] }
   | { t: "table"; head: SafeInline[][]; rows: SafeInline[][][] }
   | { t: "img"; alt: string; src: string }
   | Hidden;
 export interface SafeGuide extends GuideMeta { blocks: SafeBlock[]; hidden: boolean; missing: boolean; outdated: boolean }
+
+/** A story written for TrailNet: a guide whose topic is the shelf it stands on. */
+export interface RawStory extends RawGuide { order: number }
+export interface RawShelf { id: string; title: string; about: string; req?: Req }
+/** One of the game's own texts. Its blocks are in a file of their own, because all of them together are large. */
+export interface RawEntry { id: string; topic: string; title: string; summary: string; minutes: number; refs: string[]; req?: Req }
+export type RawTexts = Record<string, RawBlock[]>;
+export interface RawLore { shelves: RawShelf[]; stories: RawStory[]; entries?: RawEntry[] }
+/** Something to read on a shelf. `guide` is there when it was written for TrailNet, and missing when it's from the game. */
+export interface Story { id: string; title: string; summary: string; minutes: number; refs: string[]; hidden: boolean; guide?: SafeGuide }
+export interface Shelf { id: string; /** Null while even its name is a spoiler. */ title: string | null; about: string; stories: Story[] }
 
 /** Something with a name that guides can link to and search can find. */
 export interface Entity {
@@ -81,20 +94,35 @@ export interface Entity {
   scope?: Scope;
 }
 
+/** One achievement as published. Only `core/achievements.ts` may read these. */
+export interface RawAchievement {
+  id: string; group: string; name: string; about?: string; req?: Req;
+  /** Entries it names, like `char:1308`. Every one of them has to be visible to the player. */
+  refs?: string[];
+  /** The game itself doesn't show it before it's earned. */
+  secret?: boolean;
+}
+export interface AchievementData {
+  groups: { id: string; name: string }[]; items: RawAchievement[];
+  /** Why these can only be ticked by hand. */ manual?: string;
+  /** The game version of the names, when a source called `achievements` syncs them. */ version?: string;
+  /** Where the names are from, when they're written in the repository. */ list?: { label: string; url: string; checked: string };
+}
+
 export interface SourceStatus {
   name: string; label: string; url: string; license: string; ok: boolean; stale: boolean;
   syncedAt?: string; checkedAt?: string; error?: string | null;
 }
 export interface GameIndex {
-  version?: string; files?: string[]; publishedAt?: string; error?: string | null; sources: SourceStatus[];
+  version?: string; files?: string[]; /** The version of the game's own lore texts. */ texts?: string; publishedAt?: string; error?: string | null; sources: SourceStatus[];
 }
 export interface DataIndex { generatedAt: string | null; appVersion: string; games: Record<string, GameIndex> }
 
 export type Capability =
   | "roster" | "build-check" | "account-import" | "pull-calculator" | "pull-planner" | "farming" | "upgrade-planner" | "team-builder" | "guides"
-  | "news" | "progress" | "map" | "checklist" | "finder";
+  | "lore" | "news" | "progress" | "map" | "checklist" | "finder" | "achievements";
 export interface Manifest {
-  id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
+  id: string; name: string; capabilities: Capability[]; /** The game's app on Steam, if achievements can be read there. */ steam?: number; theme: { accent: string }; notice: string;
 }
 export interface Tracker {
   key: string; group: string; label: string; type: "number" | "flag"; max?: number; req?: Req;
@@ -105,7 +133,7 @@ export interface GameContext<V = unknown> {
   id: string; manifest: Manifest; view: V; facts: Facts; see: See; base: string; index: GameIndex;
   set(changes: Record<string, Value>): void;
   resolve(kind: string, id: string): Entity | null;
-  /** Guides about one entity that the player may read. */
+  /** Guides and stories about one entity that the player may read. */
   guidesFor(kind: string, id: string): { to: string; title: string; summary: string }[];
   /** Shows one hidden thing until the player leaves the page. */
   reveal(key: string): void;

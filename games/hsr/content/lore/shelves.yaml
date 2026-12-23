@@ -1,0 +1,14 @@
+# The shelves of the Lore page, in reading order. A shelf's name is a spoiler too: it names a world.
+# What stands on them comes from the game itself (see entries.yaml).
+- { id: aeons, title: Aeons, about: "The gods of the cosmos, from the game's archive and Herta's own notes.", spoilerFree: true }
+- { id: factions, title: Factions, about: "Those who follow the Aeons, fight them or sell them things.", spoilerFree: true }
+- { id: archive, title: Terms and places, about: "What the archive says about the worlds, their history and their inventions.", spoilerFree: true }
+- { id: chronicle, title: Your trail so far, about: "The game's own log of every mission you've finished, chapter by chapter.", spoilerFree: true }
+- { id: characters, title: Character stories, about: "Who they were before you met them.", spoilerFree: true }
+- { id: station, title: Herta Space Station, about: "Papers, diaries and complaints from the people who work there.", spoilerFree: true }
+- { id: jarilo, title: Jarilo-VI, about: "What people read in the last city in the snow.", requires: m1010101 }
+- { id: luofu, title: The Xianzhou Luofu, about: "Books, verdicts and letters from a ship as large as a country.", requires: m1020101 }
+- { id: penacony, title: Penacony, about: "Flyers, films and case files from the Planet of Festivities.", requires: m1030101 }
+- { id: amphoreus, title: Amphoreus, about: "Hymns, slates and letters from the Eternal Land.", requires: m1040101 }
+- { id: planarcadia, title: Planarcadia, about: "What a world drawn by hand writes about itself.", requires: m1054008 }
+- { id: relics, title: Relic stories, about: "Every piece of a set once belonged to someone.", spoilerFree: true }

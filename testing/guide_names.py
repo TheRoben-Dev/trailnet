@@ -81,8 +81,11 @@ def main(data: Path) -> int:
     problems = []
     for content in sorted(ROOT.glob("games/*/content/guides")):
         game = content.parent.parent.name
-        folder = max((data / "published/v1" / game).iterdir(), key=lambda p: p.stat().st_mtime)
-        problems += check(game, content, folder)
+        rosters = sorted((data / "published/v1" / game).glob("*/roster.json"), key=lambda p: p.parent.stat().st_mtime)
+        if not rosters:
+            print(f"skip {game}: no synced roster to compare with")
+            continue
+        problems += check(game, content, rosters[-1].parent)
     print("\n".join(problems) or "ok   no names given away")
     return 1 if problems else 0
 

@@ -40,7 +40,7 @@ function Sheet({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
       {c.build ? <Recommendations game={game} c={c} build={c.build} /> : <Empty>No data. The game's own recommendations for this agent aren't in the source yet.</Empty>}
       <h2>Additional Ability</h2>
       <Ability game={game} c={c} />
-      {guides.length > 0 && <><h2>Guides</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><span class="badge"><Icon name="guides" /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>)}</ul></>}
+      {guides.length > 0 && <><h2>Worth a read</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><span class="badge"><Icon name="guides" /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>)}</ul></>}
       <Credit game={game} name={c.build || c.partners ? "builds" : "resources"} />
     </section>
   );

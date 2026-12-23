@@ -1,7 +1,7 @@
 {
   "id": "zzz",
   "name": "Zenless Zone Zero",
-  "capabilities": ["roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder", "news", "guides", "progress"],
+  "capabilities": ["roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder", "news", "achievements", "guides", "lore", "progress"],
   "theme": { "accent": "#c8e06a" },
   "notice": "It is not affiliated with or endorsed by HoYoverse. Zenless Zone Zero, its names and its images are property of COGNOSPHERE."
 }

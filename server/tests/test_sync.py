@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -77,6 +78,24 @@ def test_one_broken_module_does_not_affect_another(config: Config) -> None:
     assert [g.id for g in load_games(config.games)] == ["lanternfall"]
     assert publish(config)
     assert published(config, "progress")["points"]
+
+
+def test_the_games_own_texts_are_kept_apart(config: Config) -> None:
+    def index() -> Any:
+        return read_json(published_root(config.data) / "index.json")["games"]["lanternfall"]
+
+    publish(config)
+    old, root = index(), published_root(config.data) / "lanternfall"
+    entries = published(config, "lore")["entries"]
+    assert "ZQENTRYBODY" not in str(entries) and "texts" not in old["files"]
+    packed = (root / old["texts"] / "texts.json.gz").read_bytes()
+    assert gzip.decompress(packed) == (root / old["texts"] / "texts.json").read_bytes() and b"ZQENTRYBODY" in gzip.decompress(packed)
+    # A change that isn't in the texts doesn't make every device load them again.
+    (config.overrides / "lanternfall").mkdir(parents=True)
+    (config.overrides / "lanternfall/world.yaml").write_text("keepers: [{id: k9, name: Local, craft: Tin}]")
+    publish(config)
+    assert index()["version"] != old["version"] and index()["texts"] == old["texts"]
+    assert (root / old["texts"] / "texts.json").is_file()
 
 
 def test_same_input_gives_the_same_version(config: Config) -> None:
