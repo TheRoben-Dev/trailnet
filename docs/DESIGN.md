@@ -33,6 +33,14 @@ Tint a surface by mixing 5 to 25% of a colour into `--raise`. Text needs 4.5:1 c
 The light behind the header is `Scene` in `web/src/core/scene.tsx`. The shell adds it, so pages never do. It has four sets of
 hues for the time of day. Keep every one below about 0.5 lightness so text on top stays readable.
 
+## The icon
+
+A chubby potion with a star on it, on purple with soft dots. Rounded shapes, each outlined in a darker shade of its own colour, never in
+black. `web/public/icon.svg` is the original. When it changes, draw the PNGs again: `icon-192.png` and `icon-512.png` as it is,
+`icon-mask.png` (512) and `apple-touch-icon.png` (180) with the background out to every corner and the potion at 88% and 95%, because
+phones cut the corners themselves.
+Inside the app the potion stands alone, without a background: `logo.svg`, the same drawing.
+
 ## Type
 
 - `--head` (Gabarito) for headings, buttons, tabs, labels on data and big numbers. `--body` (Figtree) for everything else.

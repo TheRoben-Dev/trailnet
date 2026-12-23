@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- A new icon: a potion. If TrailNet is on your home screen, remove it and add it again to see it there.
+
 ## 0.8.0 (2026-12-23)
 
 - 281 new guides: Star Rail now has 160, and Zenless Zone Zero 129. There's one for nearly every character and agent, and others on
