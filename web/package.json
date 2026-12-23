@@ -13,8 +13,8 @@
     "e2e": "npm run -s build:e2e && playwright test --trace off"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.1",
-    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/gabarito": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

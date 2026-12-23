@@ -1,7 +1,9 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useApp, type Hit, type LoadedGame } from "../core/app";
+import { Icon } from "../core/icons";
 import { A, navigate, usePath } from "../core/router";
+import { Scene } from "../core/scene";
 import { Notice } from "../core/ui";
 import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
@@ -40,16 +42,18 @@ export function Shell(): JSX.Element {
   const failing = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
 
   return (
-    <div class="shell" style={accent ? { "--accent": accent } : undefined}>
+    <div class={`shell ${path === "/" || (game && !section) ? "tall" : ""}`} style={accent ? { "--accent": accent } : undefined}>
       <a class="skip" href="#main">Skip to content</a>
+      <Scene />
       <header class="top">
-        <A to="/" class="brand"><img src="/icon.svg" alt="" width="28" height="28" />TrailNet</A>
+        <A to="/" class="brand"><img src="/icon.svg" alt="" width="36" height="36" />TrailNet</A>
         <button type="button" class="search-open" onClick={() => setSearching(true)}>
-          <span>Search</span><kbd>/</kbd>
+          <Icon name="search" /><span>Search</span><kbd>/</kbd>
         </button>
         <SyncState />
         <A to="/settings" class="profile" aria-label={`Profile and settings: ${app.store.profile?.name ?? "no profile"}`}>
-          {app.store.profile?.name ?? "Set up"}
+          <span class="initial" data-initial={[...(app.store.profile?.name ?? "?")][0]!.toUpperCase()} />
+          <span>{app.store.profile?.name ?? "Set up"}</span>
         </A>
       </header>
       {game && <GameNav game={game} path={path} />}
@@ -106,7 +110,18 @@ export function Waiting({ game }: { game: LoadedGame }): JSX.Element {
 }
 
 export function Missing(): JSX.Element {
-  return <section><h1>Nothing here</h1><p>This page doesn't exist. <A to="/">Go to the start page</A>.</p></section>;
+  return <section><h1>The trail ends here</h1><p class="lead">There's no page at this address. <A to="/">Go back to the start</A></p></section>;
+}
+
+/** The pages of a game a player can go to: its own, then the ones every game gets from the core. */
+export function sections(game: LoadedGame): { to: string; title: string; icon: string; about?: string | undefined }[] {
+  const has = game.manifest.capabilities;
+  const base = `/${game.manifest.id}`;
+  return [
+    ...game.module.pages.filter((p) => p.nav && has.includes(p.capability)).map((p) => ({ to: `${base}/${p.path}`, title: p.title, icon: p.capability, about: p.about })),
+    ...(has.includes("guides") ? [{ to: `${base}/guides`, title: "Guides", icon: "guides", about: "Short reads that keep spoilers hidden" }] : []),
+    ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress", icon: "progress", about: "Tell TrailNet how far you've come" }] : []),
+  ];
 }
 
 function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
@@ -116,18 +131,12 @@ function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Elemen
     const tab = nav.current?.querySelector<HTMLElement>("[aria-current]");
     if (nav.current && tab) nav.current.scrollLeft = tab.offsetLeft - nav.current.offsetLeft - (nav.current.clientWidth - tab.offsetWidth) / 2;
   }, [path]);
-  const has = game.manifest.capabilities;
   const base = `/${game.manifest.id}`;
-  const links = [
-    { to: base, title: game.manifest.name },
-    ...game.module.pages.filter((p) => p.nav && has.includes(p.capability)).map((p) => ({ to: `${base}/${p.path}`, title: p.title })),
-    ...(has.includes("guides") ? [{ to: `${base}/guides`, title: "Guides" }] : []),
-    ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress" }] : []),
-  ];
+  const links = [{ to: base, title: "Home", icon: "home" }, ...sections(game)];
   return (
     <nav class="tabs" ref={nav} aria-label={game.manifest.name}>
       {links.map((l) => (
-        <A key={l.to} to={l.to} aria-current={(l.to === base ? path === base : path.startsWith(l.to)) ? "page" : undefined}>{l.title}</A>
+        <A key={l.to} to={l.to} aria-current={(l.to === base ? path === base : path.startsWith(l.to)) ? "page" : undefined}><Icon name={l.icon} />{l.title}</A>
       ))}
     </nav>
   );
@@ -151,7 +160,7 @@ function Search({ onClose }: { onClose(): void }): JSX.Element {
     <dialog ref={ref} class="dialog search" aria-label="Search" onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       <input
-        type="search" placeholder="Characters, gear, guides" aria-label="Search" value={query} autofocus
+        type="search" placeholder="What are you looking for?" aria-label="Search" value={query} autofocus
         list={undefined} role="combobox" aria-expanded={hits.length > 0} aria-controls="hits" aria-activedescendant={hits.length ? `hit-${active}` : undefined}
         onInput={(e) => { setQuery(e.currentTarget.value); setActive(0); }}
         onKeyDown={(e) => {
@@ -168,7 +177,7 @@ function Search({ onClose }: { onClose(): void }): JSX.Element {
           </li>
         ))}
       </ul>
-      {query && hits.length === 0 && <p class="muted pad">No match in what you've unlocked so far.</p>}
+      {query && hits.length === 0 && <p class="muted pad">Nothing found in what you've unlocked so far.</p>}
     </dialog>
   );
 }
