@@ -10,6 +10,7 @@ announced for 2026-12-23.
 | Missions, order, prerequisites | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
 | Player showcase | Enka.Network, then Mihomo | on request | See "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
+| News and events | HoYoverse's in-game notice board | `news` | Works, no stated terms |
 | Current banners and dates | HoYoverse announcements, entered by hand | repo file | No automatic source |
 
 ## Mar-7th/StarRailRes
@@ -105,10 +106,33 @@ setting labelled community estimate. The often quoted 78.125% for light cones ha
 ## Banners
 
 There is no automatic source I'm willing to use. The client tables list banners with empty dates, HoYoverse's
-announcement pages load their text from a private API, and the rest are guide sites. The 4.8 dates come from a secondary
+announcement pages load their text from an undocumented API, and the rest are guide sites. The 4.8 dates come from a secondary
 report of the official preview, and the file says so. So banners are a small file,
 `games/hsr/content/banners.yaml`, taken from HoYoverse's announcements and shipped with releases. A local file on the
-server can update it at once. Expired and missing banners are labelled, and the calculator works without any.
+server can update it at once. The notice board below has the same dates, but only as text, so it isn't read into the calculator yet. Expired and missing banners are labelled, and the calculator works without any.
+
+## News and events
+
+**HoYoverse's in-game notice board.** `getAnnList` and `getAnnContent` under
+`https://sg-hkrpg-api.hoyoverse.com/common/hkrpg_global/announcement/api/`, checked on 2026-12-22. It's what the game client shows
+under Notices: version notes, events, warps and mission descriptions.
+
+- **Access:** public, without login, cookie or key. It isn't documented and states no terms, so it may change without
+  notice. TrailNet makes two requests per sync. The server expects a player id, and without one it returns a single notice.
+  TrailNet always sends `uid=1`, which belongs to nobody, and never yours.
+- **Schema:** the list has `ann_id`, `title`, `start_time` and `end_time`. The content is HTML made for the client.
+- **Times:** `<t class="t_gl">` is the same moment everywhere, given in UTC+8. `<t class="t_lc">` is the server's own time.
+  The list doesn't say which kind its `end_time` is, so the sync looks for the same time in the text. TrailNet uses the Europe server.
+  The results match the banner dates from the 4.8 preview.
+- **Event dates:** read from the "Event Period" lines of the version notes. "After the Version X update" becomes the start of
+  the maintenance plus the length it states.
+- **Left out:** the store notice, lines about paid offers, pictures (they can't be checked for spoilers) and links, which only work
+  inside the game.
+- **Spoilers:** `games/hsr/content/news.yaml` sorts notices by title. Names of characters, light cones, sets, missions and places follow
+  their own rules. All other text in story, event and version notices waits until the newest known story is finished,
+  except lines listed there as harmless. Event names aren't treated as story, but follow the rules for any name in them.
+- **Gaps:** only what's on the board now, with no archive. HoYoLAB's news list has more, but wasn't reachable from the build environment.
+- **Not used:** no guide sites, no news aggregators, no HoYoLAB account.
 
 ## Not tested live
 

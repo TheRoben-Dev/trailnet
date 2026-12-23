@@ -8,6 +8,7 @@ from typing import Any
 
 import httpx
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -16,7 +17,7 @@ from saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-resources, builds, quests, account = (part(GAME, n) for n in ("resources", "builds", "quests", "account"))
+resources, builds, quests, account, news = (part(GAME, n) for n in ("resources", "builds", "quests", "account", "news"))
 
 
 @pytest.fixture(scope="module")
@@ -174,3 +175,82 @@ def test_the_second_source_is_only_for_outages() -> None:
 def test_empty_showcase_is_not_an_error() -> None:
     result, _ = lookup({"detailInfo": {"uid": 700000002, "level": 30}, "ttl": 60})
     assert result.data["characters"] == [] and result.data["level"] == 30
+
+
+def board() -> tuple[dict[str, Any], dict[str, Any]]:
+    raw = read("notices")
+    return raw["list"], raw["content"]
+
+
+def feed(saved: dict[str, Any]) -> dict[str, Any]:
+    result: dict[str, Any] = GAME.server.build(saved, content)["news"]
+    return result
+
+
+def content(name: str) -> Any:
+    return yaml.safe_load((GAME.content / f"{name}.yaml").read_text("utf-8"))
+
+
+def test_news_dates(saved: dict[str, Any]) -> None:
+    data = feed(saved)
+    calendar = {e["name"]["text"]: e for e in data["calendar"]}
+    # The warp ends at 11:59 server time and the season at 03:59 UTC+8. banners.yaml has the same moments from another source.
+    assert calendar["Version 4.8 Event Warp: Phase I"]["to"] == "2027-01-13T10:59:00Z"
+    roll = calendar["Containment Starts With a Roll"]
+    assert (roll["from"], roll["to"], roll["level"]) == ("2027-01-13T11:00:00Z", "2027-01-31T19:59:00Z", 21)
+    # "After the Version 4.8 update" is the start of the maintenance plus the time it takes.
+    assert calendar["Gift of Odyssey"]["from"] == calendar["Version 4.8 Event Warp: Phase I"]["from"] == "2026-12-23T03:00:00Z"
+    assert calendar["Intersecting Melodies"]["to"] is None and calendar["Intersecting Melodies"]["until"] == "Before the end of Version 5.0"
+    assert calendar["Pure Fiction: Painted Mortal Realm"]["from"] == "2027-01-11T03:00:00Z"
+    assert data["version"] == "4.8" and len(calendar) == len(data["calendar"]) == 10
+
+
+def test_news_hides_what_it_does_not_know(saved: dict[str, Any]) -> None:
+    items = {i["id"]: i for i in feed(saved)["items"]}
+    mission, last = items["1495"], "m1054705"
+    assert mission["title"]["req"] == last and "Film Reel" not in mission["safeTitle"]
+    free = [news.plain(line) for b in mission["blocks"] if not b.get("req") for line in news.lines(b)]
+    assert "Trailblaze Level ≥ 21" in free and not any("Finality" in t or "Planarcadia" in t for t in free)
+    robin = next(b for b in items["1433"]["blocks"] if "will return" in str(b))
+    assert robin["refs"] == ["char:1512", "cone:23063"]
+    # Without any names to compare with, every notice is treated as story.
+    bare = feed({"news": saved["news"]})
+    assert all(i["title"].get("req") for i in bare["items"] if "Phase I" in i["title"]["text"]) and all(e["name"].get("req") for e in bare["calendar"])
+
+
+def test_news_never_sells(saved: dict[str, Any]) -> None:
+    data = feed(saved)
+    assert "1437" in {i["id"] for i in saved["news"]["items"]} and "1437" not in {i["id"] for i in data["items"]}
+    text = json.dumps(data, ensure_ascii=False)
+    assert not [w for w in ("Oneiric Shard", "Nameless Glory", "Nameless Medal", "Giftbox", "javascript:", "authkey") if w in text]
+
+
+def test_news_without_a_sync() -> None:
+    assert GAME.server.build({}, content)["news"] is None
+
+
+def test_news_rejects_a_changed_schema() -> None:
+    listing, bodies = board()
+    del listing["data"]["list"][0]["list"][0]["end_time"]
+    with pytest.raises(SourceError):
+        news.normalize(listing, bodies)
+    listing, bodies = board()
+    with pytest.raises(SourceError):
+        news.normalize({**listing, "retcode": -1}, bodies)
+    for part_ in ("list", "pic_list"):
+        listing["data"][part_] = []
+    with pytest.raises(SourceError):
+        news.validate(news.normalize(listing, bodies))
+
+
+def test_news_sends_no_account() -> None:
+    listing, bodies = board()
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=listing if request.url.path.endswith("getAnnList") else bodies)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        news.validate(news.fetch(client, None))
+    assert len(seen) == 2 and all(r.url.params["uid"] == "1" and "cookie" not in r.headers for r in seen)

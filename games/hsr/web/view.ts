@@ -1,5 +1,6 @@
 import type { Entity, Facts, Hidden, Req, See } from "@core/types";
 import { image, type ImageKind } from "./images";
+import { newsView } from "./news";
 import { base, unpack } from "./showcase";
 import type {
   Banner, Build, Files, Gear, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
@@ -102,9 +103,14 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
       from: b.from, to: b.to, source: b.source, checked: b.checked, local: b.local === true,
     };
   });
+  const maySee = (ref: string): boolean => {
+    const [kind, id = ""] = ref.split(":");
+    return kind === "char" ? charSeen(id) : kind === "cone" ? cones.has(id) : kind === "set" && sets.has(id);
+  };
   const clean = (s: string): string => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
   return {
     gameVersion: roster.gameVersion, characters, hiddenCharacters, cones, sets, gear, rates: files.rates, banners,
+    news: files.news ? newsView(files.news, { see, revealed, maySee }) : null,
     missing: {
       names: roster.missing.filter((id) => characters.has(id)).map((id) => characters.get(id)!.name),
       hidden: roster.missing.filter((id) => !characters.has(id)).length,

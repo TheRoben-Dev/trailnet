@@ -2,7 +2,7 @@
 
 from trailnet.games import ServerModule, Source
 
-from . import account, builds, quests, resources
+from . import account, builds, news, quests, resources
 from .dataset import build
 
 module = ServerModule(
@@ -13,6 +13,8 @@ module = ServerModule(
                "MIT, © 2024 Fribbels", builds.fetch, builds.validate),
         Source("quests", "turnbasedgamedata", "https://gitlab.com/Dimbreath/turnbasedgamedata",
                "no license stated; names and order only, content © COGNOSPHERE", quests.fetch, quests.validate),
+        Source("news", "HoYoverse in-game notices", "https://hsr.hoyoverse.com/en-us/news",
+               "no terms stated for this address; text © COGNOSPHERE", news.fetch, news.validate),
     ],
     build=build,
     account=account.lookup,

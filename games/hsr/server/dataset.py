@@ -7,6 +7,8 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
+from . import news
+
 log = logging.getLogger("trailnet.sync")
 CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown by default.
 
@@ -14,9 +16,9 @@ CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown b
 def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict[str, Any]:
     quests = inputs.get("quests") or load("quests")
     resources, builds = inputs.get("resources"), inputs.get("builds")
-    spoilers, farming = load("spoilers"), load("farming")
+    spoilers, farming, rules = load("spoilers"), load("farming"), load("news")
     points = {p["id"] for p in quests["points"]}
-    check_tags(spoilers, farming, points)
+    check_tags(spoilers, farming, rules, points)
     files: dict[str, Any] = {
         "progress": {"points": quests["points"], "chapters": quests["chapters"], "kinds": quests["kinds"]},
         "rates": load("rates"),
@@ -24,7 +26,8 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     }
     if resources is None:
         # Without the game's own names there is nothing to show, but progress, guides and the calculator work.
-        return files | {"roster": {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []},
+        roster: dict[str, Any] = {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []}
+        return files | {"roster": roster, "news": notices(inputs, rules, roster, quests),
                         "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}}
 
     released = (builds or {}).get("released", {})
@@ -59,14 +62,16 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
         if s["kind"] == "planar" and sid not in spoilers["sets"]:
             req = CLOSED
         sets[sid] = {**s, "places": places, "req": None if req == "open" else req}
+    roster = {"gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets, "missing": missing}
     return files | {
-        "roster": {
-            "gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets,
-            "missing": missing,
-        },
+        "roster": roster, "news": notices(inputs, rules, roster, quests),
         "gear": {k: resources[k] for k in ("relics", "main", "sub", "properties")},
         "builds": recommended,
     }
+
+
+def notices(inputs: dict[str, Any], rules: dict[str, Any], roster: dict[str, Any], quests: dict[str, Any]) -> dict[str, Any] | None:
+    return news.build(inputs["news"], rules, roster, quests) if "news" in inputs else None
 
 
 def moment(value: Any) -> datetime:
@@ -95,8 +100,8 @@ def leaves(req: Any) -> list[str]:
     return [f"(malformed: {req!r})"]
 
 
-def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], points: set[str]) -> None:
-    tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"])
+def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], rules: dict[str, Any], points: set[str]) -> None:
+    tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"], rules["terms"])
     for table in tables:
         for name, req in table.items():
             for leaf in leaves(req):

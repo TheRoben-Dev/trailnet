@@ -1,0 +1,53 @@
+# How notices from the game's own board are sorted and what they may show.
+#
+# With `story: true`, a notice's title and text stay hidden until the player has finished the newest story TrailNet
+# knows, except lines that match `safe` in full. With `story: false`, only what is named in it counts.
+# The first kind that matches the title wins.
+kinds:
+  - { match: "Store Update", label: Store, safeTitle: Store, story: true, skip: true } # TrailNet never urges anyone to spend.
+  - { match: "Update Details$", label: Version, safeTitle: Update notes, story: true, events: true }
+  - { match: "Event Warp|Warp Details", label: Warp, safeTitle: Warps, story: false, ends: true, calendar: true }
+  - { match: "Nameless Honor", label: Event, safeTitle: Nameless Honor, story: false, ends: true, calendar: true }
+  - { match: "Mission Description", label: Story, safeTitle: A new mission, story: true }
+  - { match: "Event Details|Event$|season of", label: Event, safeTitle: An event, story: true, ends: true }
+  - { match: "^Survey with Rewards|Fair Gaming Declaration|Project Astro-Warp", label: Notice, safeTitle: A notice, story: false }
+other: { label: Notice, safeTitle: A notice, story: true }
+
+# ⏱ stands for a time.
+safe:
+  - "Only shown as a picture in the game\\."
+  - "(\\d+\\. )?(New (Story|Characters|Light Cones|Outfits|Area|Events)|Others)"
+  - "Update and Compensation Details|Version Update Details|Adjustments and Optimizations|Bug Fixes|Update Time|Compensation Details|How to Update"
+  - "Characters and Enemies|Combat|Missions|Gameplay|Environment Visuals|System|Audio|Others"
+  - "(New Season )?Availability|Unlock Requirement|(Mission|Event|Limited-Time|Permanent) Rewards|Rewards Details|Event Details|Notes?"
+  - "(Limited-Time )?(Event Period|Start Date)|(Participation )?Requirements?"
+  - "Version [\\d.]+ will run from after the Version [\\d.]+ update until ⏱\\."
+  - "Begins at ⏱\\. The update will take approximately \\d+ hours\\."
+  - "(Server Maintenance|Bug) Compensation|Compensation: Stellar Jade ×\\d+"
+  - "Eligible Recipients: Trailblazers with Trailblaze Level ≥ \\d+ before ⏱"
+  - "※ Please (claim before the end of Version [\\d.]+|log in to claim the mail before ⏱)\\."
+  - "The Crew will issue the compensation via in-game mail to Trailblazers within \\d+ hours after the update is complete\\. Be sure to claim it in time\\."
+  - "(PC|Android|iOS|PS5®): .*"
+  - "((Limited-Time )?Event Period: |Availability: )?(After the Version [\\d.]+ update|Permanently available after the Version [\\d.]+ update|⏱)( [–—-] (⏱|Before (the end of )?Version [\\d.]+( ends)?))?"
+  - "(Requirement: )?Trailblaze Level ≥ \\d+"
+
+# Lines about paid offers are left out.
+sale: "Oneiric Shard|Giftbox|\\bBundle|discount|top-?up|Supply Pass|Nameless (Glory|Medal)|purchased in the store|Outfit Show Window"
+
+# Places and systems a notice may name, and when they stop being a spoiler. Characters, light cones, relic sets and
+# missions are found by their own names.
+terms:
+  "Xianzhou": m1021101
+  "Penacony": m1030701
+  "Amphoreus": m1040114
+  "Planarcadia": m1054007
+  "Astropolis": m1054506
+  "Forgotten Hall": m1011503
+  "Memory of Chaos": m1011503
+  "Pure Fiction": m1011503
+  "Apocalyptic Shadow": m1011503
+  "Treasures Lightward": m1011503
+  "Anomaly Arbitration": m1011503
+  "Simulated Universe": m1011503
+  "Divergent Universe": m1021501
+  "Currency Wars": m1021501

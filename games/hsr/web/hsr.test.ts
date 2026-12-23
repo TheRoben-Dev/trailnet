@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Facts } from "@core/types";
 import { finished, published, seeFor } from "../../../web/tests/data";
 import { plan } from "./farm";
+import { calendar, timeLeft, type News, type NewsItem } from "./news";
 import { check, idealSubs, maxRoll, pickBuild, scoreSlot, wears } from "./score";
 import { pack, unpack, type Account } from "./showcase";
 import { show, statSheet } from "./stats";
@@ -162,5 +163,46 @@ describe("farm next", () => {
     const names = (skip: string[]): string[] => plan(imported, new Set(skip)).stops.flatMap((s) => s.needs.map((n) => n.character));
     expect(names([])).toContain("1001");
     expect(names(["1001"])).not.toContain("1001");
+  });
+});
+
+describe("news", () => {
+  const news = (facts: Facts, revealed: string[] = [], shown?: { story: boolean; roster: boolean }): News => view(facts, revealed, shown).news!;
+  const notice = (n: News, id: string): NewsItem => n.items.find((i) => i.id === id)!;
+  it("keeps story out of titles and text until the newest story is done", () => {
+    for (const facts of [NEW, MIDWAY]) {
+      const n = notice(news(facts), "1495");
+      expect(n.title).toBe("A new mission");
+      expect(JSON.stringify(n)).not.toMatch(/Film Reel|Finality|Planarcadia/);
+      expect(JSON.stringify(n)).toContain("Trailblaze Level ≥ 21");
+    }
+    expect(notice(news(DONE), "1495").title).toContain("Film Reel");
+    expect(notice(news(NEW, [], { story: true, roster: false }), "1495").title).toContain("Film Reel");
+  });
+  it("never shows two markers in a row, and reveals one part at a time", () => {
+    const n = notice(news(NEW), "1498");
+    const markers = n.blocks.flatMap((b) => (b.t === "hidden" ? [b.key] : []));
+    expect(markers.length).toBeGreaterThan(1);
+    expect(n.blocks.some((b, i) => b.t === "hidden" && n.blocks[i + 1]?.t === "hidden")).toBe(false);
+    const after = notice(news(NEW, [markers[0]!]), "1498");
+    expect(after.blocks.flatMap((b) => (b.t === "hidden" ? [b.key] : []))).toEqual(markers.slice(1));
+    expect([n.title, after.title]).toEqual(["Update notes for version 4.8", 'Version 4.8 "Traveler from the Film Reel" Update Details']);
+  });
+  it("sorts the calendar by what ends or starts first", () => {
+    const { running, soon } = calendar(news(DONE), Date.parse("2026-12-24T12:00:00Z"));
+    expect(running[0]?.name).toBe("Version 4.8 Event Warp: Phase I");
+    expect(running.at(-1)?.name).toBe("Intersecting Melodies");
+    expect(soon[0]?.name).toBe("Apocalyptic Shadow: Militant Celestial");
+    expect(calendar(news(DONE), Date.parse("2027-04-01T00:00:00Z")).running.map((e) => e.name)).toEqual(["Intersecting Melodies"]);
+    expect(calendar(null)).toEqual({ running: [], soon: [] });
+  });
+  it("hides an endgame season from a new player", () => {
+    expect(news(NEW).calendar.filter((e) => isHidden(e.name))).toHaveLength(3);
+    expect(news(DONE).calendar.filter((e) => isHidden(e.name))).toHaveLength(0);
+  });
+  it("counts down", () => {
+    const now = Date.parse("2026-12-24T12:00:00Z");
+    expect(["2026-12-24T12:30:00Z", "2026-12-24T13:10:00Z", "2026-12-26T11:00:00Z", "2026-12-27T13:00:00Z"].map((t) => timeLeft(t, now)))
+      .toEqual(["under an hour", "1 hour", "47 hours", "3 days"]);
   });
 });

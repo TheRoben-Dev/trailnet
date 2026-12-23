@@ -16,7 +16,7 @@ import httpx
 from .files import read_json
 
 log = logging.getLogger("trailnet.games")
-CAPABILITIES = {"roster", "build-check", "account-import", "pull-calculator", "farming", "guides", "progress"}
+CAPABILITIES = {"roster", "build-check", "account-import", "pull-calculator", "farming", "guides", "news", "progress"}
 
 
 class SourceError(Exception):
