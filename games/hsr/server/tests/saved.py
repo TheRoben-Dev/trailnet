@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).parent / "fixtures"
-SERVER = HERE.parents[3] / "server"
+SERVER = HERE.parents[4] / "server"
 if str(SERVER) not in sys.path:
     sys.path.insert(0, str(SERVER))
 

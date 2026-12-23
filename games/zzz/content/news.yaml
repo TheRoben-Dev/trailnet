@@ -1,0 +1,28 @@
+# How notices from the game's own board are sorted and what they may show. The rules are the same as in
+# games/hsr/content/news.yaml. The first kind that matches the title wins.
+kinds:
+  - { match: "Update Details$", label: Version, safeTitle: Update notes, story: true, events: true }
+  - { match: "Channel", label: Channel, safeTitle: Channels, story: false, ends: true, calendar: true }
+  - { match: "Event Details|Event$", label: Event, safeTitle: An event, story: true, ends: true }
+other: { label: Notice, safeTitle: A notice, story: true }
+
+# The account level a line asks for, and the greeting that opens a notice.
+level: "Inter-Knot (?:Level|Lv\\.?) (?:≥ )?(\\d+)"
+greeting: "Dear Proxies,"
+
+# ⏱ stands for a time.
+safe:
+  - "Only shown as a picture in the game\\."
+
+# Lines about paid offers are left out.
+sale: "Monochrome|\\bBundle|\\bPack\\b|discount|top-?up|purchased in the (store|shop)|Inter-Knot Membership"
+
+# Places and systems a notice may name, and when they stop being a spoiler. Agents, W-Engines, drive discs and parts of
+# the story are found by their own names.
+terms:
+  "Shiyu Defense": q100302000
+  "Deadly Assault": q100303000
+  "Hollow Zero": q100301000
+  "Waifei Peninsula": q40821
+  "Yunkui Summit": q40821
+  "Miasma": q40821

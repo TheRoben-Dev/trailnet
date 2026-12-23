@@ -1,5 +1,5 @@
 # Snapshot of the synced mission list (docs/DATA_SOURCES.md), used by CI and before the first sync.
-# Refresh: python games/hsr/snapshot.py .state/data/sources/hsr/quests.json
+# Refresh: python games/shared/snapshot.py hsr .state/data/sources/hsr/quests.json
 {
 "gameVersion": "4.7",
 "kinds": {"companion": "Companion", "continuance": "Trailblaze Continuance", "main": "Trailblaze", "side": "Adventure", "trial": "Trial of Equilibrium"},
