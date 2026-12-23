@@ -71,7 +71,7 @@ for (const [name, path, from, height] of [
 test("spoilers", async ({ browser, request }) => {
   const { progress } = await live(request, "hsr");
   const page = await open(browser, request, { hsr: finished(progress, "m1030701") }, "/hsr/guides/guide-004", { width: 800, height: 800 });
-  await shoot(page, 'xpath=//*[@role="note" and @class="redacted"]/preceding::h2[1]', 520, `${OUT}/spoilers.jpg`);
+  await shoot(page, 'xpath=//*[@role="note" and @class="redacted"]/preceding::h2[1]', 265, `${OUT}/spoilers.jpg`);
 });
 
 test("header and phones", async ({ browser, request }) => {
