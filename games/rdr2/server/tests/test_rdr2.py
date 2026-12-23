@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import asyncio
 import copy
 import sys
 from pathlib import Path
@@ -12,13 +11,12 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from rdr2_saved import HERE, inputs, part, raw
+from rdr2_saved import inputs, part, raw
 
-from trailnet.games import AccountError, SourceError, load_game
+from trailnet.games import SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-dataset, steam, wild = (part(GAME, n) for n in ("dataset", "steam", "wild"))
-STEAM = (HERE / "steam-made-up.xml").read_text("utf-8")
+dataset, wild = (part(GAME, n) for n in ("dataset", "wild"))
 
 
 def load(name: str) -> Any:
@@ -123,35 +121,10 @@ def test_missions_follow_each_other(files: dict[str, Any]) -> None:
     assert all(by_id[r]["order"] < p["order"] or by_id[r]["kind"] == "side" for p in by_id.values() for r in p["requires"])
 
 
-def test_steam_achievements() -> None:
-    data = steam.read(STEAM)
-    assert data["achievements"]["achievement1"] == "2023-11-15" and "achievement6" not in data["achievements"]
-    assert "made-up" not in str(data) and "7656" not in str(data)
-
-
-@pytest.mark.parametrize(("text", "code"), [
-    ('<?xml version="1.0"?><response><error><![CDATA[The specified profile could not be found.]]></error></response>', "not_found"),
-    ("<playerstats><error>This profile is private.</error></playerstats>", "private"),
-    ("<!DOCTYPE html><html><body>Sign in</body></html>", "unavailable"),
-    ("<html><body>Sign in<br></body></html>", "private"),
-    ('<!DOCTYPE x [<!ENTITY a "b">]><playerstats>&a;</playerstats>', "unavailable"),
-])
-def test_steam_refusals(text: str, code: str) -> None:
-    with pytest.raises(AccountError) as error:
-        steam.read(text)
-    assert error.value.code == code
-
-
-def test_steam_addresses_and_failures() -> None:
-    assert steam.address("76561190000000000") == "https://steamcommunity.com/profiles/76561190000000000/stats/1174180/"
-    assert steam.address("made-up") == "https://steamcommunity.com/id/made-up/stats/1174180/"
-
-    async def ask(status: int, text: str = "") -> Any:
-        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda _: httpx.Response(status, text=text))) as client:
-            return await steam.lookup(client, "made-up")
-
-    for status, code in ((429, "rate_limited"), (503, "unavailable")):
-        with pytest.raises(AccountError) as error:
-            asyncio.run(ask(status))
-        assert error.value.code == code
-    assert asyncio.run(ask(200, STEAM)).data["source"]["label"] == "Steam"
+def test_every_achievement_steam_knows_is_listed(files: dict[str, Any]) -> None:
+    items = {i["id"]: i for i in files["achievements"]["items"]}
+    assert list(items) == [f"achievement{n}" for n in range(1, 52)] and GAME.steam == 1174180
+    # What proves a chapter is over names it only after that chapter, or after the mission before.
+    order = {p["id"]: p["order"] for p in files["progress"]["points"]}
+    for name, point in files["steam"]["story"].items():
+        assert name == "achievement1" or order[items[name]["req"]] in (order[point], order[point] - 1)

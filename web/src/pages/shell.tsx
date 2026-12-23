@@ -7,6 +7,7 @@ import { Scene } from "../core/scene";
 import { Notice } from "../core/ui";
 import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
+import { AchievementsPage } from "./achievements";
 import { GuidePage, GuidesPage } from "./guides";
 import { ProgressPage } from "./progress";
 import { RemindersPage } from "./reminders";
@@ -102,6 +103,7 @@ function Route({ path, game, id, section, params }: {
     return params[0] ? <GuidePage game={game} id={params[0]} /> : <GuidesPage game={game} />;
   }
   if (section === "progress" && game.manifest.capabilities.includes("progress")) return <ProgressPage game={game} />;
+  if (section === "achievements" && game.manifest.capabilities.includes("achievements")) return <AchievementsPage game={game} />;
   const page = game.module.pages.find((p) => p.path === section && game.manifest.capabilities.includes(p.capability));
   if (!page) return <Missing />;
   if (!game.ready) return <Waiting game={game} />;
@@ -128,12 +130,15 @@ export function sections(game: LoadedGame): { to: string; title: string; icon: s
   return [
     ...game.module.pages.filter((p) => p.nav && has.includes(p.capability)).map((p) => ({ to: `${base}/${p.path}`, title: p.title, icon: p.capability, about: p.about })),
     ...(has.includes("guides") ? [{ to: `${base}/guides`, title: "Guides", icon: "guides", about: "Short reads that keep spoilers hidden" }] : []),
+    ...(has.includes("achievements") ? [{ to: `${base}/achievements`, title: "Achievements", icon: "achievements", about: "What you've earned, and what's left" }] : []),
     ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress", icon: "progress", about: "Tell TrailNet how far you've come" }] : []),
   ];
 }
 
 /** How many places fit in the bar on phones and tablets. With more pages than that, the last place opens a sheet with the rest. */
 const BAR = 5;
+/** With more pages than this, the row with all of them needs a wider window. */
+const ROW = 11;
 
 function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
   const nav = useRef<HTMLElement>(null), sheet = useRef<HTMLDialogElement>(null);
@@ -146,18 +151,19 @@ function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Elemen
   const links = [{ to: base, title: "Home", icon: "home" }, ...sections(game)];
   const current = (l: { to: string }): "page" | undefined => (path === l.to || (l.to !== base && path.startsWith(`${l.to}/`)) ? "page" : undefined);
   const rest = links.length > BAR ? links.slice(BAR - 1) : [];
+  const many = links.length > ROW;
   const close = (): void => sheet.current?.close();
   useEffect(close, [path]);
   useEffect(() => {
     // The sheet belongs to the bar, so it goes when the window grows past it.
-    const wide = matchMedia("(width >= 64rem)");
+    const wide = matchMedia(`(width >= ${many ? 76 : 64}rem)`);
     wide.addEventListener("change", close);
     return () => wide.removeEventListener("change", close);
-  }, []);
+  }, [many]);
   // Wide windows show every link. On phones and tablets, CSS swaps the ones marked "rest" for the button.
   return (
     <>
-      <nav class="tabs" ref={nav} aria-label={game.manifest.name}>
+      <nav class={many ? "tabs many" : "tabs"} ref={nav} aria-label={game.manifest.name}>
         {links.map((l) => (
           <A key={l.to} to={l.to} class={rest.includes(l) ? "rest" : undefined} aria-current={current(l)}><Icon name={l.icon} />{l.title}</A>
         ))}

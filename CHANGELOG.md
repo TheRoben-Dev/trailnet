@@ -2,6 +2,16 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Achievements, a new page for every game, with an overview on the start page.
+- Red Dead Redemption 2: connect your public Steam profile once, and your achievements fill in by themselves and stay up to date. No login. A
+  profile you entered under Sync before is used right away.
+- Honkai: Star Rail and Zenless Zone Zero don't publish which achievements you have, so you tick those yourself, one by one or a whole group at once.
+- You can tick any achievement by hand. Steam never removes your ticks.
+- Achievements that would give the story away stay hidden, and so do the ones Star Rail itself keeps secret.
+- Games with many pages show More instead of the full row on windows narrower than about 1200 pixels.
+
 ## 0.6.0 (2026-12-23)
 
 - Red Dead Redemption 2, the first game with a map instead of builds. It needs no pictures, and its first sync takes seconds.

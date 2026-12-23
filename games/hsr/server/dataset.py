@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
-from . import news, upgrades, warps
+from . import achievements, news, upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
 CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown by default.
@@ -64,6 +64,8 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
             req = CLOSED
         sets[sid] = {**s, "places": places, "req": None if req == "open" else req}
     roster = {"gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets, "missing": missing}
+    if "achievements" in inputs:
+        files["achievements"] = achievements.build(inputs["achievements"], load("achievements"), roster, quests, rules["terms"])
     return files | {
         "roster": roster, "news": notices(inputs, rules, roster, quests),
         "banners": warps.banners(manual, inputs.get("news"), roster, news.newest(quests)),

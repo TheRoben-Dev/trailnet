@@ -8,21 +8,29 @@ from xml.etree import ElementTree
 
 import httpx
 
-from trailnet.games import AccountError, AccountResult
+from .games import AccountError, AccountResult
 
-APP = 1174180
+NAME = r"[a-z0-9_.:-]{1,100}"  # What a fact's key may hold.
 ID = r"[A-Za-z0-9_-]{2,32}"
 MAX = 2_000_000
 
 
-def address(who: str) -> str:
+def address(app: int, who: str) -> str:
     kind = "profiles" if re.fullmatch(r"7656119\d{10}", who) else "id"
-    return f"https://steamcommunity.com/{kind}/{who}/stats/{APP}/"
+    return f"https://steamcommunity.com/{kind}/{who}/stats/{app}/"
 
 
-async def get(client: httpx.AsyncClient, who: str) -> str:
+async def get(client: httpx.AsyncClient, app: int, who: str) -> str:
+    url = httpx.URL(address(app, who))
     try:
-        response = await client.get(address(who), params={"xml": "1", "l": "english"}, follow_redirects=True)
+        for _ in range(3):
+            response = await client.get(url, params={"xml": "1", "l": "english"})
+            if not response.has_redirect_location:
+                break
+            # Some games have a name of their own in the address. Steam sends us there and drops that we want XML.
+            url = url.join(response.headers["Location"])
+            if url.host != "steamcommunity.com" or url.scheme != "https":
+                raise AccountError("unavailable", 502, 300)
     except httpx.HTTPError as error:
         raise AccountError("unavailable", 502, 120) from error
     if response.status_code == 429:
@@ -32,8 +40,10 @@ async def get(client: httpx.AsyncClient, who: str) -> str:
     return response.text
 
 
-def read(text: str) -> dict[str, object]:
+def read(text: str) -> dict[str, dict[str, str | None]]:
     """Only which achievements are done and when. The profile's name and picture are left out."""
+    if "No stats are available at this time" in text:  # A web page, for a profile that doesn't own the game, for one.
+        raise AccountError("private", 403, 60)
     # Steam's answer has no document type. One would allow entities that grow without end.
     if "<!DOCTYPE" in text or "<!ENTITY" in text:
         raise AccountError("unavailable", 502, 300)
@@ -47,14 +57,15 @@ def read(text: str) -> dict[str, object]:
     found = root.find("achievements")
     if root.tag != "playerstats" or found is None:
         raise AccountError("private", 403, 60)
-    done = {}
+    done: dict[str, str | None] = {}
     for a in found.iter("achievement"):
         name, at = a.findtext("apiname", "").strip().lower(), a.findtext("unlockTimestamp", "").strip()
-        if a.get("closed") == "1" and re.fullmatch(r"achievement\d+", name):
-            done[name] = datetime.fromtimestamp(int(at), UTC).strftime("%Y-%m-%d") if at.isdigit() else None
+        if a.get("closed") == "1" and re.fullmatch(NAME, name):
+            known = at.isdigit() and int(at) > 1_000_000_000  # Steam gives 1 when it doesn't know the date.
+            done[name] = datetime.fromtimestamp(int(at), UTC).strftime("%Y-%m-%d") if known else None
     return {"achievements": done}
 
 
-async def lookup(client: httpx.AsyncClient, who: str) -> AccountResult:
-    data = read(await get(client, who))
-    return AccountResult({**data, "source": {"label": "Steam", "url": address(who)}}, 300)
+async def lookup(client: httpx.AsyncClient, who: str, app: int) -> AccountResult:
+    data = read(await get(client, app, who))
+    return AccountResult({**data, "source": {"label": "Steam", "url": address(app, who)}}, 300)
