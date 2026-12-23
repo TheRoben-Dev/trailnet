@@ -91,7 +91,7 @@ export function Shell(): JSX.Element {
         <Route path={path} game={game} id={id} section={section} params={params} />
       </main>
       <footer class="foot">
-        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games, Epic Games or any other maker of the games it covers."}</p>
+        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games, Epic Games, Digital Extremes or any other maker of the games it covers."}</p>
         <p><A to="/settings/about">Credits and licenses</A></p>
       </footer>
       {searching && <Search onClose={() => setSearching(false)} />}

@@ -37,6 +37,7 @@ MAX_BODY = 2_000_000
 MAX_CACHED_ACCOUNTS = 200
 ID = re.compile(r"[a-f0-9]{32}")
 STEAM = "~steam"  # Not a possible game id.
+LIVE = "~live"
 Lookup = Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]]
 IMMUTABLE = "public, max-age=31536000, immutable"
 
@@ -120,7 +121,7 @@ class Accounts:
         self.cache: dict[tuple[str, str], tuple[float, float, dict[str, Any]]] = {}
         self.failures: dict[tuple[str, str], tuple[float, AccountError]] = {}
         self.blocked: dict[str, float] = {}
-        self.locks = {g: asyncio.Lock() for g in [*games, STEAM]}
+        self.locks = {g: asyncio.Lock() for g in [*games, *(g + LIVE for g in games), STEAM]}
 
     async def get(self, game: str, account: str) -> dict[str, Any]:
         module = self.games[game].server
@@ -144,6 +145,13 @@ class Accounts:
         if app is None or not re.fullmatch(steam.ID, who):
             raise AccountError("invalid_id", 400)
         return await self._lookup(STEAM, f"{app}/{who.lower()}", partial(steam.lookup, app=app), who)
+
+    async def live(self, game: str) -> dict[str, Any]:
+        """The same answer for everybody. It has its own lock and back-off, so a limit on accounts doesn't stop it."""
+        ask = self.games[game].server.live
+        if ask is None:
+            raise AccountError("not_found", 404)
+        return await self._lookup(game + LIVE, "", lambda client, _: ask(client), "")
 
     async def _lookup(self, game: str, name: str, ask: Lookup, account: str) -> dict[str, Any]:
         key = (game, name)
@@ -306,6 +314,15 @@ def create_app(config: Config | None = None) -> Starlette:
         except AccountError as error:
             return problem(error.code, error.status, retryAfter=error.retry_after)
 
+    async def live(request: Request) -> Response:
+        game = request.path_params["game"]
+        if game not in games:
+            return problem("not_found", 404)
+        try:
+            return fresh(await accounts.live(game))
+        except AccountError as error:
+            return problem(error.code, error.status, retryAfter=error.retry_after)
+
     async def service_key(request: Request) -> Response:
         """Takes the key and never shows it again."""
         game, key = request.path_params["game"], (await body(request)).get("key")
@@ -427,6 +444,7 @@ def create_app(config: Config | None = None) -> Starlette:
         ("/api/profiles/{id}/exchange", exchange, ["POST"]),
         ("/api/games/{game}/account/{account}", account, ["GET"]),
         ("/api/games/{game}/steam/{account}", account, ["GET"]),
+        ("/api/games/{game}/live", live, ["GET"]),
         ("/api/games/{game}/key", service_key, ["POST"]),
         ("/api/push", push_key, ["GET"]),
         ("/api/push/{action}", push_device, ["POST"]),

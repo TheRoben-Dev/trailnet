@@ -1,6 +1,7 @@
 # Data sources
 
-Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2) and [Fortnite's](#fortnite).
+Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite) and
+[Warframe's](#warframe).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -353,3 +354,48 @@ measured again. The shop, the picture and the names update by themselves.
 - By display name on Epic, PlayStation or Xbox, for this season and all time. The player needs "Public Game Stats" on in Fortnite. No login.
 - The server's owner enters a key from dash.fortnite-api.com once, in the app. It stays in the server's database and is never sent back to a browser.
 - **Not tested live:** only the refusal without a key was seen. The rest follows the service's documentation and runs against invented answers.
+
+# Warframe
+
+Checked on 2026-12-23.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Warframes, weapons, companions, their parts and pictures | WFCD's `@wfcd/items` on npm, pictures from its GitHub repository | `items` | Works |
+| What drops where | Digital Extremes' public drop tables, as JSON by WFCD's warframe-drop-data | `drops` | Works |
+| Star chart, mastery of each place, lore texts | `warframe-public-export-plus` on npm | `codex` | Works |
+| Names of places, missions and modifiers | WFCD's warframe-worldstate-data | `nodes` | Works |
+| Open fissures, Sortie, Archon Hunt, Baro Ki'Teer | The game's own world state | on request | Works, seen on 2026-12-23: every place, mission and modifier of that evening was known |
+| A player's ranks and places | The game's own public profile | on request | Works for an account that doesn't exist. A real one is read as in published examples, not yet tried live |
+| Achievements: names and goals | Steam's list, compared | repo file | Works |
+| Which achievements a player has | Steam's public profile data | on request | Works, see TrailNet's Steam sync |
+| Quests and their order | The game's quest list, compared with the wiki | repo file | By hand, with every new quest |
+
+## What gives mastery
+
+- A Warframe, a companion or a vehicle gives 200 for each rank and a weapon 100. Most stop at rank 30, and Necramechs, Kuva, Tenet and Coda weapons at 40.
+- A place on the star chart gives its own amount once, and once more on the Steel Path. A junction gives 1,000 and a rank of an intrinsic 1,500.
+- Mastery Rank n needs 2,500 × n², and each Legendary rank after 30 another 147,500.
+- Things nobody can get any more count only for players who have them (`content/mastery.yaml`).
+
+## Drops
+
+- Chances are those of an intact relic. Refining moves them by the game's fixed steps, so TrailNet works those out itself.
+- A few enemies are listed without a chance. Those rows are left out.
+- Whether a relic is in the vault isn't stated anywhere. TrailNet says so when no mission drops it.
+
+## Live data
+
+The server asks the game when somebody has the page open, and one answer serves everyone for a minute and a half. Nothing asks in the background.
+
+## Player data
+
+- By account id, which the player finds on a page of warframe.com while signed in there. TrailNet reads the id from what they paste, in the browser, and drops the
+  rest. It never sees a password or a cookie.
+- The game's server blocks whoever asks often, so an answer is kept for an hour.
+- Quests aren't in the profile. Some places open only after a quest, so having been there proves it. TrailNet offers to mark those and never does so by itself.
+
+## Spoilers
+
+`content/spoilers.yaml` holds words and places with the quest that has to be finished first. It's checked against names in the whole drop table. When an update brings
+new enemies, places or weapons that give something away, add them there.

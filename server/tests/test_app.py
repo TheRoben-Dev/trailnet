@@ -158,6 +158,22 @@ def test_not_found_is_remembered(upstream: Upstream, client: TestClient) -> None
     assert client.get("/api/games/nothing/account/1").status_code == 404
 
 
+def test_live_data_is_shared_and_has_its_own_limit(config: Config, upstream: Upstream, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    assert client.get("/api/games/lanternfall/live").status_code == 404 and client.get("/api/games/nothing/live").status_code == 404
+    news = Upstream()
+    games = [replace(g, server=replace(g.server, account=upstream, live=lambda c: news(c, "all"))) for g in load_games(config.games)]
+    monkeypatch.setattr(app_module, "load_games", lambda _: games)
+    with TestClient(app_module.create_app(config)) as client:
+        upstream.error = AccountError("rate_limited", 429, 300)
+        assert client.get("/api/games/lanternfall/account/111").status_code == 429
+        assert [client.get("/api/games/lanternfall/live").json()["n"] for _ in range(2)] == [1, 1]
+        later = time.time() + 301
+        monkeypatch.setattr(app_module.time, "time", lambda: later)
+        news.error = AccountError("unavailable", 502, 60)
+        answer = client.get("/api/games/lanternfall/live").json()
+        assert answer["stale"] is True and answer["n"] == 1
+
+
 def test_the_steam_answer_is_cached_per_game_and_the_limit_covers_all(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     asked: list[tuple[int, str]] = []
 
