@@ -119,15 +119,15 @@ def normalize(raw: dict[str, list[tables.Row]], text: dict[str, str]) -> dict[st
             item = str(r["drops"][0][0]) if r["drops"] else ""
             if (kind := kind_of(item)) in costs:
                 costs[kind].add(r[kind])
-            if item in used and (title := name(text, f"BossBattle_QuestName_{r['stage']}")):
-                places.setdefault(item, []).append(title)
+            if item in used and (boss := name(text, f"BossBattle_QuestName_{r['stage']}")):
+                places.setdefault(item, []).append(boss)
         items = {}
         for iid in sorted(used):
-            if title := name(text, named[iid]["name"]):
-                items[iid] = {"name": title, "rarity": named[iid]["rarity"] + 1, "kind": kind_of(iid), "places": places.get(iid, [])}
+            if called := name(text, named[iid]["name"]):
+                items[iid] = {"name": called, "rarity": named[iid]["rarity"] + 1, "kind": kind_of(iid), "places": places.get(iid, [])}
         cleanup = [
-            {"id": str(r["stage"]), "name": title, "weak": [ELEMENTS[e] for e in r["weak"]], "sets": [str(s) for s in r["sets"]]}
-            for r in t[CLEANUP] if (title := name(text, f"DoubleElite_QuestName_{r['stage']}"))
+            {"id": str(r["stage"]), "name": stage, "weak": [ELEMENTS[e] for e in r["weak"]], "sets": [str(s) for s in r["sets"]]}
+            for r in t[CLEANUP] if (stage := name(text, f"DoubleElite_QuestName_{r['stage']}"))
         ]
         engine_exp = {str(q + 1): curve([r for r in t[ENGINE_EXP] if r["rarity"] == q]) for q in rarities}
         return {

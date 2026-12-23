@@ -21,7 +21,13 @@ jobs:
       - run: ruff check --config server/pyproject.toml testing deploy/trailnetctl deploy/changelog.py
       - run: mypy
         working-directory: server
-      - run: MYPYPATH=server mypy --strict --explicit-package-bases --namespace-packages games/hsr/server/*.py
+      - name: Types of the game modules
+        run: |
+          mkdir "$RUNNER_TEMP/types" && ln -s "$PWD/games/shared/server" "$RUNNER_TEMP/types/trailnet_shared"
+          export MYPYPATH="server:$RUNNER_TEMP/types"
+          for path in games/shared games/hsr games/zzz; do
+            mypy --strict --explicit-package-bases --namespace-packages "$path"/server/*.py
+          done
       - run: python -m pytest -q
         working-directory: server
       - name: Game modules, content and spoiler tags

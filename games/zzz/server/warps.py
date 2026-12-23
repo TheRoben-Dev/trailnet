@@ -15,10 +15,11 @@ from typing import Any
 import httpx
 from trailnet_shared import notices
 from trailnet_shared.banners import merge, remember
-from trailnet_shared.notices import validate  # noqa: F401
+from trailnet_shared.notices import validate
 
 from . import news
 
+__all__ = ["banners", "fetch", "read", "validate"]
 log = logging.getLogger("trailnet.sync")
 Warp = dict[str, Any]
 

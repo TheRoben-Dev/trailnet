@@ -31,3 +31,11 @@ run gives on the side, such as Credits from bosses, isn't subtracted, so totals 
 
 An import fills in levels, traces and the light cone. Changes you make are saved with the plan. The next import replaces
 the starting point and keeps the goal. What you have and what your runs drop is shared by all plans.
+
+## Zenless Zone Zero
+
+The counting is shared (`games/shared/web/upgrade.ts`). `games/zzz/web/upgrade.ts` has the levels and where things come from.
+
+- Skills need an agent level, not a promotion, so a goal can raise the level.
+- Certification seals, chips and W-Engine components turn into the next rarity three for one. The Denny that takes isn't counted.
+- Hamster Cage Passes and other rewards have no place to farm, so they're listed apart from the Battery Charge.

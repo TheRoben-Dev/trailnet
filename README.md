@@ -1,13 +1,14 @@
 # TrailNet
 
-A self-hosted game companion you install as an app. It starts with Honkai: Star Rail and is built so other games can be
-added without changing the core.
+A self-hosted game companion you install as an app. It covers Honkai: Star Rail and Zenless Zone Zero,
+and is built so other games can be added without changing the core.
 
 - **Build check:** import your public showcase by UID and see what holds each character back, with the math shown.
-  Set speed targets, and see how your relics improve.
+  Set speed targets, and see how your relics and drive discs improve.
 - **Farm next:** where farming would help your characters most.
-- **Upgrades:** what a character still needs for the level and traces you want, and the Trailblaze Power it takes.
-- **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns.
+- **Upgrades:** what a character still needs for the level and traces you want, and the Trailblaze Power or Battery Charge it takes.
+- **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns, or for weaknesses you
+  choose.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
 - **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.

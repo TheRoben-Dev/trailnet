@@ -11,6 +11,10 @@ games/<id>/
   content/             YAML files, and guides/*.md
 ```
 
+Games that work alike can share code in `games/shared`: the pull calculator, planner, news, build history and upgrades in `web/`, and notices,
+channels and reminders in `server/`, imported as `trailnet_shared`. It knows no game. Each one passes in its own words and rules, as
+`games/zzz/web/pulls.tsx` does. The core doesn't depend on it.
+
 Only code in this repository runs. Nothing is loaded at run time, and a new module ships with the next release.
 
 ## game.json
@@ -107,4 +111,5 @@ cd server && ../.venv/bin/python -m trailnet.cli check
 ```
 
 It fails on unknown progress points, missing metadata, bad links and data that doesn't build. GitHub runs it on every push.
-Put saved responses from the real source in `server/tests/fixtures`, and add the tests to `testpaths` in `server/pyproject.toml`.
+Put saved responses from the real source in `server/tests/fixtures`, and add the tests to `testpaths` in `server/pyproject.toml`. To run the
+game in the browser tests, add its saved data to `SAVED` in `testing/e2e_server.py` and `testing/published.py`.

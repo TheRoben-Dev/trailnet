@@ -196,7 +196,7 @@ test("a new source is waiting, not failed, and shows up once it has synced", asy
     await route.fulfill({ response, json: index });
   });
   const page = await openAs(context, await profile(request, "New source"), "/settings/updates");
-  const source = page.locator("li", { hasText: "HoYoverse in-game notices" });
+  const source = page.locator("li", { hasText: "HoYoverse in-game notices" }).first(); // Star Rail comes first.
   await expect(source).toContainText("waiting for its first sync");
   await expect(source).not.toContainText("failed");
   await visit(page, "/hsr");

@@ -28,7 +28,7 @@ from .guides import compile_guides
 log = logging.getLogger("trailnet.sync")
 FORMAT = 1
 KEEP_VERSIONS = 3
-MAX_ASSET = 3_000_000
+MAX_ASSET = 4_000_000
 
 
 def published_root(data: Path) -> Path:

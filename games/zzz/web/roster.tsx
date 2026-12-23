@@ -63,7 +63,7 @@ function Browse({ game }: { game: Game }): JSX.Element {
 function Tile({ c }: { c: SafeCharacter }): JSX.Element {
   return (
     <A to={`/zzz/agents/${c.id}`} class={`tile e-${c.element.toLowerCase()} ${c.owned ? "owned" : ""}`}>
-      <Picture kind="preview" id={c.id} name={c.name} size={240} morph />
+      <Picture kind="card" id={c.id} name={c.name} size={240} morph />
       {c.owned && <b class="own">Owned{c.eidolon !== undefined ? ` · M${c.eidolon}` : ""}</b>}
       <span class="tile-text"><Rank n={c.rarity} /><strong>{c.name}</strong><small>{c.element} · {c.path}</small></span>
     </A>

@@ -2,6 +2,17 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Zenless Zone Zero, with the same pages as Star Rail: build check from your public showcase, Farm next, Upgrades, Teams, Agents,
+  pull calculator and planner, news, reminders, progress and three draft guides.
+- The build check uses the recommendations the game itself shows for each agent. Those exist up to version 3.2 for now, so newer agents
+  have stats and channels but no score yet.
+- Teams picks squads of three whose Additional Abilities work together, up to three squads at once. For Shiyu Defense and Deadly
+  Assault you enter the weaknesses, because no permitted source has them.
+- Channel dates and events come from the game's own notices.
+- The first sync takes longer and needs about 100 MB more for the new pictures.
+
 ## 0.3.0 (2026-12-23)
 
 After the update, open Build check and press Refresh once. That fills in your trace levels for Upgrades.

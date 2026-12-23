@@ -1,5 +1,7 @@
 # Scoring
 
+This page describes Star Rail. [Zenless Zone Zero](#zenless-zone-zero) counts the same way with a few differences.
+
 The build check compares what a character wears with the recommendation in the synced source (Fribbels HSR Optimizer).
 Substat weights, accepted main stats and sets come from there. The points below are TrailNet's own choice. The score is a
 guide to what to fix first, not a damage number.
@@ -94,3 +96,25 @@ a change in the score is always a change in the gear.
 - The light cone part looks only at Path and level. The source doesn't rank light cones.
 - Four fifths for a 4★ relic, the 70 line, the 10 points for speed and the split 75/10/5/5/5 are judgment calls. They're
   constants at the top of `games/hsr/web/score.ts`.
+
+## Zenless Zone Zero
+
+What a good build has comes from the recommendations the game shows for each agent. The code is `games/zzz/web/score.ts`.
+
+| Part | Points |
+|---|---|
+| Six drive discs, averaged | 75 |
+| A recommended 4-piece set | 10 |
+| The 2-piece set that goes with it | 5 |
+| Agent level, of 60 | 5 |
+| W-Engine level, of 60, if it matches the specialty | 5 |
+
+- **Main stat, 40.** Discs 1 to 3 have only one option. An A-Rank disc gets four fifths.
+- **Substats, 60.** Every roll of a stat is the same size, so rolls are counted and not measured. The game names the stats without weights,
+  so each recommended one counts as 1. The ideal is a roll in each recommended substat the disc can have, plus its five upgrades.
+- **Sets.** Often several pairs are recommended. The one the agent is closest to counts.
+
+**Example.** Disc 6 with ATK% at +15 and three rolls in CRIT stats, for an agent who wants CRIT Rate, CRIT DMG and ATK%. The main stat gives 40. ATK% can't be
+a substat too, so the ideal is 2 + 5 = 7, and 60 × 3 ÷ 7 = 25.7. The disc scores 65.7.
+
+Farm next ranks Routine Cleanup stages by the points their sets could still add. There are no speed targets.

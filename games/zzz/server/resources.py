@@ -108,6 +108,8 @@ def assets(inputs: dict[str, Any]) -> dict[str, str]:
     """Every game image TrailNet shows. This and `images.ts` are the only places that know about images."""
     data = inputs.get("resources") or {}
     files = {f"character/{i}.png": a["images"]["icon"] for i, a in data.get("agents", {}).items()}
+    # The full art is over a megabyte each, too much for a page that lists everyone. The site has a smaller crop under a matching name.
+    files |= {f"card/{i}.png": a["images"]["icon"].replace("IconRoleCircle", "IconRoleSelect") for i, a in data.get("agents", {}).items()}
     files |= {f"preview/{i}.png": a["images"]["preview"] for i, a in data.get("agents", {}).items()}
     files |= {f"cone/{i}.png": e["image"] for i, e in data.get("engines", {}).items()}
     files |= {f"set/{i}.png": s["image"] for i, s in data.get("sets", {}).items()}
