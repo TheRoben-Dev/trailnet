@@ -128,7 +128,7 @@
   }
   .empty { color: var(--muted); border: 1.5px dashed var(--line); border-radius: var(--round); padding: .8rem 1.1rem; }
   .provenance { font-size: .9rem; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; button { min-height: 2.5rem; padding: .3rem 1.05rem; &[aria-pressed=true] { background: var(--accent); border-color: transparent; color: var(--on-accent); } } }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; button { min-height: 2.5rem; padding: .3rem 1.05rem; small { font-variant-numeric: tabular-nums; } &[aria-pressed=true] { background: var(--accent); border-color: transparent; color: var(--on-accent); small { color: inherit; } } } }
   .scroll-x { overflow-x: auto; }
 
   .games, .list, .checks, .history, .shortcuts { list-style: none; padding: 0; margin: 1.1rem 0; }
@@ -141,7 +141,9 @@
       &:hover { border-color: color-mix(in oklab, var(--accent) 65%, var(--line)); background: color-mix(in oklab, var(--accent) 8%, var(--raise)); strong { color: var(--accent); } }
     } }
   }
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; margin-top: .5rem; > span { border: 1px solid var(--line-strong); border-radius: 99rem; padding: .05rem .65rem; color: var(--muted); &.warn-text { color: var(--warn); border-color: currentColor; } } }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; margin-top: .5rem; list-style: none; padding: 0; > :is(span, li) { border: 1px solid var(--line-strong); border-radius: 99rem; padding: .05rem .65rem; color: var(--muted); &.warn-text { color: var(--warn); border-color: currentColor; } } }
+  .badge > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .find-guide { display: block; max-width: 32rem; margin-top: 1.2rem; }
   .shortcuts { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
     a { display: flex; gap: .9rem; align-items: center; height: 100%; padding: .9rem 1rem; color: var(--text); text-decoration: none; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); box-shadow: var(--shade);
       strong { font: 600 1.12rem/1.2 var(--head); display: block; } small { line-height: 1.35; margin-top: .15rem; }

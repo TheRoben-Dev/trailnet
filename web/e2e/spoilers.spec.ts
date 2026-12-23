@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { finished, published, seeFor } from "../tests/data";
 import type { Facts, Req } from "../src/core/types";
@@ -11,6 +12,9 @@ const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-
 interface Roster { characters: Record<string, { name: string; req?: Req; twin?: string }>; cones: Record<string, { name: string; req?: Req }>; sets: Record<string, { name: string; req?: Req; places: { name: string; req?: Req }[] }> }
 const roster = hsr.roster as Roster;
 const materials = (hsr.upgrades as { items: Roster["sets"] }).items;
+/** Guest characters the content calls free of story. The saved roster is older than some, and then their banner falls back to a mission. */
+const spoilers = readFileSync("../games/hsr/content/spoilers.yaml", "utf8");
+const guests = new Set(hsr.guides.guides.filter((g) => g.refs.some((r) => spoilers.includes(`"${r.replace("char:", "")}": open`))).map((g) => g.title.split(":")[0]!));
 /** Every name a profile must not see. Mission titles count once the mission can't be started yet. */
 function secrets(facts: Facts): string[] {
   const see = seeFor(hsr.progress, facts), done = new Set(Object.keys(facts).map((k) => k.slice(2)));
@@ -22,7 +26,7 @@ function secrets(facts: Facts): string[] {
     ...Object.values(roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...Object.values(roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...gear.flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
-    ...(hsr.banners as { name?: string; req?: Req }[]).filter((b) => b.name && b.req && !see(b.req, "roster")).map((b) => b.name!),
+    ...(hsr.banners as { name?: string; req?: Req }[]).filter((b) => b.name && !guests.has(b.name) && b.req && !see(b.req, "roster")).map((b) => b.name!),
     ...closed.map((p) => p.title).filter((t) => t.length > 5 && ![...open].some((o) => o.includes(t))),
     ...hsr.guides.guides.filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
   ];
@@ -39,6 +43,26 @@ const PROFILES: [string, Facts, Facts, string[]][] = [
 async function everything(page: Page): Promise<string> {
   const html = await page.evaluate(() => document.documentElement.outerHTML + [...document.querySelectorAll("input, select, textarea")].map((e) => (e as HTMLInputElement).value).join(" "));
   return [html, await page.locator("body").ariaSnapshot(), await page.title(), page.url()].join("\n");
+}
+
+/** The markup and title of every guide, opened one after another without loading the app again. There are hundreds. */
+async function readAll(page: Page, game: string, guides: { id: string }[]): Promise<string> {
+  await visit(page, `/${game}/guides`);
+  const pages = await page.evaluate(async (paths) => {
+    const read: string[] = [];
+    for (const path of paths) {
+      history.pushState(null, "", path);
+      dispatchEvent(new PopStateEvent("popstate"));
+      await new Promise((done) => setTimeout(done));
+      await new Promise(requestAnimationFrame);
+      read.push(`${document.title}\n${document.querySelector("article")?.outerHTML ?? ""}`);
+    }
+    return read;
+  }, guides.map((g) => `/${game}/guides/${g.id}`));
+  expect(pages.filter((p) => !p.includes("guide-head"))).toEqual([]);
+  // Guides the player can read each show their own title, so a page that never changed would be noticed.
+  expect(new Set(pages).size).toBeGreaterThan(game === "lanternfall" ? 0 : 20);
+  return pages.join("\n");
 }
 
 async function search(page: Page, words: string[]): Promise<string> {
@@ -78,12 +102,13 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     const hidden = secrets(hsrFacts);
     let seen = "";
     const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
-      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
+      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides"];
     for (const path of paths) {
       await visit(page, `/hsr${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
       seen += await everything(page);
     }
+    seen += await readAll(page, "hsr", hsr.guides.guides);
     seen += await search(page, hidden.slice(0, 80));
     const text = seen.toLowerCase().replaceAll("&amp;", "&");
     expect(hidden.filter((n) => text.includes(n.toLowerCase()))).toEqual([]);
@@ -105,11 +130,12 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     ];
     let seen = "";
     for (const path of ["", "/agents", "/agents/1191", "/agents/1371", "/agents/1601", "/gear/set-32500", "/gear/set-33100", "/gear/cone-14137", "/check", "/farm", "/teams", "/upgrades/1191", "/upgrades/1371", "/warps", "/pulls", "/news", "/news/266", "/news/1373", "/news/267",
-      "/progress", "/guides", ...zzz.guides.guides.map((g) => `/guides/${g.id}`)]) {
+      "/progress", "/guides"]) {
       await visit(page, `/zzz${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
       seen += await everything(page);
     }
+    seen += await readAll(page, "zzz", zzz.guides.guides);
     seen += await search(page, hidden.slice(0, 80));
     // Names the player may see can hold a hidden one, like Shining Aria. And search covers Star Rail, which has two of the agents as guests.
     const open = [...Object.values(sets).filter((s) => !s.req || see(s.req)), ...Object.values(roster.characters).filter((c) => !c.req)].map((x) => x.name).filter((n) => hidden.some((h) => n.includes(h)));

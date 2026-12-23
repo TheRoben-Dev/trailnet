@@ -3,6 +3,8 @@ id: guide-033
 topic: system
 title: "Gold and Gears: build your own dice"
 summary: A Simulated Universe where you choose what the die can roll.
+safeTitle: A guide beyond your trail
+requires: m4030001
 gameVersion: "4.7"
 sources:
   - label: "The game's own rules, tutorials and enemy texts, through turnbasedgamedata"

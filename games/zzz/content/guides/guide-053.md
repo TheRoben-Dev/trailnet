@@ -3,6 +3,8 @@ id: guide-053
 topic: endgame
 title: "Shiyu Defense: fast fights, two kinds of node"
 summary: Stable Nodes stay, Critical Nodes change. How to plan for the clock.
+safeTitle: An endgame guide beyond your progress
+requires: q100302000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"

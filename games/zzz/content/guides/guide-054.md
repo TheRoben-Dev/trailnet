@@ -3,6 +3,8 @@ id: guide-054
 topic: endgame
 title: "Deadly Assault: three bosses, three squads"
 summary: One boss at a time for points, agents locked after each. How to split your roster.
+safeTitle: An endgame guide beyond your progress
+requires: q100303000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"

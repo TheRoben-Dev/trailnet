@@ -3,6 +3,8 @@ id: guide-032
 topic: system
 title: "Swarm Disaster: watch the countdown"
 summary: A Simulated Universe on a board, where each step costs time.
+safeTitle: A guide beyond your trail
+requires: m4030001
 gameVersion: "4.7"
 sources:
   - label: "The game's own rules, tutorials and enemy texts, through turnbasedgamedata"

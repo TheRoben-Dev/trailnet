@@ -3,6 +3,8 @@ id: guide-036
 topic: beginner
 title: Where to spend Trailblaze Power
 summary: What each activity costs, and a sensible order from new account to finished team.
+safeTitle: A guide beyond your trail
+requires: m4030001
 gameVersion: "4.7"
 sources:
   - label: "The game's own rules, tutorials and enemy texts, through turnbasedgamedata"

@@ -3,6 +3,8 @@ id: guide-055
 topic: endgame
 title: "Hollow Zero: what to get out of a run"
 summary: Resonia, Pressure, Investigation Points and where the weekly rewards are.
+safeTitle: An endgame guide beyond your progress
+requires: q100302000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"

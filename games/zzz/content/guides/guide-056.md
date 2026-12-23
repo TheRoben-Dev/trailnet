@@ -3,6 +3,8 @@ id: guide-056
 topic: endgame
 title: "Simulated Battle Trial: a tower where HP doesn't come back"
 summary: Five floors at a time without healing in between, and an endless part after floor 25.
+safeTitle: An endgame guide beyond your progress
+requires: q100303000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"

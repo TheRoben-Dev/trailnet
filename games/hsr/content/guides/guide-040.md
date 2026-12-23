@@ -3,6 +3,8 @@ id: guide-040
 topic: beginner
 title: "Equilibrium Level: when to raise it"
 summary: The trials, what gets better, and what gets harder.
+safeTitle: A guide beyond your trail
+requires: m4030001
 gameVersion: "4.7"
 sources:
   - label: "The game's own rules, tutorials and enemy texts, through turnbasedgamedata"

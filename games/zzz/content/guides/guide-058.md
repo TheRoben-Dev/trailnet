@@ -3,6 +3,8 @@ id: guide-058
 topic: endgame
 title: "Expert Challenge: 60 pieces per agent"
 summary: The cheapest run in the game, Burnout Mode, and how to fight the early ones.
+safeTitle: An endgame guide beyond your progress
+requires: q100302000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"

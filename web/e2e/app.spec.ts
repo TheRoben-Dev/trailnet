@@ -237,6 +237,26 @@ test("ZZZ: an import gives scores, places to farm and a squad, offline", async (
   await expect(page.getByText("No full squad is left for this")).toBeVisible();
 });
 
+test("guides: search, topics and going back to the same list", async ({ context, request }) => {
+  const p = await profile(request, "Reader", { zzz: finished(zzz.progress, "q100302000") });
+  const page = await openAs(context, p, "/zzz/guides");
+  const cards = page.locator("main .list a");
+  await expect(page.getByRole("heading", { name: "Later on" })).toBeVisible();
+  await page.getByRole("button", { name: /^Show all \d+: Characters/ }).click();
+  await expect(page.getByRole("button", { name: /^Characters/ })).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Find a guide").fill("ellen");
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("button", { name: /^All/ }).click();
+  await expect(cards.filter({ hasText: "An Ice squad around Ellen" })).toBeVisible();
+  await cards.filter({ hasText: "An Ice squad around Ellen" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("An Ice squad around Ellen");
+  await page.goBack();
+  await expect(page.getByLabel("Find a guide")).toHaveValue("ellen");
+  // Somebody the player hasn't met can't be found, and the page doesn't say that they exist.
+  await page.getByLabel("Find a guide").fill("yixuan");
+  await expect(page.getByText("No guide you can read yet fits that")).toBeVisible();
+});
+
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
   test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);

@@ -3,6 +3,8 @@ id: guide-052
 topic: endgame
 title: "A weekly plan, in order of what you'd miss"
 summary: What resets when, and what to do first if you only have a few evenings.
+safeTitle: An endgame guide beyond your progress
+requires: q100303000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"

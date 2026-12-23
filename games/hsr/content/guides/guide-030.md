@@ -3,6 +3,8 @@ id: guide-030
 topic: system
 title: "Simulated Universe: pick a Path and collect its Blessings"
 summary: How a run works, what to choose, and where planar ornaments come from.
+safeTitle: A guide beyond your trail
+requires: m4030001
 gameVersion: "4.7"
 sources:
   - label: "The game's own rules, tutorials and enemy texts, through turnbasedgamedata"

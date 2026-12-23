@@ -3,6 +3,8 @@ id: guide-034
 topic: system
 title: "Unknowable Domain: Scepters do the work"
 summary: Pick a Scepter, fill it with Components, and mind the extra cycles.
+safeTitle: A guide beyond your trail
+requires: m4030001
 gameVersion: "4.7"
 sources:
   - label: "The game's own rules, tutorials and enemy texts, through turnbasedgamedata"

@@ -41,4 +41,4 @@ A patrol costs 60 Battery Charge and drops both of its sets, so the best one is 
 - **Hunter and Hound** for [Shockstar Disco](set:31200), if you're building a Stun agent.
 - **Iron Law and Outlaws** when you want one set for an attacker who lives from Basic Attacks and one for a Support.
 
-Fight a patrol with an attribute its enemies are weak to. The Upgrades page shows which.
+Fight a patrol with an attribute its enemies are weak to. Farm next shows which.

@@ -4,6 +4,7 @@ import type { LoadedGame } from "../core/app";
 import { Blocks, headings } from "../core/guide";
 import { Icon } from "../core/icons";
 import { A } from "../core/router";
+import type { Entity, SafeGuide } from "../core/types";
 import { Notice, Redacted, useTitle } from "../core/ui";
 import { Missing, Waiting } from "./shell";
 
@@ -12,37 +13,116 @@ const TOPICS: Record<string, string> = {
   endgame: "Endgame", quest: "Story",
 };
 
+const ORDER = Object.keys(TOPICS);
+/** How many guides a topic shows before you ask for the rest. */
+const FEW = 6;
+/** What was chosen last in each game, so that going back from a guide leads to the same list. */
+const kept = new Map<string, { text: string; topic: string }>();
+
 export function GuidesPage({ game }: { game: LoadedGame }): JSX.Element {
-  const [topic, setTopic] = useState("");
+  const [chosen, setChosen] = useState(kept.get(game.manifest.id) ?? { text: "", topic: "" });
   useTitle(`${game.manifest.name} guides`);
   if (!game.ready) return <Waiting game={game} />;
-  const topics = [...new Set(game.guides.map((g) => g.topic))];
-  const shown = game.guides.filter((g) => !topic || g.topic === topic);
+  const choose = (change: Partial<typeof chosen>): void => {
+    const next = { ...chosen, ...change };
+    kept.set(game.manifest.id, next);
+    setChosen(next);
+  };
+  const open = game.guides.filter((g) => !g.hidden);
+  const topics = [...new Set(open.map((g) => g.topic))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const topic = topics.includes(chosen.topic) ? chosen.topic : "";
+  const words = spaced(chosen.text).split(" ").filter(Boolean);
+  const found = open.filter((g) => {
+    const about = g.refs.map((ref) => entity(game, ref)).map((e) => `${e?.name ?? ""} ${e?.label ?? ""} ${e?.keywords ?? ""}`);
+    const text = spaced(`${g.title} ${g.summary} ${TOPICS[g.topic] ?? ""} ${about.join(" ")}`);
+    return words.every((w) => text.includes(` ${w}`));
+  });
+  const shown = found.filter((g) => !topic || g.topic === topic);
+  const drafts = open.length > 0 && open.every((g) => g.status === "draft");
+  // What's true for most of them is said once above the list, and not on every card.
+  const dated = open.filter((g) => g.outdated).length > open.length / 2;
+  const later = new Map<string, number>();
+  for (const g of game.guides) if (g.hidden) later.set(g.title, (later.get(g.title) ?? 0) + 1);
+  const grouped = !topic && words.length === 0;
   return (
     <section>
       <h1>Guides</h1>
       <p class="lead">Short, original reads. Anything beyond your progress stays hidden until you get there.</p>
-      <div class="chips" role="group" aria-label="Topic">
-        {["", ...topics].map((t) => (
-          <button type="button" key={t} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t ? TOPICS[t] ?? t : "All"}</button>
-        ))}
-      </div>
-      {game.guides.length === 0 && <p class="muted">There are no guides for this game yet.</p>}
-      <ul class="list">
-        {shown.map((g) => (
-          <li key={g.id} class={g.hidden ? "is-hidden" : ""}>
+      {drafts && (
+        <p class="muted">
+          All of them are drafts: written by AI from the sources each one lists, and not reviewed by a person yet.
+          {dated && " Most were written for an earlier game version. Each says which."}
+        </p>
+      )}
+      {open.length > 0 && (
+        <>
+          <label class="find-guide">Find a guide
+            <input type="search" value={chosen.text} placeholder="A name, a team, a boss…" onInput={(e) => choose({ text: e.currentTarget.value })} />
+          </label>
+          <div class="chips" role="group" aria-label="Topic">
+            {["", ...topics].map((t) => (
+              <button type="button" key={t} aria-pressed={topic === t} onClick={() => choose({ topic: t })}>
+                {t ? TOPICS[t] ?? t : "All"} <small>{found.filter((g) => !t || g.topic === t).length}</small>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {game.guides.length === 0 && <p class="empty">There are no guides for this game yet.</p>}
+      <p class={grouped ? "visually-hidden" : "muted"} role="status">{shown.length === 1 ? "1 guide" : `${shown.length} guides`}</p>
+      {open.length > 0 && shown.length === 0 && <p class="empty">No guide you can read yet fits that. Try fewer words, or another topic.</p>}
+      {grouped
+        ? topics.map((t) => {
+          const all = open.filter((g) => g.topic === t);
+          return (
+            <section key={t}>
+              <h2>{TOPICS[t] ?? t}</h2>
+              <List game={game} guides={all.slice(0, FEW)} drafts={!drafts} dated={!dated} />
+              {all.length > FEW && <button type="button" onClick={() => { choose({ topic: t }); scrollTo(0, 0); }}>{`Show all ${all.length}: ${TOPICS[t] ?? t}`}</button>}
+            </section>
+          );
+        })
+        : <List game={game} guides={shown} drafts={!drafts} dated={!dated} />}
+      {later.size > 0 && grouped && (
+        <>
+          <h2>Later on</h2>
+          <p class="muted">These open as you get further. <A to={`/${game.manifest.id}/progress`}>Set your progress</A></p>
+          <ul class="tags later">{[...later].map(([title, n]) => <li key={title}>{title}{n > 1 && ` × ${n}`}</li>)}</ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Lower case, with a space before every word, so that "ice" finds Ice and not "price". */
+const spaced = (text: string): string => ` ${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()}`;
+
+function entity(game: LoadedGame, ref: string): Entity | null {
+  const at = ref.indexOf(":");
+  return game.context.resolve(ref.slice(0, at), ref.slice(at + 1));
+}
+
+function List({ game, guides, drafts, dated }: { game: LoadedGame; guides: SafeGuide[]; drafts: boolean; dated: boolean }): JSX.Element {
+  return (
+    <ul class="list">
+      {guides.map((g) => {
+        const face = g.refs.length === 1 ? entity(game, g.refs[0]!)?.icon : undefined;
+        return (
+          <li key={g.id}>
             <A to={`/${game.manifest.id}/guides/${g.id}`}>
-              <span class="badge"><Icon name={g.topic} /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span>
-              <span class="tags">
-                <span>{TOPICS[g.topic] ?? g.topic}</span>
-                {g.status === "draft" && <span class="warn-text">Draft</span>}
-                {g.outdated && <span class="warn-text">Written for {g.gameVersion}</span>}
-              </span>
+              <span class="badge">{face ? <img src={face} alt="" width={48} height={48} loading="lazy" /> : <Icon name={g.topic} />}</span>
+              <strong>{g.title}</strong><span class="muted">{g.summary}</span>
+              {((drafts && g.status === "draft") || (dated && g.outdated)) && (
+                <span class="tags">
+                  {drafts && g.status === "draft" && <span class="warn-text">Draft</span>}
+                  {dated && g.outdated && <span class="warn-text">Written for {g.gameVersion}</span>}
+                </span>
+              )}
             </A>
           </li>
-        ))}
-      </ul>
-    </section>
+        );
+      })}
+    </ul>
   );
 }
 

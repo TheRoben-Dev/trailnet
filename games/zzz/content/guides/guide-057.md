@@ -3,6 +3,8 @@ id: guide-057
 topic: endgame
 title: "Notorious Hunt: three rewards a week"
 summary: Which bosses give what, and how to use the only three that count.
+safeTitle: An endgame guide beyond your progress
+requires: q100302000
 gameVersion: "3.2"
 sources:
   - label: "The game's own tutorials, rules and enemy texts, in ZenlessData"
