@@ -3,6 +3,7 @@ import { CheckPage } from "./check";
 import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
 import { NewsPage } from "./newspage";
+import { PlannerPage } from "./planner-page";
 import { OwnedPicker, Roster } from "./roster";
 import { Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
@@ -24,6 +25,7 @@ export default defineGame<View>({
     { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
     { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage, about: "Your real odds before you warp" },
+    { path: "pulls", title: "Pull planner", capability: "pull-planner", nav: true, component: PlannerPage, about: "What you can afford on the banners ahead" },
     { path: "news", title: "News", capability: "news", nav: true, component: NewsPage, about: "Events, warps and version notes" },
   ],
   view: makeView,

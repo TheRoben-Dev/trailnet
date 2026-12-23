@@ -110,12 +110,13 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
   }
 
   const banners = files.banners.map((b): Banner => {
-    const id = b.characters?.[0] ?? b.cones?.[0] ?? null;
-    const character = b.characters ? id !== null && characters.get(id) : undefined;
-    const name = b.characters ? character && character.name : id !== null && cones.get(id)?.name;
+    const kind = b.type.toLowerCase().endsWith("cone") ? "cone" : "character";
+    const id = (kind === "cone" ? b.cones : b.characters)?.[0] ?? null, key = kind === "cone" ? "cone" : "char";
+    const known = id === null ? undefined : kind === "cone" ? cones.get(id)?.name : characters.get(id)?.name;
+    const unlisted = b.name && (see(tag(b.req), "roster") || revealed.has(`${key}:${b.id}`)) ? b.name : undefined;
     return {
-      id: b.id, type: b.type, name: name || hidden(b.characters ? "char" : "cone", id ?? b.id), featured: name ? id : null,
-      from: b.from, to: b.to, source: b.source, checked: b.checked, local: b.local === true,
+      id: b.id, type: b.type, kind, name: known ?? unlisted ?? hidden(key, id ?? b.id), featured: known ? id : null,
+      from: b.from, to: b.to, source: b.source, local: b.local === true, ...(b.news ? { news: b.news } : {}), ...(b.checked ? { checked: b.checked } : {}),
     };
   });
   const activities = (files.activities ?? []).filter((a) => see(tag(a.req))).map(({ req: _, ...a }): Activity => a);
