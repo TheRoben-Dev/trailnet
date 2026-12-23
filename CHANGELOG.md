@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.2.1 (2026-12-23)
 
 - Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.
 - A source that hasn't had its first sync says so, instead of claiming that an attempt failed.
