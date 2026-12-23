@@ -64,7 +64,7 @@ async function shoot(page: Page, from?: string, height = 800, path?: string): Pr
 }
 
 for (const [name, path, from, height] of [
-  ["start", "/", ".games", 1144],
+  ["start", "/", ".games", 1700],
   ["build-check", "/hsr/check/1308", ".report", 1000], ["farm-next", "/hsr/farm"], ["teams", "/hsr/teams", ".team-title"],
   ["pull-calculator", "/hsr/warps", ".warp"], ["zenless", "/zzz/check/1191", ".report"],
 ] as const) {

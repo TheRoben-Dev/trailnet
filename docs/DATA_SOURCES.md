@@ -1,7 +1,7 @@
 # Data sources
 
-Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite) and
-[Warframe's](#warframe).
+Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
+[Warframe's](#warframe) and [No Man's Sky's](#no-mans-sky).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -405,6 +405,49 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe and Red Dead Redemption 2. TrailNet keeps titles, dates, links and headings, never the text, because
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2 and No Man's Sky. TrailNet keeps titles, dates, links and headings, never the text, because
   it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
-- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for both games on 2026-12-23.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all three games on 2026-12-23.
+
+# No Man's Sky
+
+Checked on 2026-12-23, with the game at 7.16.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Items, refining, cooking, prices, glyphs | rdlu/nms-items-interface on GitHub, read from the game's files | `recipes` | Works, at 7.14 |
+| Crafting, symbols, colours, lore texts | `assistantapps-nomanssky-info` on npm | `assistant` | Works, at 6.1. See the gaps |
+| Pictures | The Assistant app's GitHub repository | with `assistant` | Works. 5 of 1,976 things have none |
+| Names in a save file | MBINCompiler's `mapping.json`, from its latest release | `saves` | Works, at 7.15 |
+| What each update added | Steam's announcements for titles and dates, `content/updates.yaml` for what's in them | `news` | Works. The second half is by hand |
+| A player's things, bases, blueprints and glyphs | The player's own save, read in the browser | on request | Built after the format as MBINCompiler and other editors describe it, not yet tried with a real save |
+| Achievements: names and goals | Steam's list | repo file | Works |
+| Which achievements a player has | Steam's public profile data | on request | Works, see TrailNet's Steam sync |
+| Missions and their order | The wiki, compared with three walkthroughs | repo file | By hand, with every new mission |
+
+## Recipes
+
+- The two sources have different ids and share only names, so things are matched by name. Things the game gives the same name count as one.
+- Crafting comes from 6.1, so what was added later has refining and cooking but may lack its crafting recipe. The plan then says to find or buy it.
+- A time is one run in one machine, from the game's files.
+- The plan crafts what can be crafted and gathers raw materials. Refining is the player's choice, since it needs a machine and time.
+
+## Saves
+
+- Steam, GOG and Mac saves are LZ4 blocks around JSON with shortened names. `web/save.ts` unpacks and reads them, and the file never leaves the browser.
+  Checked against files packed by the real LZ4 library.
+- What's stored: amounts per item, known blueprints, glyphs, and name, address and size of the player's own bases. An expedition's inventory isn't counted.
+- Saves from the Xbox app are packed differently and can't be read yet. Consoles and iOS don't give theirs out.
+- What the player typed counts before what the save says, and loading another save never removes glyphs or notes.
+
+## Spoilers
+
+`content/spoilers.yaml` holds names with the mission that has to be finished first, for things and for the game's texts. A thing the player has is
+always shown. That _They Who Returned_ and _In Stellar Multitudes_ need other missions first comes from walkthroughs, not from the game's files.
+
+## Not used
+
+- NMSE's data: it says that what it takes from the game isn't meant for other tools.
+- bradhave94's recipe lists: no license.
+
+By hand after a big update: `updates.yaml`, `quests.yaml`, `spoilers.yaml` and `achievements.yaml`.

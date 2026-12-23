@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets }
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -229,3 +229,30 @@ test("unmarking progress hides things again while offline", async ({ context, re
   await expect(page.getByText("A voyage guide for later")).toBeVisible();
   expect(markers(await everything(page))).toEqual([]);
 });
+
+const VOID = ["Mind Ark", "Soul Engine", "Captured Nanode", "Heart of the Sun", "Star Seed", "Atlantideum Chamber", "Telamon", "Artemis was here", "Recording 1", "Interface 1"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(nms.progress, "q04", "a01"), ["Mind Ark", "Captured Nanode", "Heart of the Sun", "Artemis was here", "Interface 1"]],
+  ["finished", finished(nms.progress, ...nms.progress.points.map((q) => q.id)), VOID]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden No Man's Sky names`, async ({ context, request }) => {
+    test.setTimeout(90_000);
+    const page = await openAs(context, await profile(request, name, { nms: { ...facts } }));
+    const items = (nms as unknown as { things: { items: { id: string; name: string; req?: string }[] } }).things.items.filter((i) => i.req || ["Gold", "Made-up Keepsake", "Glass", "Chromatic Metal"].includes(i.name)).map((i) => `/recipes/${i.id}`);
+    const missions = nms.progress.points.filter((q) => facts[`q/${q.id}`] !== true && !q.requires.every((r) => facts[`q/${r}`] === true)).map((q) => q.title);
+    let seen = "";
+    for (const path of ["", "/plan", "/portals", "/bases", "/recipes", ...items, "/sync", "/progress", "/achievements", ...reading(nms).filter(notGuide)]) {
+      await visit(page, `/nms${path}`);
+      seen += await everything(page);
+      for (const chip of path === "/recipes" ? await page.locator("main .chips button").all() : []) { await chip.click(); seen += await everything(page); }
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page);
+    // A name in the address was typed by the test itself.
+    seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, VOID);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...VOID.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
+  });
+}

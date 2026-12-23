@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { finished, published } from "../tests/data";
+import { madeUpSave } from "../tests/nms-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -222,7 +223,8 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/zzz/progress", "/zzz/guides", "/hsr/achievements", "/zzz/achievements", "/rdr2/achievements", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001",
   "/fortnite", "/fortnite/map", "/fortnite/map/landmarks", "/fortnite/drop", "/fortnite/shop", "/fortnite/checklist", "/fortnite/stats", "/fortnite/achievements", "/fortnite/guides", "/fortnite/guides/guide-002",
   "/warframe", "/warframe/fissures", "/warframe/mastery", "/warframe/mastery/71421655", "/warframe/drops", "/warframe/drops/thing/forma-blueprint", "/warframe/drops/place/apollodorus-survival-mercury", "/warframe/sync",
-  "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress"];
+  "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress",
+  "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -482,7 +484,7 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(4);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(5);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
@@ -544,6 +546,7 @@ test("start page: every game's card has the same shape, and the feed follows the
   await expect(feed).toContainText("The Hammer Is Down");
   const left = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.x, top = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.y;
   expect(await left(feed)).toBeGreaterThan(await left(cards.nth(1)));
+  expect(Math.abs(await top(feed) - await top(cards.first()))).toBeLessThan(2);
   await pick.click();
   await expect(pick).toHaveAttribute("aria-pressed", "false");
   await expect(feed).not.toContainText("The Hammer Is Down");
@@ -586,7 +589,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -708,4 +711,78 @@ test("Warframe: ranks come in from the game, and the story only moves when asked
   await page.getByRole("button", { name: "Disconnect" }).first().click();
   await visit(page, "/warframe/mastery");
   await expect(page.getByRole("checkbox", { name: "Excalibur is mastered" })).not.toBeChecked();
+});
+
+test("No Man's Sky: a plan goes down to what to gather, offline too", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Traveller"), "/nms/plan"), search = page.getByLabel("What do you want to make?");
+  await context.setOffline(true);
+  await search.fill("stasis");
+  await page.getByRole("button", { name: /^Stasis Device/ }).click();
+  await expect(search).toHaveValue("");
+  const steps = page.locator(".nms-steps li"), needs = page.locator(".nms-needs > li");
+  await expect(steps.last()).toContainText("1 Stasis Device");
+  const gold = needs.filter({ has: page.getByRole("link", { name: "Condensed Carbon", exact: true }) });
+  await expect(gold).toContainText("to find");
+  const amount = Number((await gold.locator("small").textContent())!.replace(/\D/g, ""));
+  await page.getByLabel("How many Stasis Device to make").fill("2");
+  await page.getByLabel("How many Stasis Device to make").blur();
+  await expect(gold).toContainText(`${(amount * 2).toLocaleString("en")} to find`);
+  await page.getByLabel("How many Condensed Carbon you have").fill("999999");
+  await page.getByLabel("How many Condensed Carbon you have").blur();
+  await expect(gold).toHaveClass(/done/);
+  // Another way to get a part takes its own parts along.
+  const before = await steps.count();
+  await page.getByLabel("How to get Quantum Processor").selectOption({ label: "Find or buy it" });
+  await expect.poll(() => steps.count()).toBeLessThan(before);
+  await expect(needs.filter({ hasText: "Quantum Processor" })).toContainText("2 to find");
+  await page.getByRole("button", { name: "Take Stasis Device off the plan" }).click();
+  await expect(page.locator("main")).toContainText("Nothing on your plan yet");
+});
+
+test("No Man's Sky: coordinates become glyphs, and a place is saved, changed and deleted", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Dialler"), "/nms/portals"), field = page.getByLabel("Coordinates or address"), result = page.locator(".nms-result");
+  await field.fill("0804:0083:0804:0001");
+  await expect(result).toContainText("000104005005");
+  await page.getByRole("button", { name: "Clear" }).click();
+  for (const glyph of [2, 1, 1, 2, 1, 5, 1, 1, 6, 1, 1]) await page.getByRole("group", { name: "Glyphs", exact: true }).getByRole("button", { name: `Glyph ${glyph}`, exact: true }).click();
+  await expect(result).toHaveCount(0);
+  await page.getByRole("group", { name: "Glyphs", exact: true }).getByRole("button", { name: "Glyph 6", exact: true }).click();
+  await expect(result).toContainText("0804:0083:0804:0001");
+  await result.getByLabel("Name").fill("Red ship");
+  await result.getByRole("button", { name: "Save this place" }).click();
+  const place = page.locator(".nms-spots li", { hasText: "Red ship" });
+  await expect(place).toContainText("100104005005");
+  await place.getByRole("button", { name: "Edit Red ship" }).click();
+  await place.getByLabel("Note").fill("Lands in the second wave");
+  await place.getByRole("button", { name: "Save this place" }).click();
+  await expect(place).toContainText("second wave");
+  await place.getByRole("button", { name: "Delete Red ship" }).click();
+  await place.getByRole("button", { name: "Yes, delete it" }).click();
+  await expect(page.locator("main")).toContainText("Nothing saved yet");
+});
+
+test("No Man's Sky: a save brings in things, bases and glyphs, and never leaves the browser", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Saver"), "/nms/sync"), file = page.locator("input[type=file]"), sent: string[] = [];
+  page.on("request", (r) => { sent.push(r.postData() ?? ""); });
+  await file.setInputFiles({ name: "save.hg", mimeType: "application/octet-stream", buffer: Buffer.from("not a save") });
+  await expect(page.locator("main .notice")).toContainText("Nothing was changed");
+  const address = ((3n << 52n) | (0x0a4n << 40n) | (0xfdn << 24n) | (0x1c3n << 12n) | 0xe57n).toString();
+  const save = madeUpSave(nms.save as Record<string, string>, { stock: { ASTEROID2: 1234, SECRETTHING: 1 }, glyphs: 0b111, bases: [{ name: "Made-up Ridge", address, parts: 12 }] });
+  // The game's small file about the save is newer, and doesn't count.
+  await file.setInputFiles([{ name: "save.hg", mimeType: "application/octet-stream", buffer: Buffer.from(save) }, { name: "mf_save.hg", mimeType: "application/octet-stream", buffer: Buffer.from("x") }]);
+  await expect(page.locator("main")).toContainText("Loaded Made-up trip");
+  await expect(page.locator(".nms-sync")).toContainText("3B");
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  expect(sent.filter((s) => s.includes("SECRETTHING") || s.includes("PersistentPlayerBases"))).toEqual([]);
+  await visit(page, "/nms/bases");
+  await expect(page.locator(".nms-spots li")).toContainText("30A4FD1C3E57");
+  await page.getByRole("button", { name: "Edit Made-up Ridge" }).click();
+  await page.getByLabel("Note").fill("Needs a roof");
+  await page.getByRole("button", { name: "Save the note" }).click();
+  await visit(page, "/nms/portals");
+  await expect(page.getByRole("group", { name: "Glyphs you've found" }).getByRole("button", { pressed: true })).toHaveCount(3);
+  await visit(page, "/nms/sync");
+  await page.getByRole("button", { name: "Forget it" }).click();
+  await visit(page, "/nms/bases");
+  await expect(page.locator("main")).toContainText("No bases yet");
 });
