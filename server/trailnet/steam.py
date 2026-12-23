@@ -21,8 +21,16 @@ def address(app: int, who: str) -> str:
 
 
 async def get(client: httpx.AsyncClient, app: int, who: str) -> str:
+    url = httpx.URL(address(app, who))
     try:
-        response = await client.get(address(app, who), params={"xml": "1", "l": "english"}, follow_redirects=True)
+        for _ in range(3):
+            response = await client.get(url, params={"xml": "1", "l": "english"})
+            if not response.has_redirect_location:
+                break
+            # Some games have a name of their own in the address. Steam sends us there and drops that we want XML.
+            url = url.join(response.headers["Location"])
+            if url.host != "steamcommunity.com" or url.scheme != "https":
+                raise AccountError("unavailable", 502, 300)
     except httpx.HTTPError as error:
         raise AccountError("unavailable", 502, 120) from error
     if response.status_code == 429:
@@ -34,6 +42,8 @@ async def get(client: httpx.AsyncClient, app: int, who: str) -> str:
 
 def read(text: str) -> dict[str, dict[str, str | None]]:
     """Only which achievements are done and when. The profile's name and picture are left out."""
+    if "No stats are available at this time" in text:  # A web page, for a profile that doesn't own the game, for one.
+        raise AccountError("private", 403, 60)
     # Steam's answer has no document type. One would allow entities that grow without end.
     if "<!DOCTYPE" in text or "<!ENTITY" in text:
         raise AccountError("unavailable", 502, 300)
@@ -51,7 +61,8 @@ def read(text: str) -> dict[str, dict[str, str | None]]:
     for a in found.iter("achievement"):
         name, at = a.findtext("apiname", "").strip().lower(), a.findtext("unlockTimestamp", "").strip()
         if a.get("closed") == "1" and re.fullmatch(NAME, name):
-            done[name] = datetime.fromtimestamp(int(at), UTC).strftime("%Y-%m-%d") if at.isdigit() else None
+            known = at.isdigit() and int(at) > 1_000_000_000  # Steam gives 1 when it doesn't know the date.
+            done[name] = datetime.fromtimestamp(int(at), UTC).strftime("%Y-%m-%d") if known else None
     return {"achievements": done}
 
 
