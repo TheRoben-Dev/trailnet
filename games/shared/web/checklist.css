@@ -1,0 +1,16 @@
+@layer game {
+  .aims-top { display: flex; align-items: center; gap: 1.4rem; h2, p { margin: 0; } p { margin-top: .3rem; } }
+  .aims { border-bottom: 1px solid var(--line);
+    > summary > span:first-of-type { flex: 1; font-size: 1.2rem; }
+    > ul { list-style: none; margin: 0; padding: 0 0 1rem; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+    li { position: relative; display: flex; align-items: center; gap: .3rem 1rem; padding: .55rem 0; min-height: 4rem; a { font-size: .95rem; } &:has(> .check) { flex-wrap: wrap; } }
+    .check { padding: .3rem 0; font: 600 1.05rem var(--head); } .aim-about { flex-basis: 100%; padding-left: 2.35rem; &:empty { display: none; } }
+    .aim-name { flex: 1; min-width: 0; strong { display: block; font: 600 1.05rem/1.3 var(--head); } }
+    .reached strong, .reached .check { color: var(--good); }
+  }
+  .aim-stepper { display: flex; align-items: center; gap: .35rem; flex: none;
+    button { width: 2.75rem; padding: 0; font-size: 1.2rem; }
+    input[type=number]:not([type=checkbox], [type=radio], [type=range], [type=file]) { width: 3.1rem; margin: 0; padding: .3rem; text-align: center; appearance: textfield; &::-webkit-inner-spin-button { display: none; } }
+    span { min-width: 2.2rem; } }
+  .aim-bar { position: absolute; inset: auto 0 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) calc(var(--share) * 100%), color-mix(in oklab, var(--line-strong) 25%, transparent) 0); .reached & { --accent: var(--good); } }
+}

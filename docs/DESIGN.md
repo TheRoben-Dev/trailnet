@@ -66,6 +66,7 @@ Use these before making something new.
 | A score from 0 to 100 | `Ring` |
 | Hidden content | `Redacted`. Never write your own marker. |
 | Where data comes from | `Provenance` |
+| A map with things to find, a list of goals | `MapPage`, `MapView` and `Checklist` in `games/shared/web`. Marker icons are drawn for TrailNet, in the module |
 | Star Rail: picture, face with score, stars, set, cone | `Picture`, `Face`, `Stars`, `SetLink`, `ConeLink` in `games/hsr/web/parts.tsx`. ZZZ has its own in `games/zzz/web/parts.tsx`, with `Rank` instead of `Stars` |
 
 ## Navigation

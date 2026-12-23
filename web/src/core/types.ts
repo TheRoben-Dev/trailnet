@@ -92,7 +92,7 @@ export interface DataIndex { generatedAt: string | null; appVersion: string; gam
 
 export type Capability =
   | "roster" | "build-check" | "account-import" | "pull-calculator" | "pull-planner" | "farming" | "upgrade-planner" | "team-builder" | "guides"
-  | "news" | "progress";
+  | "news" | "progress" | "map" | "checklist" | "finder";
 export interface Manifest {
   id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
 }

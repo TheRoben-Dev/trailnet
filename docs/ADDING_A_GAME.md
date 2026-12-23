@@ -20,7 +20,19 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
-`farming`, `upgrade-planner`, `team-builder`, `news`, `guides`, `progress`. The app shows only pages whose capability is listed.
+`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `guides`, `progress`. The app shows only pages whose capability is listed.
+
+## Maps and checklists
+
+`games/shared/web` has both, and Red Dead Redemption 2 (`games/rdr2/web/view.ts`) shows how to fill them:
+
+- `MapPage` in `map-page.tsx` takes a `MapData`: the ground as SVG paths in the game's own units, places, and layers of markers with a line
+  icon and a hue. It brings zooming, filters, ticking off, "Nearest one left", keyboard use and the list. Ticks are the facts
+  `map/<layer>/<id>`, so give a marker an id that never changes. `MapView` in `map-view.tsx` is the map alone, also for areas (`heat`).
+- `Checklist` in `checklist-view.tsx` takes groups of goals. A goal has what the player entered (`goal/<id>`) and what is `counted` from
+  elsewhere, such as ticks on the map.
+- `view` leaves out what the player may not see and gives only the number in `hidden`. Draw the ground from data you may use. Never commit
+  a game's own map picture, and never load one from another site in the browser: the content policy blocks it.
 
 ## The server half
 
