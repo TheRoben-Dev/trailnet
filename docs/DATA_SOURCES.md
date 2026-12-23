@@ -522,7 +522,7 @@ player's own creature in the browser.
 
 ## Files from the game
 
-Export Data on a creature writes `DinoExport_<id>.ini` in `ShooterGame/Saved/DinoExports`. It has the creature's class, level, stats, colours, imprint, mutations and age. It also
+The export option in a creature's menu writes `DinoExport_<id>.ini` in `ShooterGame/Saved/DinoExports`. It has the creature's class, level, stats, colours, imprint, mutations and age. It also
 has the names of its tamer and tribe, which TrailNet doesn't keep. The layout was taken from ARK Smart Breeding's reader. **It hasn't been tried with a file from the game itself yet.**
 
 ## Explorer notes

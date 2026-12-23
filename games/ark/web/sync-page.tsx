@@ -35,7 +35,7 @@ function ExportedFiles({ game }: { game: Game }): JSX.Element {
   return (
     <div class="panel">
       <h2>From the game, on a PC</h2>
-      <p>The game can write a creature to a small file. Look at one of yours, hold the use key, and pick <strong>Export Data</strong>. Then choose the files here. They're read in your browser and never uploaded.</p>
+      <p>The game can write a creature to a small file. Hold the use key on one of yours, and pick the option that <strong>exports</strong> it from its menu. Then choose the files here. They're read in your browser and never uploaded.</p>
       <div class="row">
         <label class="button primary">{busy ? "Reading…" : "Choose the files"}<input type="file" multiple accept=".ini" class="visually-hidden" disabled={busy} onChange={(e) => { const input = e.currentTarget; void pick(input.files).finally(() => { input.value = ""; }); }} /></label>
         {synced.length > 0 && <button type="button" class="quiet" onClick={() => { game.set(Object.fromEntries(synced.map((o) => [ownKey(o.id), null]))); say(null); }}>Forget all {synced.length}</button>}
