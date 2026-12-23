@@ -8,6 +8,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   only gives them their own profile. Until you do that, everything works as before.
 - Profiles you already have keep their progress, and stay locked until the admin gives them a PIN.
 - Wrong PINs make the next try wait longer and longer. If the admin's PIN is lost, `trailnetctl reset-pin` on the server gives a new one.
+- A new server shows its games within about two minutes. It used to wait until every picture had been downloaded, which took over five.
 
 ## 0.12.0 (2026-12-23)
 
