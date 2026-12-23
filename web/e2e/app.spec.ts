@@ -493,6 +493,25 @@ test("keyboard: skip link, search and results", async ({ context, request }) => 
 });
 
 
+test("phone: nothing in the header overlaps, also without a connection", async ({ browser, request }) => {
+  const context = await browser.newContext({ viewport: { width: 402, height: 760 }, reducedMotion: "reduce" });
+  const page = await openAs(context, await profile(request, "Alexandrina the Great", { lanternfall: { "q/arrive": true } }), "/lanternfall/progress");
+  const overlaps = () => page.locator("header.top").evaluate((top) => {
+    const boxes = [...top.children].filter((e) => getComputedStyle(e).position !== "absolute").map((e) => e.getBoundingClientRect());
+    const brand = top.querySelector(".brand")!; // Squeezed, its text runs out of its box and under the next one.
+    return brand.scrollWidth > brand.clientWidth || boxes.some((a, i) => boxes.slice(i + 1).some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+  });
+  expect(await overlaps()).toBe(false);
+  await context.setOffline(true);
+  await page.getByRole("checkbox", { name: "Repair the ferry" }).click();
+  await expect(page.locator("header .sync")).toHaveText("Saved on this device");
+  for (const width of [320, 360, 402]) {
+    await page.setViewportSize({ width, height: 760 });
+    expect(await overlaps(), `${width}`).toBe(false);
+  }
+  await context.close();
+});
+
 test("phone: the bar fits every place, and More opens the rest", async ({ browser, request }) => {
   const context = await browser.newContext({ viewport: { width: 360, height: 760 }, reducedMotion: "reduce" });
   const page = await openAs(context, await profile(request, "Thumb", { hsr: { ...MIDWAY } }), "/hsr");
