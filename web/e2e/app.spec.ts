@@ -538,7 +538,10 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(6);
+  const index = (await (await request.get("/data/index.json")).json()) as { games: Record<string, { texts?: string | null }> };
+  const withTexts = Object.values(index.games).filter((g) => g.texts).length;
+  expect(withTexts).toBeGreaterThan(5);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(withTexts);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
