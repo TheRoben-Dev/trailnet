@@ -2,6 +2,13 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Speed targets: the build check shows how many turns a character gets, the next speed worth having, and what's missing to a
+  target you pick. A few characters come with one from the source. A missed target costs points and shows up in Fix first.
+- Build history: each refresh that changes something keeps the version before it. The build check shows how the score moved
+  and which relics did it.
+
 ## 0.2.1 (2026-12-23)
 
 - Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.

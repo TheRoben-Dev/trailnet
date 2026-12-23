@@ -80,6 +80,33 @@ test("a build check explains itself and keeps working offline", async ({ context
   await expect(page.locator(".roster li")).toHaveCount(6);
 });
 
+test("a speed target and a refresh show in the build check, and both survive a reload", async ({ context, request }) => {
+  const { pack } = await import("../../games/hsr/web/showcase");
+  const now = pack(hsr.showcase as Parameters<typeof pack>[0]);
+  const before = JSON.parse(now["show/1308"] as string) as unknown[];
+  (before[6] as [string, number][])[3]![1] = 0; // Her feet weren't leveled yet.
+  before[7] = "2026-12-01T12:00:00+00:00";
+  const p = await profile(request, "Growth", { hsr: { ...MIDWAY, uid: "700000001", "show/1308": JSON.stringify(before) } });
+  const page = await openAs(context, p, "/hsr/check/1308");
+  await expect(page.getByText("Nothing to compare yet")).toBeVisible();
+  await page.getByRole("button", { name: "Refresh" }).click();
+  await expect(page.locator(".changed li")).toHaveCount(1);
+  await expect(page.locator(".changed")).toContainText("Acheron +5.0");
+  await expect(page.locator(".past li")).toHaveCount(2);
+  await expect(page.locator(".past li").first()).toContainText("Feet 15 → 55");
+  await page.getByRole("combobox", { name: "Target" }).selectOption({ label: "200: 3 turns in the first cycle" });
+  await expect(page.locator(".pace")).toContainText("short of 200");
+  await expect(page.locator(".fixes")).toContainText("more speed to reach 200");
+  await page.getByRole("combobox", { name: "Target" }).selectOption("own");
+  await page.getByLabel("Your number").fill("90");
+  await page.getByLabel("Your number").blur();
+  await expect(page.locator(".pace")).toContainText("Reaches the target of 90");
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  await visit(page, "/hsr/check/1308");
+  await expect(page.getByLabel("Your number")).toHaveValue("90");
+  await expect(page.locator(".past li")).toHaveCount(2);
+});
+
 test("the calculator answers from the numbers entered, offline", async ({ context, request }) => {
   const p = await profile(request, "Warps", { hsr: { ...MIDWAY } });
   const page = await openAs(context, p, "/hsr/warps");
@@ -162,7 +189,9 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
     const { pack } = await import("../../games/hsr/web/showcase");
-    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, ...pack(showcase) }, lanternfall: finished(lantern.progress, "arrive") });
+    const acheron = JSON.parse(pack(showcase)["show/1308"] as string) as unknown[];
+    const older = { "spd/1308": 160, ...Object.fromEntries([60, 70].map((level) => [`past/0/1308/${level}`, JSON.stringify(acheron.with(0, level).with(7, `2026-11-${level - 50}T12:00:00Z`))])) };
+    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, ...pack(showcase), ...older }, lanternfall: finished(lantern.progress, "arrive") });
     const page = await openAs(context, p);
     for (const path of PAGES) {
       await visit(page, path);

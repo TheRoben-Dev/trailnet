@@ -8,6 +8,8 @@ export interface Profile { id: string; name: string }
 interface Fact { v: Value; at: number; by: string; pending?: true }
 interface Stored { facts: Record<string, Fact>; cursor: number }
 interface Remote { game: string; key: string; value: Value; editedAt: number; device: string }
+/** The server refuses more than 2 MB at once. */
+const BATCH = 1_000_000;
 export type SyncState = "synced" | "pending" | "offline" | "paused";
 
 const KEY = { profiles: "tn.profiles", current: "tn.current", device: "tn.device", unsent: "tn.unsent", facts: (id: string) => `tn.facts.${id}` };
@@ -184,7 +186,8 @@ export class Store {
     const id = this.current;
     if (!id) { this.state = "synced"; return; }
 
-    const sent = Object.entries(this.stored.facts).filter(([, f]) => f.pending);
+    let size = 0;
+    const sent = Object.entries(this.stored.facts).filter(([k, f]) => f.pending && (size += k.length + String(f.v).length + 150) <= BATCH);
     const result = await fetch(`/api/profiles/${id}/exchange`, {
       method: "POST", headers,
       body: JSON.stringify({
