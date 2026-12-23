@@ -22,6 +22,7 @@
     "@fontsource-variable/rokkitt": "^5.3.1",
     "@fontsource-variable/sansita-swashed": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/skranji": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

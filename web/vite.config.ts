@@ -64,7 +64,7 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   plugins: [preact(), games(), serviceWorker()],
   resolve: {
-    alias: { "@core": resolve(here, "src/core"), preact: resolve(here, "node_modules/preact"), "@fontsource-variable": resolve(here, "node_modules/@fontsource-variable") },
+    alias: { "@core": resolve(here, "src/core"), preact: resolve(here, "node_modules/preact"), "@fontsource-variable": resolve(here, "node_modules/@fontsource-variable"), "@fontsource": resolve(here, "node_modules/@fontsource") },
   },
   build: { target: "es2023", assetsInlineLimit: 0, outDir: dist, emptyOutDir: true },
   server: {

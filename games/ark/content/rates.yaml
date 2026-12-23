@@ -1,0 +1,5 @@
+# How fast a server is, for the calculators. 1 is the game's own pace. `cuddle` is the wait between two cuddles: lower is sooner.
+# Official servers change theirs for events, so a player can always type their own.
+- { id: official, name: Official servers, tame: 1, hatch: 1, grow: 1, cuddle: 1 }
+# From ARK Smart Breeding's serverMultipliers.json: what the game's single player settings do.
+- { id: single, name: Single player settings, tame: 2.5, hatch: 10, grow: 36.8, cuddle: 0.167 }
