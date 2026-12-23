@@ -225,7 +225,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
   await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
 });
 
-const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
+const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
   "/lanternfall/lore/lore-001", "/zzz/lore/lore-001", "/zzz/lore/lore-006", "/hsr/lore/lore-001",
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),

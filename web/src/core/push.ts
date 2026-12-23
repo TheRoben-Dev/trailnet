@@ -38,6 +38,7 @@ async function ask(path: string, body?: unknown): Promise<unknown> {
     invalid_device: "TrailNet doesn't know this browser's push service, so it can't send reminders there.",
     push_failed: "The browser's push service didn't take the message. Check that the server can reach the internet, then try again.",
     push_gone: "The browser dropped this sign-up. Switch reminders off and on again.",
+    forbidden: "Reminders on this device can only be for the account that's signed in.",
   }[error ?? ""] ?? "The server had a problem. Try again later.");
 }
 
@@ -84,8 +85,10 @@ export async function signOff(): Promise<void> {
 export async function test(): Promise<void> { await ask("/test", await subscription()); }
 
 /** Sign-ups can change or get lost, on either side. Doing it again on every start keeps both in step, and the time zone right. */
-export async function renew(): Promise<void> {
+export async function renew(only?: string | null): Promise<void> {
   const profile = signedUp();
+  // Someone else has signed in here since.
+  if (profile && only !== undefined && profile !== only) return void await signOff().catch(() => undefined);
   if (profile) await save(profile).catch((error: unknown) => console.warn("Reminders weren't renewed:", error));
 }
 

@@ -43,6 +43,16 @@ MIGRATIONS: list[str] = [
     ) WITHOUT ROWID;
     """,
     "CREATE TABLE service_keys (game TEXT PRIMARY KEY, key TEXT NOT NULL) WITHOUT ROWID",
+    """
+    ALTER TABLE profiles ADD COLUMN admin INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE profiles ADD COLUMN pin TEXT;
+    CREATE TABLE sessions (
+      token TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id), seen_at INTEGER NOT NULL
+    ) WITHOUT ROWID;
+    CREATE TABLE pin_tries (
+      name TEXT PRIMARY KEY, tries INTEGER NOT NULL, next_at INTEGER NOT NULL, last_at INTEGER NOT NULL
+    ) WITHOUT ROWID;
+    """,
 ]
 SCHEMA = len(MIGRATIONS)
 MAX_NAME = 40
@@ -135,9 +145,14 @@ class Store:
 
     def delete_profile(self, profile_id: str) -> None:
         with self.session() as con, transaction(con):
-            con.execute("UPDATE profiles SET deleted = 1 WHERE id = ?", (profile_id,))
-            con.execute("DELETE FROM facts WHERE profile_id = ?", (profile_id,))
-            con.execute("DELETE FROM push_devices WHERE profile_id = ?", (profile_id,))
+            self.erase(con, profile_id)
+
+    @staticmethod
+    def erase(con: sqlite3.Connection, profile_id: str) -> None:
+        con.execute("UPDATE profiles SET deleted = 1, admin = 0, pin = NULL WHERE id = ?", (profile_id,))
+        con.execute("DELETE FROM facts WHERE profile_id = ?", (profile_id,))
+        con.execute("DELETE FROM push_devices WHERE profile_id = ?", (profile_id,))
+        con.execute("DELETE FROM sessions WHERE profile_id = ?", (profile_id,))
 
     def facts(self, profile_id: str) -> dict[str, dict[str, Any]]:
         """Every fact that is set, by game."""

@@ -26,7 +26,7 @@ function Problem({ state }: { state: Updates }): JSX.Element | null {
 }
 
 export function UpdatesPage(): JSX.Element {
-  const { games, refresh } = useApp();
+  const { games, refresh, store } = useApp(), manage = store.access !== "member";
   const [state, setState] = useState<Updates | null>(null);
   const [failed, setFailed] = useState(false);
   const [changelog, setChangelog] = useState("");
@@ -73,12 +73,13 @@ export function UpdatesPage(): JSX.Element {
             <div><dt>Last check</dt><dd>{ago(state.lastCheck)}</dd></div>
           </dl>
           <div class="row">
-            <button type="button" disabled={waiting} onClick={() => void post("check")}>Check now</button>
-            {newer && <button type="button" class="primary" disabled={waiting} onClick={() => void post("update")}>Update now</button>}
+            {manage && <button type="button" disabled={waiting} onClick={() => void post("check")}>Check now</button>}
+            {manage && newer && <button type="button" class="primary" disabled={waiting} onClick={() => void post("update")}>Update now</button>}
             {waiting && <span role="status">{state.busy ? "Updating…" : "Waiting for the server to pick this up…"}</span>}
           </div>
-          <label class="check switch"><input type="checkbox" checked={state.auto} onChange={(e) => void post("auto", { enabled: e.currentTarget.checked })} />
-            <span><strong>Install updates automatically</strong><small>If an update fails, the previous version and its data come back by themselves.</small></span></label>
+          {!manage && <p class="muted">An admin looks after updates.</p>}
+          {manage && <label class="check switch"><input type="checkbox" checked={state.auto} onChange={(e) => void post("auto", { enabled: e.currentTarget.checked })} />
+            <span><strong>Install updates automatically</strong><small>If an update fails, the previous version and its data come back by themselves.</small></span></label>}
           {newer && state.changelog && <><h2>What's new in {newer}</h2><pre class="changelog">{state.changelog}</pre></>}
           <h2>History</h2>
           {state.history?.length ? (

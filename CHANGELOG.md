@@ -10,6 +10,10 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Steam fills in GTA V's 77 achievements, from Legacy or Enhanced, and suggests how far you are in the story. A PC save does too: TrailNet reads only its name.
 - Lore from Los Santos: the news on the radio and the web, what people post, a letter in fifty pieces and a holy book, opened as you play.
 - GTA V's pages look like the money from a bank job: engraved green banknotes, held together by a gold paper strap.
+- Accounts with a PIN. Make your profile the admin under Settings, Accounts, and add the others there. Everyone then signs in, and the server
+  only gives them their own profile. Until you do that, everything works as before.
+- Profiles you already have keep their progress, and stay locked until the admin gives them a PIN.
+- Wrong PINs make the next try wait longer and longer. If the admin's PIN is lost, `trailnetctl reset-pin` on the server gives a new one.
 - The developers' own short films and story scenes are in the Lore tab, 60 for Star Rail and 55 for Zenless Zone Zero, in the order of the story. Each one has a text on
   where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
 - Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.

@@ -663,6 +663,8 @@ def main() -> int:
     commands.add_parser("sync", help="sync game data now")
     commands.add_parser("backup", help="back up now")
     commands.add_parser("self-test", help="check that this version of the tool works")
+    p = commands.add_parser("reset-pin", help="give an account a new PIN, when the admin can't")
+    p.add_argument("name")
     p = commands.add_parser("restore", help="restore the profile database from a backup directory")
     p.add_argument("path", type=Path)
     p = commands.add_parser("install", help="first install (used by install.sh)")
@@ -698,6 +700,8 @@ def main() -> int:
                 return 0 if sync() else 1
             elif args.command == "backup":
                 log(str(backup(BACKUPS / f"manual-{datetime.now(UTC):%Y%m%dT%H%M%SZ}")))
+            elif args.command == "reset-pin":
+                print(compose(CURRENT.resolve(), "exec", "-T", "app", "python", "-m", "trailnet.cli", "reset-pin", args.name).strip())
             elif args.command == "restore":
                 restore(args.path)
     return 0

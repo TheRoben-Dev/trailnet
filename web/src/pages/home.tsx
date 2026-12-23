@@ -217,7 +217,7 @@ export function FirstRun(): JSX.Element {
         </label>
         <button class="primary">Create profile</button>
       </form>
-      <p class="muted">Your profile keeps your characters and progress, and follows you to every device on your tailnet. There's no password, so anyone on the tailnet can open it.</p>
+      <p class="muted">Your profile keeps your characters and progress, and follows you to every device on your tailnet. Anyone on the tailnet can open it, until you turn on accounts under Settings.</p>
       </div>
       {store.profiles.length > 0 && (
         <><h2>Or continue as</h2>

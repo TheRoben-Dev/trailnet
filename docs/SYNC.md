@@ -11,6 +11,10 @@ seen. This happens on every change, on opening the app, on reconnecting, and eve
 Each imported character is one fact, `show/<id>`. Versions it replaced are facts of their own, `past/<uid>/<id>/<time>`, so two
 devices that import at different times both add to the same history. Large queues are sent in parts of about 1 MB.
 
+With [accounts](DEPLOY.md#accounts), a device only gets the profile it's signed in to. Signing out removes it from the device, after everything
+has been sent. A device that is signed out by a new PIN shows the sign-in page, also offline, and keeps edits it hadn't sent until
+the same account signs in there again.
+
 ## The conflict rule
 
 **The latest edit of the same fact wins.** Exact ties go to the larger device id, so all devices agree.
