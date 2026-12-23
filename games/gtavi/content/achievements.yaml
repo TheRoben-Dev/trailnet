@@ -1,0 +1,65 @@
+# The 55 trophies on PlayStation 5, which match the achievements on Xbox. Names and goals were compared on 2026-12-23 in gta6info.com, theclick.gg and
+# Leonida Log. The descriptions are our own words. `secret` is what the game itself hides, and `req` the mission from which it can be earned.
+list: { label: PowerPyx's trophy guide, url: "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/", checked: "2026-12-23" }
+manual: PlayStation and Xbox only show trophies to someone who signs in, and TrailNet never asks for a login. So tick them off here.
+groups:
+  - { id: story, name: Story }
+  - { id: crime, name: Life of crime }
+  - { id: play, name: Out and about }
+  - { id: secret, name: Found along the way }
+items:
+  - { id: platinum, group: play, name: Vice Got a Price!, about: Earn every other trophy. Platinum }
+  - { id: gone-fishing, group: story, name: Just Like Paradise, about: "Finish the mission “Gone Fishing”", req: c1m01, secret: true }
+  - { id: chapter-1, group: story, name: Paradise Lost, about: Finish Chapter 1, req: c1m22, secret: true }
+  - { id: chapter-2, group: story, name: T**s Ass Drug Money, about: Finish Chapter 2, req: c2m11, secret: true }
+  - { id: chapter-3, group: story, name: "Vice City, Baby!", about: Finish Chapter 3, req: c3m26, secret: true }
+  - { id: chapter-4, group: story, name: "Top Of The World, Ma", about: Finish Chapter 4, req: c4m25, secret: true }
+  - { id: ending, group: story, name: You Gotta Know When to Get Off, about: Finish the story. Gold, req: c5m07, secret: true }
+  - { id: breakfast, group: story, name: Trust, about: "Earned during the mission “Breakfast Run”", req: c2m07, secret: true }
+  - { id: heist, group: story, name: Break the Bank, about: "Earned during the mission “The Cartel Heist”", req: c3m25, secret: true }
+  - { id: child, group: story, name: Family Matters, about: "Earned during the mission “Child's Play”", req: c4m15, secret: true }
+  - { id: headliners, group: story, name: DWNFALL, about: "Earned during the mission “Headliners”", req: c4m21, secret: true }
+  - { id: airport, group: story, name: Hi-Jacked, about: "Earned during the mission “VCIA Takedown”", req: c4m22, secret: true }
+  - { id: savage, group: story, name: Snow Storm, about: "Earned during the mission “Operation Savage Glory”", req: c5m04, secret: true }
+  - { id: earn-cash, group: play, name: "Earn Cash, Not Kudos", about: Win 20 races }
+  - { id: long-road, group: play, name: A Long Road, about: Reach 100% completion. Gold }
+  - { id: cunning, group: play, name: Cunning Stunts, about: "Finish 250 stunts: jumps, bridges, knife flights and BASE jumps. Silver" }
+  - { id: shootist, group: play, name: The Shootist, about: Earn gold in all 42 shooting range challenges. Silver }
+  - { id: vaults, group: crime, name: Maximum Withdrawal, about: Empty 5 of the 8 bank vaults. Silver }
+  - { id: strangers, group: play, name: Strangers & Freaks, about: Finish 8 strands of Strangers & Freaks. Silver }
+  - { id: deck, group: play, name: Don't Touch My Deck, about: Complete 3 sets of trading cards. Silver }
+  - { id: waink, group: play, name: You WAiNKer!, about: Scan 100 places with the WAiNK app. Silver }
+  - { id: master, group: play, name: Master of None, about: Try all 9 kinds of activity }
+  - { id: hot, group: crime, name: Hot Together, about: Lose a wanted level of 4 stars together with your partner }
+  - { id: retail, group: crime, name: Retail Therapy, about: "Rob 3 shops in a row while wanted, together with your partner" }
+  - { id: whip, group: crime, name: Whip It Good, about: Drive 100 different vehicles }
+  - { id: goodtime, group: play, name: The Goodtime State, about: Uncover the whole map }
+  - { id: pest, group: crime, name: Pest Control, about: Take one operation from each of the 9 gangs }
+  - { id: dime, group: crime, name: Dime on the Dollar, about: "Launder $250,000 of marked bills" }
+  - { id: top-fun, group: play, name: Top Fun, about: Win a drone race at each of the 14 places }
+  - { id: treat, group: play, name: Treat Yo Self, about: "Spend $100,000 in shops" }
+  - { id: boxes, group: play, name: Little Boxes, about: Own 8 garages }
+  - { id: spot, group: crime, name: On the Spot, about: Register 10 stolen vehicles }
+  - { id: tackle, group: play, name: Baited My Tackle, about: Finish a friend's fishing challenge }
+  - { id: stick, group: play, name: Stick Fiddler, about: Finish one of the video games }
+  - { id: attitude, group: play, name: Positive Mental Attitude, about: Finish all 18 meditations }
+  - { id: gunslinger, group: crime, name: Gunslinger, about: Kill 5 enemies in one Combat Focus }
+  - { id: thief, group: crime, name: Sneakthief, about: Rob a jewelry store without being seen }
+  - { id: blitz, group: crime, name: A Classic Blitz Play, about: Rob an armored truck and get away }
+  - { id: last-thing, group: play, name: One Last Thing, about: Finish 50 of the 80 challenges }
+  - { id: rehab, group: secret, name: Road to Rehabilitation, about: Finish the odd jobs of the strand “Climbing the Cellerichain”, req: c3m09, secret: true }
+  - { id: boat, group: secret, name: This Was No Boat Accident, about: Finish the strand about sunken treasure, req: c3m01, secret: true }
+  - { id: rider, group: secret, name: The Lone Rider, about: Finish all five jobs of the strand that starts with “Mall Rats”, req: c3m15, secret: true }
+  - { id: supply, group: secret, name: Supply & Demand, about: "Deliver everything on “Randy's Wish List”", req: c3m16, secret: true }
+  - { id: spin, group: secret, name: Spin On This!, about: "Finish the job “Spin On This”", req: c3m08, secret: true }
+  - { id: fair, group: secret, name: Fair Game, about: Find one of the unique animals for the target decks, req: c2m10, secret: true }
+  - { id: airliner, group: secret, name: Catch Me If You Can, about: Steal an airliner at the airport and fly it about a kilometre, req: c3m01, secret: true }
+  - { id: tank, group: secret, name: Challenging Tank, about: Steal a tank from the air station, secret: true }
+  - { id: martini, group: secret, name: In The Beginning…, about: Drink an Apple Martini in the rooftop bar on Ocean View, req: c4m01, secret: true }
+  - { id: capital, group: secret, name: Capital Offense, about: Drive the Banshee out through the showroom window, req: c3m16, secret: true }
+  - { id: bowling, group: secret, name: Let's Go Bowling, about: Take all 3 valuables from Kingpin Bowling, req: c2m09, secret: true }
+  - { id: strong, group: secret, name: Personal Best, about: Bring both characters to full Strength, req: c2m09, secret: true }
+  - { id: actions, group: secret, name: Actions Speak Louder, about: Fill your Criminal Profile with 500 actions, secret: true }
+  - { id: bad-luck, group: secret, name: "Bad Luck, I Guess", about: "Rob the payday loan store in Little Cuba again as Lucia, and get away on foot", req: c3m15, secret: true }
+  - { id: truth, group: secret, name: The Truth Is Out There, about: See a UFO, req: c2m01, secret: true }
+  - { id: ten-pin, group: secret, name: Ten Pin, about: Kick 10 people from a motorcycle within a minute, secret: true }

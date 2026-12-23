@@ -234,7 +234,8 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/fortnite", "/fortnite/map", "/fortnite/map/landmarks", "/fortnite/drop", "/fortnite/shop", "/fortnite/checklist", "/fortnite/stats", "/fortnite/achievements", "/fortnite/guides", "/fortnite/guides/guide-002",
   "/warframe", "/warframe/fissures", "/warframe/mastery", "/warframe/mastery/71421655", "/warframe/drops", "/warframe/drops/thing/forma-blueprint", "/warframe/drops/place/apollodorus-survival-mercury", "/warframe/sync",
   "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress",
-  "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress"];
+  "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress",
+  "/gtavi", "/gtavi/map", "/gtavi/map/hoops", "/gtavi/checklist", "/gtavi/achievements", "/gtavi/progress", "/gtavi/guides", "/gtavi/guides/guide-001"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -286,6 +287,20 @@ test("RDR2: tapping, dragging and zooming the map", async ({ context, request })
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(100);
   expect(await page.evaluate(() => scrollY)).toBe(top);
+});
+
+test("GTA VI: stunts ticked on the map count together on the checklist, offline too", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Driver"), "/gtavi/map/jumps");
+  await context.setOffline(true);
+  for (const layer of ["Stunt jumps", "BASE jumps"]) {
+    if (layer !== "Stunt jumps") { await page.locator(".map-side").getByRole("checkbox", { name: "Stunt jumps" }).uncheck(); await page.locator(".map-side").getByRole("checkbox", { name: layer }).check(); }
+    await page.getByRole("button", { name: "Nearest one left" }).click();
+    await expect(page.locator(".map-card")).toContainText(layer);
+    await page.locator(".map-card").getByRole("checkbox", { name: "Landed" }).check();
+  }
+  await page.locator(".tabs").getByRole("link", { name: "Checklist" }).click();
+  await page.getByText("Races and games", { exact: true }).click();
+  await expect(page.getByRole("spinbutton", { name: /Stunts/ })).toHaveValue("2");
 });
 
 test("RDR2: Steam and a save both offer to set the progress, and nothing changes before that", async ({ context, request }) => {
@@ -599,7 +614,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });

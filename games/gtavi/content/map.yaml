@@ -1,0 +1,88 @@
+# What the map shows. Markers and their names come from Open GTA 6 Map when the server syncs. The place names stand here with positions worked out
+# from the same project's list of places (CC BY 4.0): 32 metres to a unit, counted to the right and down.
+# `one` is what a single one is called where the project's names aren't alike. The others keep the project's name without the words in `strip`.
+groups:
+  - { id: total, name: Counts for 100% }
+  - { id: play, name: Races and games }
+  - { id: rob, name: Robberies }
+  - { id: extra, name: Worth a detour }
+layers:
+  - { id: flamingos, group: total, name: Cocaine flamingos, one: Cocaine flamingo, icon: flamingo, hue: 350, start: true, note: "100 of the 125 are enough." }
+  - { id: cards, group: total, name: Trading cards, one: Trading card, icon: card, hue: 270, note: "The game has 480 cards in 18 sets, and some turn up in more than one place. So tick places here, and count sets on the checklist." }
+  - { id: waink, group: total, name: WAiNK scans, icon: scan, hue: 145, start: true, note: "The app counts 108 and 100 are enough. This map also marks some smaller finds." }
+  - { id: magazines, group: total, name: "Magazines, books and comics", one: Something to read, icon: book, hue: 60, note: "The same title lies in several places, so tick places here, and count titles on the checklist." }
+  - { id: dives, group: total, name: Underwater discoveries, icon: wave, hue: 225, req: c1m09 }
+  - { id: meditation, group: total, name: Meditation spots, one: Meditation spot, icon: lotus, hue: 300, req: c1m14, tick: Visited, note: "Some spots count more than once, for a total of 18." }
+  - { id: treasures, group: total, name: Sunken treasure, one: Treasure, icon: chest, hue: 85, req: c1m10 }
+  - { id: hoops, group: total, name: Basketball hoops, one: Basketball hoop, icon: hoop, hue: 45, start: true, tick: Scored }
+  - { id: jumps, group: total, name: Stunt jumps, icon: ramp, hue: 20, tick: Landed, strip: "\\s*-?\\s*Stunt Jump\\s*" }
+  - { id: bridges, group: total, name: Under the bridge, icon: bridge, hue: 245, tick: Flown, strip: "Under the Bridge:?\\s*" }
+  - { id: flights, group: total, name: Knife flights, icon: wing, hue: 190, tick: Flown, strip: "\\s*Knife Flight\\s*" }
+  - { id: base, group: total, name: BASE jumps, icon: chute, hue: 330, tick: Landed, strip: "\\s*Base Jump\\s*" }
+  - { id: bret, group: total, name: Target decks, one: Unique animal, icon: paw, hue: 30, req: c2m10, area: true, tick: Done }
+  - { id: races, group: play, name: Races, icon: flag, hue: 110, tick: Finished }
+  - { id: drones, group: play, name: Drone trials, icon: drone, hue: 205, tick: Finished, strip: "Top Fun Drones\\s*-\\s*", note: "14 places with three trials each." }
+  - { id: ranges, group: play, name: Shooting ranges, icon: target, hue: 10, tick: Finished }
+  - { id: arcade, group: play, name: Arcade machines, icon: arcade, hue: 285, tick: Played }
+  - { id: pool, group: play, name: Pool tables, one: Pool table, icon: ball, hue: 165, tick: Played }
+  - { id: golf, group: play, name: Mini golf, icon: golf, hue: 130, tick: Played }
+  - { id: banks, group: rob, name: Banks, icon: bank, hue: 150, tick: Robbed }
+  - { id: payday, group: rob, name: Payday loans, icon: bill, hue: 100, tick: Robbed }
+  - { id: smash, group: rob, name: "Smash ’n’ grabs", icon: gem, hue: 195, tick: Robbed }
+  - { id: stores, group: rob, name: Stick ups, icon: till, hue: 70, tick: Robbed, note: "50 of the 91 are enough." }
+  - { id: gangs, group: rob, name: Gang operations, one: Gang operation, icon: crate, hue: 0, tick: Taken, note: "The game counts 39." }
+  - { id: art, group: extra, name: Ahol street art, one: Ahol street art, icon: spray, hue: 315 }
+  - { id: murals, group: extra, name: 1010 murals, icon: wall, hue: 255, tick: Seen, strip: "1010 Mural:\\s*" }
+  - { id: playlists, group: extra, name: Playlists, icon: note, hue: 340, note: "Both sets count for 100%." }
+  - { id: doubloons, group: extra, name: Doubloons, one: Doubloon, icon: coin, hue: 90 }
+  - { id: meteorites, group: extra, name: Meteorites, one: Meteorite, icon: meteor, hue: 50 }
+  - { id: watches, group: extra, name: Luxury watches, one: Luxury watch, icon: watch, hue: 80 }
+  - { id: swaps, group: extra, name: Book swaps, one: Book swap, icon: books, hue: 120, tick: Visited }
+  - { id: spray, group: extra, name: "Pay ’n’ Spray", icon: roller, hue: 235, tick: Visited }
+places:
+  - { name: Kelly County, x: 354, y: 425, size: state }
+  - { name: Lummox County, x: 421, y: 294, size: state }
+  - { name: Leonard County, x: 495, y: 345, size: state }
+  - { name: Mariana County, x: 383, y: 660, size: state }
+  - { name: Vice City, x: 484, y: 500, size: town }
+  - { name: Vice Beach, x: 566, y: 470, size: town }
+  - { name: Port Gellhorn, x: 312, y: 392, size: town }
+  - { name: Hamlet, x: 427, y: 612, size: town }
+  - { name: Key Lento, x: 440, y: 684, size: town }
+  - { name: Capri, x: 308, y: 513, size: town }
+  - { name: Ambrosia, x: 432, y: 382, size: town }
+  - { name: Watson Bay, x: 357, y: 617, size: town }
+  - { name: Waning Sands, x: 513, y: 385, size: town }
+  - { name: Ocean Beach, x: 568, y: 490 }
+  - { name: Washington Beach, x: 570, y: 455 }
+  - { name: Downtown, x: 493, y: 515 }
+  - { name: Bayside, x: 500, y: 483 }
+  - { name: Crosstown, x: 492, y: 472 }
+  - { name: Rockridge, x: 471, y: 487 }
+  - { name: La Perle, x: 482, y: 465 }
+  - { name: Stockyard, x: 500, y: 457 }
+  - { name: Decor District, x: 505, y: 443 }
+  - { name: Little Cuba, x: 475, y: 512 }
+  - { name: Salton, x: 463, y: 525 }
+  - { name: Tequesta, x: 486, y: 550 }
+  - { name: Southside, x: 453, y: 583 }
+  - { name: Balsero, x: 452, y: 490 }
+  - { name: Vice City Airport, x: 436, y: 529 }
+  - { name: Port Vice City, x: 548, y: 531 }
+  - { name: Rialto Islands, x: 516, y: 474 }
+  - { name: Starfish Island, x: 540, y: 491 }
+  - { name: Catalan Key, x: 512, y: 567 }
+  - { name: Gloriana Key, x: 532, y: 577 }
+  - { name: Belville, x: 487, y: 423 }
+  - { name: Millport, x: 480, y: 309 }
+  - { name: Redhill, x: 399, y: 285 }
+  - { name: Yorktown, x: 335, y: 297 }
+  - { name: Draper Island, x: 281, y: 352 }
+  - { name: Gellhorn Raceway, x: 311, y: 449 }
+  - { name: Buckskin, x: 381, y: 483 }
+  - { name: Emerald Springs, x: 370, y: 428 }
+  - { name: Peregrine Bay, x: 463, y: 627 }
+  - { name: Bobcat Key, x: 312, y: 589 }
+  - { name: Goose Key, x: 316, y: 717 }
+  - { name: Abismo Key, x: 359, y: 736 }
+  - { name: Maroon Key, x: 377, y: 725 }

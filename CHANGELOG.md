@@ -2,6 +2,14 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off
+  what you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
+- GTA VI's 55 trophies and 168 missions, and three guides. The game shares nothing about a player without a login, so progress is entered by hand.
+- What's new also covers GTA VI's title updates.
+- GTA VI's pages look like the key of a motel room beside a pool at night: pink plastic, a brass ring and light on the water.
+
 ## 0.11.0 (2026-12-23)
 
 - No Man's Sky, with a planner for anything you can craft, refine or cook. Say what you want to make, and it works back to what you have to gather, minus

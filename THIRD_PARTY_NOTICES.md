@@ -1,7 +1,7 @@
 # Third-party notices
 
 TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
-belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
+belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
 
 ## Data
@@ -25,6 +25,9 @@ Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, 
 | No Man's Sky: crafting, lore texts and pictures | [assistantapps-nomanssky-info](https://www.npmjs.com/package/assistantapps-nomanssky-info) and the [Assistant for No Man's Sky](https://github.com/AssistantNMS/App) by AssistantApps | ISC for the package and GPL-3.0 for the app, game content by Hello Games | An excerpt without texts and images, as a test fixture |
 | No Man's Sky: names in a save file | [MBINCompiler](https://github.com/monkeyman192/MBINCompiler) by monkeyman192 | MIT | Names of the fields TrailNet reads |
 | No Man's Sky: names of the achievements | Steam's public list | Names by Hello Games | `games/nms/content/achievements.yaml` |
+| Grand Theft Auto VI: markers, land, roads and rails | [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) by fbritoferreira | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed: only kinds, names and coordinates, reduced to lines | Place names in `games/gtavi/content/map.yaml` and the markers as a test fixture |
+| Grand Theft Auto VI: mission names and order | [Leonida Log](https://github.com/dividedby/leonida-log) by dividedby, Copyright (c) 2026 dividedby | MIT, below, names by Rockstar Games | `games/gtavi/content/quests.yaml` |
+| Grand Theft Auto VI: names of the trophies | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/gtavi/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -40,6 +43,7 @@ Your server downloads everything else directly from these sources.
 - [Rokkitt](https://github.com/googlefonts/RokkittFont), Copyright 2016 The Rokkit Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [El Messiri](https://github.com/Gue3bara/El-Messiri), Copyright 2015 The El Messiri Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Unbounded](https://github.com/googlefonts/unbounded), Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Sansita Swashed](https://github.com/Omnibus-Type/Sansita-Swashed), Copyright 2020 The Sansita Swashed Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 

@@ -1,0 +1,192 @@
+# The story, in the order of Leonida Log (MIT), which compared nine lists: https://github.com/dividedby/leonida-log. The 91 main missions were
+# compared on 2026-12-23 with PC Gamer and GameRant. Within a chapter some missions open side by side, so a player's order can differ a little.
+# `after` is the last mission that has to be done first. Left out: chance meetings that are more fun to run into.
+kinds: { main: Story, side: Optional }
+chapters:
+  - id: c1
+    title: "Chapter 1: Just Like Paradise"
+    missions:
+      - "c1m01 Prologue"
+      - "c1m02 Gone Fishing"
+      - "c1m03 Gear Up"
+      - "c1m04 Just a Scratch"
+      - "c1m05 Lab Fees"
+      - "c1m06 Unwanted Attention"
+      - "c1m07 Pipework"
+      - "c1m08 Hey Arnold!"
+      - "c1m09 Island Dreams"
+      - "c1m10 Feng Shui"
+      - "c1m11 Coming Home"
+      - "c1m12 Buck Me"
+      - "c1m13 Clean Up After Donnie"
+      - "c1m14 Down to Earth"
+      - "c1m15 Clear Skies"
+      - "c1m16 Day Release"
+      - "c1m17 Swamped"
+      - "c1m18 Don Gone"
+      - "c1m19 Recalibration"
+      - "c1m20 Tourist Trap"
+      - "c1m21 Home Sweet Home"
+      - "c1m22 Discharge Time"
+    side:
+      - { id: s01, title: "Get Shirley's Rum", after: [c1m07] }
+      - { id: s02, title: "Steal the Scooter", after: [c1m07, s01] }
+      - { id: s03, title: "Ring the Bell!", after: [c1m17] }
+      - { id: s04, title: "Get Lucia's Clothes", after: [c1m11] }
+      - { id: s05, title: "Buy Lucia a Necklace", after: [c1m11] }
+      - { id: s08, title: "Pick Up Groceries", after: [c1m11] }
+      - { id: s09, title: "Buy Flowers", after: [c1m11] }
+      - { id: s10, title: "Get the Chop", after: [c1m11] }
+      - { id: s11, title: "Clock Out", after: [c1m16] }
+      - { id: s12, title: "Find the Lost Drugs", after: [c1m14] }
+      - { id: s13, title: "Catch a Bigger Fish", after: [c1m11] }
+      - { id: s14, title: "Search the Dive Sites", after: [c1m10] }
+      - { id: s15, title: "The Final Flush", after: [c1m01] }
+      - { id: s16, title: "Retest Freddie's Defenses", after: [c1m01] }
+      - { id: s34, title: "Search for the Skunk Ape", after: [c1m01] }
+      - { id: s35, title: "Search for Tree Effigies", after: [c1m01] }
+      - { id: s58, title: "Check in with Kenton", after: [c1m10, s14] }
+  - id: c2
+    title: "Chapter 2: Paradise Lost"
+    missions:
+      - "c2m01 What's in the Bag?"
+      - "c2m02 Ambulance Chaser"
+      - "c2m03 Just Moved In"
+      - "c2m04 Girls' Trip"
+      - "c2m05 Moses"
+      - "c2m06 Daily Driver"
+      - "c2m07 Slam Dunk"
+      - "c2m08 Breakfast Run"
+      - "c2m09 Coffee Break"
+      - "c2m10 Afternoon Delight"
+      - "c2m11 Checking Out"
+    side:
+      - { id: s06, title: "Veteran Hunted", after: [c2m10] }
+      - { id: s17, title: "Bret's Target Decks", after: [c2m10, s06] }
+      - { id: s18, title: "Thrillbillies", after: [c2m10] }
+      - { id: s19, title: "Check Out McKittrick Farm", after: [c2m01] }
+      - { id: s20, title: "Collect Chemicals for Kyle", after: [c2m01, s19] }
+      - { id: s21, title: "Steal Vehicles for Moses", after: [c2m06] }
+      - { id: s22, title: "Hit Kingpin Bowling", after: [c2m09] }
+      - { id: s36, title: "Help Kirk Find Mr. Mangrove", after: [c2m01] }
+      - { id: s37, title: "Buddy?", after: [c2m01, s20] }
+      - { id: s38, title: "Gellhorn's Missing Tourists", after: [c2m06] }
+      - { id: s39, title: "Missing Person", after: [c2m06, s38] }
+      - { id: s40, title: "Collect Moses' Gift", after: [c2m06, s21] }
+      - { id: s41, title: "Twist Wrist, Smash, Grab", after: [c2m10, s18] }
+      - { id: s48, title: "Dunk's Robbery Tips", after: [c2m08] }
+      - { id: s71, title: "Impounded Vehicle", after: [c2m10] }
+      - { id: s72, title: "Pick Up a Gun", after: [c2m05] }
+  - id: c3
+    title: "Chapter 3: T**s Ass Drug Money"
+    missions:
+      - "c3m01 Welcome to Vice City"
+      - "c3m02 Dealer's Choice"
+      - "c3m03 Meet the Heders"
+      - "c3m04 Dubious Provenance"
+      - "c3m05 Mami Knows Best"
+      - "c3m06 South Leonida Real Estate"
+      - "c3m07 Tyrone"
+      - "c3m08 Here, Kitty Kitty"
+      - "c3m09 Car Service"
+      - "c3m10 Top Billing"
+      - "c3m11 Boobie Time"
+      - "c3m12 First Impressions"
+      - "c3m13 Caught Slipping"
+      - "c3m14 Crosstown Traffic"
+      - "c3m15 Credit Check"
+      - "c3m16 Clonin' Keys, Makin' Gs"
+      - "c3m17 Sinfrontera National Bank"
+      - "c3m18 Security Expert"
+      - "c3m19 Ride or Die"
+      - "c3m20 Company Property"
+      - "c3m21 The Missing Link"
+      - "c3m22 Safe Word"
+      - "c3m23 Cooties"
+      - "c3m24 Hidden Charges"
+      - "c3m25 Bricked Up"
+      - "c3m26 The Cartel Heist"
+    side:
+      - { id: s23, title: "Join a Street Race", after: [c3m02] }
+      - { id: s24, title: "Bumper to Bumper", after: [c3m02, s23] }
+      - { id: s25, title: "The Unknown Stuntman", after: [c3m01] }
+      - { id: s26, title: "Take Out Kitty Litter", after: [c3m08] }
+      - { id: s27, title: "Spin On This", after: [c3m08, s26] }
+      - { id: s28, title: "Mall Rats", after: [c3m15] }
+      - { id: s29, title: "The Impaler", after: [c3m15, s28] }
+      - { id: s30, title: "Hometown Heroes", after: [c3m15, s29] }
+      - { id: s31, title: "Climbing the Cellerichain", after: [c3m09] }
+      - { id: s32, title: "Randy's Wish List", after: [c3m16] }
+      - { id: s42, title: "Brother to Brother", after: [c3m02, s24] }
+      - { id: s43, title: "Yasmani's Jewelry Jobs", after: [c3m12] }
+      - { id: s44, title: "Yasmani's ATM Jobs", after: [c3m15] }
+      - { id: s45, title: "Yasmani's Payday Loans Jobs", after: [c3m15] }
+      - { id: s54, title: "Sisters of the Sea", after: [c3m01] }
+      - { id: s55, title: "Bring Out the Chimp", after: [c3m01] }
+      - { id: s56, title: "Twin Flames", after: [c3m01, s54] }
+      - { id: s57, title: "Dodo, Rise!", after: [c3m01, s56] }
+      - { id: s59, title: "Maritime Disputes", after: [c3m01] }
+      - { id: s60, title: "Trial by Tire", after: [c3m01, s25] }
+      - { id: s61, title: "Quit Your Job, Sell Your House", after: [c3m01, s60] }
+      - { id: s62, title: "AudaCity Stunts", after: [c3m01, s61] }
+      - { id: s63, title: "Pay the Cellerica Fee", after: [c3m09, s31] }
+      - { id: s64, title: "PEACH!", after: [c3m09, s63] }
+      - { id: s65, title: "Read the Label", after: [c3m09, s64] }
+      - { id: s66, title: "Puff Puff Pass", after: [c3m09, s65] }
+      - { id: s67, title: "¡Dale Mamba!", after: [c3m16, s32] }
+      - { id: s68, title: "Mansion Thrax", after: [c3m16, s67] }
+      - { id: s69, title: "Delivery Day", after: [c3m16, s68] }
+      - { id: s70, title: "Collect the Tempesta", after: [c3m16, s69] }
+      - { id: s73, title: "Get Your Wheels", after: [c3m02] }
+      - { id: s76, title: "This is a Free Call From…", after: [c3m06] }
+      - { id: s77, title: "By Invitation Only", after: [c3m01] }
+  - id: c4
+    title: "Chapter 4: Vice City, Baby"
+    missions:
+      - "c4m01 Ocean Beach"
+      - "c4m02 Another Life"
+      - "c4m03 Company Cars"
+      - "c4m04 Lawyer Up"
+      - "c4m05 Party Hard"
+      - "c4m06 Heavy Lifting"
+      - "c4m07 Photo/Shoot"
+      - "c4m08 Making Gainz"
+      - "c4m09 Watch It"
+      - "c4m10 Cash Injections"
+      - "c4m11 Amateur Hour"
+      - "c4m12 Too Much Baggage"
+      - "c4m13 Dirty Work"
+      - "c4m14 Adventures in Babysitting"
+      - "c4m15 Fresh Evidence"
+      - "c4m16 Child's Play"
+      - "c4m17 Power Play"
+      - "c4m18 Close Surveillance"
+      - "c4m19 Delivery Method"
+      - "c4m20 Team Building"
+      - "c4m21 Fully Catered"
+      - "c4m22 Headliners"
+      - "c4m23 VCIA Takedown"
+      - "c4m24 Sunset"
+      - "c4m25 Starting From Zero"
+    side:
+      - { id: s07, title: "Bad Driver!", after: [c4m05] }
+      - { id: s33, title: "Attend Eddie Acosta's Party", after: [c4m03] }
+      - { id: s46, title: "That's Where the Money Is...", after: [c4m23] }
+      - { id: s47, title: "Tail the Security Van", after: [c4m23, s46] }
+      - { id: s49, title: "The Last Mile: Passing the Torch", after: [c4m03] }
+      - { id: s50, title: "The Last Mile: Backseat Pilot", after: [c4m03, s49] }
+      - { id: s51, title: "The Last Mile: Hostile Takeover", after: [c4m03, s50] }
+      - { id: s52, title: "The Last Mile: Stormy Weather", after: [c4m03, s50] }
+      - { id: s53, title: "The Last Mile: Over and Out", after: [c4m03, s52] }
+      - { id: s74, title: "Dre'Quan's Gift", after: [c4m08] }
+      - { id: s75, title: "It's a Date!", after: [c4m07] }
+  - id: c5
+    title: "Chapter 5: Top of the World, Ma"
+    missions:
+      - "c5m01 Bird in the Hand"
+      - "c5m02 Taking Liberties"
+      - "c5m03 VC Baby"
+      - "c5m04 Doggie Bag"
+      - "c5m05 Operation Savage Glory"
+      - "c5m06 Protective Custody"
+      - "c5m07 The End of the Road"

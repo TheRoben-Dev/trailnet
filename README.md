@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Know what to fix, what to farm and what your odds are.</b><br>
-  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky.<br><br>
+  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky, and a map and checklist for Grand Theft Auto VI.<br><br>
   <a href="#install-on-a-server">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#run-it-from-a-clone">Run it from a clone</a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
@@ -77,6 +77,7 @@ up as you play.
   drops, with the relics that hold something you're missing.
 - **No Man's Sky:** what to gather for anything you want to make, coordinates to portal glyphs and back, and a logbook of your bases, filled in from a
   PC or Mac save if you like.
+- **Grand Theft Auto VI:** a map of Leonida with collectibles, stunts, races and robberies, and a checklist of everything that counts for 100%.
 - **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2, Warframe and No Man's Sky.
   Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.

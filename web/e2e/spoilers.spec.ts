@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets }
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -47,14 +47,14 @@ async function readAll(page: Page, game: string, guides: { id: string }[]): Prom
   return pages.join("\n");
 }
 
-/** `not` leaves out the results of a game that has somebody of the same name, such as the Aria in Fortnite. */
-async function search(page: Page, words: string[], not = ""): Promise<string> {
+/** `not` leaves out the results of games that have somebody of the same name, such as the Aria in Fortnite. */
+async function search(page: Page, words: string[], not: string[] = []): Promise<string> {
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox", { name: "Search" });
   let found = "";
   for (const word of words) {
     await input.fill(word);
-    found += await page.locator("#hits").evaluate((list, not) => [...list.children].filter((hit) => !not || !hit.getAttribute("data-to")?.startsWith(`/${not}/`)).map((hit) => hit.outerHTML).join(""), not);
+    found += await page.locator("#hits").evaluate((list, not) => [...list.children].filter((hit) => !not.some((game) => hit.getAttribute("data-to")?.startsWith(`/${game}/`))).map((hit) => hit.outerHTML).join(""), not);
   }
   await page.keyboard.press("Escape");
   return found;
@@ -121,7 +121,7 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     }
     await visit(page, "/");
     seen += await everything(page) + await readAll(page, "zzz", zzz.guides.guides);
-    seen += await search(page, hidden.slice(0, 80), "fortnite");
+    seen += await search(page, hidden.slice(0, 80), ["fortnite", "gtavi"]);
     const said = zzzSaid(zzz, hsr, facts, seen.replaceAll("&amp;", "&"));
     expect(hidden.filter(said)).toEqual([]);
     expect(said("Yixuan")).toBe(name === "finished");
@@ -253,6 +253,27 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(nms.prog
     seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, VOID);
     const text = seen.replaceAll("&amp;", "&");
     expect([...VOID.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
+  });
+}
+
+const LEONIDA = ["Underwater discoveries", "Meditation spots", "Sunken treasure", "Wrecked Submarine", "Target decks", "Hi-Jacked", "The Truth Is Out There"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(gtavi.progress, "c2m05"), LEONIDA.slice(0, 4)], ["finished", finished(gtavi.progress, "c5m07"), LEONIDA.slice(0, 5)]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Grand Theft Auto VI names`, async ({ context, request }) => {
+    const page = await openAs(context, await profile(request, name, { gtavi: { ...facts, "map/on": "dives,meditation,treasures,bret,banks" } }));
+    // One mission is named after a part of the city that's on the map from the start.
+    const missions = gtavi.progress.points.filter((m) => m.title !== "Ocean Beach" && facts[`q/${m.id}`] !== true && !m.requires.every((r) => facts[`q/${r}`] === true)).map((m) => m.title);
+    let seen = "";
+    for (const path of ["", "/map", "/map/dives", "/map/bret", "/checklist", "/progress", "/achievements", ...reading(gtavi)]) {
+      await visit(page, `/gtavi${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, LEONIDA);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...LEONIDA.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
     expect(open.filter((n) => !text.includes(n))).toEqual([]);
   });
 }

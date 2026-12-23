@@ -99,18 +99,18 @@ export function MapView({ ground, places, layers = EMPTY, markers = EMPTY, heat,
     move(next[e.key]!());
   };
 
-  const w = box.w / at.k, h = box.h / at.k, near = at.k / least;
+  const w = box.w / at.k, h = box.h / at.k, near = at.k / least, zoomed = near > 5 ? 2 : near > 2.2 ? 1 : 0;
   // The same drawing is reused while the map moves, so only the window onto it changes.
   const drawn = useMemo(() => (
     <g>
       {ground.picture && <image href={ground.picture} x={ground.left} y={ground.top} width={ground.width} height={ground.height} />}
       {ground.land && <path class="map-land" d={ground.land} fill-rule="evenodd" />}
+      {ground.streets && <path class="map-streets" d={ground.streets} />}
       {ground.roads && <path class="map-roads" d={ground.roads} />}
       {ground.rails && <path class="map-rails" d={ground.rails} />}
     </g>
   ), [ground]);
   const warm = useMemo(() => heat && <g class="map-heat">{heat.map((c) => <circle key={`${c.x},${c.y}`} class={`l${c.level}`} cx={c.x + .5} cy={c.y + .5} r=".85" />)}</g>, [heat]);
-  const zoomed = near > 5 ? 2 : near > 2.2 ? 1 : 0;
   const names = useMemo(() => (
     <g class="map-names">
       {places.filter((p) => (p.size === "state" ? zoomed < 2 : p.size === "town" || p.size === "pin" || zoomed > 0)).map((p) => (
@@ -141,7 +141,7 @@ export function MapView({ ground, places, layers = EMPTY, markers = EMPTY, heat,
     <div class="map">
       <div class="map-frame" ref={frame} tabIndex={0} role="application" aria-label={`${label}. Arrow keys move it, plus and minus zoom. The same things are in the list on this page.`}
         onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onKeyDown={keys}>
-        <svg viewBox={`${at.x - w / 2} ${at.y - h / 2} ${w} ${h}`} style={{ "--unit": String(1 / at.k) }} aria-hidden="true">
+        <svg data-near={zoomed} viewBox={`${at.x - w / 2} ${at.y - h / 2} ${w} ${h}`} style={{ "--unit": String(1 / at.k) }} aria-hidden="true">
           {drawn}{warm}{names}{pins}
         </svg>
       </div>

@@ -1,7 +1,7 @@
 # Data sources
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
-[Warframe's](#warframe) and [No Man's Sky's](#no-mans-sky).
+[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky) and [Grand Theft Auto VI's](#grand-theft-auto-vi).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -451,3 +451,44 @@ always shown. That _They Who Returned_ and _In Stellar Multitudes_ need other mi
 - bradhave94's recipe lists: no license.
 
 By hand after a big update: `updates.yaml`, `quests.yaml`, `spoilers.yaml` and `achievements.yaml`.
+
+# Grand Theft Auto VI
+
+Checked on 2026-12-23, five weeks after release, with the game at 1.003.001. It's only on PlayStation 5 and Xbox Series, so there's no Steam page and no PC save.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Collectibles, stunts, races, robberies | fbritoferreira/gta6 on GitHub (Open GTA 6 Map) | `markers` | Works |
+| Land, roads, rails | The same project | `ground` | Works |
+| Missions and their order | Leonida Log, compared with PC Gamer and GameRant | repo file | Names and order only. Optional ones mostly from Leonida Log alone |
+| What counts for 100% | PowerPyx, games.gg and Leonida Log, compared | repo file | Numbers only |
+| Trophies: names and goals | gta6info.com, theclick.gg and Leonida Log, compared | repo file | Names, and goals in our own words |
+| What each update fixed | Rockstar Support | `content/updates.yaml` | By hand, there is no feed |
+| Player progress | None | | See below |
+| Lore | None | | See below |
+
+## Open GTA 6 Map
+
+- **License:** CC BY 4.0 for its data, credited on the map page. The license leaves out Rockstar's names, map art and screenshots. TrailNet takes only kinds, names and
+  coordinates. The descriptions stay behind, since they can give the story away.
+- **Where it comes from:** land and rails were traced from the map Rockstar gave out to print, and roads from the game's own map. They're reduced to lines and drawn in
+  TrailNet's style. Each server downloads them, and they aren't in this repository. The project doesn't say where most of its markers come from.
+- **How good it is:** compared on 2026-12-23 with a second, separately kept map (GTAVIMap, used for nothing else). Of the hoops, flamingos, banks, street art, shooting ranges and stores, 91 to 100%
+  are within 50 metres of each other. Trading cards, bridges and WAiNK scans agree for 80 to 86%, and knife flights for 60%. The drone trials are marked differently there.
+- **Counts:** the four kinds of stunt add up to the 397 the game counts. Cards, magazines and WAiNK scans have more spots than the game counts, so ticks there don't count on the checklist.
+- Ids stay the same when the project adds places. Flamingos, wrecks, hoops, doubloons and meteorites within 11 metres of each other count as one.
+
+## No sync
+
+- **PlayStation and Xbox** give trophies only to someone who signs in. TrailNet takes no logins.
+- **Rockstar** has no public page or API with a GTA VI player's progress.
+- **Saves** are encrypted and tied to the console account.
+
+## Lore
+
+No source with the game's own texts allows using them, so there is no Lore tab yet.
+
+## The picture on the start page
+
+The game's official picture in the PlayStation Store, downloaded by the server from `image.api.playstation.com`. The address couldn't be reached where this was built, so it's untested.
+If it fails, the card has no picture and everything else works.
