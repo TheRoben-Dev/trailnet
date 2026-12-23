@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Know what to fix, what to farm and what your odds are.</b><br>
-  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, and a map, drop picker and item shop for Fortnite.<br><br>
+  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, and live fissures, a mastery checklist and a drop finder for Warframe.<br><br>
   <a href="#install-on-a-server">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#run-it-from-a-clone">Run it from a clone</a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
@@ -67,13 +67,15 @@ up as you play.
   Steam or a PC save.
 - **Fortnite:** the current island with a drop picker that learns what works for you, today's item shop with a wishlist, a season checklist, and your public stats
   with a free key.
-- **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2.
+- **Warframe:** the fissures, Sortie and Baro Ki'Teer as they are right now, everything that gives mastery with ranks read from the game, and where anything
+  drops, with the relics that hold something you're missing.
+- **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2 and Warframe.
   Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
-> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games or Epic Games. The HoYoverse game names and the
+> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games or Digital Extremes. The HoYoverse game names and the
 > artwork in the screenshots belong to COGNOSPHERE. TrailNet never suggests spending money.
 
 ## Install on a server

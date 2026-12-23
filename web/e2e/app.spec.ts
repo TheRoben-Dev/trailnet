@@ -220,7 +220,9 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
   "/zzz/progress", "/zzz/guides", "/hsr/achievements", "/zzz/achievements", "/rdr2/achievements", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001",
-  "/fortnite", "/fortnite/map", "/fortnite/map/landmarks", "/fortnite/drop", "/fortnite/shop", "/fortnite/checklist", "/fortnite/stats", "/fortnite/achievements", "/fortnite/guides", "/fortnite/guides/guide-002"];
+  "/fortnite", "/fortnite/map", "/fortnite/map/landmarks", "/fortnite/drop", "/fortnite/shop", "/fortnite/checklist", "/fortnite/stats", "/fortnite/achievements", "/fortnite/guides", "/fortnite/guides/guide-002",
+  "/warframe", "/warframe/fissures", "/warframe/mastery", "/warframe/mastery/71421655", "/warframe/drops", "/warframe/drops/thing/forma-blueprint", "/warframe/drops/place/apollodorus-survival-mercury", "/warframe/sync",
+  "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -465,7 +467,7 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(3);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(4);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
@@ -547,7 +549,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -609,4 +611,64 @@ test("Fortnite: stats ask for the server's key once, and stay when a lookup fail
   await page.getByRole("button", { name: "Refresh" }).click();
   await expect(page.locator("main")).toContainText("turn on Public Game Stats");
   await expect(page.locator(".fn-stats")).toContainText("1,000");
+});
+
+test("Warframe: the open fissures, by difficulty and relic", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Tenno"), "/warframe/fissures"), rows = page.locator(".wf-fissures li");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(1)).toContainText("closes soon");
+  await page.getByRole("button", { name: "Neo", exact: true }).click();
+  await expect(rows).toHaveText([/Neo.*Survival.*left/]);
+  await page.getByRole("button", { name: "Steel Path" }).click();
+  await expect(rows).toHaveText([/Lith.*Defense/]);
+  await expect(page.locator(".wf-trader")).toContainText("Prisma Skana");
+  // What was fetched stays on the page when the connection goes.
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Ask again" }).click();
+  await expect(page.locator("main .notice")).toContainText("You're offline");
+  await expect(rows).toHaveCount(1);
+});
+
+test("Warframe: things are ticked, found and counted, offline too", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Collector"), "/warframe/mastery"), standing = page.locator(".wf-standing");
+  await context.setOffline(true);
+  await expect(standing).toContainText("2,500 more mastery to Mastery Rank 1");
+  await page.getByRole("checkbox", { name: "Ash is mastered" }).check();
+  await expect(standing).toContainText("4,000 more mastery to Mastery Rank 2");
+  await page.getByLabel("Search", { exact: true }).fill("prisma");
+  await expect(page.locator(".wf-items li")).toHaveCount(1);
+  await page.getByLabel("Search", { exact: true }).fill("");
+  await page.getByRole("button", { name: /^Star chart/ }).click();
+  await page.getByText("Earth", { exact: true }).click();
+  await page.getByRole("checkbox", { name: "E Prime is done", exact: true }).check();
+  await expect(standing).toContainText("3,976 more mastery");
+  await page.getByRole("link", { name: "Drops" }).first().click();
+  await page.getByLabel("Search", { exact: true }).fill("rhino prime chassis");
+  await page.getByRole("link", { name: "Rhino Prime Chassis Blueprint" }).click();
+  await expect(page.locator("main")).toContainText("Part of Rhino Prime");
+  await page.getByRole("button", { name: "Radiant" }).click();
+  await page.goBack();
+  await expect(page.getByLabel("Search", { exact: true })).toHaveValue("rhino prime chassis");
+});
+
+test("Warframe: ranks come in from the game, and the story only moves when asked", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Import"), "/warframe/sync"), field = page.getByLabel(/That page, or only the id/), go = page.getByRole("button", { name: "Bring in my ranks" });
+  await expect(go).toBeDisabled();
+  await field.fill("0".repeat(24));
+  await go.click();
+  await expect(page.locator("main .notice")).toContainText("knows no player with that id");
+  await field.fill(`{"user_id":"${"1".repeat(24)}","email":"somebody@example.com"}`);
+  await go.click();
+  await expect(page.locator("main")).toContainText("Connected to MadeUp");
+  await expect(page.locator("main")).toContainText("You've finished Heart of Deimos");
+  await visit(page, "/warframe/mastery");
+  await expect(page.locator(".wf-standing")).toContainText("In the game you're Mastery Rank 4");
+  await expect(page.getByRole("checkbox", { name: "Excalibur is mastered" })).toBeChecked();
+  await expect(page.locator(".wf-items")).toContainText("Rank 20 of 30");
+  await visit(page, "/warframe/sync");
+  await page.getByRole("button", { name: "Set my progress" }).click();
+  await expect(page.getByText("You've finished Heart of Deimos")).toHaveCount(0);
+  await page.getByRole("button", { name: "Disconnect" }).first().click();
+  await visit(page, "/warframe/mastery");
+  await expect(page.getByRole("checkbox", { name: "Excalibur is mastered" })).not.toBeChecked();
 });

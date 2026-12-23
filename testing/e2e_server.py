@@ -16,7 +16,7 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 # The module with each game's saved data. The made-up showcase is next to it.
-SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved", "fortnite": "fortnite_saved"}
+SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved", "fortnite": "fortnite_saved", "warframe": "warframe_saved"}
 VENV = ROOT / ".venv/bin/python"
 if VENV.exists() and Path(sys.prefix) != ROOT / ".venv":
     os.execv(VENV, [str(VENV), *sys.argv])
@@ -47,6 +47,19 @@ def stub_keyed(account: ModuleType, saved: ModuleType) -> None:
         return saved.player(url)
 
     account.get = get
+
+
+def stub_game_servers(live: ModuleType, account: ModuleType, saved: ModuleType) -> None:
+    """The account id of 24 zeros doesn't exist, and any other gets the invented player."""
+    async def running(client: object) -> dict[str, object]:
+        return saved.world()
+
+    async def get(client: object, url: str) -> dict[str, object]:
+        if url.endswith("0" * 24):
+            raise account.AccountError("not_found", 404, 60)
+        return saved.profile()
+
+    live.get, account.get = running, get
 
 
 def stub_steam(steam: ModuleType, profile: str) -> None:
@@ -97,6 +110,9 @@ def main() -> None:
             write_json(root / "status.json", {s.name: stamp for s in game.server.sources})
         if game.server.account:
             account = sys.modules[game.server.account.__module__]
+            if game.server.live:
+                stub_game_servers(sys.modules[game.server.live.__module__], account, importlib.import_module(SAVED[game.id]))
+                continue
             if game.server.account_key:
                 stub_keyed(account, importlib.import_module(SAVED[game.id]))
                 continue
