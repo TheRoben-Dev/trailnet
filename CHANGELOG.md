@@ -5,8 +5,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 ## Unreleased
 
 - ARK: Survival Ascended, with 273 creatures. Say a creature's level and see what to feed it, how much, how long it takes and how many narcotics to bring,
-  at the rates of your own server.
-  The official servers' rates are read from Studio Wildcard every day, so events count.
+  at the rates of your own server. The official servers' rates are read from Studio Wildcard at every sync, so events count.
 - A nursery with a clock for every egg and young one, that can remind you on the day somebody grows up.
 - Your tames side by side, with the highest of each stat marked. On a PC the game can write a creature to a file, and TrailNet reads its stats and paints
   its picture in its own colours. The files are read in your browser and never uploaded. On a console you write them down by hand.
@@ -15,6 +14,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Guardians and artifacts for every map, and 32 achievements that fill in from Steam. Guardians that give the story away stay hidden until you're there.
 - What's new also covers ARK's new maps and creatures.
 - ARK's pages look like a hide pack from the first week: red leather lashed with rope, bone, flint and one glowing implant.
+- A new server shows its games within about two minutes. It used to wait until every picture had been downloaded, which took over five.
 
 ## 0.12.0 (2026-12-23)
 

@@ -237,14 +237,21 @@ def _prune(root: Path, current: set[str | None]) -> None:
 
 
 def run(config: Config) -> bool:
+    """Publishes before it downloads images: on a new server those take minutes, and every page works without them."""
     games = load_games(config.games)
     healthy = True
     with http_client(config) as client:
         for game in games:
             try:
                 healthy &= sync_game(config, game, client)
-                sync_assets(config, game, client)
             except Exception:
                 healthy = False
                 log.exception("%s sync crashed", game.id)
-    return publish(config, games) and healthy
+        healthy &= publish(config, games)
+        for game in games:
+            try:
+                sync_assets(config, game, client)
+            except Exception:
+                healthy = False
+                log.exception("%s images crashed", game.id)
+    return healthy
