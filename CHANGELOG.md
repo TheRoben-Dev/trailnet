@@ -7,6 +7,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Every game's pages now look like that game. Star Rail is an astronomer's instrument with orbit rings and brass dials, Zenless Zone Zero a
   machine with keys, tape and block meters, and Red Dead Redemption 2 a survey map with red paint and notices on old paper.
 - In the build check, a score no longer covers the "Finished" label.
+- A new icon: a potion. If TrailNet is on your home screen, remove it and add it again to see it there.
 
 ## 0.8.0 (2026-12-23)
 
