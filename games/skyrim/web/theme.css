@@ -1,0 +1,75 @@
+/* Skyrim is a word wall seen through the game's own menu: marks cut by a claw that light up blue, and silver lines on black glass. */
+@import "@fontsource-variable/sofia-sans-extra-condensed/wght.css";
+@layer theme {
+  [data-game=skyrim] {
+    --bg: oklch(0.16 0.003 220); --raise: oklch(0.2 0.004 220); --lift: oklch(0.275 0.005 220);
+    --line: oklch(0.4 0.005 220); --line-strong: oklch(0.7 0.006 200);
+    --text: oklch(0.96 0.003 200); --muted: oklch(0.8 0.005 200); --on-accent: oklch(0.17 0.004 220);
+    --sun: oklch(0.9 0.075 215); --word: oklch(0.8 0.12 225); --silver: oklch(0.87 0.004 150);
+    --head: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+    --round-s: 0; --round: 0; --round-l: 0;
+    --shade: 0 1rem 2rem -1rem oklch(0 0 0 / .8);
+    --glass: oklch(0.13 0.003 220 / .78);
+    --rule: url("./tip.svg") 0 50% / 34px 20px no-repeat, linear-gradient(#000 0 0) 31px calc(50% - 2px) / 100% 1.5px no-repeat, linear-gradient(#000 0 0) 31px calc(50% + 2px) / 100% 1.5px no-repeat;
+  }
+  :root[data-game=skyrim] {
+    overflow-x: clip;
+    .scene { height: 60rem; --a: transparent; --b: transparent; --c: transparent; --d: transparent; mask: linear-gradient(#000 60%, transparent);
+      &::before { content: ""; position: absolute; inset: 0; background: url("./mist.webp") 70% 0 / cover; filter: brightness(.8); }
+      &::after { content: ""; position: absolute; z-index: 3; left: auto; bottom: auto; right: 0; top: 4.6rem; width: 50rem; height: 26.6rem; background: radial-gradient(circle at 78% 34%, oklch(0.97 0.04 210), oklch(0.8 0.12 222) 28%, oklch(0.55 0.09 232) 58%, oklch(0.36 0.03 235)); mask: url("./claws.svg") 100% 0 / 50rem, linear-gradient(90deg, transparent 18%, #000 60%); mask-composite: intersect; opacity: .5; filter: drop-shadow(0 0 9px oklch(0.75 0.14 228)); }
+      > i:first-child { left: auto; right: -4rem; top: -10rem; width: 52rem; height: 42rem; background: radial-gradient(closest-side, oklch(0.5 0.11 232 / .34), transparent); opacity: 1; animation: none; } }
+
+    h1, h2, h3, h4, legend, .tabs, .eyebrow, button, .button, .aims > summary, .today strong, .today small { text-transform: uppercase; }
+    h1, h2, h3, h4, legend { font-weight: 500; line-height: 1; letter-spacing: .025em; text-shadow: 0 2px 3px oklch(0 0 0 / .8); }
+    h1 { font-size: clamp(3rem, 2.2rem + 3vw, 4.8rem); }
+    .hero h1 { font-size: clamp(3.4rem, 2.4rem + 4.8vw, 6.6rem); line-height: .92; }
+    h2 { font-size: 2.1rem; } h3 { font-size: 1.7rem; } legend { font-size: 1.6rem !important; }
+    .eyebrow { font-size: 1.45rem; color: var(--sun); letter-spacing: .05em; }
+    /* A title runs out into a double line that begins with a knot. */
+    main > section > h1, main > section > header:not(.hero) h1, main > section > h2, .sky-bench h2 { display: flex; align-items: center; gap: .35em;
+      &::after { content: ""; flex: 1; min-width: 5rem; height: 20px; background: linear-gradient(90deg, var(--silver) 40%, transparent); mask: var(--rule); } }
+    .hero h1::after { content: ""; display: block; margin-top: .22em; max-width: 34rem; height: 20px; background: linear-gradient(90deg, var(--silver) 40%, transparent); mask: var(--rule); }
+
+    :is(.panel, .card, .trackers):not(.today .card, .welcome, .aims-top, .ach-top), .map-card { background: var(--glass); border: 1px solid oklch(0.6 0.005 200); outline: 1px solid oklch(0.36 0.004 200); outline-offset: -5px; box-shadow: var(--shade); }
+    .map-card { background: var(--raise); &:empty { display: none; } }
+    .map { border: 1px solid var(--line-strong); outline: 1px solid oklch(0 0 0 / .6); }
+
+    /* What matters now stands in the journal's own frame. */
+    :is(.today .card, .welcome, .aims-top, .ach-top) { padding: .7rem .5rem 0; background: none; border: 34px solid transparent; border-image: url("./frame.svg") 46 fill / 46px / 11px stretch; box-shadow: none; }
+    .today { gap: 1.8rem; margin: 1.6rem .7rem; .card { strong { font-size: 2rem; font-weight: 500; line-height: 1; letter-spacing: .02em; } small { font: 500 1.25rem var(--head); letter-spacing: .06em; color: var(--sun); } &:hover { filter: brightness(1.25); } } }
+    .badge { border-radius: 0; width: 3.8rem; height: 3.8rem; color: var(--sun); background: none; .icon { filter: drop-shadow(0 0 5px var(--word)); } position: relative; &::before { content: ""; position: absolute; inset: 0; background: var(--silver); mask: url("./gem.svg") center / 100% no-repeat; } }
+    :is(a.card, a):hover > .badge { background: none; color: white; }
+    .today .badge { width: 4.6rem; height: 4.6rem; font-size: 1.3rem; margin-left: -.5rem; }
+    .sky-bar { position: relative; margin: 1rem 14px .1rem; height: 15px; border-width: 1.5px 0; border-color: var(--silver); padding: 2px 0; background: oklch(0.1 0.003 220);
+      &::before, &::after { content: ""; position: absolute; top: -1.5px; width: 15px; height: 15px; background: var(--silver); mask: url("./end.svg") center / 100% 100%; } &::before { right: 100%; } &::after { left: 100%; scale: -1 1; } }
+
+    :is(button, .button):not(.link, .redacted-inline, .more, .tabs *) { border-radius: 0; font-weight: 500; font-size: 1.3rem; letter-spacing: .03em; }
+    .top :is(button, .button) { font: 500 1rem var(--body); text-transform: none; letter-spacing: 0; }
+    :is(button, .button).primary:not(:disabled) { background: var(--silver); color: var(--on-accent); border-color: white; box-shadow: inset 0 0 0 2px var(--silver), inset 0 0 0 3px oklch(0.4 0 0); &:hover { background: white; } }
+    .chips button[aria-pressed=true] { background: var(--silver); color: var(--on-accent); }
+    .aims { > summary > span:first-of-type { font-size: 1.75rem; font-weight: 500; letter-spacing: .025em; } > summary > .num { font-size: 1.25rem; font-weight: 500; } .check, strong { font-size: 1.42rem; font-weight: 500; letter-spacing: .02em; } .reached :is(.check, strong), .reached.reached > .check { color: var(--muted); } }
+    .sky-potions strong { font-size: 1.5rem; font-weight: 500; letter-spacing: .02em; }
+    /* An objective: an empty diamond, and a full one when it's done. */
+    input[type=checkbox]:not(.switch *) { border: 0; border-radius: 0; background: url("./open.svg") center / 1.7rem no-repeat; &::before { display: none; } &:checked { background-image: url("./full.svg"); filter: drop-shadow(0 0 5px oklch(0.75 0.14 228)) drop-shadow(0 0 1px oklch(0.75 0.14 228)); } }
+    .bar, .aim-bar { border-radius: 0; }
+    .ring { --band: .3rem; &::after { content: ""; position: absolute; inset: .7rem; border-radius: 50%; border: 1px solid var(--line); } b { font-weight: 500; font-size: calc(var(--size, 7rem) * .38); } }
+
+    /* The map is pale land under mist, with the game's plain light signs. */
+    .map { background: rgb(14 16 17); }
+    .map-pin { circle { fill: oklch(0.12 0.003 220 / .82); stroke: oklch(0.12 0.003 220 / .5); stroke-width: 3; } path { stroke: color-mix(in oklab, var(--tone) 30%, white); } text { fill: white; font-weight: 500; font-size: 17px; translate: 0 1px; }
+      &.done { circle { fill: oklch(0.9 0.07 215); stroke: oklch(0.6 0.13 230 / .8); } path { stroke: oklch(0.17 0.004 220); } text { fill: oklch(0.17 0.004 220); } }
+      &.chosen circle { stroke: white; stroke-width: 3; } }
+    .map-icon { background: none; --tone: var(--silver); }
+    .map-names { text { font-size: 17px; font-weight: 500; fill: white; stroke: oklch(0.12 0 0 / .8); } .state text { font-size: 19px; text-transform: uppercase; opacity: .55; fill: white; stroke-width: 2.5px; } }
+
+    /* The bar across the top, and the chosen page between two arrows. */
+    .tabs { border: 0; border-radius: 0; background: none; backdrop-filter: none; box-shadow: none; font-size: 1.35rem;
+      @media (width > 48rem) { padding: .45rem 3rem; border-image: url("./plate.svg") 0 40 fill / 0 40px / 0 stretch; }
+      :is(a, .more) { border-radius: 0; font-weight: 500; font-size: 1.4rem; letter-spacing: .02em; padding: .4rem 1.1rem; color: oklch(0.76 0.005 200); &:hover { background: none; color: white; } &[aria-current] { color: white; background: none; text-shadow: 0 0 .7rem var(--word), 0 0 .25rem var(--word); } }
+      &::before { border-radius: 0; background: linear-gradient(var(--sun) 0 0); mask: url("./end.svg") 2px 50% / 12px 12px no-repeat, url("./back.svg") calc(100% - 2px) 50% / 12px 12px no-repeat; } }
+    @media (width <= 48rem) { .tabs:not(.sub) { padding-inline: .5rem; background: oklch(0.13 0.003 220); box-shadow: 0 -1px 0 var(--silver), 0 -4px 0 oklch(0.13 0.003 220), 0 -5px 0 oklch(0.45 0.004 200);
+        > :is(a, button) { font-size: 1.08rem; padding: 0; letter-spacing: .01em; color: var(--muted); &[aria-current] .icon { background: none; color: white; } } }
+      .scene::after { width: 34rem; height: 18rem; mask-size: 34rem, auto; top: 3.6rem; opacity: .3; }
+      .map-frame [data-near="0"] .state { display: none; } .today { margin-inline: .6rem; } }
+  }
+}

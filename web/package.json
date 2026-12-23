@@ -15,12 +15,14 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/cinzel": "^5.3.1",
     "@fontsource-variable/el-messiri": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource-variable/rokkitt": "^5.3.1",
     "@fontsource-variable/sansita-swashed": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.3.1",
     "preact": "^11.3.0"
   },

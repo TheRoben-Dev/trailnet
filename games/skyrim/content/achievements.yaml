@@ -1,0 +1,87 @@
+# The 75 achievements of the Special Edition. Ids are Steam's own names, in lower case. Names, goals and order were read on 2026-12-23 from
+# https://steamcommunity.com/stats/489830/achievements, and the goals are mostly in our own words. Steam doesn't hide any of them.
+# `req` is what has to be finished before a name may be seen. An achievement the player has is always shown.
+list: { label: Steam, url: "https://steamcommunity.com/stats/489830/achievements", checked: "2026-12-23" }
+groups:
+  - { id: main, name: Main quest }
+  - { id: guild, name: Guilds and the war }
+  - { id: life, name: Life in Skyrim }
+  - { id: dawnguard, name: Dawnguard }
+  - { id: hearthfire, name: Hearthfire }
+  - { id: dragonborn, name: Dragonborn }
+items:
+  - { id: new_achievement_1_0, group: main, name: "Unbound", about: "Finish the quest “Unbound”" }
+  - { id: new_achievement_2_0, group: main, name: "Bleak Falls Barrow", about: "Finish the quest “Bleak Falls Barrow”", req: mq2 }
+  - { id: new_achievement_3_0, group: main, name: "The Way of the Voice", about: "Finish the quest “The Way of the Voice”", req: mq4 }
+  - { id: new_achievement_4_0, group: main, name: "Diplomatic Immunity", about: "Finish the quest “Diplomatic Immunity”", req: mq7 }
+  - { id: new_achievement_5_0, group: main, name: "Alduin's Wall", about: "Finish the quest “Alduin's Wall”", req: mq9 }
+  - { id: new_achievement_6_0, group: main, name: "Elder Knowledge", about: "Finish the quest “Elder Knowledge”", req: mq11 }
+  - { id: new_achievement_7_0, group: main, name: "The Fallen", about: "Finish the quest “The Fallen”", req: mq13 }
+  - { id: new_achievement_8_0, group: main, name: "Dragonslayer", about: "Finish the quest “Dragonslayer”", req: mq16 }
+  - { id: new_achievement_9_0, group: guild, name: "Take Up Arms", about: "Join the Companions" }
+  - { id: new_achievement_10_0, group: guild, name: "Blood Oath", about: "Become a member of the Circle", req: co3 }
+  - { id: new_achievement_11_0, group: guild, name: "Glory of the Dead", about: "Finish the quest “Glory of the Dead”", req: co5 }
+  - { id: new_achievement_12_0, group: guild, name: "Gatekeeper", about: "Join the College of Winterhold" }
+  - { id: new_achievement_13_0, group: guild, name: "Revealing the Unseen", about: "Finish the quest “Revealing the Unseen”", req: cw4 }
+  - { id: new_achievement_14_0, group: guild, name: "The Eye of Magnus", about: "Finish the quest “The Eye of Magnus”", req: cw7 }
+  - { id: new_achievement_15_0, group: guild, name: "Taking Care of Business", about: "Join the Thieves Guild" }
+  - { id: new_achievement_16_0, group: guild, name: "Darkness Returns", about: "Finish the quest “Darkness Returns”", req: tg10 }
+  - { id: new_achievement_17_0, group: guild, name: "One with the Shadows", about: "Return the Thieves Guild to its old glory", req: tg11 }
+  - { id: new_achievement_18_0, group: guild, name: "With Friends Like These…", about: "Join the Dark Brotherhood", req: db1 }
+  - { id: new_achievement_19_0, group: guild, name: "Bound Until Death", about: "Finish the quest “Bound Until Death”", req: db6 }
+  - { id: new_achievement_20_0, group: guild, name: "Hail Sithis!", about: "Finish the quest “Hail Sithis!”", req: db12 }
+  - { id: new_achievement_21_0, group: guild, name: "Taking Sides", about: "Join the Stormcloaks or the Imperial Legion" }
+  - { id: new_achievement_22_0, group: guild, name: "War Hero", about: "Capture Fort Sungard or Fort Greenwall" }
+  - { id: new_achievement_23_0, group: guild, name: "Hero of Skyrim", about: "Capture Solitude or Windhelm" }
+  - { id: new_achievement_24_0, group: life, name: "Sideways", about: "Complete 10 side quests" }
+  - { id: new_achievement_25_0, group: life, name: "Hero of the People", about: "Complete 50 Misc Objectives" }
+  - { id: new_achievement_26_0, group: life, name: "Hard Worker", about: "Chop wood, mine ore and cook food" }
+  - { id: new_achievement_27_0, group: life, name: "Thief", about: "Pick 50 locks and 50 pockets" }
+  - { id: new_achievement_28_0, group: life, name: "Snake Tongue", about: "Persuade, bribe and intimidate somebody" }
+  - { id: new_achievement_29_0, group: life, name: "Blessed", about: "Select a Standing Stone blessing" }
+  - { id: new_achievement_30_0, group: life, name: "Standing Stones", about: "Find 13 Standing Stones" }
+  - { id: new_achievement_31_0, group: life, name: "Citizen", about: "Buy a house" }
+  - { id: new_achievement_32_0, group: life, name: "Wanted", about: "Escape from jail" }
+  - { id: new_achievement_33_0, group: life, name: "Married", about: "Get married" }
+  - { id: new_achievement_34_0, group: life, name: "Artificer", about: "Make a smithed item, an enchanted item, and a potion" }
+  - { id: new_achievement_35_0, group: life, name: "Master Criminal", about: "Bounty of 1000 gold in all nine holds" }
+  - { id: new_achievement_36_0, group: life, name: "Golden Touch", about: "Have 100,000 gold" }
+  - { id: new_achievement_37_0, group: life, name: "Delver", about: "Clear 50 dungeons" }
+  - { id: new_achievement_38_0, group: life, name: "Skill Master", about: "Get a skill to 100" }
+  - { id: new_achievement_39_0, group: life, name: "Explorer", about: "Discover 100 Locations" }
+  - { id: new_achievement_40_0, group: life, name: "Reader", about: "Read 50 Skill Books" }
+  - { id: new_achievement_41_0, group: life, name: "Daedric Influence", about: "Acquire a Daedric Artifact" }
+  - { id: new_achievement_42_0, group: life, name: "Oblivion Walker", about: "Collect 15 Daedric Artifacts" }
+  - { id: new_achievement_43_0, group: life, name: "Dragon Soul", about: "Absorb a dragon soul" }
+  - { id: new_achievement_44_0, group: life, name: "Dragon Hunter", about: "Absorb 20 dragon souls" }
+  - { id: new_achievement_45_0, group: life, name: "Words of Power", about: "Learn all three words of a shout" }
+  - { id: new_achievement_46_0, group: life, name: "Thu'um Master", about: "Learn 20 shouts" }
+  - { id: new_achievement_47_0, group: life, name: "Apprentice", about: "Reach Level 5" }
+  - { id: new_achievement_48_0, group: life, name: "Adept", about: "Reach Level 10" }
+  - { id: new_achievement_49_0, group: life, name: "Expert", about: "Reach Level 25" }
+  - { id: new_achievement_50_0, group: life, name: "Master", about: "Reach Level 50" }
+  - { id: new_achievement_51_0, group: dawnguard, name: "Awakening", about: "Finish the quest “Awakening”" }
+  - { id: new_achievement_52_0, group: dawnguard, name: "Beyond Death", about: "Finish the quest “Beyond Death”", req: dg8 }
+  - { id: new_achievement_53_0, group: dawnguard, name: "Kindred Judgement", about: "Finish the quest “Kindred Judgment”", req: dg11 }
+  - { id: new_achievement_54_0, group: dawnguard, name: "Lost to the Ages", about: "Finish the quest “Lost to the Ages”" }
+  - { id: new_achievement_55_0, group: dawnguard, name: "Soul Tear", about: "Learn all three words of Soul Tear", req: dg8 }
+  - { id: new_achievement_56_0, group: dawnguard, name: "Auriel's Bow", about: "Use the special power of Auriel's Bow", req: dg11 }
+  - { id: new_achievement_57_0, group: dawnguard, name: "Werewolf Mastered", about: "Acquire 11 werewolf perks" }
+  - { id: new_achievement_58_0, group: dawnguard, name: "Vampire Mastered", about: "Acquire 11 vampire perks" }
+  - { id: new_achievement_59_0, group: dawnguard, name: "A New You", about: "Change your face" }
+  - { id: new_achievement_60_0, group: dawnguard, name: "Legend", about: "Defeat a Legendary Dragon" }
+  - { id: new_achievement_61_0, group: hearthfire, name: "Proud Parent", about: "Adopt a child" }
+  - { id: new_achievement_62_0, group: hearthfire, name: "Landowner", about: "Buy a plot of land" }
+  - { id: new_achievement_63_0, group: hearthfire, name: "Architect", about: "Build three wings on a house" }
+  - { id: new_achievement_64_0, group: hearthfire, name: "Land Baron", about: "Buy three plots of land" }
+  - { id: new_achievement_65_0, group: hearthfire, name: "Master Architect", about: "Build three houses" }
+  - { id: new_achievement_66_0, group: dragonborn, name: "Outlander", about: "Arrive on Solstheim" }
+  - { id: new_achievement_67_0, group: dragonborn, name: "The Temple of Miraak", about: "Finish the quest “The Temple of Miraak”" }
+  - { id: new_achievement_68_0, group: dragonborn, name: "The Path of Knowledge", about: "Finish the quest “The Path of Knowledge”", req: dr4 }
+  - { id: new_achievement_69_0, group: dragonborn, name: "At the Summit of Apocrypha", about: "Finish the quest “At the Summit of Apocrypha”", req: dr6 }
+  - { id: new_achievement_70_0, group: dragonborn, name: "Dragon Aspect", about: "Learn all 3 words of Dragon Aspect", req: dr2 }
+  - { id: new_achievement_71_0, group: dragonborn, name: "Hidden Knowledge", about: "Learn the secrets of 5 Black Books", req: dr1 }
+  - { id: new_achievement_72_0, group: dragonborn, name: "Stalhrim Crafter", about: "Craft an item out of Stalhrim" }
+  - { id: new_achievement_73_0, group: dragonborn, name: "Dragonrider", about: "Tame and ride 5 dragons" }
+  - { id: new_achievement_74_0, group: dragonborn, name: "Raven Rock Owner", about: "Own a house in Raven Rock" }
+  - { id: new_achievement_75_0, group: dragonborn, name: "Solstheim Explorer", about: "Discover 30 locations on the island of Solstheim" }
