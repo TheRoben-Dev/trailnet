@@ -124,8 +124,10 @@ test("moving a profile: export, then import as a new one", async ({ context, req
   await expect(page.getByLabel("Lamps lit")).toHaveValue("7");
 });
 
-test("a new source is waiting, not failed", async ({ context, request }) => {
+test("a new source is waiting, not failed, and shows up once it has synced", async ({ context, request }) => {
+  let synced = false;
   await context.route("**/data/index.json", async (route) => {
+    if (synced) return route.continue();
     const response = await route.fetch(), index = await response.json() as { games: { hsr: { sources: Record<string, unknown>[] } } };
     const news = index.games.hsr.sources.find((s) => s.name === "news")!;
     Object.assign(news, { ok: false, stale: true, error: null });
@@ -140,6 +142,10 @@ test("a new source is waiting, not failed", async ({ context, request }) => {
   await visit(page, "/hsr");
   await expect(page.locator("main")).toContainText("hasn't arrived yet: HoYoverse in-game notices");
   await expect(page.locator("main")).not.toContainText("last good copy");
+  await visit(page, "/settings/updates");
+  await expect(source).toContainText("waiting for its first sync");
+  synced = true;
+  await expect(source).toContainText("Synced", { timeout: 20_000 });
 });
 
 test("updates: the buttons ask the host and nothing else", async ({ context, request }) => {

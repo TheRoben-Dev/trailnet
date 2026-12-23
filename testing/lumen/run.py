@@ -292,8 +292,10 @@ def main() -> None:
     sh("docker", "network", "disconnect", "bridge", BOX)
     out = ctl("check")
     assert "check failed" in out and version() == "0.3.0", out
+    out = ctl("sync", check=False)
+    assert "hsr/news failed" in out and "had problems" in out, out
     sh("docker", "network", "connect", "bridge", BOX)
-    ok("no network: keeps running and reports it")
+    ok("no network: keeps running, and says so when checking and syncing")
 
     saved = ctl("backup").strip().splitlines()[-1]
     keep = dict(edits)
