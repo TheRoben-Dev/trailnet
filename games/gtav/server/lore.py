@@ -125,7 +125,7 @@ def entries(data: Data, rules: Data, missions: dict[str, str], terms: Terms) -> 
     for rule in rules["radio"]:
         there = [(data["radio"][str(b["n"])], b.get("req")) for b in rule["bulletins"] if str(b["n"]) in data["radio"]]
         if there:
-            parts = [(f"Bulletin {n}", text, req) for n, (text, req) in enumerate(there, 1)]
+            parts: list[tuple[str | None, str, Any]] = [(f"Bulletin {n}", text, req) for n, (text, req) in enumerate(there, 1)]
             out.append(entry(rule["id"], "radio", rule["title"], rule["about"], parts, rule.get("req")))
     order = list(missions)
     # A story whose mission isn't known could give anything away, so it stays out.
