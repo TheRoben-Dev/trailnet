@@ -22,6 +22,8 @@ CAPABILITIES = {
     "guides", "news", "progress",
 }
 
+SHARED = "trailnet_shared"
+
 
 class SourceError(Exception):
     """A source failed or no longer has the shape we expect. The last good data stays in use."""
@@ -109,10 +111,26 @@ class Game:
         return self.path / "content"
 
 
+def _load_shared(root: Path) -> None:
+    """Games may share code in games/shared/server, as the package `trailnet_shared`. Nothing in it runs before a game imports it."""
+    loaded = sys.modules.get(SHARED)
+    if not (root / "__init__.py").exists() or (loaded and loaded.__file__ == str(root / "__init__.py")):
+        return
+    for old in [m for m in sys.modules if m == SHARED or m.startswith(SHARED + ".")]:
+        del sys.modules[old]
+    spec = importlib.util.spec_from_file_location(SHARED, root / "__init__.py", submodule_search_locations=[str(root)])
+    if spec is None or spec.loader is None:
+        raise ImportError(f"{root} is not a package")
+    package = importlib.util.module_from_spec(spec)
+    sys.modules[SHARED] = package
+    spec.loader.exec_module(package)
+
+
 def _load_server(path: Path, game: str) -> ServerModule:
     """Import games/<id>/server as its own package, so two modules can never shadow each other."""
     name = f"trailnet_game_{game.replace('-', '_')}"
     root = path / "server"
+    _load_shared(path.resolve().parent / "shared" / "server")
     for loaded in [m for m in sys.modules if m == name or m.startswith(name + ".")]:
         del sys.modules[loaded]
     spec = importlib.util.spec_from_file_location(

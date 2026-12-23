@@ -9,7 +9,7 @@ import {
   atCap, dropKey, FARMED, group, haveKey, highest, least, loadPlan, lowest, need, planKey, preset, reachable, savePlan, stops, TOP, unlock,
   type Kind, type Plan, type Preset, type Row, type Stage, type Stop,
 } from "./upgrade";
-import "./upgrades.css";
+import "../../shared/web/upgrades.css";
 
 const PRESETS: Record<Preset, string> = { eight: "Level 80, traces at 8", all: "Everything maxed", next: "Only the next ascension" };
 const listed = (words: string[]): string => new Intl.ListFormat("en", { type: "conjunction" }).format(words);

@@ -13,6 +13,10 @@ kinds:
   - { match: "^Survey with Rewards|Fair Gaming Declaration|Project Astro-Warp", label: Notice, safeTitle: A notice, story: false }
 other: { label: Notice, safeTitle: A notice, story: true }
 
+# The account level a line asks for, and the greeting that opens a notice.
+level: "Trailblaze Level ≥ (\\d+)"
+greeting: "Dear Trailblazers,"
+
 # ⏱ stands for a time.
 safe:
   - "Only shown as a picture in the game\\."

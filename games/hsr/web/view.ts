@@ -1,6 +1,6 @@
 import type { Entity, Facts, Hidden, Req, See } from "@core/types";
 import { image, type ImageKind } from "./images";
-import { newsView } from "./news";
+import { newsView } from "../../shared/web/news";
 import { base, unpack } from "./showcase";
 import type {
   Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, Materials, SetChoice, Shown, Team, Upgrades, Variant, View,

@@ -2,17 +2,14 @@ import { defineGame, type Req, type Tracker } from "@core/types";
 import { CheckPage } from "./check";
 import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
-import { Marks } from "./marks";
-import { NewsPage } from "./newspage";
-import { PlannerPage } from "./planner-page";
+import { Marks, NewsPage, PlannerPage, WarpPage } from "./pulls";
 import { OwnedPicker, Roster } from "./roster";
 import { Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
 import { UpgradePage } from "./upgrade-page";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
-import { WarpPage } from "./warps";
-import "./hsr.css";
+import "../../shared/web/gacha.css";
 
 /** Shown once the first world is finished, so nobody learns about a system too early. */
 const LATER = "m1011503";

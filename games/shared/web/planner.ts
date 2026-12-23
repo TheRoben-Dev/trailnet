@@ -1,4 +1,4 @@
-import type { Rates, View } from "./types";
+import type { PullView, Rates } from "./types";
 import { hazard, type Rule, type State } from "./warp";
 
 /**
@@ -128,7 +128,7 @@ export const dayEnd = (date: string): string => { const d = new Date(`${date}T23
 export const dayOf = (at: number): string => { const d = new Date(at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 /** The player's goals, first deadline first. Those with the same deadline are in the order the player gave them. */
-export function planned(view: Pick<View, "banners">, facts: Readonly<Record<string, unknown>>, now = Date.now()): Planned[] {
+export function planned(view: Pick<PullView, "banners">, facts: Readonly<Record<string, unknown>>, now = Date.now()): Planned[] {
   const text = (key: string): string | null => (typeof facts[key] === "string" ? facts[key] : null);
   const out: Planned[] = [];
   for (const b of view.banners) {

@@ -6,7 +6,7 @@ import type { Rates } from "./types";
 import {
   copiesNeeded, cumulative, hazard, inOrder, meanPulls, nextFiveStar, pullsFor, pullsFrom, pullsNeeded, rule, shortfall, within, worstCase,
   type Goal, type Rule, type State,
-} from "./warp";
+} from "../../shared/web/warp";
 
 // The real config, so these tests also guard the numbers in rates.yaml.
 const root = resolve(import.meta.dirname, "../../..");
