@@ -25,6 +25,9 @@ Your server downloads everything else directly from these sources.
 - [Preact](https://preactjs.com), Copyright (c) 2015-present Jason Miller, MIT
 - [Figtree](https://github.com/erikdkennedy/figtree), Copyright 2022 The Figtree Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Gabarito](https://github.com/naipefoundry/gabarito), Copyright 2023 The Gabarito Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Jost](https://github.com/indestructible-type/Jost), Copyright 2020 The Jost Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Archivo](https://github.com/Omnibus-Type/Archivo), Copyright 2020 The Archivo Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Rokkitt](https://github.com/googlefonts/RokkittFont), Copyright 2016 The Rokkit Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 

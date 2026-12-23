@@ -1,7 +1,7 @@
 # Design guide
 
 How TrailNet looks, and how to build something new that belongs. The code is in `web/src/styles.css` (shared) and
-`games/<id>/web/*.css` (one game), with `games/shared/web/*.css` for what games share. If this guide and the code disagree, fix whichever is wrong in the same change.
+`games/<id>/web/theme.css` (how one game looks), `games/<id>/web/*.css` (parts only that game has), with `games/shared/web/*.css` for what games share. If this guide and the code disagree, fix whichever is wrong in the same change.
 
 ## The idea
 
@@ -10,9 +10,35 @@ rounded and welcoming, and still hold a lot of information.
 
 - **Pictures first.** Use a game's own portraits and icons before inventing decoration.
 - **One lamp per screen.** Amber (`--sun`) marks the single most important thing: the first fix, the first stop, "you" on a curve.
-- **Nothing drawn in the background.** Only wide, blurred colour. No scenery, patterns, stars or other recognisable shapes.
+- **Each game looks like itself.** Its pages take on the feel of the game, from the ground to the menus. See [Themes](#themes).
+- **Nothing recognisable in the background.** Outside the games, only wide, blurred colour. A game's theme may add abstract lines or
+  a pattern from its own world, such as orbits or contour lines. Never scenery, stars, objects or people.
 - **Nothing that looks like trading software.** No jagged lines, tickers or square grey grids.
-- **Dark only.** There is no light theme.
+- **Dark only.** There is no light theme. A single card may be a light material, such as old paper.
+
+## Themes
+
+Every game has a theme, and a new game isn't finished without one. The start page and the settings keep TrailNet's own look, described
+in the rest of this guide. A theme changes the feel and never the layout, so a player who knows one game's pages knows them all.
+
+| Game | The idea | What carries it |
+|---|---|---|
+| Star Rail | An astronomer's instrument | Orbit rings, ruler ticks, brass corners, dials around whatever is round. Jost. |
+| Zenless Zone Zero | A video shop's own machine | Black plastic, keys that go down, cassette strips, hazard tape, meters in blocks, a screen with lines. Archivo, wide. |
+| Red Dead Redemption 2 | A survey map and a printed notice | Contour lines, wood type, titles on red paint, old paper for what matters now. Rokkitt. |
+
+To make one:
+
+1. **Pick one idea, a thing from the game's world you could hold**, and write it in a sentence at the top of the file. Take every choice from it.
+2. **Set the variables** in `[data-game=<id>]`: the ground, lines, corners, `--head`, and `--sun` if amber doesn't fit. The accent stays in
+   `game.json`. This alone should already feel like the game. A game's card on the start page uses them too.
+3. **Dress the shared parts** in `:root[data-game=<id>]`: the light and lines in `.scene`, titles, panels, buttons and keys, `.badge`, `.ring`,
+   `.bar`, and the tabs both as a row and as the bar on a phone. Restyle the shared classes, so pages that come later are themed by themselves.
+4. **Draw it yourself**, in CSS or a small SVG used as a mask. No logos, fonts or pictures taken from the game's own interface.
+5. **Keep it easy to read.** Lines stay behind text and faint, body text stays in Figtree, and nothing in a theme moves by itself.
+6. **Show Roben screenshots** of it on a phone and a desktop before it's merged.
+
+`npm test` fails on a game without a theme, on rules that reach outside their game, and on colours that are hard to read.
 
 ## Colour
 
@@ -35,7 +61,7 @@ hues for the time of day. Keep every one below about 0.5 lightness so text on to
 
 ## Type
 
-- `--head` (Gabarito) for headings, buttons, tabs, labels on data and big numbers. `--body` (Figtree) for everything else.
+- `--head` (Gabarito, or the theme's own) for headings, buttons, tabs, labels on data and big numbers. `--body` (Figtree) for everything else.
 - One `h1` per page, then an optional `.lead` sentence saying what the page is for.
 - Add `.num` to numbers that line up or change.
 - Reading text stays under about 66 characters per line.
@@ -111,7 +137,7 @@ Use it, as an addition. Anything not yet in every current browser needs `@suppor
 
 ## Before you're done
 
-- [ ] It looks right at 380px and 1360px, with real pictures and with missing ones.
+- [ ] It looks right in every game's theme that shows it, at 380px and 1360px, with real pictures and with missing ones.
 - [ ] Loading, empty, error, offline and hidden states are designed too.
 - [ ] It works with only a keyboard, and focus is visible.
 - [ ] It works with reduced motion.

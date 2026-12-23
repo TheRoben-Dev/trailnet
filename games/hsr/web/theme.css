@@ -1,4 +1,4 @@
-/* Star Rail: an astronomer's instrument. Night-blue ground, hairlines, graduated rings and a little brass. */
+/* Star Rail is an astronomer's instrument: a night-blue ground, hairlines, graduated rings and a little brass. */
 @import "@fontsource-variable/jost/wght.css";
 @layer theme {
   [data-game=hsr] {
@@ -7,90 +7,52 @@
     --sun: oklch(0.86 0.095 86); --brass: oklch(0.8 0.075 84);
     --head: "Jost Variable", "Century Gothic", system-ui, sans-serif;
     --round-s: .45rem; --round: .7rem; --round-l: 1rem;
-    /* Tick marks along a ruler: every fifth one is longer. */
-    --ruler: repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 40px) 0 0 / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 8px) 0 0 / 100% 5px no-repeat;
+    /* Tick marks along a ruler, where every fifth one is longer. */
+    --ruler: repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 40px) 0 100% / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 8px) 0 100% / 100% 5px no-repeat;
+    --corner: linear-gradient(black, black);
   }
   :root[data-game=hsr] {
     .scene { --a: oklch(0.4 0.17 275); --b: oklch(0.42 0.13 245); --c: oklch(0.45 0.19 305); --d: oklch(0.36 0.14 268);
-      &::before { content: ""; position: absolute; z-index: 1; width: 74rem; aspect-ratio: 1; right: -23rem; top: -30rem; background: linear-gradient(120deg, var(--accent), var(--brass)); mask: url("./orbits.svg") center / contain no-repeat; opacity: .85; } }
-    @media (width <= 48rem) { .scene::before { width: 46rem; right: -21rem; top: -13rem; opacity: .9; } }
+      &::before { z-index: 1; width: 74rem; right: -23rem; top: -30rem; background: linear-gradient(120deg, var(--accent), var(--brass)); opacity: .85; } }
+    /* A second instrument stays behind the page while it scrolls. */
+    body::before { position: fixed; width: 60rem; left: -30rem; bottom: -34rem; background: linear-gradient(60deg, var(--brass), var(--accent)); opacity: .3; pointer-events: none; }
+    :where(.scene, body, .today .card, .outcome, .welcome, .ach-top, .sheet-head, .report-head)::before { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; mask: url("./orbits.svg") center / contain no-repeat; }
+
     h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
     h1 { font-weight: 400; letter-spacing: -.02em; font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem); }
     main > section > h1, .hero h1 { color: transparent; background: linear-gradient(100deg, var(--text) 35%, var(--sun)) text; width: fit-content; padding-bottom: .12em; }
-    main > section > h2 { font-size: 1.8rem; }
+    main > section > h2 { font-size: 1.8rem; padding-bottom: .85rem; background: var(--ruler); mask: linear-gradient(black, black) 0 0 / 100% calc(100% - 9px) no-repeat, linear-gradient(90deg, black, transparent 95%) 0 100% / 100% 9px no-repeat; }
     .eyebrow { color: var(--brass); font-weight: 500; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; }
-    main > section > h2, .part > h2 { padding-bottom: .85rem; background: var(--ruler) 0 100% / 100% 9px no-repeat; mask: linear-gradient(black, black) 0 0 / 100% calc(100% - 9px) no-repeat, linear-gradient(90deg, black, transparent 95%) 0 100% / 100% 9px no-repeat; }
-    main > section > h2 { background: var(--ruler); background-position: 0 100%; }
 
-    /* A second hairline inside each panel, like the frame around a chart. */
-    :is(.panel, .card, .outcome, .explain, .chapter, .warp-form fieldset, .trackers) { position: relative;
-      &::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in oklab, var(--brass) 70%, transparent); border-radius: calc(var(--round-l) - 4px); pointer-events: none; mask: linear-gradient(black, black) 0 0 / 2.6rem 2.6rem no-repeat, linear-gradient(black, black) 100% 0 / 2.6rem 2.6rem no-repeat, linear-gradient(black, black) 0 100% / 2.6rem 2.6rem no-repeat, linear-gradient(black, black) 100% 100% / 2.6rem 2.6rem no-repeat; } }
-    .chapter::after { display: none; }
-    .badge { border-radius: 50%; background: none; border: 1px solid color-mix(in oklab, var(--accent) 60%, transparent); outline: 4px dotted transparent; position: relative;
-      &::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1.6deg, transparent 0 15deg); mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2.5px)); opacity: .75; } }
-    :is(.list, .shortcuts) a { gap: .1rem 1.2rem; }
-    .ring { --band: .3rem; &::after { content: ""; position: absolute; inset: calc(var(--band) + 3px); border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1deg, transparent 0 10deg); mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3.5px)); opacity: .6; } }
-    .bar { height: .35rem; }
-    @media (width > 48rem) {
-      .tabs { border-radius: var(--round); :is(a, .more), &::before { border-radius: var(--round-s); } }
-    }
-
-    /* A second instrument stays behind the page while it scrolls. */
-    body::before { content: ""; position: fixed; z-index: -1; width: 60rem; aspect-ratio: 1; left: -30rem; bottom: -34rem; background: linear-gradient(60deg, var(--brass), var(--accent)); mask: url("./orbits.svg") center / contain no-repeat; opacity: .3; pointer-events: none; }
+    /* Brass corners inside each panel, like the frame around a chart. */
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers) { position: relative;
+      &::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in oklab, var(--brass) 70%, transparent); border-radius: calc(var(--round-l) - 4px); pointer-events: none;
+        mask: var(--corner) 0 0 / 2.6rem 2.6rem no-repeat, var(--corner) 100% 0 / 2.6rem 2.6rem no-repeat, var(--corner) 0 100% / 2.6rem 2.6rem no-repeat, var(--corner) 100% 100% / 2.6rem 2.6rem no-repeat; } }
     :is(.panel, .card, .outcome, .explain, .stop) { background: linear-gradient(150deg, color-mix(in oklab, var(--accent) 17%, var(--raise)), color-mix(in oklab, var(--raise) 88%, transparent) 60%); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
     :is(.today .card, .outcome, .welcome, .ach-top) { border-color: color-mix(in oklab, var(--brass) 65%, transparent); overflow: clip; isolation: isolate;
-      &::before { content: ""; position: absolute; z-index: -1; width: 24rem; aspect-ratio: 1; right: -12rem; top: 50%; translate: 0 -50%; background: linear-gradient(90deg, var(--sun), var(--accent)); mask: url("./orbits.svg") center / contain no-repeat; opacity: .5; } }
+      &::before { width: 24rem; right: -12rem; top: 50%; translate: 0 -50%; background: linear-gradient(90deg, var(--sun), var(--accent)); opacity: .5; } }
     /* A character stands inside the rings. */
-    :is(.sheet-head, .report-head) { border-color: var(--brass); &::before { content: ""; position: absolute; z-index: -1; width: 44rem; aspect-ratio: 1; left: 9.5rem; top: 50%; translate: -50% -50%; background: color-mix(in oklab, var(--el) 45%, white); mask: url("./orbits.svg") center / contain no-repeat; opacity: .6; } }
-    .badge { width: 3.3rem; height: 3.3rem; background: radial-gradient(circle, color-mix(in oklab, var(--accent) 34%, transparent), transparent 70%); border-color: var(--accent); &::before { inset: -7px; opacity: 1; mask: radial-gradient(closest-side, transparent calc(100% - 5px), black calc(100% - 4.5px)); } }
+    :is(.sheet-head, .report-head) { border-color: var(--brass); &::before { width: 44rem; left: 9.5rem; top: 50%; translate: -50% -50%; background: color-mix(in oklab, var(--el) 45%, white); opacity: .6; } }
+
+    /* Whatever is round is a dial. */
+    .badge { position: relative; width: 3.3rem; height: 3.3rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--accent) 34%, transparent), transparent 70%); border: 1px solid var(--accent);
+      &::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1.6deg, transparent 0 15deg); mask: radial-gradient(closest-side, transparent calc(100% - 5px), black calc(100% - 4.5px)); } }
+    :is(.list, .shortcuts) a { gap: .1rem 1.2rem; }
+    .ring { --band: .3rem; &::after { content: ""; position: absolute; inset: calc(var(--band) + 3px); border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1deg, transparent 0 10deg); mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3.5px)); opacity: .6; pointer-events: none; } }
+    .total .ring { &::after { inset: -9px; background: repeating-conic-gradient(var(--brass) 0 .9deg, transparent 0 6deg); mask: radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5.5px)); opacity: 1; } }
     :is(.stop, .fixes li)::before { outline: 1px solid var(--brass); outline-offset: 4px; }
-    .total .ring { isolation: isolate; &::after { inset: -9px; opacity: 1; background: repeating-conic-gradient(var(--brass) 0 .9deg, transparent 0 6deg); mask: radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5.5px)); } }
-    .tabs { border-color: color-mix(in oklab, var(--brass) 60%, transparent); }
-    .tabs [aria-current] { --accent: var(--sun); } .tabs:has([aria-current])::before { background: var(--sun); }
+    .bar { height: .35rem; }
+
+    .tabs { border-color: color-mix(in oklab, var(--brass) 60%, transparent); &:has([aria-current])::before { background: var(--sun); } [aria-current] { --accent: var(--sun); } }
+    @media (width > 48rem) { .tabs { border-radius: var(--round); :is(a, .more), &::before { border-radius: var(--round-s); } } }
     @media (width <= 48rem) {
+      .scene::before { width: 46rem; right: -21rem; top: -13rem; opacity: .9; }
       .total .ring { margin: 9px 9px 4px; }
       .tabs:not(.sub) { border-top: 0; border-radius: 0;
-        &::after { content: ""; position: absolute; inset: 0 0 auto; height: 9px; background: var(--ruler); opacity: .8; }
-        > [aria-current] .icon { width: 2.5rem; height: 2.5rem; margin: -.3rem 0 -.1rem; padding: .5rem; border-radius: 50%; outline: 1px solid var(--sun); outline-offset: 3px; } &::before { border-radius: 50%; }
-        > :is(a, button) { padding-top: .25rem; } }
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) { :root[data-game=hsr] .scene::before { animation: hsr-turn 600s linear infinite; } }
-  @keyframes hsr-turn { to { rotate: 1turn; } }
-}
-/* Third version: the whole page is the instrument, and what matters is a boarding pass. */
-@layer theme {
-  :root[data-game=hsr] {
-    --bg: oklch(0.2 0.07 278); --raise: oklch(0.27 0.085 276); --lift: oklch(0.34 0.1 276); --line: oklch(0.42 0.09 276); --brass: oklch(0.83 0.1 84);
-    body::after { content: ""; position: fixed; z-index: -2; inset: 0; pointer-events: none; background: radial-gradient(70% 45% at 100% 60%, oklch(0.42 0.19 318 / .75), transparent), radial-gradient(80% 50% at 0 100%, oklch(0.4 0.17 255 / .85), transparent), radial-gradient(60% 40% at 30% 35%, oklch(0.36 0.18 288 / .7), transparent); }
-    body::before { width: 78rem; left: -39rem; bottom: -46rem; opacity: .55; }
-    .scene { height: 48rem; --a: oklch(0.44 0.21 285); --b: oklch(0.46 0.16 245); --c: oklch(0.49 0.23 325); --d: oklch(0.42 0.19 295);
-      &::before { width: 84rem; right: -30rem; top: -32rem; background: linear-gradient(200deg, var(--accent), var(--sun) 60%); opacity: 1; } }
-    main > section > h1, .hero h1 { font-weight: 300; font-size: clamp(3.1rem, 2rem + 5.4vw, 6.6rem); line-height: .98; background-image: linear-gradient(100deg, white 20%, var(--sun) 85%); }
-    .eyebrow { font-size: 1rem; letter-spacing: .24em; color: var(--sun); }
-    main > section > h2 { font-size: 2.2rem; font-weight: 400; }
-    :is(.panel, .card, .outcome, .explain) { border: 1.5px solid var(--brass); background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 26%, var(--raise)), oklch(0.25 0.1 292) 75%); }
-    /* A boarding pass: a brass stub with the icon, a tear line, and a bite out of each side. */
-    .today .card { --text: oklch(0.2 0.06 278); --muted: oklch(0.36 0.07 278); --stub: 5.6rem; color: var(--text); padding: 1.5rem 1.6rem 1.5rem 0; gap: 1.3rem; border: 0; border-radius: .8rem; align-items: center; min-height: 9.5rem;
-      background: linear-gradient(90deg, oklch(0.3 0.12 282) var(--stub), transparent 0), linear-gradient(115deg, oklch(0.9 0.075 88), oklch(0.8 0.1 82));
-      mask: radial-gradient(circle .8rem at var(--stub) 0, transparent 97%, black) 0 0 / 100% 51% no-repeat, radial-gradient(circle .8rem at var(--stub) 100%, transparent 97%, black) 0 100% / 100% 51% no-repeat;
-      > .badge { margin-inline: calc((var(--stub) - 3.3rem) / 2); --accent: var(--sun); }
-      strong { font-size: 1.5rem; font-weight: 600; } small { font: 600 .9rem var(--head); letter-spacing: .14em; text-transform: uppercase; }
-      &::before { background: oklch(0.3 0.12 282); opacity: .4; }
-      &::after { inset: .9rem auto .9rem var(--stub); width: 0; border: 0; border-left: 2px dashed oklch(0.3 0.12 282 / .7); mask: none; } }
-    .badge { background: radial-gradient(circle, color-mix(in oklab, var(--accent) 55%, transparent), transparent 72%); }
-    :is(.sheet-head, .report-head) { border-width: 2px; background: radial-gradient(36rem 26rem at 14% 40%, color-mix(in oklab, var(--el) 56%, transparent), transparent 74%), linear-gradient(120deg, color-mix(in oklab, var(--el) 40%, var(--raise)), oklch(0.27 0.13 300)); --muted: oklch(0.9 0.04 280); &::before { opacity: .7; } }
-    .report-name { font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); font-weight: 300; }
-    .stop:first-child { border-color: var(--sun); background: linear-gradient(140deg, color-mix(in oklab, var(--sun) 30%, var(--raise)), oklch(0.27 0.12 295) 65%); box-shadow: 0 0 2.4rem -.6rem color-mix(in oklab, var(--sun) 60%, transparent); }
-    .shortcuts a, .list > li > a { background: color-mix(in oklab, var(--raise) 82%, transparent); border-color: color-mix(in oklab, var(--brass) 55%, transparent); }
-    .outcome .chance b { color: var(--sun); font-weight: 300; font-size: clamp(4.4rem, 3rem + 5vw, 7rem); }
-    @media (width <= 48rem) {
-      --dock: calc(5.1rem + var(--under));
-      .scene::before { width: 58rem; right: -27rem; top: -17rem; }
-      .today .card { --stub: 4.9rem; gap: 1.1rem; strong { font-size: 1.3rem; } }
-      /* The bar is the rim of a dial. */
-      .tabs:not(.sub) { border-top: 2px solid var(--sun); border-radius: 50% 50% 0 0 / 1.7rem 1.7rem 0 0; padding-top: 1.2rem; background: linear-gradient(oklch(0.33 0.13 285), var(--raise)); box-shadow: 0 -4px 0 -1px var(--bg), 0 -6px 0 -1px var(--brass), 0 -1rem 2.6rem oklch(0.5 0.2 300 / .5); &::after { display: none; }
-        > :nth-child(3) { translate: 0 -.55rem; } > :is(:nth-child(2), :nth-child(4)) { translate: 0 -.3rem; } }
+        &::after { content: ""; position: absolute; inset: 0 0 auto; height: 9px; background: var(--ruler); rotate: x 180deg; opacity: .8; }
+        &::before { border-radius: 50%; }
+        > :is(a, button) { padding-top: .25rem; }
+        > [aria-current] .icon { width: 2.5rem; height: 2.5rem; margin: -.3rem 0 -.1rem; padding: .5rem; border-radius: 50%; outline: 1px solid var(--sun); outline-offset: 3px; } }
     }
   }
 }

@@ -8,6 +8,7 @@ games/<id>/
   game.json            id, name, capabilities, theme accent, legal notice
   server/__init__.py   module = ServerModule(...)
   web/index.ts         export default defineGame({...})
+  web/theme.css        how the game's pages look, required
   content/             YAML files, guides/*.md and lore/*.md
 ```
 
@@ -22,6 +23,19 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
 `farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`,
 `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+
+## The theme
+
+Every game's pages look like that game. `web/theme.css` is loaded by itself, and the build stops without it. [DESIGN.md](DESIGN.md#themes) says how
+to make one, and `games/hsr/web/theme.css` is a full example. The smallest is in `testing/games/lanternfall`. The frame is always:
+
+```css
+@import "@fontsource-variable/<font>/wght.css";   /* optional, added to web/package.json and THIRD_PARTY_NOTICES.md */
+@layer theme {
+  [data-game=<id>] { --bg: …; --raise: …; --lift: …; --line: …; --line-strong: …; --round-l: …; }   /* also the card on the start page */
+  :root[data-game=<id>] { .scene { … } h1 { … } .tabs { … } }                                        /* the game's own pages */
+}
+```
 
 ## Achievements
 

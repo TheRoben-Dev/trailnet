@@ -3,6 +3,6 @@
   "name": "Red Dead Redemption 2",
   "capabilities": ["map", "checklist", "finder", "account-import", "achievements", "guides", "progress"],
   "steam": 1174180,
-  "theme": { "accent": "#ec6a52" },
+  "theme": { "accent": "#ef7762" },
   "notice": "It is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Valve. Red Dead Redemption 2 and its names are property of Rockstar Games."
 }

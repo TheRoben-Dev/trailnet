@@ -1,4 +1,4 @@
-/* Zenless Zone Zero: a video shop's own machine. Black plastic, chunky keys that travel, meters in blocks and a screen with lines. */
+/* Zenless Zone Zero is the video shop's own machine: black plastic, keys that travel, meters in blocks, and a screen with lines. */
 @import "@fontsource-variable/archivo/wdth.css";
 @layer theme {
   [data-game=zzz] {
@@ -10,109 +10,63 @@
     --round-s: .5rem; --round: .8rem; --round-l: 1.1rem;
     --shade: 0 0 0 2px var(--edge), 0 5px 0 2px var(--edge), inset 0 2px 0 oklch(1 0 0 / .08);
     --key: inset 0 2px 0 oklch(1 0 0 / .16), inset 0 -4px 0 oklch(0 0 0 / .32), 0 0 0 2px var(--edge);
-    --vents: repeating-linear-gradient(90deg, var(--edge) 0 4px, transparent 4px 9px) right 1.2rem top .55rem / 49px 7px no-repeat;
+    --pressed: inset 0 3px 5px oklch(0 0 0 / .4), 0 0 0 2px var(--edge);
+    --tape: repeating-linear-gradient(115deg, var(--accent) 0 14px, var(--edge) 14px 28px);
     font-stretch: 108%;
   }
   :root[data-game=zzz] {
     .scene { --a: oklch(0.33 0.05 125); --b: oklch(0.28 0.03 150); --c: oklch(0.36 0.075 95); --d: oklch(0.26 0.02 110);
-      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle, var(--accent) 3.4px, transparent 4px) 0 0 / 15px 15px; mask: linear-gradient(205deg, black, transparent 50%); opacity: .5; } }
-    h1, h2, h3, h4, legend { font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; }
-    h1 { font-weight: 900; font-stretch: 125%; line-height: .95; text-transform: uppercase; letter-spacing: -.045em; font-size: clamp(1.7rem, min(9.4vw, 1.6rem + 4vw), 4.6rem); }
-    .hero h1 { font-size: clamp(1.9rem, min(11vw, 1.6rem + 4.6vw), 5rem); }
-    .eyebrow { display: table; padding: .15rem .6rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .85rem; margin-bottom: .1rem; }
-    /* The two slanted bars that mark a heading, like a tape's label. */
-    main > section > h2 { display: flex; align-items: center; gap: .7rem; &::before { content: ""; flex: none; width: 1.5rem; height: 1.05rem; background: linear-gradient(105deg, var(--accent) 0 38%, transparent 39% 52%, var(--accent) 53% 90%, transparent 91%); } }
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle, var(--accent) 3.4px, transparent 4px) 0 0 / 15px 15px; mask: linear-gradient(205deg, black, transparent 50%); opacity: .5; }
+      &::after { opacity: .3; } }
+    body::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: 45vh; background: radial-gradient(circle, var(--line) 3px, transparent 3.5px) 0 0 / 15px 15px; mask: linear-gradient(25deg, black, transparent 60%); opacity: .8; pointer-events: none; }
 
-    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers) { border: 2px solid var(--line); background: linear-gradient(oklch(1 0 0 / .05), transparent 5rem) var(--raise); border-top: 0; }
+    h1, h2, h3, h4, legend { font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; }
+    h1 { font-weight: 900; font-stretch: 125%; line-height: .95; text-transform: uppercase; letter-spacing: -.045em; font-size: clamp(1.7rem, min(7.6vw, 1.6rem + 4vw), 4.6rem); overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(1.9rem, min(11vw, 1.6rem + 4.6vw), 5rem); }
+    main > section > h1, main > section > header h1 { text-shadow: 4px 4px 0 var(--edge), 6px 6px 0 color-mix(in oklab, var(--accent) 75%, transparent); }
+    main > section > h2 { display: flex; align-items: center; gap: .7rem; text-transform: uppercase; font-weight: 900; font-stretch: 125%; font-size: 1.6rem;
+      &::before { content: ""; flex: none; width: 1.5rem; height: 1.05rem; background: linear-gradient(105deg, var(--accent) 0 38%, transparent 39% 52%, var(--accent) 53% 90%, transparent 91%); }
+      &::after { content: ""; flex: 1; min-width: 1rem; height: .8rem; background: var(--tape); border-radius: 2px; } }
+    .eyebrow { display: table; rotate: -2deg; padding: .3rem .8rem; margin-bottom: .1rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1rem; box-shadow: 3px 3px 0 var(--edge); }
+    .foot { border: 0; &::before { content: ""; display: block; height: 1rem; margin-bottom: 1.4rem; background: var(--tape); } }
+
+    /* A panel is a cassette, with a printed strip on top. */
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers):not(.stop) { position: relative; padding-top: 2.35rem; overflow: clip; border: 2px solid var(--line); border-top: 0; background: linear-gradient(oklch(1 0 0 / .05), transparent 5rem) var(--raise);
+      &::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.15rem; border-bottom: 2px solid var(--edge); background: repeating-linear-gradient(90deg, var(--edge) 0 5px, transparent 5px 11px) right 1rem center / 60px 7px no-repeat, linear-gradient(90deg, transparent 5.5rem, var(--edge) 0 5.8rem, transparent 0), var(--accent); } }
+    .today .card:nth-child(2) { --accent: var(--sun); }
+    .stop { padding-top: 2.35rem; border: 2px solid var(--line); border-top: 0; border-radius: .5rem .5rem var(--round-l) var(--round-l); background: linear-gradient(var(--strip, var(--accent)), var(--strip, var(--accent))) 0 0 / 100% 1.15rem no-repeat, var(--raise);
+      &::before { height: 2.6rem; width: 2.6rem; border: 0; border-radius: .5rem; background: var(--lift); box-shadow: var(--key); font-weight: 900; }
+      &:first-child { --strip: var(--sun); &::before { background: var(--sun); box-shadow: var(--key); } } }
     :is(.list, .shortcuts) a, .chapter, .facts > div, .toc { border-width: 2px; }
 
-    /* Keys: they stand up, and go down when pressed or chosen. */
+    /* Keys stand up, and go down when they're pressed or chosen. */
     :is(button, .button):not(.link, .redacted-inline, .more, .peaks *, .search-open) { border: 0; border-radius: var(--round-s); box-shadow: var(--key); font-weight: 700; padding-bottom: .65rem;
-      &:active:not(:disabled), &[aria-pressed=true] { box-shadow: inset 0 3px 5px oklch(0 0 0 / .4), 0 0 0 2px var(--edge); padding-block: .6rem .5rem; } }
-    .badge { border-radius: .6rem; background: var(--edge); box-shadow: inset 0 0 0 2px var(--line), inset 0 0 12px color-mix(in oklab, var(--accent) 22%, transparent); }
-    .ring { --band: .55rem; border-radius: 50%; &::before { mask: repeating-conic-gradient(black 0 13deg, transparent 0 18deg), radial-gradient(closest-side, transparent calc(100% - var(--band)), black calc(100% - var(--band) + 1px)); mask-composite: intersect; } }
-    .bar { height: .8rem; border-radius: 3px; padding: 2px; background: var(--edge); i { border-radius: 1px; mask: repeating-linear-gradient(90deg, black 0 8px, transparent 8px 11px); } }
-    .chips button { box-shadow: var(--key); }
+      &:active:not(:disabled), &[aria-pressed=true] { box-shadow: var(--pressed); padding-block: .6rem .5rem; } }
+    .badge { width: 3.2rem; height: 3.2rem; border-radius: .6rem; background: var(--accent); color: var(--on-accent); box-shadow: var(--key); .icon { stroke-width: 2.5; } }
     input:not([type=checkbox], [type=radio], [type=range], [type=file]), select { background: var(--edge); border-width: 2px; }
-    /* Agents are on a screen. */
-    :is(.sheet-head, .report-head)::after, .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, oklch(0 0 0 / .2) 2px 4px); z-index: -1; }
-    .tile { border-width: 2px; .tile-text { background: linear-gradient(transparent, color-mix(in oklab, var(--el) 9%, oklch(0.17 0.006 110 / .95)) 52%); } }
+
+    /* Meters light up in blocks. */
+    .ring { --band: .55rem; &::before { mask: repeating-conic-gradient(black 0 13deg, transparent 0 18deg), radial-gradient(closest-side, transparent calc(100% - var(--band)), black calc(100% - var(--band) + 1px)); mask-composite: intersect; } }
+    .bar { height: 1.1rem; border-radius: 3px; padding: 2px; background: var(--edge); i { border-radius: 1px; mask: repeating-linear-gradient(90deg, black 0 8px, transparent 8px 11px); } }
+    .outcome .chance b { padding: .3rem .8rem; border-radius: .5rem; background: var(--edge); color: var(--accent); font-stretch: 118%; box-shadow: inset 0 0 0 2px var(--line); text-shadow: 0 0 1.2rem color-mix(in oklab, var(--accent) 60%, transparent); }
+
+    /* Agents are on a screen. The lines stay behind the text. */
+    :is(.sheet-head, .report-head) { border: 4px solid var(--edge); outline: 2px solid var(--line); border-radius: 1.6rem; box-shadow: inset 0 0 4rem oklch(0 0 0 / .55), var(--shade);
+      &::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, oklch(0 0 0 / .17) 3px 5px); }
+      > :not(.portrait) { position: relative; z-index: 2; } h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); } }
+    .report-name { text-transform: uppercase; font-weight: 900; font-stretch: 125%; }
+    .tile { border-width: 2px; &::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, oklch(0 0 0 / .2) 2px 4px); }
+      .tile-text { background: linear-gradient(transparent, color-mix(in oklab, var(--el) 9%, oklch(0.17 0.006 110 / .95)) 52%); } :is(.tile-text, .own) { z-index: 2; } }
 
     .tabs { padding: .5rem; background: var(--raise); backdrop-filter: none; border: 2px solid var(--line);
       &::before { display: none; }
-      :is(a, .more) { font-weight: 700; font-stretch: 104%; background: var(--lift); box-shadow: var(--key); padding-bottom: .65rem;
-        &[aria-current] { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 3px 5px oklch(0 0 0 / .35), 0 0 0 2px var(--edge); } } }
+      :is(a, .more) { font-weight: 700; font-stretch: 104%; background: var(--lift); box-shadow: var(--key); padding-bottom: .65rem; &[aria-current] { background: var(--accent); color: var(--on-accent); box-shadow: var(--pressed); } } }
     @media (width > 48rem) { .tabs { gap: .4rem; border-radius: var(--round); :is(a, .more) { border-radius: var(--round-s); } } }
     @media (width <= 48rem) {
-      .tabs:not(.sub) { gap: .3rem; padding-inline: max(.35rem, env(safe-area-inset-left)); border-width: 2px 0 0; border-radius: 0; box-shadow: 0 -2px 0 var(--edge);
-        > :is(a, button) { min-height: 3.35rem; padding-top: .15rem; background: var(--lift); font-stretch: 80%; font-weight: 700; .icon { width: 1.5rem; height: 1.75rem; padding: 0; }
-          &:hover .icon { background: none; }
-          &[aria-current] { background: var(--accent); color: var(--on-accent); .icon { background: none; color: inherit; } } } }
-    }
-
-    --tape: repeating-linear-gradient(115deg, var(--accent) 0 14px, var(--edge) 14px 28px);
-    .scene { &::after { opacity: .3; } }
-    body::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: 45vh; background: radial-gradient(circle, var(--line) 3px, transparent 3.5px) 0 0 / 15px 15px; mask: linear-gradient(25deg, black, transparent 60%); opacity: .8; pointer-events: none; }
-    .hero h1 { text-shadow: 4px 4px 0 var(--edge), 6px 6px 0 color-mix(in oklab, var(--accent) 75%, transparent); }
-    main > section > :is(h1, header:not(.hero) h1) { text-shadow: 4px 4px 0 var(--edge), 6px 6px 0 color-mix(in oklab, var(--accent) 75%, transparent); }
-    .eyebrow { rotate: -2deg; font-size: 1rem; padding: .3rem .8rem; box-shadow: 3px 3px 0 var(--edge); }
-    main > section > h2 { text-transform: uppercase; font-weight: 900; font-stretch: 125%; font-size: 1.6rem; &::after { content: ""; flex: 1; min-width: 1rem; height: .8rem; background: var(--tape); border-radius: 2px; } }
-
-    /* Every panel is a cassette: a printed label strip on top, with the vents in it. */
-    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers):not(.stop) { position: relative; padding-top: 2.35rem; overflow: clip;
-      &::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.15rem; background: repeating-linear-gradient(90deg, var(--edge) 0 5px, transparent 5px 11px) right 1rem center / 60px 7px no-repeat, linear-gradient(90deg, transparent 5.5rem, var(--edge) 0 5.8rem, transparent 0), linear-gradient(var(--accent), var(--accent)); border-bottom: 2px solid var(--edge); } }
-    .stop { overflow: visible; padding-top: 2.35rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 1.15rem no-repeat, var(--raise); &::before { height: 2.6rem; width: 2.6rem; inset: 1.1rem auto auto calc(var(--rail) * -1); border: 0; border-radius: .5rem; background: var(--lift); box-shadow: var(--key); font-weight: 900; }
-      &:first-child { background: linear-gradient(var(--sun), var(--sun)) 0 0 / 100% 1.15rem no-repeat, var(--raise); &::before { background: var(--sun); border-radius: .5rem; box-shadow: var(--key); } } }
-    .stop { background-clip: padding-box; border-radius: .5rem var(--round-l) var(--round-l); }
-    :is(.sheet-head, .report-head) { border: 4px solid var(--edge); outline: 2px solid var(--line); border-radius: 1.6rem; box-shadow: inset 0 0 4rem oklch(0 0 0 / .55), var(--shade); &::after { z-index: 1; background: repeating-linear-gradient(transparent 0 3px, oklch(0 0 0 / .17) 3px 5px); } }
-    :is(.report-text, .total, .sheet-head > div) { position: relative; z-index: 2; }
-    .report-name, .sheet-head h1 { text-transform: uppercase; font-weight: 900; font-stretch: 125%; }
-    .ring .round, .lineup .picture { border-radius: 50%; }
-    .badge { width: 3.2rem; height: 3.2rem; background: var(--accent); color: var(--on-accent); box-shadow: var(--key); .icon { stroke-width: 2.5; } }
-    .today .card:nth-child(2) { --accent: var(--sun); }
-    .bar { height: 1.1rem; }
-    .chance b, .total .ring { font-stretch: 118%; }
-    .outcome .chance b { padding: .3rem .8rem; border-radius: .5rem; background: var(--edge); color: var(--accent); box-shadow: inset 0 0 0 2px var(--line); text-shadow: 0 0 1.2rem color-mix(in oklab, var(--accent) 60%, transparent); }
-    .foot { border: 0; &::before { content: ""; display: block; height: 1rem; margin-bottom: 1.4rem; background: var(--tape); } }
-    @media (width <= 48rem) {
-      .stop::before { position: static; }
       --dock: calc(4.7rem + var(--under));
-      .tabs:not(.sub) { border-top: 2px solid var(--edge); padding-top: 1.05rem; background: var(--tape) 0 0 / 100% .5rem no-repeat, var(--raise); }
-    }
-  }
-}
-/* Third version: the machine is switched on. Full blocks of colour, stickers and oversized type. */
-@layer theme {
-  [data-game=zzz] { --pink: oklch(0.76 0.17 0); --blue: oklch(0.8 0.12 215); }
-  :root[data-game=zzz] {
-    --bg: oklch(0.14 0.005 110); overflow-x: clip;
-    /* Colours that swap to black print on a bright case. */
-    main > section > header.hero, main > section > h1, .today .card, .outcome, .stop:first-child, .welcome { --text: oklch(0.15 0.01 110); --muted: oklch(0.29 0.03 110); --good: oklch(0.29 0.07 150); color: var(--text); }
-    /* The page title is a full-width sign. */
-    main > section > header.hero, main > section > h1 { position: relative; isolation: isolate; max-width: none; margin: 1rem 0 2.2rem; padding: 2rem clamp(1.2rem, 4vw, 3rem) 2.6rem; background: var(--accent); border-radius: .4rem; box-shadow: 0 0 0 3px var(--edge), 10px 12px 0 3px var(--sun);
-      &::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle, var(--edge) 5px, transparent 5.5px) 0 0 / 18px 18px; mask: linear-gradient(255deg, black, transparent 62%); opacity: .3; }
-      &::after { content: ""; position: absolute; inset: auto 0 0; height: 1.1rem; background: repeating-linear-gradient(115deg, var(--edge) 0 16px, transparent 16px 32px); } }
-    main > section > h1:not(#x) { font-size: clamp(1.5rem, min(8.4vw, 2rem + 5vw), 6.4rem); text-shadow: none; }
-    .hero h1:not(#x) { text-shadow: none; margin: .15em 0 0; font-size: clamp(2.2rem, min(12.5vw, 2rem + 6vw), 7.2rem); line-height: .86; }
-    .hero .eyebrow { background: var(--edge); color: var(--accent); rotate: -3deg; } .hero .lead a { color: var(--text); }
-    main > section > h2 { width: fit-content; max-width: 100%; padding: .45rem 1.1rem .4rem .8rem; background: var(--text); color: var(--edge); rotate: -1.2deg; box-shadow: 5px 5px 0 var(--accent); font-size: 1.5rem; &::before { background: linear-gradient(105deg, var(--edge) 0 38%, transparent 39% 52%, var(--edge) 53% 90%, transparent 91%); } &::after { display: none; } }
-    .today .card:not(#x) { background: var(--case); border: 3px solid var(--edge); --accent: var(--edge); &:nth-child(1) { --case: var(--sun); rotate: -.8deg; } &:nth-child(2) { --case: var(--pink); rotate: .7deg; } &:nth-child(3) { --case: var(--blue); rotate: -.5deg; }
-      &::before { background: repeating-linear-gradient(90deg, var(--case) 0 6px, transparent 6px 13px) right 1rem center / 72px 7px no-repeat, var(--edge); } .badge { background: var(--edge); color: var(--case); } strong { font-size: 1.55rem; font-weight: 900; font-stretch: 118%; line-height: 1.05; } }
-    .outcome:not(#x) { background: var(--accent); border: 3px solid var(--edge); --lamp: var(--accent); &::before { background: repeating-linear-gradient(90deg, var(--lamp) 0 6px, transparent 6px 13px) right 1rem center / 72px 7px no-repeat, var(--edge); } .chance b { color: var(--accent); font-size: clamp(3.6rem, 2.6rem + 5vw, 6.4rem); font-weight: 900; } }
-    .stop:first-child { --accent: var(--edge); background: linear-gradient(var(--edge), var(--edge)) 0 0 / 100% 1.15rem no-repeat, var(--sun); border: 3px solid var(--edge); .bar i { background: var(--sun); } .stop-head .gain, .e-ether, [class*=" e-"] { background: var(--edge); } .stop-head .gain { color: oklch(0.85 0.13 158); }
-      &::before { background: var(--edge); color: var(--sun); } }
-    :is(.sheet-head, .report-head) { border: 10px solid oklch(0.3 0.008 110); outline: 3px solid var(--edge); outline-offset: 0; border-radius: 2.2rem; box-shadow: inset 0 0 0 4px var(--edge), inset 0 0 5rem oklch(0 0 0 / .6), 0 8px 0 3px var(--edge); background: radial-gradient(circle, color-mix(in oklab, var(--el) 80%, white) 2.6px, transparent 3px) 0 0 / 13px 13px, linear-gradient(120deg, color-mix(in oklab, var(--el) 62%, black), color-mix(in oklab, var(--el) 22%, black) 70%); }
-    .report-text { padding-inline: 1rem; margin: 1rem 0; background: oklch(0.12 0.005 110 / .82); border-radius: .6rem; } .report-name { font-size: clamp(2.4rem, 1.8rem + 3.4vw, 4.4rem); line-height: .95; color: color-mix(in oklab, var(--el) 60%, white); }
-    .total { padding: .8rem; background: oklch(0.12 0.005 110 / .82); border-radius: .8rem; }
-    .shortcuts li:nth-child(4n + 2) { --accent: var(--sun); } .shortcuts li:nth-child(4n + 3) { --accent: var(--pink); } .shortcuts li:nth-child(4n) { --accent: var(--blue); }
-    .shortcuts a { border: 3px solid var(--edge); box-shadow: inset 0 0 0 2px var(--line), 0 5px 0 2px var(--edge); strong { font-weight: 800; font-stretch: 112%; } }
-    body::before { inset: 0; height: auto; background: radial-gradient(circle, var(--line) 4px, transparent 4.5px) 0 0 / 18px 18px; mask: linear-gradient(25deg, black, transparent 45%, transparent 60%, black); }
-    @media (width <= 48rem) {
-      main > section > header.hero, main > section > h1 { padding-inline: 1.2rem; margin-right: 10px; }
-      .report-text { grid-column: 1 / -1; padding: .8rem 1rem; }
-      .tabs:not(.sub) > [aria-current] { translate: 0 3px; }
-      .tabs:not(.sub) > :nth-child(2) { --accent: var(--sun); } .tabs:not(.sub) > :nth-child(3) { --accent: var(--pink); } .tabs:not(.sub) > :nth-child(4) { --accent: var(--blue); }
-      .tabs:not(.sub) > :not([aria-current]) .icon { color: var(--accent); }
+      .tabs:not(.sub) { gap: .3rem; border: 0; border-top: 2px solid var(--edge); border-radius: 0; box-shadow: none; padding: 1.05rem max(.35rem, env(safe-area-inset-right)) var(--under) max(.35rem, env(safe-area-inset-left)); background: var(--tape) 0 0 / 100% .5rem no-repeat, var(--raise);
+        > :is(a, button) { min-height: 3.35rem; padding-top: .15rem; background: var(--lift); font-stretch: 80%; font-weight: 700; .icon { width: 1.5rem; height: 1.75rem; padding: 0; } &:hover .icon { background: none; }
+          &[aria-current] { background: var(--accent); color: var(--on-accent); .icon { background: none; color: inherit; } } } }
     }
   }
 }

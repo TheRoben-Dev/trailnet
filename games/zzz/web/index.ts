@@ -10,7 +10,6 @@ import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
 import "../../shared/web/gacha.css";
 import "./zzz.css";
-import "./theme.css";
 
 /** Shown once Chapter 3 is finished, so nobody learns about a system too early. */
 const LATER = "q100303000";

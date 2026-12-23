@@ -4,7 +4,6 @@ import { SyncPage } from "./sync";
 import type { View } from "./types";
 import { entities, makeView } from "./view";
 import "./rdr2.css";
-import "./theme.css";
 
 export default defineGame<View>({
   pages: [

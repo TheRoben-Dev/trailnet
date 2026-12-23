@@ -9,7 +9,7 @@ const roots = (process.env.TRAILNET_GAME_ROOTS ?? "../games").split(",").map((r)
 
 const dist = resolve(here, process.env.TRAILNET_DIST ?? "dist");
 
-/** Finds game modules on disk, so adding one never means editing the core. */
+/** Finds game modules on disk, so adding one never means editing the core. Each brings its theme, and the build stops without one. */
 function games(): Plugin {
   const id = "virtual:games";
   return {
@@ -22,7 +22,8 @@ function games(): Plugin {
       ).filter((d) => existsSync(resolve(d, "game.json")));
       const lines = dirs.map((d, i) =>
         `import m${i} from ${JSON.stringify(resolve(d, "web/index.ts"))};\n` +
-        `import j${i} from ${JSON.stringify(resolve(d, "game.json"))};`);
+        `import j${i} from ${JSON.stringify(resolve(d, "game.json"))};\n` +
+        `import ${JSON.stringify(resolve(d, "web/theme.css"))};`);
       return `${lines.join("\n")}\nexport default [${dirs.map((_, i) => `[j${i}, m${i}]`).join(",")}];`;
     },
   };

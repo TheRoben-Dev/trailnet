@@ -253,6 +253,7 @@ test("RDR2: what's ticked on the map counts on the checklist, offline and with o
 test("RDR2: tapping, dragging and zooming the map", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Tap"), "/rdr2/map/carvings/1");
   await expect(page.locator(".map-card")).toContainText("Rock carving 1");
+  await page.locator(".map-frame").evaluate((e) => e.scrollIntoView({ block: "center" })); // All of it has to be in the window.
   const frame = (await page.locator(".map-frame").boundingBox())!, middle = [frame.x + frame.width / 2, frame.y + frame.height / 2] as const;
   await page.mouse.click(middle[0] + 90, middle[1] + 90);
   await expect(page.locator(".map-card")).toBeHidden();

@@ -2,6 +2,12 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Every game's pages now look like that game. Star Rail is an astronomer's instrument with orbit rings and brass dials, Zenless Zone Zero a
+  machine with keys, tape and block meters, and Red Dead Redemption 2 a survey map with red paint and notices on old paper.
+- In the build check, a score no longer covers the "Finished" label.
+
 ## 0.8.0 (2026-12-23)
 
 - 281 new guides: Star Rail now has 160, and Zenless Zone Zero 129. There's one for nearly every character and agent, and others on

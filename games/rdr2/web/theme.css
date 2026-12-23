@@ -1,11 +1,11 @@
-/* Red Dead Redemption 2: a survey map and a printed notice. Dark leather brown, ink rules, wood type, red. */
+/* Red Dead Redemption 2 is a survey map and a printed notice: leather brown, contour lines, wood type, red paint and old paper. */
 @import "@fontsource-variable/rokkitt/wght.css";
 @layer theme {
   [data-game=rdr2] {
     --bg: oklch(0.185 0.018 45); --raise: oklch(0.235 0.022 48); --lift: oklch(0.305 0.028 50);
     --line: oklch(0.4 0.035 55); --line-strong: oklch(0.66 0.05 65);
     --text: oklch(0.945 0.028 82); --muted: oklch(0.8 0.04 74); --on-accent: oklch(0.17 0.03 35);
-    --sun: oklch(0.83 0.11 78);
+    --sun: oklch(0.83 0.11 78); --red: oklch(0.47 0.185 27); --on-red: oklch(0.96 0.025 82);
     --head: "Rokkitt Variable", Rockwell, Georgia, serif;
     --round-s: .15rem; --round: .2rem; --round-l: .25rem;
     --shade: 0 .6rem 1.4rem -.8rem oklch(0.08 0.02 40 / .9);
@@ -13,76 +13,48 @@
     --rule: linear-gradient(var(--line-strong) 0 3px, transparent 3px 5px, var(--line-strong) 5px 6px);
   }
   :root[data-game=rdr2] {
+    overflow-x: clip;
     .scene { --a: oklch(0.36 0.12 30); --b: oklch(0.34 0.09 38); --c: oklch(0.42 0.16 28); --d: oklch(0.32 0.09 34);
       &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--line-strong); mask: url("./contours.svg") 50% 0 / max(100%, 80rem) auto no-repeat; opacity: .75; }
       &::after { opacity: .26; } }
+    body::before { content: ""; position: fixed; z-index: -1; inset: 0; background: var(--line); mask: url("./contours.svg") 50% 100% / max(100%, 80rem) auto no-repeat; opacity: .5; pointer-events: none; }
+
     h1, h2, h3, h4, legend { font-weight: 700; letter-spacing: .005em; line-height: 1; }
-    h1 { font-weight: 800; font-size: clamp(2.9rem, 1.9rem + 4.6vw, 5.2rem); text-transform: uppercase; }
+    h1 { font-weight: 800; font-size: clamp(1.6rem, min(7.2vw, 1.9rem + 2.4vw), 4rem); text-transform: uppercase; overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(2.2rem, min(11vw, 1.9rem + 4.6vw), 5.2rem); }
     h2 { font-size: 1.8rem; } h3 { font-size: 1.4rem; }
-    .eyebrow { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
-    main > section > h2 { padding-top: 1.1rem; background: var(--rule) 0 0 / 100% 6px no-repeat; }
-    
+    main > section > h2 { padding-top: 1.1rem; background: var(--rule) 0 0 / 100% 6px no-repeat; text-transform: uppercase; font-weight: 800; font-size: 2.1rem; }
+    .eyebrow { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); }
+    /* Titles are painted over a stroke of red. */
+    main > section > h1, main > section > header h1, .guide-head h1 { position: relative; isolation: isolate; width: fit-content; max-width: 100%; padding: .32em .55em .26em .3em; margin-left: -.1em; color: var(--on-red);
+      &::before { content: ""; position: absolute; z-index: -1; inset: -.08em -.35em -.08em -.6em; background: var(--red); mask: url("./brush.svg") 0 0 / 100% 100% no-repeat; } }
+
     :is(.panel, .card, .map, .chapter, .trackers) { border: 1px solid var(--line-strong); outline: 1px solid var(--line); outline-offset: -5px; }
     :is(.list, .shortcuts) a { border-width: 0 0 1px; border-color: var(--line-strong); }
-    :is(button, .button, .tabs a) { font-size: 1.12rem; }
-    :is(button, .button):not(.link, .redacted-inline, .more) { border-radius: var(--round-s); }
-    .badge { border-radius: 0; background: none; border-block: 3px double var(--accent); }
-    .tags > :is(span, li) { border-radius: var(--round-s); }
-    @media (width > 48rem) { .tabs { border-radius: 0; background: var(--raise); border-width: 1px 0; border-color: var(--line-strong); box-shadow: none; :is(a, .more), &::before { border-radius: var(--round-s); } } }
-    @media (width <= 48rem) { .tabs:not(.sub) { border-radius: 0; border-top: 3px double var(--line-strong); > :is(a, button) { font-size: .92rem; .icon { border-radius: var(--round-s); } } &::before { border-radius: var(--round-s); } } }
-
-    --red: oklch(0.47 0.185 27);
-    body::before { content: ""; position: fixed; z-index: -1; inset: 0; background: var(--line); mask: url("./contours.svg") 50% 100% / max(100%, 80rem) auto no-repeat; opacity: .5; pointer-events: none; }
-    /* Titles are painted over a stroke of red. */
-    main > section > h1, main > section > header h1, .guide-head h1 { position: relative; isolation: isolate; width: fit-content; max-width: 100%; padding: .32em .55em .26em .3em; margin-left: -.1em;
-      &::before { content: ""; position: absolute; z-index: -1; inset: -.08em -.35em -.08em -.6em; background: var(--red); mask: url("./brush.svg") 0 0 / 100% 100% no-repeat; } }
-    .eyebrow { color: var(--sun); }
-    /* The things to do now are notices printed on old paper. */
+    /* What matters now is a notice on old paper. The variables turn with it, so everything inside stays readable. */
     :is(.today .card, .welcome, .aims-top, .toc, .map-card, .ach-top) {
       --raise: oklch(0.83 0.055 80); --lift: oklch(0.77 0.06 78); --bg: oklch(0.88 0.045 82); --text: oklch(0.21 0.03 45); --muted: oklch(0.35 0.04 45); --line: oklch(0.6 0.06 65); --line-strong: oklch(0.42 0.05 50);
       --accent: oklch(0.43 0.165 27); --on-accent: oklch(0.95 0.03 82); --sun: var(--accent); --good: oklch(0.38 0.09 150);
-      color: var(--text); border: 0; outline: 2px solid var(--line-strong); outline-offset: -9px; padding: 1.7rem 1.6rem;
-      background: radial-gradient(120% 90% at 50% 45%, transparent 55%, oklch(0.5 0.08 55 / .45)), radial-gradient(9rem 6rem at 88% 12%, oklch(0.62 0.08 65 / .35), transparent), var(--raise);
-      box-shadow: 0 1rem 1.8rem -.7rem oklch(0.06 0.02 40 / .95); }
-    .today .card { strong { font-size: 1.7rem; font-weight: 800; text-transform: uppercase; line-height: .98; } small { font: 700 1.05rem var(--head); letter-spacing: .05em; text-transform: uppercase; } &:hover { --raise: oklch(0.88 0.05 82); } }
-    .today { gap: 1.5rem; > :nth-child(odd) { rotate: -.7deg; } > :nth-child(even) { rotate: .6deg; } }
-    .map-card { padding: 1.1rem 1.3rem; }
-    button.primary, .button.primary { background: var(--red); color: oklch(0.96 0.025 82); text-transform: uppercase; }
-    main > section > h2 { text-transform: uppercase; font-weight: 800; font-size: 2.1rem; }
-    .chips button[aria-pressed=true], .tabs [aria-current] { color: oklch(0.96 0.025 82); }
-    .chips button[aria-pressed=true] { background: var(--red); }
-    .tabs:has([aria-current])::before { background: var(--red); mask: url("./brush.svg") 0 0 / 100% 100% no-repeat; border-radius: 0; }
-    @supports not (anchor-name: --a) { .tabs [aria-current] { background: var(--red); } }
-    @media (width <= 48rem) { .tabs:not(.sub) > [aria-current] .icon { color: oklch(0.96 0.025 82); background: none; } .tabs:has([aria-current])::before { scale: 1.12 1; } }
-  }
-}
-/* Third version: the box art. A blood-red sky with black ink on it, black paint behind titles, and paper for everything you use. */
-@layer theme {
-  :root[data-game=rdr2] {
-    --bg: oklch(0.16 0.015 40); overflow-x: clip;
-    .scene { height: 44rem; --a: oklch(0.49 0.2 28); --b: oklch(0.47 0.19 29); --c: oklch(0.53 0.21 30); --d: oklch(0.45 0.18 27); background: oklch(0.47 0.19 28); mask: linear-gradient(black 55%, transparent);
-      &::before { background: oklch(0.13 0.02 30); opacity: .85; mask-size: max(100%, 64rem) auto; } &::after { opacity: .45; } }
-    body::before { background: oklch(0.45 0.16 28); opacity: .55; }
-    .eyebrow { color: oklch(0.96 0.03 82); font-size: 1.3rem; } main > section > header .lead, main > section > h1 ~ .lead { color: oklch(0.97 0.02 82); font-weight: 500; }
-    main > section > h1, main > section > header h1, .guide-head h1 { font-size: clamp(3.3rem, 1.9rem + 7vw, 7.4rem); line-height: .86; font-weight: 900; rotate: -1.6deg; padding: .3em .5em .2em .3em; &::before { background: oklch(0.12 0.015 35); inset: -.12em -.5em -.12em -.7em; } }
-    main > section > h1 { margin-bottom: .55em; }
-    :is(.brand, .sync) { color: oklch(0.98 0.02 82); }
-    /* Every panel and list is paper now. */
-    :is(.panel, .card, .list a, .shortcuts a, .chapter, .trackers, .aims, .rdr-species li, .facts > div, .guide .scroll-x, .notice) {
-      --raise: oklch(0.83 0.055 80); --lift: oklch(0.77 0.06 78); --bg: oklch(0.88 0.045 82); --text: oklch(0.21 0.03 45); --muted: oklch(0.35 0.04 45); --line: oklch(0.6 0.06 65); --line-strong: oklch(0.42 0.05 50);
-      --accent: oklch(0.43 0.165 27); --on-accent: oklch(0.95 0.03 82); --sun: var(--accent); --good: oklch(0.36 0.09 150); --warn: oklch(0.4 0.11 55); --bad: oklch(0.43 0.165 27); color: var(--text);
-      background: radial-gradient(120% 90% at 50% 45%, transparent 55%, oklch(0.5 0.08 55 / .4)), var(--raise); border-color: var(--line-strong); }
-    :is(.panel, .card, .list a, .shortcuts a, .aims, .chapter, .notice) :is(button:not(.primary, .link, [aria-pressed=true]), input:not([type=checkbox]), select):not(#x) { background: oklch(0.91 0.035 84); color: var(--text); }
-    .aims { margin: 1rem 0; padding: .4rem 1.2rem; border: 0; outline: 2px solid var(--line-strong); outline-offset: -7px; box-shadow: 0 .8rem 1.5rem -.7rem black; > summary { padding: .9rem .4rem; > span:first-of-type { font-size: 1.6rem; font-weight: 800; text-transform: uppercase; } } input[type=checkbox] { background: oklch(0.91 0.035 84); &:checked { background: var(--accent); } } }
-    .rdr-species input[type=checkbox] { background: oklch(0.91 0.035 84); &:checked { background: var(--accent); } }
-    .today .card { flex-direction: column; align-items: center; text-align: center; padding: 2.1rem 1.6rem; strong { font-size: clamp(2.2rem, 1.8rem + 1.4vw, 3rem); font-weight: 900; line-height: .86; margin: .3rem 0 .5rem; } small { font-size: 1.15rem; letter-spacing: .16em; } .badge { width: 4.4rem; height: 4.4rem; font-size: 1.7rem; border-block: 5px double var(--accent); } > span:last-child > span { font-size: 1.05rem; } }
-    .today { > :nth-child(odd) { rotate: -1.6deg; } > :nth-child(even) { rotate: 1.4deg; } }
-    main > section > h2 { font-size: 2.8rem; font-weight: 900; padding-top: 1.4rem; }
-    .map { border: 0; outline: 0; box-shadow: 0 0 0 7px oklch(0.83 0.055 80), 0 0 0 9px oklch(0.42 0.05 50), 0 1.4rem 2rem black; background: oklch(0.8 0.055 80); }
-    .map-frame { background: radial-gradient(circle, transparent 50%, oklch(0.5 0.08 55 / .4)); }
-    .map-land { fill: oklch(0.72 0.07 72); stroke: oklch(0.3 0.05 45); stroke-width: 2.4; } .map-roads { stroke: oklch(0.42 0.06 50 / .75); } .map-rails { stroke: oklch(0.2 0.03 40); stroke-opacity: .85; }
-    .map-names { text { fill: oklch(0.19 0.03 40); stroke: oklch(0.85 0.05 80); } circle { fill: oklch(0.19 0.03 40); } .spot text { fill: oklch(0.3 0.04 42); } .state text { fill: oklch(0.42 0.17 27); opacity: .85; font-weight: 800; } }
-    .tabs { background: oklch(0.12 0.015 35); }
-    @media (width <= 48rem) { .scene { height: 38rem; } .tabs:not(.sub) { border-top: 0; box-shadow: 0 -4px 0 var(--red); } .today .card strong { font-size: 2.5rem; } }
+      color: var(--text); border: 0; outline: 2px solid var(--line-strong); outline-offset: -9px; padding: 1.7rem 1.6rem; box-shadow: 0 1rem 1.8rem -.7rem oklch(0.06 0.02 40 / .95);
+      background: radial-gradient(120% 90% at 50% 45%, transparent 55%, oklch(0.5 0.08 55 / .3)), radial-gradient(9rem 6rem at 88% 12%, oklch(0.62 0.08 65 / .3), transparent), var(--raise);
+      input[type=checkbox] { background: var(--bg); &:checked { background: var(--accent); } } }
+    .map-card { padding: .5rem 1.1rem; outline-width: 1px; outline-offset: -4px; }
+    .today { gap: 1.5rem; > :nth-child(odd) { rotate: -.7deg; } > :nth-child(even) { rotate: .6deg; }
+      .card { strong { font-size: 1.7rem; font-weight: 800; text-transform: uppercase; line-height: .98; } small { font: 700 1.05rem var(--head); letter-spacing: .05em; text-transform: uppercase; } &:hover { --raise: oklch(0.88 0.05 82); } &:focus-visible { outline: 3px solid var(--on-red); outline-offset: 3px; } } }
+
+    :is(button, .button, .tabs a) { font-size: 1.12rem; }
+    :is(button, .button):not(.link, .redacted-inline, .more) { border-radius: var(--round-s); }
+    :is(button, .button).primary:not(:disabled) { background: var(--red); color: var(--on-red); text-transform: uppercase; &:hover { background: color-mix(in oklab, var(--red) 88%, white); } }
+    .chips button[aria-pressed=true] { background: var(--red); color: var(--on-red); }
+    .badge { border-radius: 0; background: none; border-block: 3px double var(--accent); }
+    .tags > :is(span, li) { border-radius: var(--round-s); }
+
+    .tabs { &:has([aria-current])::before { background: var(--red); mask: url("./brush.svg") 0 0 / 100% 100% no-repeat; border-radius: 0; } [aria-current] { --accent: var(--red); --on-accent: var(--on-red); } }
+    @media (width > 48rem) { .tabs { border-radius: 0; background: var(--raise); border-width: 1px 0; border-color: var(--line-strong); box-shadow: none; :is(a, .more) { border-radius: var(--round-s); } } }
+    @media (width <= 48rem) {
+      .tabs:not(.sub) { border-radius: 0; border-top: 3px double var(--line-strong); &::before { scale: 1.12 1; } > :is(a, button) { font-size: .92rem; .icon { border-radius: var(--round-s); } } > [aria-current] .icon { color: var(--on-red); } }
+      @supports (anchor-name: --a) and (left: anchor(left)) { .tabs:not(.sub) > [aria-current] .icon { background: none; } }
+    }
+    @media (width <= 24rem) { .tabs:not(.sub) > :is(a, button) { font-size: .84rem; } }
   }
 }
