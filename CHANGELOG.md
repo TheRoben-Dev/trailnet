@@ -8,6 +8,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   pull count and guarantee from one banner to the next, and also takes banners that aren't announced yet.
 - Banners and their dates come from the game's own notices, light cones included, instead of a file kept by hand.
 - Fixed: Ellen and Astra Yao share the normal pull count and guarantee. The calculator treated them as a separate collaboration.
+- Teams keeps showing the current endgame cycle when the game data already lists several later ones.
 
 ## 0.2.1 (2026-12-23)
 

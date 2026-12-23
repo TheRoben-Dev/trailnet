@@ -355,3 +355,14 @@ def test_activities_are_only_fetched_after_a_change(monkeypatch: pytest.MonkeyPa
         first = activities.fetch(client, None)
         assert len(seen) == len(activities.TABLES) + 1
         assert activities.fetch(client, first) is first and len(seen) == len(activities.TABLES) + 2
+
+
+def test_cycles_listed_ahead_do_not_push_out_the_current_one() -> None:
+    raw = read("activities")
+    group = raw["ChallengeBossGroupConfig"][-1]
+    stage = next(s for s in raw["ChallengeBossMazeConfig"] if s["GroupID"] == group["GroupID"])
+    for i in range(1, 5):
+        raw["ChallengeBossGroupConfig"].append({"GroupID": 9000 + i, "ScheduleDataID": 9000 + i})
+        raw["ScheduleDataChallengeBoss"].append({"ID": 9000 + i, "BeginTime": f"209{i}-01-01 04:00:00", "EndTime": f"209{i}-02-01 04:00:00"})
+        raw["ChallengeBossMazeConfig"].append({**stage, "GroupID": 9000 + i})
+    assert "3022" in [c["id"] for c in activities.normalize(raw)["cycles"]["as"]]

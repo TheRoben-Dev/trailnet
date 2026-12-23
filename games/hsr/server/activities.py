@@ -26,8 +26,8 @@ TABLES = [
 ]
 FARMED = {"TYPE_RELIC": "cavern", "TYPE_WEEK": "echo"}
 PAUSE = 1.0  # Seconds between files. GitLab limits how fast they may be read.
-KEEP = 3  # Cycles per mode. Older ones never come back.
-SCHEMA = 1
+KEEP = 10  # Cycles per mode. The tables list some ahead of time, and those must not push out the current one.
+SCHEMA = 2
 
 
 def fetch(client: httpx.Client, previous: dict[str, Any] | None) -> dict[str, Any]:
