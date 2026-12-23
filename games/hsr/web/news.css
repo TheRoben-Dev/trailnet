@@ -6,5 +6,7 @@
     .event-text p { margin: .2rem 0 0; font-size: .95rem; } .bar { height: .35rem; margin: .6rem 0 0; }
   }
   .event-count { margin: 0; text-align: center; line-height: 1.15; b { display: block; font: 700 2.1rem/1.05 var(--head); color: var(--accent); } }
+  /* The lamp: what ends first. */
+  .running > :first-child { .event-count b { color: var(--sun); } .bar i { background: var(--sun); } }
   .event.urgent { .event-count b { color: var(--warn); } .bar i { background: var(--warn); } }
 }

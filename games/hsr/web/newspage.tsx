@@ -28,7 +28,7 @@ function Board({ game }: { game: Game }): JSX.Element {
           <p class="lead">Straight from the game's own notice board. Times are in your time zone, for the Europe server.</p>
           <h2>Running now</h2>
           {running.length === 0 && <p class="empty">Nothing with dates is running right now.</p>}
-          <ul class="events">{running.map((e, i) => <Event key={i} e={e} game={game} />)}</ul>
+          <ul class="events running">{running.map((e, i) => <Event key={i} e={e} game={game} />)}</ul>
           {soon.length > 0 && <><h2>Coming up</h2><ul class="events">{soon.map((e, i) => <Event key={i} e={e} game={game} later />)}</ul></>}
           <h2>Notices</h2>
           <ul class="list">
