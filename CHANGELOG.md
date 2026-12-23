@@ -2,6 +2,11 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Reminders: one notification a day, at the time you choose, about events that are about to end, endgame resets and warps
+  you marked. Switch them on per device under Settings, Reminders. They never name anything beyond your trail.
+
 ## 0.2.1 (2026-12-23)
 
 - Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.

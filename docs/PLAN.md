@@ -29,6 +29,8 @@ sync, update. One lock covers all of it, so these can't collide.
 - Progress is a set of facts such as `q/m1000101 = true`. Each syncs on its own and the latest edit wins.
 - During an update the server refuses writes, and devices keep them queued. That is why a rollback can restore the
   database without losing an edit.
+- Reminders are found and sent by the app's own process, because it runs all the time and the sync can't see profiles. The
+  server decides what a player may read in them, since the device may not have opened the app since the last sync.
 
 ## Order
 
