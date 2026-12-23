@@ -12,6 +12,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Lore from the game's monoliths, plaques, abandoned buildings and archives, and 27 achievements that fill in from Steam. Names that give the story away
   stay hidden until you've got there.
 - No Man's Sky's pages look like a science fiction paperback from the seventies: a sky in flat bands, wide thin letters and hexagon badges.
+- Star Rail's pages are redrawn after the game's own line art: gold orbits with small planets and moons on them, and a ring seal around every build score.
 
 ## 0.10.0 (2026-12-23)
 
