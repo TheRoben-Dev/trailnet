@@ -10,7 +10,7 @@ import { copiesNeeded, inOrder, pullsFrom, pullsNeeded, rule, shortfall, within,
 type Kind = "character" | "cone";
 const ORDERS = { character: ["character"], cone: ["cone"], "character-cone": ["character", "cone"], "cone-character": ["cone", "character"] } as const;
 type Order = keyof typeof ORDERS;
-const percent = (p: number): string => (p >= 1 ? "100%" : p > 0.999 ? ">99.9%" : p > 0 && p < 0.001 ? "<0.1%" : `${(p * 100).toFixed(1)}%`);
+export const percent = (p: number): string => (p >= 1 ? "100%" : p > 0.999 ? ">99.9%" : p > 0 && p < 0.001 ? "<0.1%" : `${(p * 100).toFixed(1)}%`);
 
 /** Which rules apply to each kind of target, in a normal or a collaboration warp. */
 export function typeFor(rates: Rates, kind: Kind, collab: boolean): [string, WarpType] {
@@ -66,7 +66,7 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
   return (
     <section>
       <h1>Pull calculator</h1>
-      <p class="lead">Your real odds from where you are now, worked out on this device. Works offline too.</p>
+      <p class="lead">Your real odds from where you are now, worked out on this device. Works offline too. Saving for more than one banner? <A to="/hsr/pulls">Plan them together</A>.</p>
       <div class="warp">
         <form class="warp-form" onSubmit={(e) => e.preventDefault()}>
           <Banners game={game} current={banner} choose={(b) => game.set({
@@ -117,12 +117,12 @@ export function WarpPage({ game }: PageProps<View>): JSX.Element {
   );
 }
 
-function Num({ label, value, max, change }: { label: string; value: number; max: number; change(v: number | null): void }): JSX.Element {
+export function Num({ label, value, max, change }: { label: string; value: number; max: number; change(v: number | null): void }): JSX.Element {
   return <label>{label}<input type="number" inputMode="numeric" min={0} max={max} value={String(value)} onFocus={(e) => e.currentTarget.select()}
     onInput={(e) => { const v = Math.round(Number(e.currentTarget.value)); change(e.currentTarget.value === "" || !Number.isFinite(v) ? null : Math.min(max, Math.max(0, v))); }} /></label>;
 }
 
-function Pick({ label, value, first, last, name, change }: { label: string; value: number; first: number; last: number; name(n: number): string; change(v: number): void }): JSX.Element {
+export function Pick({ label, value, first, last, name, change }: { label: string; value: number; first: number; last: number; name(n: number): string; change(v: number): void }): JSX.Element {
   return <label>{label}<select value={String(value)} onChange={(e) => change(Number(e.currentTarget.value))}>
     {Array.from({ length: last - first + 1 }, (_, i) => <option key={i} value={String(first + i)}>{name(first + i)}</option>)}</select></label>;
 }

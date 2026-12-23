@@ -4,6 +4,8 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Pull planner: pick the banners you're saving for, enter what you have and earn, and see your chance on each. It carries your
+  pull count and guarantee from one banner to the next, and also takes banners that aren't announced yet.
 - Banners and their dates come from the game's own notices, light cones included, instead of a file kept by hand.
 - Fixed: Ellen and Astra Yao share the normal pull count and guarantee. The calculator treated them as a separate collaboration.
 
