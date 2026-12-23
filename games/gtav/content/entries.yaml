@@ -1,0 +1,67 @@
+# What stands on the Lore page, and what each text waits for. All of the texts are the game's own and come from GTA Wiki when the server syncs, never from here.
+# `n` is the bulletin's number in the game's files. Left out: bulletins that have nothing to do with the story, and those about endings only some players see.
+# The stories from the game's web carry the mission that puts them there, so they need no line here.
+radio:
+  - id: radio/1
+    title: "On the air: a quiet city"
+    about: "What the anchors say while three people get to know each other."
+    bulletins: [{ n: 1 }, { n: 2, req: c1m03 }, { n: 3, req: c1m04 }, { n: 4, req: c1m05 }, { n: 5, req: c1m06 }, { n: 6, req: c1m09 }, { n: 7, req: c1m10 }, { n: 8, req: c1m12 }, { n: 9, req: c1m12 }]
+  - id: radio/2
+    title: "On the air: trouble in the desert"
+    about: "Out in Blaine County, things are getting louder."
+    req: c2m02
+    bulletins: [{ n: 10 }, { n: 11, req: c2m03 }, { n: 12, req: c2m04 }, { n: 13, req: c2m04 }]
+  - id: radio/3
+    title: "On the air: federal interests"
+    about: "Several agencies deny everything."
+    req: c3m01
+    bulletins: [{ n: 14 }, { n: 15, req: c3m03 }, { n: 16, req: c3m04 }, { n: 21, req: c3m07 }, { n: 17, req: c3m09 }, { n: 18, req: c3m16 }, { n: 19, req: c3m16 }, { n: 20, req: c3m16 }]
+  - id: radio/4
+    title: "On the air: fast cars and small towns"
+    about: "A bad season for car owners and sleepy banks."
+    req: c4m02
+    bulletins: [{ n: 22 }, { n: 23 }, { n: 24, req: c4m03 }, { n: 25, req: c4m04 }, { n: 26, req: c4m05 }, { n: 27, req: c4m06 }, { n: 28, req: c4m10 }, { n: 29, req: c4m11 }, { n: 30, req: c4m12 }]
+  - id: radio/5
+    title: "On the air: the city in panic"
+    about: "The authorities advise you to stay at home."
+    req: c5m03
+    bulletins: [{ n: 31 }, { n: 33, req: c5m08 }, { n: 34, req: c5m09 }, { n: 35, req: c5m09 }, { n: 36, req: c5m10 }, { n: 32, req: c5m12 }, { n: 37, req: c5m13 }, { n: 38, req: c5m14 }]
+  - id: radio/6
+    title: "On the air: gold prices"
+    about: "The day after the biggest story of the year."
+    req: c6m02
+    bulletins: [{ n: 39 }, { n: 40 }, { n: 41, req: end3 }]
+  - id: radio/markets
+    title: "On the air: market news"
+    about: "Bad days for some large companies, and good ones for somebody else."
+    req: c3m10
+    bulletins: [{ n: 56 }, { n: 57, req: j01 }, { n: 58, req: j02 }, { n: 59, req: j03 }, { n: 60, req: j04 }]
+  - id: radio/franklin
+    title: "On the air: celebrities"
+    about: "Whoever holds the camera knows more."
+    req: f11
+    bulletins: [{ n: 45 }, { n: 44, req: f12 }, { n: 46, req: f24 }]
+  - id: radio/trevor
+    title: "On the air: souvenirs"
+    about: "Somebody collects famous people's belongings."
+    req: t10
+    bulletins: [{ n: 48 }, { n: 50, req: t12 }, { n: 52, req: t14 }, { n: 53, req: t15 }]
+  - id: radio/michael
+    title: "On the air: a sudden departure"
+    about: "A spiritual leader has left town."
+    req: m08
+    bulletins: [{ n: 47 }]
+# These profiles run through the whole story without saying when each post appeared, so they open at its end.
+wall: c6m02
+people:
+  - { name: Michael De Santa, about: "A retired man, his family, and everybody who wants something from him." }
+  - { name: Franklin Clinton, about: "Old friends, new friends, and an aunt." }
+  - { name: Lamar Davis, about: "Business ideas and opinions from Forum Drive." }
+  - { name: Jimmy De Santa, about: "A gamer has views." }
+  - { name: Tracey De Santa, about: "On her way to being famous." }
+  - { name: Denise Clinton, about: "Spirit walks and other people's rent." }
+  - { name: Devin Weston, about: "A billionaire speaks to his admirers." }
+  - { name: Beverly Felton, about: "The hardest job in Vinewood is behind a bush." }
+  - { name: Dom Beasley, about: "Fear is a state of mind, he says." }
+letter: { title: "The letter from 1975", about: "Fifty scraps of paper, put together.", req: f24 }
+tract: { title: "The Epsilon Tract", about: "The holy book of the 9th paradigm, and what it costs.", req: m08 }

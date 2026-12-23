@@ -1,8 +1,8 @@
 # Data sources
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
-[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi), [ARK: Survival Ascended's](#ark-survival-ascended) and
-[Destiny 2's](#destiny-2).
+[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi),
+[Grand Theft Auto V's](#grand-theft-auto-v), [ARK: Survival Ascended's](#ark-survival-ascended) and [Destiny 2's](#destiny-2).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -417,9 +417,9 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, ARK and Destiny 2. TrailNet keeps titles, dates, links and headings, never the text,
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, Grand Theft Auto V, ARK and Destiny 2. TrailNet keeps titles, dates, links and headings, never the text,
   because it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
-- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all four games on 2026-12-23.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all six games on 2026-12-23.
 
 # No Man's Sky
 
@@ -504,6 +504,49 @@ No source with the game's own texts allows using them, so there is no Lore tab y
 
 The game's official picture in the PlayStation Store, downloaded by the server from `image.api.playstation.com`. The address couldn't be reached where this was built, so it's untested.
 If it fails, the card has no picture and everything else works.
+
+# Grand Theft Auto V
+
+Checked on 2026-12-23. The story, GTA Online, and both editions on Steam: Enhanced (3240220) and Legacy (271590).
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Story collectibles, stunt jumps | dudleydehenau/GTAV-Archipelago on GitHub | `story` | Works |
+| Bridges, knife flights | nikankad/GtaVEditor on GitHub | `story` | Works |
+| Collectibles in GTA Online | sruckstar/CollectiblesV on GitHub | `online` | Works. No license stated |
+| Roads, rails, the land drawn from them | DurtyFree/gta-v-data-dumps on GitHub | `ground` | Works. The coast is an estimate |
+| Vehicles | The same dumps | `vehicles` | Works. Names, makers, kinds and seats |
+| Lore | gta.wiki, through its API | `lore` | Works, no key |
+| Announcements | Steam, `ISteamNews` | `news` | Works, no key |
+| Missions and their order | GTA Wiki and iskwipi/gtav-hunder, compared | repo file | Names and order only |
+| What counts for 100% | The same two, compared | repo file | Numbers only |
+| Achievements | Steam's ids, names from GTA Wiki | repo file | Names, and goals in our own words |
+| Player progress | Steam's public profile, or the name of a PC save | the player | See below |
+
+## The map
+
+- One unit is 20 metres. No source with a usable license has the coast, so the land is what lies near a road, without the lanes boats take. The map page says so.
+- The collectibles are coordinates from mods and save tools. TrailNet publishes them with numbers for names, and every server downloads them itself.
+- Radio antennas aren't on the map, because that event in GTA Online ended in December 2020.
+
+## Vehicles
+
+The dumps' top speeds are far from what players measure, so they stay out. Trains and trailers do too.
+
+## Progress
+
+- **Steam:** the server asks for both editions and joins what they answer. Ten achievements belong to a mission, and four prove a whole set on the map.
+- **A PC save** (`SGTA5` and a number): its first bytes hold a version of 1 and the name the game lists it under, with the last mission and the percentage. The rest is
+  encrypted, and TrailNet doesn't open it. The exact form of that name was never checked with a real file.
+- **Rockstar's Social Club** needs a login, so it isn't used, and neither are the consoles. That leaves GTA Online's collections to be ticked by hand.
+
+## Lore
+
+The texts are the game's own, written out by the wiki: radio bulletins, articles, posts, a letter and the Epsilon Tract. Each server downloads them, and none are in this
+repository. An article waits for the mission the wiki says it appears after, and one without a known mission is left out. The profiles don't say when each post appeared, so they
+wait for the end of the story.
+
+By hand after an update: `updates.yaml`, and `checklist.yaml` and `achievements.yaml` if the game gets new collections or achievements.
 
 # ARK: Survival Ascended
 

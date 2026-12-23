@@ -123,9 +123,9 @@ export interface DataIndex { generatedAt: string | null; appVersion: string; gam
 export type Capability =
   | "roster" | "build-check" | "account-import" | "pull-calculator" | "pull-planner" | "farming" | "upgrade-planner" | "team-builder" | "guides"
   | "lore" | "news" | "progress" | "map" | "checklist" | "finder" | "achievements" | "drop-picker" | "item-shop"
-  | "live" | "mastery" | "drops" | "recipes" | "recipe-planner" | "portals" | "bases" | "creatures" | "nursery";
+  | "live" | "mastery" | "drops" | "recipes" | "recipe-planner" | "portals" | "bases" | "creatures" | "nursery" | "garage";
 export interface Manifest {
-  id: string; name: string; capabilities: Capability[]; /** The game's app on Steam, if achievements can be read there. */ steam?: number; theme: { accent: string }; notice: string;
+  id: string; name: string; capabilities: Capability[]; /** The game's app on Steam, if achievements can be read there. */ steam?: number | number[]; theme: { accent: string }; notice: string;
 }
 export interface Tracker {
   key: string; group: string; label: string; type: "number" | "flag"; max?: number; req?: Req;

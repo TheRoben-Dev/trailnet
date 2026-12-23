@@ -17,7 +17,7 @@ from types import ModuleType
 ROOT = Path(__file__).resolve().parents[1]
 # The module with each game's saved data. The made-up showcase is next to it.
 SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved", "fortnite": "fortnite_saved", "warframe": "warframe_saved", "nms": "nms_saved",
-         "gtavi": "gtavi_saved", "ark": "ark_saved", "destiny2": "destiny2_saved"}
+         "gtavi": "gtavi_saved", "ark": "ark_saved", "gtav": "gtav_saved", "destiny2": "destiny2_saved"}
 VENV = ROOT / ".venv/bin/python"
 if VENV.exists() and Path(sys.prefix) != ROOT / ".venv":
     os.execv(VENV, [str(VENV), *sys.argv])
