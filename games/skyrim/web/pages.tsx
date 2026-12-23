@@ -37,7 +37,7 @@ export function Goals({ game }: PageProps<View>): JSX.Element {
 }
 
 /** The three bars of the game, each for one of the pages. The numbers are in the text beside them. */
-const Bar = ({ kind, part }: { kind: string; part: number }): JSX.Element => <span class={`sky-bar ${kind}`} aria-hidden="true"><i style={{ width: `${Math.min(1, part) * 100}%` }} /></span>;
+export const Bar = ({ kind, part }: { kind: string; part: number }): JSX.Element => <span class={`sky-bar ${kind}`} aria-hidden="true"><i style={{ width: `${Math.min(1, part) * 100}%` }} /></span>;
 
 export function Summary({ game }: { game: Game }): JSX.Element {
   const { view } = game, goals = view.goals.flatMap((g) => g.goals), done = goals.filter((g) => reached(g) === g.goal).length, seen = found(view);

@@ -13,7 +13,10 @@ from .wiki import slug, texts
 
 WIDTH, HEIGHT = 160.0, 113.8
 PARTS = ("East", "North", "North East", "North West", "South", "South East", "West")
-MARKER = re.compile(r"\|overlay(\d+) = (.*?)\n\|overlay\1top = \{\{MapRatio\|(-?[\d.]+).*?\n\|overlay\1left = \{\{MapRatio\|(-?[\d.]+)(.*?)(?=\n\|overlay\d+ =|\Z)", re.DOTALL)
+MARKER = re.compile(
+    r"\|overlay(\d+) = (.*?)\n\|overlay\1top = \{\{MapRatio\|(-?[\d.]+).*?"
+    r"\n\|overlay\1left = \{\{MapRatio\|(-?[\d.]+)(.*?)(?=\n\|overlay\d+ =|\Z)", re.DOTALL,
+)
 Data = dict[str, Any]
 
 
@@ -40,7 +43,8 @@ def places(pages: dict[str, str]) -> Data:
             name = name.replace("_", " ").strip()
             x, y = ((at + float(px) + half) / size * WIDTH for at, px in ((left, right), (top, down)))
             # Two maps overlap a little, and then both have the place, at the same spot.
-            out.setdefault((slug(name), round(x / 3), round(y / 3)), {"id": slug(name), "name": name, "x": round(x, 1), "y": round(y, 1), "icon": icon[1] if icon else ""})
+            place = {"id": slug(name), "name": name, "x": round(x, 1), "y": round(y, 1), "icon": icon[1] if icon else ""}
+            out.setdefault((slug(name), round(x / 3), round(y / 3)), place)
     return {"places": merged(list(out.values()))}
 
 

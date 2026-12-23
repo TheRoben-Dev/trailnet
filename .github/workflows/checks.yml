@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/types" && ln -s "$PWD/games/shared/server" "$RUNNER_TEMP/types/trailnet_shared"
           export MYPYPATH="server:$RUNNER_TEMP/types"
-          for path in games/shared games/hsr games/zzz games/rdr2 games/fortnite games/warframe games/nms games/gtavi games/ark; do
+          for path in games/shared games/hsr games/zzz games/rdr2 games/fortnite games/warframe games/nms games/gtavi games/ark games/skyrim; do
             mypy --strict --explicit-package-bases --namespace-packages "$path"/server/*.py
           done
       - run: python -m pytest -q

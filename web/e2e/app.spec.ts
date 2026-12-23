@@ -2,9 +2,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { finished, published } from "../tests/data";
 import { madeUpSave } from "../tests/nms-save";
+import { madeUpSkyrimSave } from "../tests/skyrim-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), skyrim = published("games/skyrim"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -236,7 +237,8 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress",
   "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress",
   "/gtavi", "/gtavi/map", "/gtavi/map/hoops", "/gtavi/checklist", "/gtavi/achievements", "/gtavi/progress", "/gtavi/guides", "/gtavi/guides/guide-001",
-  "/ark", "/ark/creatures", "/ark/creatures/rex", "/ark/creatures/umbra", "/ark/nursery", "/ark/tames", "/ark/guardians", "/ark/sync", "/ark/lore", `/ark/lore/${ark.lore.entries![0]!.id}`, "/ark/achievements", "/ark/progress"];
+  "/ark", "/ark/creatures", "/ark/creatures/rex", "/ark/creatures/umbra", "/ark/nursery", "/ark/tames", "/ark/guardians", "/ark/sync", "/ark/lore", `/ark/lore/${ark.lore.entries![0]!.id}`, "/ark/achievements", "/ark/progress",
+  "/skyrim", "/skyrim/map", "/skyrim/map/tombs", "/skyrim/collections", "/skyrim/alchemy", "/skyrim/alchemy/blue-mountain-flower", "/skyrim/sync", "/skyrim/lore", `/skyrim/lore/${skyrim.lore.entries![0]!.id}`, "/skyrim/achievements", "/skyrim/progress"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -510,7 +512,7 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(6);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(7);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
@@ -615,7 +617,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "skyrim"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -873,4 +875,38 @@ test("ARK: a tame is written down by hand with only a keyboard", async ({ contex
   await page.keyboard.press("Enter");
   await expect(page.locator(".ark-kind li")).toContainText("Pebble");
   await expect(page.locator(".ark-kind li dl > div")).toHaveCount(1);
+});
+
+test("Skyrim: a bag of ingredients becomes potions, offline and with only a keyboard", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Brewer"), "/skyrim/alchemy");
+  await context.setOffline(true);
+  await expect(page.getByText("A potion takes at least two ingredients")).toBeVisible();
+  for (const name of ["Blue Mountain Flower", "Wheat"]) {
+    await page.getByRole("searchbox", { name: "Search by name or effect" }).fill(name);
+    await page.getByRole("checkbox", { name: `I have ${name}`, exact: true }).focus();
+    await page.keyboard.press("Space");
+  }
+  await expect(page.locator(".sky-potions li")).toHaveCount(1);
+  await expect(page.locator(".sky-potions")).toContainText("Restore Health");
+  await page.reload();
+  await expect(page.locator(".sky-potions li")).toHaveCount(1);
+  await page.getByRole("button", { name: "Empty the bag" }).click();
+  await expect(page.locator(".sky-potions")).toHaveCount(0);
+});
+
+test("Skyrim: a save shows how far each achievement is, and never leaves the browser", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Saver"), "/skyrim/sync");
+  const sent: string[] = [];
+  page.on("request", (r) => { if (r.method() !== "GET") sent.push(r.postData() ?? ""); });
+  const file = page.locator('input[type="file"]');
+  await file.setInputFiles({ name: "notes.ess", mimeType: "application/octet-stream", buffer: Buffer.from("milk") });
+  await expect(page.getByRole("alert")).toContainText("can't read that as a Skyrim save");
+  await file.setInputFiles({ name: "Save3.ess", mimeType: "application/octet-stream", buffer: Buffer.from(madeUpSkyrimSave({ stats: { "Locations Discovered": 74, "Private Number": 1 } })) });
+  await expect(page.getByText("Made-up Maren")).toBeVisible();
+  await expect(page.locator(".sky-counts")).toContainText("74 of 100");
+  await page.reload();
+  await expect(page.locator(".sky-counts")).toContainText("27 of 50");
+  await page.getByRole("button", { name: "Forget it" }).click();
+  await expect(page.locator(".sky-counts")).toHaveCount(0);
+  expect(sent.join()).not.toMatch(/Private Number|TESV/);
 });

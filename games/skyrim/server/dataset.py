@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from typing import Any
+
+from trailnet.lore import Terms
+
+from . import books
 
 Data = dict[str, Any]
 
@@ -35,8 +40,18 @@ def layers(content: Data, places: list[Data]) -> list[Data]:
 def named(content: Data, holds: list[Data], places: list[Data]) -> list[Data]:
     """What the map writes out: the nine holds, their capitals and a few villages."""
     at = {p["name"]: p for p in places}
-    towns = [{"name": n, "x": at[n]["x"], "y": at[n]["y"], "size": size} for key, size in (("capitals", "town"), ("towns", None)) for n in content[key] if n in at]
+    sizes = (("capitals", "town"), ("towns", None))
+    towns = [{"name": n, "x": at[n]["x"], "y": at[n]["y"], "size": size} for key, size in sizes for n in content[key] if n in at]
     return [*({**h, "size": "state"} for h in holds), *({k: v for k, v in t.items() if v is not None} for t in towns)]
+
+
+def news(listed: list[Data], known: list[Data]) -> list[Data]:
+    """content/updates.yaml says what each brought. One that isn't there is shown with its title alone."""
+    out = []
+    for n in listed:
+        ours: Data = next((k for k in known if re.search(k["match"], n["title"])), {})
+        out.append({"id": n["id"], "title": ours.get("title", n["title"]), "at": n["at"], "url": n["url"], "added": ours.get("added", [])})
+    return out
 
 
 def build(sources: dict[str, Data], load: Callable[[str], Any]) -> Data:
@@ -46,7 +61,9 @@ def build(sources: dict[str, Data], load: Callable[[str], Any]) -> Data:
         "map": {"land": ground["land"], "groups": content["groups"], "places": named(content, ground["holds"], places), "layers": layers(content, places)},
         "alchemy": {"ingredients": sources.get("alchemy", {}).get("ingredients", [])},
         "checklist": load("checklist"),
-        "news": {"items": sources.get("news", {}).get("items", [])},
+        "news": news(sources.get("news", {}).get("items", []), load("updates")),
+        "steam": load("steam"),
+        "entries": books.entries(sources.get("books", {}).get("books", {}), load("entries"), Terms(load("spoilers"))),
         "achievements": load("achievements"),
         "progress": story(load("quests")),
     }

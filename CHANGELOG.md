@@ -14,6 +14,12 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Guardians and artifacts for every map, and 32 achievements that fill in from Steam. Guardians that give the story away stay hidden until you're there.
 - What's new also covers ARK's new maps and creatures.
 - ARK's pages look like a hide pack from the first week: red leather lashed with rope, bone, flint and one glowing implant.
+- The Elder Scrolls V: Skyrim, with a map of 325 places in the province. Tick off where you've been, or let it point you to the nearest one left.
+- Collections for Skyrim: Stones of Barenziah, dragon priest masks, standing stones, word walls, Daedric artifacts, skill books, homes and thanes, each with where to look.
+- A brewing table: tick the ingredients in your bag, and see every potion and poison they make.
+- Lore: 139 of Skyrim's books, about 18 hours of reading, with series like 2920 and The Wolf Queen put together. Papers that give a quest away open after it.
+- Skyrim's 75 achievements fill in from Steam and can set your quest progress. On a PC, a save shows how far each one is, and is never uploaded.
+- Skyrim's pages look like the game's own menus: black glass, thin silver lines and knots, and a word wall that glows behind them.
 - A new server shows its games within about two minutes. It used to wait until every picture had been downloaded, which took over five.
 
 ## 0.12.0 (2026-12-23)

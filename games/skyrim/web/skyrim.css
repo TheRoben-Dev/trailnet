@@ -8,4 +8,6 @@
   .sky-with { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; }
   .sky-bar { --fill: 25; display: block; margin-top: .8rem; height: .55rem; border: 1px solid var(--line-strong); padding: 1px; background: color-mix(in oklab, var(--bg) 60%, black);
     i { display: block; height: 100%; background: linear-gradient(oklch(0.72 0.13 var(--fill)), oklch(0.5 0.16 var(--fill)) 45%, oklch(0.4 0.14 var(--fill))); } &.magicka { --fill: 255; } &.stamina { --fill: 145; } }
+  .sky-sync { display: grid; gap: 1.1rem; @media (width >= 60rem) { grid-template-columns: 1fr 1fr; } > .panel { margin: 0; } }
+  .sky-counts { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .9rem; li > span:first-child { display: flex; justify-content: space-between; gap: 1rem; } .sky-bar { margin-top: .3rem; } }
 }

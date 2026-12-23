@@ -122,7 +122,7 @@ def journal(to: Path) -> None:
     # A rule: linked rhombs, then a double line that the page stretches.
     (to / "tip.svg").write_text(svg(34, 20, line(weave(tip(1, 10, 1), 2.1), 1.5)))
     # The frame: cut corners above, and a knot in each corner below. Nine pieces of 46.
-    n, c, k = 140, 30, 46
+    n, c = 140, 30
     e, d = 11.5, 14.5
     def shape(o: float, cut: float) -> str:
         return f"M{o} {n - o}V{o + cut}L{o + cut} {o}H{n - o - cut}L{n - o} {o + cut}V{n - o}Z"
@@ -131,22 +131,25 @@ def journal(to: Path) -> None:
         ox, r = (0 if sx > 0 else n), 8.5
         square = [(e - r, e + 3), (e - r, e + r), (e + r, e + r), (e + r, e - r), (e - r, e - r), (e - r, e + 3)]
         return [[(ox + sx * a, n - b) for a, b in one] for one in (square, [(e, 34), (e, e), (34, e)])]
-    frame = [f'<path d="{shape(d, c)}" fill="#0b0c0d" fill-opacity=".72"/>', line(shape(e, c + 1), 4.4, INK), line(shape(e, c + 1), 1.7, SILVER), line(shape(e + 4.5, c - .8), .9, DIM)]
+    frame = [f'<path d="{shape(d, c)}" fill="#0b0c0d" fill-opacity=".72"/>',
+             line(shape(e, c + 1), 4.4, INK), line(shape(e, c + 1), 1.7, SILVER), line(shape(e + 4.5, c - .8), .9, DIM)]
     for sx in (1, -1):
         x = 0 if sx > 0 else n
         frame.append(f'<path fill="{INK}" d="M{x + sx * 3} {n - 20}h{sx * 17}v17h{-sx * 17}z"/>')
         drawn = weave(knot(sx), 2.2)
         frame += [line(drawn, 4.2, INK), line(drawn, 1.6, SILVER)]
     (to / "frame.svg").write_text(svg(n, n, *frame))
-    assert k > 31
     # The plate: a bar that ends in points, with a knot on each.
     w, h = 160, 48
     body = f"M31 1.5H{w - 31}L{w - 13} {h / 2}L{w - 31} {h - 1.5}H31L13 {h / 2}Z"
     ends = weave([rhomb(11, h / 2, 9, 9), rhomb(21, h / 2, 8, 8)], 2.1) + weave([rhomb(w - 11, h / 2, 9, 9), rhomb(w - 21, h / 2, 8, 8)], 2.1)
-    (to / "plate.svg").write_text(svg(w, h, f'<path d="{body}" fill="#0b0c0d" fill-opacity=".86"/>', line(body, 1.6, SILVER), line(ends, 4.4, INK), line(ends, 1.6, SILVER)))
-    (to / "gem.svg").write_text(svg(72, 72, line(weave([rhomb(36, 36, 34, 34), rhomb(36, 36, 27, 27)], 0), 1.7), line("".join(draw(rhomb(x, y, 5, 5)) for x, y in ((36, 7), (36, 65), (7, 36), (65, 36))), 1.5)))
+    (to / "plate.svg").write_text(svg(
+        w, h, f'<path d="{body}" fill="#0b0c0d" fill-opacity=".86"/>', line(body, 1.6, SILVER), line(ends, 4.4, INK), line(ends, 1.6, SILVER)))
+    dots = "".join(draw(rhomb(x, y, 5, 5)) for x, y in ((36, 7), (36, 65), (7, 36), (65, 36)))
+    (to / "gem.svg").write_text(svg(72, 72, line(weave([rhomb(36, 36, 34, 34), rhomb(36, 36, 27, 27)], 0), 1.7), line(dots, 1.5)))
     for name, inside in (("open", "M10 5.6L13 10L10 14.4L7 10Z"), ("full", "")):
-        (to / f"{name}.svg").write_text(svg(20, 20, f'<path fill="{SILVER if inside else "#fff"}" fill-rule="evenodd" d="M10 1.5L15.6 10L10 18.5L4.4 10Z{inside}"/>'))
+        colour = SILVER if inside else "#fff"
+        (to / f"{name}.svg").write_text(svg(20, 20, f'<path fill="{colour}" fill-rule="evenodd" d="M10 1.5L15.6 10L10 18.5L4.4 10Z{inside}"/>'))
     # What a bar ends in, and what stands on both sides of the chosen page.
     (to / "end.svg").write_text(svg(14, 14, line("M13 1H8L1.5 7L8 13H13M9.5 4.2L6 7L9.5 9.8", 1.5)))
     (to / "back.svg").write_text(svg(14, 14, line("M1 1H6L12.5 7L6 13H1M4.5 4.2L8 7L4.5 9.8", 1.5)))
@@ -159,7 +162,8 @@ def claws(to: Path) -> None:
         c, s = math.cos(lean), math.sin(lean)
         def at(u: float, v: float) -> str:
             return f"{x + u * c - v * s:.1f} {y + u * s + v * c:.1f}"
-        return f"M{at(0, -wide / 2)}Q{at(length * .45, -wide * .7 + bow)} {at(length, bow * 1.6)}Q{at(length * .4, wide * .7 + bow)} {at(-wide * .35, wide / 2)}Z"
+        there = f"M{at(0, -wide / 2)}Q{at(length * .45, -wide * .7 + bow)} {at(length, bow * 1.6)}"
+        return f"{there}Q{at(length * .4, wide * .7 + bow)} {at(-wide * .35, wide / 2)}Z"
     # Each sign is a few tall cuts with a short one across or beside them. A line of them keeps one height.
     down = math.pi / 2
     for row in range(6):

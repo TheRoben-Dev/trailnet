@@ -1,6 +1,5 @@
 # What the map shows. Places and their positions come from the wiki's own maps when the server syncs. `icons` are the pictures those maps use for a kind of place.
-# A place whose name is in `named` belongs to that layer whatever its picture. Everything here is marked on the game's own map, so nothing waits for the story,
-# apart from the few in `req`.
+# Everything here is marked on the game's own map, so nothing waits for the story.
 groups:
   - { id: delve, name: To explore }
   - { id: people, name: People and places }

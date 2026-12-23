@@ -7,7 +7,7 @@ from trailnet_shared import steam_news
 
 from trailnet.games import ServerModule, Source
 
-from . import alchemy, places
+from . import alchemy, books, places
 from .dataset import build
 from .wiki import LICENSE, SITE
 
@@ -23,6 +23,7 @@ module = ServerModule(
     sources=[
         Source("places", "The Elder Scrolls Wiki: places on the map", f"{SITE}/Map_(Skyrim)", LICENSE, places.fetch, places.validate),
         Source("alchemy", "The Elder Scrolls Wiki: alchemy ingredients", f"{SITE}/Ingredients_(Skyrim)", LICENSE, alchemy.fetch, alchemy.validate),
+        Source("books", "The Elder Scrolls Wiki: books", books.PAGE, LICENSE, books.fetch, books.validate),
         Source("news", "Steam: announcements", steam_news.page(STEAM), "content by Bethesda", fetch_news, steam_news.validate),
     ],
     build=build,

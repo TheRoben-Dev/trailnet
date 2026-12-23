@@ -1,9 +1,10 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games, Bethesda Softworks or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
 belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
 ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
+The Elder Scrolls V: Skyrim, its names, texts and images belong to Bethesda Softworks.
 
 ## Data
 
@@ -33,6 +34,9 @@ ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
 | ARK: Survival Ascended: pictures of creatures | [species-images](https://github.com/arkutils/species-images), Copyright (c) 2025 arkutils contributors | MIT, below, game content by Studio Wildcard | A list of names as a test fixture |
 | ARK: Survival Ascended: explorer notes | [ARK Official Community Wiki](https://ark.wiki.gg/wiki/Explorer_Notes) | CC BY-NC-SA 4.0, texts by Studio Wildcard | Nothing. The test fixtures are invented |
 | ARK: Survival Ascended: names of the achievements | Steam's public list | Names by Studio Wildcard, descriptions written for TrailNet | `games/ark/content/achievements.yaml` |
+| The Elder Scrolls V: Skyrim: places, ingredients, quests and collections | [The Elder Scrolls Wiki](https://elderscrolls.fandom.com) and its editors | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), changed: only names, positions, effects and order, names by Bethesda Softworks | Names and order in `games/skyrim/content/`, with hints written for TrailNet, and names, positions and effects as a test fixture |
+| The Elder Scrolls V: Skyrim: books | The Elder Scrolls Wiki, as above | Texts by Bethesda Softworks | Their titles in `games/skyrim/content/entries.yaml`. The texts in the tests are invented |
+| The Elder Scrolls V: Skyrim: names of the achievements | Steam's public list | Names by Bethesda Softworks, descriptions mostly written for TrailNet | `games/skyrim/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -50,6 +54,7 @@ Your server downloads everything else directly from these sources.
 - [Unbounded](https://github.com/googlefonts/unbounded), Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Sansita Swashed](https://github.com/Omnibus-Type/Sansita-Swashed), Copyright 2020 The Sansita Swashed Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Skranji](https://fonts.google.com/specimen/Skranji), Copyright (c) 2012 by Font Diner, Inc DBA Neapolitan, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Sofia Sans Extra Condensed](https://github.com/lettersoup/Sofia-Sans), Copyright 2019 The Sofia Sans Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 

@@ -1,1 +1,8 @@
-- { id: history, title: History, about: "Kings, wars and the peoples of the north.", spoilerFree: true }
+# The shelves of the Lore page. Everything on them is a book from the game (see ../entries.yaml), whose text the server downloads and this repository never has.
+- { id: north, title: Skyrim and its people, about: "Songs, holds and old quarrels of the Nords, as they tell them.", spoilerFree: true }
+- { id: dragons, title: Dragons and the Voice, about: "What was known about dragons when nobody had seen one for an age.", spoilerFree: true }
+- { id: empire, title: Emperors and wars, about: "How Tamriel got the way it is, from its first queens to the Great War.", spoilerFree: true }
+- { id: gods, title: Gods and Daedra, about: "How the world was made, by those who disagree about it.", spoilerFree: true }
+- { id: peoples, title: Elves and Dwarves, about: "Those who were here before, and what they left behind.", spoilerFree: true }
+- { id: tales, title: Tales from all of Tamriel, about: "Novels, fables and a few ghost stories, for an evening at the inn.", spoilerFree: true }
+- { id: secrets, title: Papers you've earned, about: "Journals and files that mean something once you've been there.", spoilerFree: true }
