@@ -154,7 +154,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
   await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
 });
 
-const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
+const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
   test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
@@ -174,6 +174,34 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
     await context.close();
   });
 }
+
+test("an upgrade plan counts what's missing, takes off what you have, and estimates power from your own runs, offline", async ({ context, request }) => {
+  const p = await profile(request, "Upgrades", { hsr: { ...MIDWAY, "own/1003": true } });
+  const page = await openAs(context, p, "/hsr/upgrades");
+  await expect(page.locator(".up-who select")).toHaveValue("1003");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Everything maxed" }).click();
+  await expect(page.locator(".up-total")).toContainText("No official number says how much a run drops");
+  const shadow = page.locator(".up-stop", { hasText: "Ascension materials" });
+  await expect(shadow).toContainText("65 needed");
+  await shadow.getByLabel(/^You have/).fill("5");
+  await shadow.getByLabel(/^You have/).blur();
+  await expect(shadow).toContainText("65 needed, 60 missing");
+  await page.getByText("What your runs drop").click();
+  const drops = page.getByRole("group", { name: "Ascension materials" });
+  await drops.getByLabel("Power spent").fill("60");
+  await drops.getByLabel("Ascension materials").fill("10");
+  await drops.getByLabel("Ascension materials").blur();
+  await expect(shadow).toContainText("≈12 runs, 360 Trailblaze Power");
+  await expect(page.locator(".chance")).toContainText("≈360");
+  // A trace that needs a later ascension takes the level along.
+  await page.getByRole("button", { name: "Only the next ascension" }).click();
+  await expect(page.getByLabel("Level, goal", { exact: true })).toHaveValue("20");
+  await page.getByLabel("Skill, goal", { exact: true }).selectOption("10");
+  await expect(page.locator(".up-plan")).toContainText("the goal counts level 70");
+  await page.reload();
+  await expect(page.getByLabel("Skill, goal", { exact: true })).toHaveValue("10");
+});
 
 test("news: the calendar, one hidden part revealed, and offline", async ({ context, request }) => {
   const p = await profile(request, "News", { hsr: { ...MIDWAY, level: 15 } });

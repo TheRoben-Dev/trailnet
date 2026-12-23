@@ -3,7 +3,7 @@ import { image, type ImageKind } from "./images";
 import { newsView } from "./news";
 import { base, unpack } from "./showcase";
 import type {
-  Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
+  Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, Materials, SetChoice, Shown, Team, Upgrades, Variant, View,
 } from "./types";
 
 export const ownKey = (id: string, detail?: "level" | "eidolon" | "cone" | "rank"): string => `own/${id}${detail ? `/${detail}` : ""}`;
@@ -128,6 +128,7 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     gameVersion: roster.gameVersion, characters, hiddenCharacters, cones, sets, gear, rates: files.rates, banners,
     news: files.news ? newsView(files.news, { see, revealed, maySee }) : null,
     activities, hiddenActivities: (files.activities ?? []).length - activities.length,
+    upgrades: files.upgrades ? upgradesView(files.upgrades, roster, see, revealed) : null,
     missing: {
       names: roster.missing.filter((id) => characters.has(id)).map((id) => characters.get(id)!.name),
       hidden: roster.missing.filter((id) => !characters.has(id)).length,
@@ -137,6 +138,32 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     byFullName: (name) => {
       const wanted = clean(name);
       return wanted ? Object.entries(roster.characters).find(([, c]) => !c.twin && clean(c.name) === wanted)?.[0] ?? null : null;
+    },
+  };
+}
+
+/** Material names wait for the place or the world they come from. How many are needed is no secret. */
+function upgradesView(raw: NonNullable<Files["upgrades"]>, roster: Files["roster"], see: See, revealed: ReadonlySet<string>): Upgrades {
+  const { items, characters, cones, tables, coneTables, ...levels } = raw;
+  const fill = (ids: string[], step: [number, number][]): Materials => step.map(([i, n]) => [ids[i]!, n]);
+  return {
+    ...levels,
+    items: new Map(Object.entries(items).map(([id, i]) => [id, {
+      id, rarity: i.rarity, kind: i.kind, name: see(tag(i.req)) || revealed.has(`item:${id}`) ? i.name : hidden("item", id),
+      places: i.places.map((p, n) => (see(tag(p.req)) || revealed.has(`place:item-${id}-${n}`) ? p.name : hidden("place", `item-${id}-${n}`))),
+    }])),
+    character: (id) => {
+      const [table, ids] = characters[id] ?? [-1, []];
+      const cost = tables[table];
+      return cost ? {
+        ascend: cost.ascend.map((s) => fill(ids, s)),
+        nodes: Object.fromEntries(Object.entries(cost.nodes).map(([k, n]) => [k, { ...n, steps: n.steps.map(([a, s]) => [a, fill(ids, s)]) }])),
+      } : null;
+    },
+    cone: (id) => {
+      const [table, ids] = cones[id] ?? [-1, []];
+      const cost = coneTables[table], cone = roster.cones[id];
+      return cost && cone ? { rarity: cone.rarity, ascend: cost.ascend.map((s) => fill(ids, s)) } : null;
     },
   };
 }

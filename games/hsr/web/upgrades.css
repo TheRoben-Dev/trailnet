@@ -1,0 +1,16 @@
+@layer game {
+  .up-who { display: block; max-width: 24rem; }
+  .up-top { display: grid; gap: 1.1rem; margin: 1.1rem 0; align-items: start; > * { margin: 0; min-width: 0; } @media (min-width: 60rem) { grid-template-columns: 1fr 1fr; } }
+  .up-plans a { min-height: 2.5rem; padding: .3rem 1.05rem .3rem .4rem; gap: .5rem; &[aria-current] { background: var(--accent); color: var(--on-accent); border-color: transparent; } }
+  .up-head { display: flex; gap: 1rem; align-items: center; h2, p { margin: 0; } a { color: var(--text); text-decoration: none; &:hover { color: var(--accent); } } .picture { background: color-mix(in oklab, var(--el) 40%, var(--raise)); } }
+  .up-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, clamp(4.7rem, 22vw, 7rem)); gap: .5rem .8rem; align-items: center; max-width: 34rem; > b { font: 600 1rem var(--head); color: var(--muted); } input, select { width: 100%; min-width: 0; } }
+  .up-wide { grid-column: 1 / -1; padding: .1rem 0 .4rem; }
+  .up-cone { display: block; max-width: 34rem; margin-top: 1rem; }
+  .up-total { border-color: color-mix(in oklab, var(--sun) 45%, var(--line)); background: radial-gradient(28rem 14rem at 0 0, color-mix(in oklab, var(--sun) 16%, transparent), transparent), var(--raise); .chance b { color: var(--sun); font-size: clamp(2.6rem, 2rem + 3vw, 4rem); } summary { font: 600 1.05rem var(--head); } }
+  .up-drops { border: 0; border-top: 1px solid var(--line); margin: 0; padding: .9rem 0 0; min-width: 0; legend { float: left; width: 100%; padding: 0; font-size: 1.05rem; + * { clear: both; } } }
+  .up-stops { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); > .card { margin: 0; } h3 { margin: 0; font-size: 1.25rem; } p { margin: .3rem 0; } }
+  .up-stop.done { opacity: 1; border-color: color-mix(in oklab, var(--good) 40%, var(--line)); }
+  .up-line { display: grid; grid-template-columns: 44px minmax(0, 1fr) 7.2rem; gap: .8rem; align-items: center; > .picture { width: 44px; height: 44px; } small { display: block; color: var(--muted); } input { width: 100%; min-width: 0; } }
+  .up-name { line-height: 1.3; overflow-wrap: anywhere; }
+  .up-result { font: 600 1.05rem var(--head); &.good { color: var(--good); } }
+}

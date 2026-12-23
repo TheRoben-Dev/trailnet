@@ -60,13 +60,29 @@ export interface Activity {
   /** For each stage, the elements to bring to each side. */
   stages: { stage: number; sides: string[][] }[];
 }
+export type Materials = [item: string, count: number][];
+type Indexed = [index: number, count: number][];
+interface Tree<M> { kind: "level" | "ability" | "stat"; name?: string; /** What each level takes, starting with the first. */ steps: [ascension: number, materials: M][] }
+export type CostNode = Tree<Materials>;
+export interface Cost { ascend: Materials[]; nodes: Record<string, CostNode> }
+export interface Material { name: string; rarity: number; kind: "trace" | "enemy" | "exp" | "coneExp" | "credits" | "shadow" | "echo" | "reward" }
+interface Levels {
+  exp: number[]; books: Record<string, number>; expPerCredit: number; coneExp: Record<string, number[]>; coneBooks: Record<string, number>;
+  coneExpPerCredit: number; power: { calyx: number; shadow: number; echo: number }; echoWeekly: number; secondsPerPower: number;
+  compose: Record<string, [from: string, count: number]>;
+}
+/** Costs are shared: a table counts materials by their place in the list that comes with each character or light cone. */
+interface RawUpgrades extends Levels {
+  items: Record<string, Raw<Material> & { places: RawPlace[] }>; characters: Record<string, [table: number, items: string[]]>; cones: Record<string, [table: number, items: string[]]>;
+  tables: { ascend: Indexed[]; nodes: Record<string, Tree<Indexed>> }[]; coneTables: { ascend: Indexed[] }[];
+}
 export interface Files {
   roster: {
     gameVersion: string | null; characters: Record<string, Raw<Character>>; cones: Record<string, Raw<Cone>>;
     sets: Record<string, Raw<GearSet> & { places: RawPlace[] }>; missing: string[];
   };
   gear: Gear; builds: Record<string, RawBuild>; rates: Rates; banners: RawBanner[]; news?: RawNews | null; overrides: Record<string, string>;
-  activities?: Raw<Activity>[];
+  activities?: Raw<Activity>[]; upgrades?: RawUpgrades | null;
 }
 
 /** Everything below is what pages get: names and ids the player may see, or a neutral marker. */
@@ -90,6 +106,8 @@ export interface Shown {
   level: number; ascension: number; eidolon: number; enhanced: boolean;
   cone: { id: string; level: number; ascension: number; rank: number } | null;
   traces: string[]; relics: Relic[]; unknown: number; at: string;
+  /** The level of every trace. Empty for characters imported before these were kept. */
+  levels: Record<string, number>;
 }
 export interface SafeCharacter extends Character {
   id: string; owned: boolean; level?: number; eidolon?: number; cone?: string; rank?: number; shown: Shown | null;
@@ -100,10 +118,14 @@ export interface Banner {
   id: string; type: string; name: Seen<string>; featured: string | null; from: string; to: string;
   source: { label: string; url?: string }; checked: string; local: boolean;
 }
+export interface SafeMaterial extends Omit<Material, "name"> { id: string; name: Seen<string>; places: Seen<string>[] }
+export interface Upgrades extends Levels {
+  items: Map<string, SafeMaterial>; character(id: string): Cost | null; cone(id: string): { rarity: number; ascend: Materials[] } | null;
+}
 export interface View {
   gameVersion: string | null; characters: Map<string, SafeCharacter>; hiddenCharacters: number;
   cones: Map<string, Cone>; sets: Map<string, SafeSet>; gear: Gear; rates: Rates; banners: Banner[]; news: News | null;
-  activities: Activity[]; hiddenActivities: number;
+  activities: Activity[]; hiddenActivities: number; upgrades: Upgrades | null;
   missing: { names: string[]; hidden: number }; unreadable: string[]; overrides: Record<string, string>;
   /** Finds a character by its full name, so a player can add one that's still hidden from them. */
   byFullName(name: string): string | null;

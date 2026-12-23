@@ -17,8 +17,8 @@ from saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-resources, builds, quests, account, activities, news = (
-    part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities", "news"))
+resources, builds, quests, account, activities, news, upgrades = (
+    part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities", "news", "upgrades"))
 
 
 @pytest.fixture(scope="module")
@@ -314,3 +314,59 @@ def test_activities_are_only_fetched_after_a_change(monkeypatch: pytest.MonkeyPa
         first = activities.fetch(client, None)
         assert len(seen) == len(activities.TABLES) + 1
         assert activities.fetch(client, first) is first and len(seen) == len(activities.TABLES) + 2
+
+
+def test_upgrade_costs(saved: dict[str, Any]) -> None:
+    levels = saved["upgrades"]
+    upgrades.validate(levels)
+    assert sum(levels["exp"]) == 5_797_920 and levels["books"]["213"] == 20_000
+    assert levels["power"] == {"calyx": 10, "shadow": 30, "echo": 30} and levels["echoWeekly"] == 3
+    assert levels["compose"]["110223"] == ["110222", 3]
+    nodes = saved["resources"]["characters"]["1308"]["costs"]["nodes"]
+    assert len(nodes) == 17 and nodes["002"]["name"] == "Skill" and len(nodes["002"]["steps"]) == 10
+    assert nodes["101"]["kind"] == "ability" and nodes["201"]["kind"] == "stat"
+    # An enhanced kit repeats the tree. It must not be paid for twice.
+    assert len(saved["resources"]["characters"]["1310"]["costs"]["nodes"]) == 17
+
+
+def test_upgrade_places_are_read_in_every_spelling() -> None:
+    assert upgrades.place("Calyx (Storage Zone)") == "Calyx: Storage Zone"
+    assert upgrades.place("Calyx: The Reverie (Dreamscape)") == "Calyx: The Reverie (Dreamscape)"
+    assert upgrades.place('Calyx ""Radiant Scarwood" Grove of Epiphany"') == "Calyx: Radiant Scarwood Grove of Epiphany"
+    assert upgrades.place("Calyx (Golden)") is None and upgrades.place("Embers Exchange") is None
+
+
+def test_upgrades_hide_what_they_do_not_know(saved: dict[str, Any]) -> None:
+    def load(name: str) -> Any:
+        return yaml.safe_load((GAME.content / f"{name}.yaml").read_text("utf-8"))
+
+    items = {**saved["resources"]["items"], "119001": {"name": "X", "rarity": 2, "kind": "enemy", "places": []},
+             "110999": {"name": "Y", "rarity": 4, "kind": "shadow", "places": ["Stagnant Shadow: Nowhere Yet"]}}
+    files = GAME.server.build({**saved, "resources": {**saved["resources"], "items": items}}, load)
+    assert files["upgrades"]["items"]["119001"]["req"] == "!untagged"
+    assert files["upgrades"]["items"]["110999"]["req"] == {"any": ["!untagged"]}
+    assert "costs" not in files["roster"]["characters"]["1308"]
+    # Data saved by an older version has no costs, and the numbers may not have been synced yet.
+    assert GAME.server.build({k: v for k, v in saved.items() if k != "upgrades"}, load)["upgrades"] is None
+
+
+def test_upgrades_reject_a_changed_schema() -> None:
+    for table, change in (("ExpType", []), ("ConstValueCommon", []), ("FarmElementConfig", [{"StaminaCost": 30}, {"StaminaCost": 40}])):
+        with pytest.raises(SourceError):
+            upgrades.normalize({**read("upgrades"), table: change})
+
+
+def test_upgrades_are_only_fetched_after_a_change(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(upgrades, "PAUSE", 0)
+    tables, seen = read("upgrades"), []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.path)
+        if request.url.path.endswith("/commits"):
+            return httpx.Response(200, json=[{"id": "c0ffee"}])
+        return httpx.Response(200, json=tables[request.url.path.rsplit("/", 1)[1].removesuffix(".json")])
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        first = upgrades.fetch(client, None)
+        assert len(seen) == len(upgrades.TABLES) + 1
+        assert upgrades.fetch(client, first) is first and len(seen) == len(upgrades.TABLES) + 2

@@ -2,6 +2,12 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Upgrades: pick a character and a goal, and see the materials, EXP and Credits it still takes, less what you already have.
+  Trailblaze Power is estimated from runs you count yourself, because no official source says how much they drop.
+- Imports now keep the level of every trace. Refresh yours once to fill them in.
+
 ## 0.2.1 (2026-12-23)
 
 - Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.

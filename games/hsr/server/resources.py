@@ -9,6 +9,8 @@ import httpx
 
 from trailnet.games import SourceError
 
+from . import upgrades
+
 RAW = "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master"
 FILES = (
     "characters", "character_promotions", "character_skill_trees", "light_cones", "light_cone_promotions", "light_cone_ranks",
@@ -16,7 +18,7 @@ FILES = (
 )
 SLOTS = {"HEAD": "head", "HAND": "hands", "BODY": "body", "FOOT": "feet", "NECK": "sphere", "OBJECT": "rope"}
 TRAILBLAZER = "{NICKNAME}"
-SCHEMA = 3  # Raise this when the normalized shape changes, so data saved by an older version is fetched again.
+SCHEMA = 4  # Raise this when the normalized shape changes, so data saved by an older version is fetched again.
 
 
 def get(client: httpx.Client, path: str) -> Any:
@@ -60,6 +62,7 @@ def normalize(raw: dict[str, Any], info: dict[str, Any]) -> dict[str, Any]:
             characters[cid] = {
                 "name": name, "path": path, "element": elements[c["element"]]["name"], "rarity": c["rarity"],
                 "base": curve(raw["character_promotions"][cid]["values"]), "traces": traces,
+                "costs": upgrades.costs(raw, cid, c["skill_trees"]),
             }
         for cid, c in characters.items():
             same = [o for o in characters.values() if o["name"] == c["name"] and o["path"] != c["path"]]
@@ -74,6 +77,7 @@ def normalize(raw: dict[str, Any], info: dict[str, Any]) -> dict[str, Any]:
             cid: {
                 "name": c["name"], "path": paths[c["path"]]["name"], "rarity": c["rarity"],
                 "base": curve(raw["light_cone_promotions"][cid]["values"]),
+                "ascend": [upgrades.amounts(p) for p in raw["light_cone_promotions"][cid]["materials"] if p],
                 "stats": [{p["type"]: p["value"] for p in rank} for rank in raw["light_cone_ranks"][cid]["properties"]],
             }
             for cid, c in raw["light_cones"].items()
@@ -90,6 +94,8 @@ def normalize(raw: dict[str, Any], info: dict[str, Any]) -> dict[str, Any]:
             iid: found[0] for iid, i in raw["items"].items()
             if (found := [p for p in places(i.get("come_from") or []) if p.startswith("Echo of War: ")]) and len(found) == 1
         }
+        used = {i for c in characters.values() for i in upgrades.materials_of(c["costs"])}
+        items = upgrades.items(raw, used | {i for c in cones.values() for i in upgrades.materials_of(c)})
         relics = {
             rid: {"set": r["set_id"], "slot": SLOTS[r["type"]], "rarity": r["rarity"], "name": r["name"],
                   "main": r["main_affix_id"], "sub": r["sub_affix_id"], "max": r["max_level"]}
@@ -107,7 +113,7 @@ def normalize(raw: dict[str, Any], info: dict[str, Any]) -> dict[str, Any]:
         raise SourceError(f"unexpected schema: {type(error).__name__} {error}") from error
     return {
         "gameVersion": ".".join(info["version"].split(".")[:2]), "timestamp": info["timestamp"], "schema": SCHEMA,
-        "characters": characters, "lightCones": cones, "sets": sets, "echoes": echoes, "relics": relics, "main": main, "sub": sub,
+        "characters": characters, "lightCones": cones, "sets": sets, "echoes": echoes, "items": items, "relics": relics, "main": main, "sub": sub,
         "properties": {p: {"name": v["name"], "percent": v["percent"]} for p, v in raw["properties"].items()},
     }
 
@@ -129,4 +135,5 @@ def assets(inputs: dict[str, Any]) -> dict[str, str]:
     files |= {f"preview/{c}.png": f"{RAW}/image/character_preview/{c}.png" for c in data.get("characters", {})}
     files |= {f"cone/{c}.png": f"{RAW}/icon/light_cone/{c}.png" for c in data.get("lightCones", {})}
     files |= {f"set/{s}.png": f"{RAW}/icon/relic/{s}.png" for s in data.get("sets", {})}
+    files |= {f"item/{i}.png": f"{RAW}/icon/item/{i}.png" for i in data.get("items", {})}
     return files
