@@ -52,7 +52,7 @@ def build(sources: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dic
                 "places": content["places"], "layers": layers},
         "wildlife": {"species": sorted(species, key=lambda s: s["name"])},
         "checklist": load("checklist"),
-        "news": sources.get("news", {"items": []}),
+        "news": {"items": [{k: n[k] for k in ("id", "title", "at", "url")} for n in sources.get("news", {}).get("items", [])]},
         "steam": quests["steam"],
         "achievements": load("achievements"),
         "progress": story(quests),

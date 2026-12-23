@@ -13,9 +13,10 @@ from typing import Any
 
 # One real announcement, and an invented one that names a place from the last part of the story.
 NEWS = {"items": [
-    {"id": "2", "title": "Rewards All Over Cholla Springs", "at": "2026-06-30T16:00:00Z", "url": "https://store.steampowered.com/news/app/1174180/view/2"},
+    {"id": "2", "title": "Rewards All Over Cholla Springs", "at": "2026-06-30T16:00:00Z", "url": "https://store.steampowered.com/news/app/1174180/view/2",
+     "headings": []},
     {"id": "1833968530900662", "title": "A Bustling Frontier Benefits All Roles in Red Dead Online", "at": "2026-06-02T14:29:54Z",
-     "url": "https://store.steampowered.com/news/app/1174180/view/1833968530900662"},
+     "url": "https://store.steampowered.com/news/app/1174180/view/1833968530900662", "headings": ["Made Up Name From The Story"]},
 ]}
 HERE = Path(__file__).parent / "fixtures"
 SERVER = HERE.parents[4] / "server"

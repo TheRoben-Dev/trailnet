@@ -1,0 +1,66 @@
+/* Warframe is an Orokin relic: an ivory shell with gold laid into it, long curves that meet in a point, and void light in the seams. */
+@import "@fontsource-variable/el-messiri/wght.css";
+@layer theme {
+  [data-game=warframe] {
+    --bg: oklch(0.165 0.026 205); --raise: oklch(0.215 0.032 203); --lift: oklch(0.285 0.04 200);
+    --line: oklch(0.4 0.045 185); --line-strong: oklch(0.67 0.07 92);
+    --text: oklch(0.955 0.015 92); --muted: oklch(0.8 0.028 185); --on-accent: oklch(0.2 0.035 90); --on-metal: oklch(0.2 0.035 90);
+    --sun: oklch(0.86 0.11 192); --gold: oklch(0.8 0.115 86);
+    --head: "El Messiri Variable", Optima, Candara, serif;
+    /* Two opposite corners are round and two are sharp, like a petal. */
+    --round-s: .8rem .15rem; --round: 1.3rem .2rem; --round-l: 2.2rem .25rem;
+    --shade: 0 1rem 1.8rem -1.1rem oklch(0.06 0.02 205);
+    --metal: linear-gradient(135deg, oklch(0.93 0.07 95), oklch(0.79 0.115 84) 45%, oklch(0.69 0.11 74) 75%, oklch(0.86 0.1 90));
+  }
+  :root[data-game=warframe] {
+    overflow-x: clip;
+    .scene { --a: oklch(0.42 0.085 195); --b: oklch(0.38 0.07 210); --c: oklch(0.46 0.08 88); --d: oklch(0.34 0.07 190);
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(var(--gold), oklch(0.7 0.1 185)); mask: url("./filigree.svg") 50% 0 / max(100%, 78rem) auto no-repeat; opacity: .42; }
+      &::after { opacity: .05; } }
+    body::before { content: ""; position: fixed; z-index: -1; inset: 0; background: var(--gold); mask: url("./filigree.svg") 50% 100% / max(100%, 78rem) auto no-repeat; opacity: .1; pointer-events: none; }
+
+    /* The letters sit high in their line, so they get a little room above. */
+    h1, h2, h3, h4, legend { font-weight: 600; letter-spacing: 0; line-height: 1.12; }
+    h1 { font-weight: 500; font-size: clamp(2.2rem, 1.7rem + 2.4vw, 3.7rem); background: linear-gradient(175deg, oklch(0.98 0.012 95) 35%, var(--gold)) text; -webkit-text-fill-color: transparent; padding-top: .1em; }
+    .hero h1 { font-size: clamp(2.7rem, 1.9rem + 4vw, 4.9rem); }
+    h2 { font-size: 1.65rem; } h3 { font-size: 1.3rem; }
+    main > section > h2 { display: flex; align-items: center; gap: 1rem; font-size: 1.85rem;
+      &::after { content: ""; flex: 1; min-width: 2rem; height: 1.1rem; background: linear-gradient(90deg, var(--gold), transparent 90%) 0 50% / 100% 1px no-repeat; }
+      &::before { content: ""; flex: none; width: 1.1rem; aspect-ratio: 1; background: var(--metal); border-radius: 0 100%; } }
+    .eyebrow { font-size: 1.1rem; font-weight: 600; letter-spacing: .02em; }
+
+    /* A gold rim that is bright where the shell curves, and a glow of void light behind one corner. */
+    :is(.panel, .card, .trackers, .chapter) { border: 1px solid transparent;
+      background: radial-gradient(26rem 12rem at 100% 0, oklch(0.75 0.12 192 / .1), transparent 70%) padding-box, linear-gradient(160deg, color-mix(in oklab, var(--lift) 55%, var(--raise)), var(--raise) 60%) padding-box,
+        linear-gradient(135deg, var(--gold), oklch(0.5 0.06 130 / .7) 28%, oklch(0.42 0.05 185 / .6) 70%, var(--gold)) border-box; }
+    :is(.list, .shortcuts) a { border-color: color-mix(in oklab, var(--line) 70%, transparent); &:hover { border-color: var(--gold); } }
+
+    /* What matters now is the shell itself: ivory, with a second line of gold inside. The variables turn with it. */
+    :is(.today .card, .welcome, .aims-top, .toc, .ach-top) {
+      --raise: oklch(0.925 0.022 92); --lift: oklch(0.87 0.032 90); --bg: oklch(0.96 0.014 95); --text: oklch(0.24 0.035 205); --muted: oklch(0.4 0.04 205); --line: oklch(0.78 0.05 88); --line-strong: oklch(0.52 0.07 82);
+      --accent: oklch(0.43 0.075 200); --on-accent: oklch(0.97 0.014 95); --sun: oklch(0.46 0.09 195); --good: oklch(0.42 0.09 160);
+      position: relative; color: var(--text); padding: 1.6rem 1.7rem;
+      background: radial-gradient(130% 100% at 0 0, oklch(0.985 0.008 95), transparent 60%) padding-box, linear-gradient(155deg, var(--raise), oklch(0.84 0.038 88)) padding-box, var(--metal) border-box;
+      border: 3px solid transparent; box-shadow: 0 0 2.2rem -.6rem oklch(0.75 0.12 192 / .5), 0 1.2rem 1.8rem -1rem oklch(0.05 0.02 205);
+      &::after { content: ""; position: absolute; inset: 6px; border: 1px solid oklch(0.72 0.1 84); border-radius: calc(2.2rem - 8px) 0; pointer-events: none; }
+      input[type=checkbox] { background: var(--bg); &:checked { background: var(--accent); } } }
+    .today .card { strong { font-size: 1.5rem; font-weight: 700; line-height: 1.1; } small { font: 600 1.05rem var(--head); color: var(--accent); }
+      &:hover { --raise: oklch(0.95 0.018 94); } }
+
+    /* Void light shines through a leaf. */
+    .badge { border-radius: 0 60%; background: linear-gradient(135deg, oklch(0.9 0.09 188), oklch(0.62 0.11 198)); color: oklch(0.2 0.04 205); box-shadow: 0 0 1.1rem -.2rem oklch(0.8 0.12 192 / .55), inset 0 0 0 1px oklch(0.96 0.04 180 / .7); &:has(img) { background: var(--lift); } }
+
+    :is(button, .button):not(.link, .redacted-inline, .more) { border-radius: var(--round-s); }
+    :is(button, .button, .tabs a) { font-family: var(--head); font-size: 1.08rem; font-weight: 600; }
+    :is(button, .button).primary:not(:disabled) { background: var(--metal); color: var(--on-metal); box-shadow: inset 0 0 0 1px oklch(0.96 0.06 95 / .8), 0 .5rem 1.2rem -.6rem oklch(0.8 0.115 86 / .7); &:hover { filter: brightness(1.07); } }
+    .chips button[aria-pressed=true] { background: var(--metal); color: var(--on-metal); border-color: transparent; small { color: inherit; } }
+    .tags > :is(span, li) { border-radius: .6rem .1rem; }
+
+    .tabs { &::before { background: var(--metal); } }
+    @media (width > 48rem) { .tabs { border-radius: 1.6rem .3rem; border-color: var(--line-strong); &::before, :is(a, .more) { border-radius: 1.2rem .2rem; } } }
+    @media (width <= 48rem) {
+      main > section > h2 { font-size: 1.6rem; gap: .8rem; }
+      .tabs:not(.sub) { border-radius: 0; border: 0; background: linear-gradient(90deg, transparent, var(--gold) 20% 80%, transparent) 0 0 / 100% 1px no-repeat, var(--raise); > :is(a, button) .icon { border-radius: 0 60%; } &::before { border-radius: 0 60%; } }
+    }
+  }
+}

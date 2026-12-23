@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets }
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -23,7 +23,8 @@ const PROFILES: [string, Facts, Facts, string[]][] = [
 /** Everything a person or a screen reader could get from the page: markup, accessibility tree, title and address. */
 async function everything(page: Page): Promise<string> {
   const html = await page.evaluate(() => document.documentElement.outerHTML + [...document.querySelectorAll("input, select, textarea")].map((e) => (e as HTMLInputElement).value).join(" "));
-  return [html, await page.locator("body").ariaSnapshot(), await page.title(), page.url()].join("\n");
+  // The hash in a built file's name can happen to look like a marker.
+  return [html.replace(/(?<=")\/assets\/[^"]+/g, ""), await page.locator("body").ariaSnapshot(), await page.title(), page.url()].join("\n");
 }
 
 /** The markup and title of every guide, opened one after another without loading the app again. There are hundreds. */
@@ -151,6 +152,39 @@ for (const [name, facts] of [["new", {}], ["midway", finished(rdr2.progress, "c4
       expect(hidden.length).toBeGreaterThan(40);
       expect(hidden.filter((n) => text.includes(n))).toEqual([]);
     }
+  });
+}
+
+const TENNO = ["Umbra", "Sirocco", "Mote Prism", "Kuva Fortress", "Höllvania", "Amar", "Archon", "Caliban Chassis", "Coda Hema"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(warframe.progress, "q18"), ["Umbra", "Sirocco", "Mote Prism", "Kuva Fortress", "Amar", "Archon", "Caliban Chassis"]],
+  ["finished", finished(warframe.progress, ...warframe.progress.points.map((q) => q.id)), TENNO]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Warframe names`, async ({ context, request }) => {
+    test.setTimeout(90_000);
+    const page = await openAs(context, await profile(request, name, { warframe: { ...facts } }));
+    const items = (warframe as unknown as { mastery: { items: { id: string; name: string }[] } }).mastery.items.filter((i) => /Umbra|Sirocco|Mote|Kullervo|Coda|Caliban/.test(i.name)).map((i) => `/mastery/${i.id}`);
+    const quests = warframe.progress.points.filter((q) => facts[`q/${q.id}`] !== true && !q.requires.every((r) => facts[`q/${r}`] === true)).map((q) => q.title)
+      // These quests are also called what a place, a shop or a thing is.
+      .filter((t) => !["Erra", "Tau", "Vox Solaris", "The Archwing", "Patient Zero"].includes(t));
+    let seen = "";
+    for (const path of ["", "/fissures", "/mastery", ...items, "/drops", "/drops/thing/forma-blueprint", "/drops/thing/caliban-chassis-blueprint", "/drops/place/amar", "/sync", "/progress", "/achievements", ...reading(warframe).filter(notGuide)]) {
+      await visit(page, `/warframe${path}`);
+      seen += await everything(page);
+      // One choice may take others away, so each is looked up again by its name.
+      for (const name of await page.locator('main .chips button[aria-pressed="false"]').allTextContents()) {
+        const chip = page.locator("main .chips button").filter({ hasText: name });
+        if (await chip.count() === 1) { await chip.click({ timeout: 5000 }); seen += await everything(page); }
+      }
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page);
+    // A name in the address was typed by the test itself.
+    seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, TENNO);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...TENNO.filter((n) => !open.includes(n)), ...quests].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
   });
 }
 

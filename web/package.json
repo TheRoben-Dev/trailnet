@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/el-messiri": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",

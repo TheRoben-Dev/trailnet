@@ -1,7 +1,8 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
 belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
+Warframe, its names, texts and images belong to Digital Extremes.
 
 ## Data
 
@@ -17,6 +18,9 @@ belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Ga
 | Red Dead Redemption 2: names of the achievements | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/rdr2/content/achievements.yaml` |
 | Fortnite: map, places, item shop, player stats | [Fortnite-API.com](https://fortnite-api.com) | None stated, game content by Epic Games | An excerpt without images, as a test fixture |
 | Fortnite: names of the Save the World trophies | Compared in public lists | Names by Epic Games, descriptions written for TrailNet | `games/fortnite/content/achievements.yaml` |
+| Warframe: things that give mastery, pictures, place names, drop tables | [warframe-items](https://github.com/WFCD/warframe-items), [warframe-drop-data](https://github.com/WFCD/warframe-drop-data) and [warframe-worldstate-data](https://github.com/WFCD/warframe-worldstate-data) by the Warframe Community Developers, Copyright (c) 2017 Kaptard, 2017 Christopher Kaster and 2016 Matej Voboril | MIT, below, game content by Digital Extremes | An excerpt without images, as a test fixture |
+| Warframe: star chart and lore texts | [warframe-public-export-plus](https://www.npmjs.com/package/warframe-public-export-plus), Copyright (c) 2024-2026 Calamity, Inc. and Copyright (c) 2026 AMelonInsideLemon | MIT, below, game content by Digital Extremes | An excerpt as a test fixture. No lore texts |
+| Warframe: names of the achievements | Steam's public list | Names by Digital Extremes | `games/warframe/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -30,6 +34,7 @@ Your server downloads everything else directly from these sources.
 - [Jost](https://github.com/indestructible-type/Jost), Copyright 2020 The Jost Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Archivo](https://github.com/Omnibus-Type/Archivo), Copyright 2020 The Archivo Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Rokkitt](https://github.com/googlefonts/RokkittFont), Copyright 2016 The Rokkit Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [El Messiri](https://github.com/Gue3bara/El-Messiri), Copyright 2015 The El Messiri Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 

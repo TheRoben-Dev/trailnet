@@ -1,0 +1,203 @@
+# Steam's achievements for Warframe: names from Steam, descriptions in our own words. Ids are Steam's own, in lower case.
+list: { label: Steam's list, url: "https://steamcommunity.com/stats/230410/achievements/", checked: "2026-12-23" }
+groups:
+  - { id: start, name: First steps }
+  - { id: mission, name: Missions }
+  - { id: open, name: Open worlds }
+  - { id: story, name: Quests and beyond }
+  - { id: rank, name: Mastery Rank }
+  - { id: weapon, name: Weapons and Sentinels }
+items:
+  - { id: achievement_1, group: start, name: "We Shape Our Tools", about: "Put a mod in a weapon or a Warframe" }
+  - { id: achievement_2, group: start, name: "Our Tools Shape Us", about: "Put four different mods in the same weapon or Warframe" }
+  - { id: achievement_24, group: start, name: "Tailor Made", about: "Change a Warframe's colours" }
+  - { id: achievement_131, group: start, name: "No Longer a Rookie", about: "Bring a Warframe to rank 2" }
+  - { id: achievement_132, group: start, name: "Practice Makes Perfect", about: "Bring a weapon to rank 2" }
+  - { id: achievement_21, group: start, name: "Weaponsmith", about: "Build one thing in the Foundry" }
+  - { id: achievement_22, group: start, name: "Inventor", about: "Build ten things in the Foundry" }
+  - { id: achievement_23, group: start, name: "Scientist", about: "Build twenty things in the Foundry" }
+  - { id: achievement_35, group: start, name: "Secrets of the Orokin", about: "Pick up a mod" }
+  - { id: achievement_36, group: start, name: "Behold the Possibilities", about: "Pick up 20 mods" }
+  - { id: achievement_37, group: start, name: "Collector", about: "Pick up 100 mods" }
+  - { id: achievement_38, group: start, name: "So Many Choices", about: "Pick up 1,000 mods" }
+  - { id: achievement_39, group: start, name: "Greater Than the Sum", about: "Fuse a mod to make it stronger" }
+  - { id: achievement_31, group: start, name: "Payday", about: "Earn your first 1,000 credits" }
+  - { id: achievement_32, group: start, name: "Nestegg", about: "Earn 10,000 credits in all" }
+  - { id: achievement_33, group: start, name: "Where Credit is Due", about: "Earn 100,000 credits in all" }
+  - { id: achievement_34, group: start, name: "Money is Power", about: "Earn a million credits in all" }
+  - { id: achievement_106, group: start, name: "Entrepreneur", about: "Sell something" }
+  - { id: achievement_107, group: start, name: "Merchant", about: "Sell things for 10,000 credits in all" }
+  - { id: achievement_47, group: start, name: "A Watchful Eye", about: "Get a Sentinel" }
+  - { id: achievement_48, group: start, name: "Building a Stable", about: "Have 2 Warframes" }
+  - { id: achievement_49, group: start, name: "The Right Tool for the Job", about: "Have 5 Warframes" }
+  - { id: achievement_50, group: start, name: "Each Tool with Its Own Purpose", about: "Have 10 Warframes" }
+  - { id: achievement_57, group: start, name: "Hooked", about: "Spend 2 hours in missions" }
+  - { id: achievement_58, group: start, name: "It Keeps Getting Better", about: "Spend 10 hours in missions" }
+  - { id: achievement_59, group: start, name: "Pride of The Lotus", about: "Spend 100 hours in missions" }
+  - { id: achievement_148, group: mission, name: "Saviour of Mercury", about: "Defeat Mercury's boss and get out" }
+  - { id: achievement_149, group: mission, name: "Saviour of Venus", about: "Defeat Venus' boss and get out" }
+  - { id: achievement_150, group: mission, name: "Saviour of Uranus", about: "Defeat Uranus' boss and get out" }
+  - { id: achievement_151, group: mission, name: "Saviour of Sedna", about: "Defeat Sedna's boss and get out" }
+  - { id: achievement_140, group: mission, name: "Into the Void", about: "Finish 10 Void Fissures" }
+  - { id: achievement_134, group: mission, name: "Combat Specialist", about: "Finish 3 Sorties" }
+  - { id: achievement_160, group: mission, name: "What a Nightmare", about: "Finish 10 Nightmare missions" }
+  - { id: achievement_136, group: mission, name: "Dark Sectors", about: "Finish 5 missions in Dark Sectors" }
+  - { id: achievement_139, group: mission, name: "Hive Five!", about: "Finish 5 Hive missions" }
+  - { id: achievement_143, group: mission, name: "Mercenary", about: "Earn Battle Pay in 5 different Invasions" }
+  - { id: achievement_147, group: mission, name: "Ride the Wave", about: "Hold out for 20 waves of Defense, and extract" }
+  - { id: achievement_135, group: mission, name: "Control Freak", about: "Win an Interception with the enemy at 40% or below, and extract" }
+  - { id: achievement_142, group: mission, name: "Liberator", about: "Free 10 hostages before their guards start the countdown" }
+  - { id: achievement_161, group: mission, name: "Without a Hitch", about: "Finish a Hijack in which the payload never rolls back" }
+  - { id: achievement_137, group: mission, name: "Egg Timer", about: "Start incubating a Kubrow" }
+  - { id: achievement_153, group: mission, name: "Tenno and Hooch", about: "Finish 10 missions with a Kubrow at your side" }
+  - { id: achievement_145, group: mission, name: "Polarize This", about: "Put a Forma in a weapon, companion or Warframe" }
+  - { id: achievement_146, group: mission, name: "Polarize That", about: "Bring something you put a Forma in to rank 30" }
+  - { id: achievement_133, group: mission, name: "Alchemist", about: "Transmute mods 10 times" }
+  - { id: achievement_46, group: mission, name: "Angel of Death", about: "Kill 100 enemies in one mission" }
+  - { id: achievement_141, group: mission, name: "KABOOM!", about: "Kill 10 enemies with one explosion" }
+  - { id: achievement_144, group: mission, name: "No Witnesses", about: "Make 100 stealth kills" }
+  - { id: achievement_154, group: mission, name: "Tenno of all Trades", about: "Kill with your primary, secondary and melee weapon within 5 seconds" }
+  - { id: achievement_155, group: mission, name: "The 8-fold Path", about: "Survive 8 waves of Defense while the whole squad uses only melee" }
+  - { id: achievement_157, group: mission, name: "The Sword Alone", about: "Finish 10 missions with nothing but a melee weapon" }
+  - { id: achievement_152, group: mission, name: "Shield Saver", about: "Block 1,000 shots with a melee weapon" }
+  - { id: achievement_138, group: mission, name: "Hats off to you!", about: "Shoot the helmets off 200 Corpus crewmen" }
+  - { id: achievement_156, group: mission, name: "The Camera Adds 10 Pounds", about: "Destroy 150 security cameras" }
+  - { id: achievement_96, group: mission, name: "All for One", about: "Get a fallen ally back up" }
+  - { id: achievement_97, group: mission, name: "Healer", about: "Get allies back up 10 times" }
+  - { id: achievement_98, group: mission, name: "Field Medic", about: "Get allies back up 100 times" }
+  - { id: achievement_99, group: mission, name: "Cheater of Death", about: "Get allies back up 1,000 times" }
+  - { id: achievement_126, group: mission, name: "Agent", about: "Solve a cipher" }
+  - { id: achievement_127, group: mission, name: "Special Agent", about: "Solve 10 ciphers" }
+  - { id: achievement_128, group: mission, name: "Operative", about: "Solve 100 ciphers" }
+  - { id: achievement_129, group: mission, name: "Cryptographer", about: "Solve 1,000 ciphers" }
+  - { id: achievement_130, group: mission, name: "Counter Intelligence", about: "Solve a cipher in less than 5 seconds" }
+  - { id: achievement_163, group: open, name: "Forged in Fire", about: "Build a Zaw" }
+  - { id: achievement_164, group: open, name: "Champion of the People", about: "Finish 10 bounties for the people of Cetus" }
+  - { id: achievement_165, group: open, name: "By the Dawn's Early Light", about: "Stay alive on the Plains of Eidolon for a whole night" }
+  - { id: achievement_166, group: open, name: "Marathoner", about: "Cover 100 kilometres on the Plains of Eidolon" }
+  - { id: achievement_167, group: open, name: "Sleds of Sunshine", about: "Slide for more than 500 metres in one go on the Plains of Eidolon" }
+  - { id: achievement_168, group: open, name: "Master Angler", about: "Catch 10 fish" }
+  - { id: achievement_169, group: open, name: "Sharp Shooter", about: "Kill an enemy more than 100 metres away on the Plains of Eidolon" }
+  - { id: achievement_170, group: open, name: "Pest Control", about: "Kill 100 animals on the Plains" }
+  - { id: achievement_172, group: open, name: "Plains Prospector", about: "Mine 100 deposits on the Plains of Eidolon" }
+  - { id: achievement_173, group: open, name: "Tomb Looter", about: "Visit every cave on the Plains of Eidolon" }
+  - { id: achievement_174, group: open, name: "The Great Eidolon Hunt", about: "Defeat a Teralyst" }
+  - { id: achievement_162, group: open, name: "From on High", about: "Shoot 100 enemies on the ground from your Archwing, over the Plains of Eidolon" }
+  - { id: achievement_177, group: open, name: "Joyride", about: "Fly 10 kilometres on stolen Dargyns over the Plains of Eidolon" }
+  - { id: achievement_178, group: open, name: "Bounty Hunter", about: "Finish 6 bounties in Orb Vallis within an hour" }
+  - { id: achievement_179, group: open, name: "Airborne Exterminator", about: "Destroy 10 Raknoids in Orb Vallis while you're in the air" }
+  - { id: achievement_180, group: open, name: "Ride or Die", about: "Reach the top rank with the Ventkids" }
+  - { id: achievement_181, group: open, name: "Money Can't Buy Happiness", about: "Reach the top rank with Solaris United" }
+  - { id: achievement_182, group: open, name: "Moa Money, Moa Problems", about: "Get a Moa of your own" }
+  - { id: achievement_183, group: open, name: "K-Driven", about: "Ride a K-Drive for 1,000 kilometres" }
+  - { id: achievement_184, group: open, name: "Hang Tenno", about: "Jump 50 metres on a K-Drive" }
+  - { id: achievement_185, group: open, name: "Stay Frosty", about: "Drop 275 metres on a K-Drive, into coolant" }
+  - { id: achievement_186, group: open, name: "Vallis Spelunker", about: "Visit every cave in Orb Vallis" }
+  - { id: achievement_187, group: open, name: "Race Ace", about: "Finish every K-Drive race in Orb Vallis" }
+  - { id: achievement_188, group: open, name: "Animal Lover", about: "Capture 10 animals perfectly in Orb Vallis" }
+  - { id: achievement_175, group: story, name: "Saya's Vigil", about: "Finish the quest of the same name", req: q02 }
+  - { id: achievement_158, group: story, name: "The War Within", about: "Finish the quest of the same name", req: q09 }
+  - { id: achievement_159, group: story, name: "This is What You Are", about: "Unlock everything in one Focus school", req: q10 }
+  - { id: achievement_176, group: story, name: "The Sacrifice", about: "Finish the quest of the same name", req: q13 }
+  - { id: achievement_189, group: story, name: "The Abyss Gazes Into You", about: "Create a Kuva Lich", req: q10 }
+  - { id: achievement_190, group: story, name: "That Which Does Not Kill Us", about: "Vanquish a Kuva Lich of rank 5", req: q10 }
+  - { id: achievement_191, group: story, name: "Gonna Need a Bigger Boat", about: "Step into the Dry Dock" }
+  - { id: achievement_192, group: story, name: "Some Assembly Required", about: "Build a whole Railjack" }
+  - { id: achievement_193, group: story, name: "From out of the Sun", about: "Shoot down 100 enemies from a Railjack" }
+  - { id: achievement_194, group: story, name: "I'm the Captain Now", about: "Fly an enemy's crewship that you hijacked" }
+  - { id: achievement_60, group: rank, name: "Initiate", about: "Reach Mastery Rank 1" }
+  - { id: achievement_61, group: rank, name: "Silver Initiate", about: "Reach Mastery Rank 2" }
+  - { id: achievement_62, group: rank, name: "Gold Initiate", about: "Reach Mastery Rank 3" }
+  - { id: achievement_63, group: rank, name: "Novice", about: "Reach Mastery Rank 4" }
+  - { id: achievement_64, group: rank, name: "Silver Novice", about: "Reach Mastery Rank 5" }
+  - { id: achievement_65, group: rank, name: "Gold Novice", about: "Reach Mastery Rank 6" }
+  - { id: achievement_66, group: rank, name: "Disciple", about: "Reach Mastery Rank 7" }
+  - { id: achievement_67, group: rank, name: "Silver Disciple", about: "Reach Mastery Rank 8" }
+  - { id: achievement_68, group: rank, name: "Gold Disciple", about: "Reach Mastery Rank 9" }
+  - { id: achievement_69, group: rank, name: "Seeker", about: "Reach Mastery Rank 10" }
+  - { id: achievement_70, group: rank, name: "Silver Seeker", about: "Reach Mastery Rank 11" }
+  - { id: achievement_71, group: rank, name: "Gold Seeker", about: "Reach Mastery Rank 12" }
+  - { id: achievement_72, group: rank, name: "Hunter", about: "Reach Mastery Rank 13" }
+  - { id: achievement_73, group: rank, name: "Silver Hunter", about: "Reach Mastery Rank 14" }
+  - { id: achievement_74, group: rank, name: "Gold Hunter", about: "Reach Mastery Rank 15" }
+  - { id: achievement_75, group: rank, name: "Eagle", about: "Reach Mastery Rank 16" }
+  - { id: achievement_76, group: rank, name: "Silver Eagle", about: "Reach Mastery Rank 17" }
+  - { id: achievement_77, group: rank, name: "Gold Eagle", about: "Reach Mastery Rank 18" }
+  - { id: achievement_78, group: rank, name: "Tiger", about: "Reach Mastery Rank 19" }
+  - { id: achievement_79, group: rank, name: "Silver Tiger", about: "Reach Mastery Rank 20" }
+  - { id: achievement_80, group: rank, name: "Gold Tiger", about: "Reach Mastery Rank 21" }
+  - { id: achievement_81, group: rank, name: "Dragon", about: "Reach Mastery Rank 22" }
+  - { id: achievement_82, group: rank, name: "Silver Dragon", about: "Reach Mastery Rank 23" }
+  - { id: achievement_83, group: rank, name: "Gold Dragon", about: "Reach Mastery Rank 24" }
+  - { id: achievement_84, group: rank, name: "Sage", about: "Reach Mastery Rank 25" }
+  - { id: achievement_85, group: rank, name: "Silver Sage", about: "Reach Mastery Rank 26" }
+  - { id: achievement_86, group: rank, name: "Gold Sage", about: "Reach Mastery Rank 27" }
+  - { id: achievement_87, group: rank, name: "Master", about: "Reach Mastery Rank 28" }
+  - { id: achievement_88, group: rank, name: "Middle Master", about: "Reach Mastery Rank 29" }
+  - { id: achievement_89, group: rank, name: "True Master", about: "Reach Mastery Rank 30" }
+  - { id: achievement_3, group: weapon, name: "Blade Mastery I", about: "Bring five longswords or dual short blades to rank 10" }
+  - { id: achievement_4, group: weapon, name: "Blade Mastery II", about: "Bring five longswords or dual short blades to rank 20" }
+  - { id: achievement_5, group: weapon, name: "Blade Mastery III", about: "Bring five longswords or dual short blades to rank 30" }
+  - { id: achievement_6, group: weapon, name: "Blade Proficiency I", about: "Bring one of your longswords or dual short blades to rank 10" }
+  - { id: achievement_7, group: weapon, name: "Blade Proficiency II", about: "Bring one of your longswords or dual short blades to rank 20" }
+  - { id: achievement_8, group: weapon, name: "Blade Proficiency III", about: "Bring one of your longswords or dual short blades to rank 30" }
+  - { id: achievement_9, group: weapon, name: "Bow Mastery I", about: "Bring two bows to rank 10" }
+  - { id: achievement_10, group: weapon, name: "Bow Mastery II", about: "Bring two bows to rank 20" }
+  - { id: achievement_11, group: weapon, name: "Bow Mastery III", about: "Bring two bows to rank 30" }
+  - { id: achievement_12, group: weapon, name: "Bow Proficiency I", about: "Bring one of your bows to rank 10" }
+  - { id: achievement_13, group: weapon, name: "Bow Proficiency II", about: "Bring one of your bows to rank 20" }
+  - { id: achievement_14, group: weapon, name: "Bow Proficiency III", about: "Bring one of your bows to rank 30" }
+  - { id: achievement_15, group: weapon, name: "Brawler Mastery I", about: "Bring three gauntlets or bare-hand weapons to rank 10" }
+  - { id: achievement_16, group: weapon, name: "Brawler Mastery II", about: "Bring three gauntlets or bare-hand weapons to rank 20" }
+  - { id: achievement_17, group: weapon, name: "Brawler Mastery III", about: "Bring three gauntlets or bare-hand weapons to rank 30" }
+  - { id: achievement_18, group: weapon, name: "Brawler Proficiency I", about: "Bring one of your gauntlets or bare-hand weapons to rank 10" }
+  - { id: achievement_19, group: weapon, name: "Brawler Proficiency II", about: "Bring one of your gauntlets or bare-hand weapons to rank 20" }
+  - { id: achievement_20, group: weapon, name: "Brawler Proficiency III", about: "Bring one of your gauntlets or bare-hand weapons to rank 30" }
+  - { id: achievement_25, group: weapon, name: "Dagger Mastery I", about: "Bring three daggers or dual daggers to rank 10" }
+  - { id: achievement_26, group: weapon, name: "Dagger Mastery II", about: "Bring three daggers or dual daggers to rank 20" }
+  - { id: achievement_27, group: weapon, name: "Dagger Mastery III", about: "Bring three daggers or dual daggers to rank 30" }
+  - { id: achievement_28, group: weapon, name: "Dagger Proficiency I", about: "Bring one of your daggers or dual daggers to rank 10" }
+  - { id: achievement_29, group: weapon, name: "Dagger Proficiency II", about: "Bring one of your daggers or dual daggers to rank 20" }
+  - { id: achievement_30, group: weapon, name: "Dagger Proficiency III", about: "Bring one of your daggers or dual daggers to rank 30" }
+  - { id: achievement_40, group: weapon, name: "Heavy Weapon Mastery I", about: "Bring two heavy axes, hammers or swords to rank 10" }
+  - { id: achievement_41, group: weapon, name: "Heavy Weapon Mastery II", about: "Bring two heavy axes, hammers or swords to rank 20" }
+  - { id: achievement_42, group: weapon, name: "Heavy Weapon Mastery III", about: "Bring two heavy axes, hammers or swords to rank 30" }
+  - { id: achievement_43, group: weapon, name: "Heavy Weapon Proficiency I", about: "Bring one of your heavy axes, hammers or swords to rank 10" }
+  - { id: achievement_44, group: weapon, name: "Heavy Weapon Proficiency II", about: "Bring one of your heavy axes, hammers or swords to rank 20" }
+  - { id: achievement_45, group: weapon, name: "Heavy Weapon Proficiency III", about: "Bring one of your heavy axes, hammers or swords to rank 30" }
+  - { id: achievement_51, group: weapon, name: "Pistol Mastery I", about: "Bring five pistols, single or in pairs to rank 10" }
+  - { id: achievement_52, group: weapon, name: "Pistol Mastery II", about: "Bring five pistols, single or in pairs to rank 20" }
+  - { id: achievement_53, group: weapon, name: "Pistol Mastery III", about: "Bring five pistols, single or in pairs to rank 30" }
+  - { id: achievement_54, group: weapon, name: "Pistol Proficiency I", about: "Bring one of your pistols, single or in pairs to rank 10" }
+  - { id: achievement_55, group: weapon, name: "Pistol Proficiency II", about: "Bring one of your pistols, single or in pairs to rank 20" }
+  - { id: achievement_56, group: weapon, name: "Pistol Proficiency III", about: "Bring one of your pistols, single or in pairs to rank 30" }
+  - { id: achievement_90, group: weapon, name: "Pole Weapon Mastery I", about: "Bring three scythes, polearms or staffs to rank 10" }
+  - { id: achievement_91, group: weapon, name: "Pole Weapon Mastery II", about: "Bring three scythes, polearms or staffs to rank 20" }
+  - { id: achievement_92, group: weapon, name: "Pole Weapon Mastery III", about: "Bring three scythes, polearms or staffs to rank 30" }
+  - { id: achievement_93, group: weapon, name: "Pole Weapon Proficiency I", about: "Bring one of your scythes, polearms or staffs to rank 10" }
+  - { id: achievement_94, group: weapon, name: "Pole Weapon Proficiency II", about: "Bring one of your scythes, polearms or staffs to rank 20" }
+  - { id: achievement_95, group: weapon, name: "Pole Weapon Proficiency III", about: "Bring one of your scythes, polearms or staffs to rank 30" }
+  - { id: achievement_100, group: weapon, name: "Rifle Mastery I", about: "Bring five rifles or machine guns to rank 10" }
+  - { id: achievement_101, group: weapon, name: "Rifle Mastery II", about: "Bring five rifles or machine guns to rank 20" }
+  - { id: achievement_102, group: weapon, name: "Rifle Mastery III", about: "Bring five rifles or machine guns to rank 30" }
+  - { id: achievement_103, group: weapon, name: "Rifle Proficiency I", about: "Bring one of your rifles or machine guns to rank 10" }
+  - { id: achievement_104, group: weapon, name: "Rifle Proficiency II", about: "Bring one of your rifles or machine guns to rank 20" }
+  - { id: achievement_105, group: weapon, name: "Rifle Proficiency III", about: "Bring one of your rifles or machine guns to rank 30" }
+  - { id: achievement_108, group: weapon, name: "Sentinel Mastery I", about: "Bring three Sentinels to rank 10" }
+  - { id: achievement_109, group: weapon, name: "Sentinel Mastery II", about: "Bring three Sentinels to rank 20" }
+  - { id: achievement_110, group: weapon, name: "Sentinel Mastery III", about: "Bring three Sentinels to rank 30" }
+  - { id: achievement_111, group: weapon, name: "Sentinel Proficiency I", about: "Bring one of your Sentinels to rank 10" }
+  - { id: achievement_112, group: weapon, name: "Sentinel Proficiency II", about: "Bring one of your Sentinels to rank 20" }
+  - { id: achievement_113, group: weapon, name: "Sentinel Proficiency III", about: "Bring one of your Sentinels to rank 30" }
+  - { id: achievement_114, group: weapon, name: "Shotgun Mastery I", about: "Bring two shotguns to rank 10" }
+  - { id: achievement_115, group: weapon, name: "Shotgun Mastery II", about: "Bring two shotguns to rank 20" }
+  - { id: achievement_116, group: weapon, name: "Shotgun Mastery III", about: "Bring two shotguns to rank 30" }
+  - { id: achievement_117, group: weapon, name: "Shotgun Proficiency I", about: "Bring one of your shotguns to rank 10" }
+  - { id: achievement_118, group: weapon, name: "Shotgun Proficiency II", about: "Bring one of your shotguns to rank 20" }
+  - { id: achievement_119, group: weapon, name: "Shotgun Proficiency III", about: "Bring one of your shotguns to rank 30" }
+  - { id: achievement_120, group: weapon, name: "Shuriken Mastery I", about: "Bring three boomerangs, throwing discs or throwing daggers to rank 10" }
+  - { id: achievement_121, group: weapon, name: "Shuriken Mastery II", about: "Bring three boomerangs, throwing discs or throwing daggers to rank 20" }
+  - { id: achievement_122, group: weapon, name: "Shuriken Mastery III", about: "Bring three boomerangs, throwing discs or throwing daggers to rank 30" }
+  - { id: achievement_123, group: weapon, name: "Shuriken Proficiency I", about: "Bring one of your boomerangs, throwing discs or throwing daggers to rank 10" }
+  - { id: achievement_124, group: weapon, name: "Shuriken Proficiency II", about: "Bring one of your boomerangs, throwing discs or throwing daggers to rank 20" }
+  - { id: achievement_125, group: weapon, name: "Shuriken Proficiency III", about: "Bring one of your boomerangs, throwing discs or throwing daggers to rank 30" }

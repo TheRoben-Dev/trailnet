@@ -21,7 +21,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
-`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `drop-picker`, `item-shop`,
+`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `drop-picker`, `item-shop`, `live`, `mastery`, `drops`,
 `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
 
 ## The theme
@@ -89,6 +89,8 @@ group, a double id or an unknown progress point.
 - `account(client, id)`: looks up a public account. The core adds caching, one request at a time, and back-off. Raise `AccountError`
   for answers the player should see. If the service wants a key, set `account_key=True`: the player enters it once in the app, the server keeps it, and
   `account(client, id, key)` gets it. Raise `bad_key` when it's refused. A key never goes in the repository.
+- `live(client)`: what changes within minutes, such as missions that end. The app asks `/api/games/<id>/live` when somebody looks, and the core keeps
+  the answer for its `ttl`, at least a minute. Return ids and times, and let `view` add the names, because a name can be a spoiler.
 - `assets(sources)`: image names and where to download them. Use neutral ids as names, never titles. With `prune=True`, pictures that
   are no longer named get deleted after two weeks, for things like a shop that changes every day.
 - `reminders(files, player)`: everything with a date that a player may want to hear about, as a list of `Reminder`. The core picks
@@ -126,7 +128,7 @@ A module that fails to load, sync, build or draw is reported and switched off on
 `glance(game)` in the web half gives a game's part of the start page. Every card has the same shape, so it returns content and no markup:
 
 - `pictures`: addresses of pictures the player may see. The first three that load are shown, and one alone fills the width. A game without portraits can
-  use its artwork from Steam, as `COVER` in `games/rdr2/server/__init__.py` does. `assets` downloads it. Never commit one.
+  use its artwork from Steam: name `steam_news.cover(app)` in `assets`, as `games/rdr2/server` does, and set `focus` to the part to keep. Never commit one.
 - `lines`: the most useful thing now comes first, such as where to farm or what's in the shop. The card shows two.
 - `dates`: what ends or leaves, for Coming up.
 - `updates`: what was added to the game, for the feed. Each has a date, a link and a few short lines. Leave out what sells something. `pullGlance` in

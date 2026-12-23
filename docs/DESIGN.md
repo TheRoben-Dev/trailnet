@@ -27,6 +27,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 | Zenless Zone Zero | A video shop's own machine | Black plastic, keys that go down, cassette strips, hazard tape, meters in blocks, a screen with lines. Archivo, wide. |
 | Red Dead Redemption 2 | A survey map and a printed notice | Contour lines, wood type, titles on red paint, old paper for what matters now. Rokkitt. |
 | Fortnite | A loading screen just before the drop | Slanted blue bands with comic dots, heavy capitals, a cut corner, thick lower edges, yellow for the one thing to press. Gabarito, as in TrailNet. |
+| Warframe | An Orokin relic | Ivory plates with a line of gold for what matters now, two round corners and two sharp ones, strands that meet in a point, void light in leaves. El Messiri. |
 
 To make one:
 
