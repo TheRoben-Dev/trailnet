@@ -1,0 +1,55 @@
+/* No Man's Sky is a science fiction paperback from the seventies, read until the spine gave way: a sky printed in flat bands, wide thin letters and ink that glows. */
+@import "@fontsource-variable/unbounded/wght.css";
+@layer theme {
+  [data-game=nms] {
+    --bg: oklch(0.185 0.055 340); --raise: oklch(0.24 0.066 338); --lift: oklch(0.31 0.08 336);
+    --line: oklch(0.41 0.09 338); --line-strong: oklch(0.7 0.09 345);
+    --text: oklch(0.965 0.016 70); --muted: oklch(0.84 0.04 40); --on-accent: oklch(0.2 0.055 340);
+    --sun: oklch(0.81 0.135 58); --bad: oklch(0.78 0.13 18);
+    --head: "Unbounded Variable", "Avenir Next", "Century Gothic", sans-serif;
+    --round-s: .55rem; --round: .9rem; --round-l: 1.4rem;
+    --shade: 0 .9rem 1.6rem -1.1rem oklch(0.08 0.04 335);
+    /* The inks of the cover, from the horizon up. */
+    --cream: oklch(0.93 0.06 82); --orange: oklch(0.77 0.155 55); --coral: oklch(0.67 0.185 30); --rose: oklch(0.53 0.19 8); --plum: oklch(0.38 0.14 348);
+    --spine: linear-gradient(90deg, var(--rose) 0 25%, var(--coral) 0 50%, var(--orange) 0 75%, var(--cream) 0);
+    --hexagon: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  }
+  :root[data-game=nms] {
+    .scene { --a: oklch(0.45 0.16 18); --b: oklch(0.38 0.14 355); --c: oklch(0.48 0.13 45); --d: oklch(0.31 0.1 345);
+      mask-image: linear-gradient(black 35%, transparent);
+      background: radial-gradient(circle at 82% 118%, var(--c) 0 15rem, var(--a) 0 21rem, var(--b) 0 28rem, var(--d) 0 37rem, oklch(0.255 0.08 342) 0 49rem, transparent 0);
+      > i { display: none; } &::after { display: none; } }
+
+    /* The letters are very wide, so titles are smaller than elsewhere. */
+    h1, h2, h3, h4, legend { font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+    h1 { font-weight: 300; font-size: clamp(1.75rem, 1.35rem + 1.9vw, 2.9rem); }
+    .hero h1 { font-weight: 250; font-size: clamp(1.95rem, 1.4rem + 2.8vw, 3.9rem); }
+    h2 { font-size: 1.2rem; } h3 { font-size: 1.02rem; }
+    main > section > h2 { font-size: 1.35rem; font-weight: 400; padding-bottom: .55rem; background: var(--spine) 0 100% / 6rem 3px no-repeat; }
+    .eyebrow { font-size: .8rem; letter-spacing: .02em; }
+    .tabs a, .tabs .more, button, .button { letter-spacing: -.02em; }
+    :is(button, .button):not(.link, .redacted-inline, .more) { font-size: .88rem; font-weight: 500; border-radius: var(--round-s); }
+
+    :is(.panel, .card, .trackers, .chapter) { background: linear-gradient(170deg, color-mix(in oklab, var(--lift) 50%, var(--raise)), var(--raise) 70%); }
+    .panel { position: relative; overflow: clip; overflow-clip-margin: 6px; &::before { content: ""; position: absolute; inset: 0 auto auto 1.4rem; width: 4rem; height: 4px; background: var(--spine); } }
+
+    /* What matters now is the sun itself: one flat orange, with the bands around it cut off by the corner. */
+    :is(.today .card, .welcome, .aims-top, .ach-top) {
+      --text: oklch(0.2 0.06 345); --muted: oklch(0.29 0.075 350); --accent: oklch(0.29 0.1 350); --on-accent: var(--cream); --line-strong: oklch(0.36 0.09 0); --line: oklch(0.6 0.13 40); --sun: oklch(0.27 0.1 350); --good: oklch(0.29 0.07 160);
+      --raise: oklch(0.79 0.14 58); --lift: oklch(0.86 0.1 70); --bg: oklch(0.9 0.08 78);
+      color: var(--text); border-color: transparent;
+      background: radial-gradient(circle at 100% 100%, var(--cream) 0 3.2rem, oklch(0.87 0.1 74) 0 5.2rem, oklch(0.82 0.13 64) 0 7.6rem, transparent 0), var(--orange); }
+    .today .card { strong { font-size: 1.12rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; } small { font: 600 .78rem var(--head); color: var(--muted); } &:hover { filter: brightness(1.05); } }
+
+    .facts dd { font-size: 1.05rem; overflow-wrap: anywhere; }
+    .badge { border-radius: 0; clip-path: var(--hexagon); width: 3.3rem; height: 3.6rem; background: linear-gradient(var(--coral) 0 34%, var(--rose) 0 67%, var(--plum) 0); color: var(--cream); }
+    .today .badge { background: oklch(0.25 0.09 348); color: var(--cream); }
+
+    .primary:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: transparent; &:hover { filter: brightness(1.08); } }
+    .chips button[aria-pressed=true] { background: var(--cream); color: var(--on-accent); border-color: transparent; small { color: inherit; } }
+
+    .tabs::before { background: var(--cream); }
+    @media (width > 48rem) { .tabs { [aria-current] { color: var(--on-accent); } border-radius: var(--round); :is(a, .more) { font-size: .84rem; font-weight: 500; } &::before, :is(a, .more) { border-radius: var(--round-s); } } }
+    @media (width <= 48rem) { .tabs:not(.sub) { background: var(--spine) 0 0 / 100% 3px no-repeat, var(--raise); :is(a, .more) { font-size: .66rem; } } }
+  }
+}
