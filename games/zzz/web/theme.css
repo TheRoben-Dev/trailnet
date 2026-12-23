@@ -81,3 +81,38 @@
     }
   }
 }
+/* Third version: the machine is switched on. Full blocks of colour, stickers and oversized type. */
+@layer theme {
+  [data-game=zzz] { --pink: oklch(0.76 0.17 0); --blue: oklch(0.8 0.12 215); }
+  :root[data-game=zzz] {
+    --bg: oklch(0.14 0.005 110); overflow-x: clip;
+    /* Colours that swap to black print on a bright case. */
+    main > section > header.hero, main > section > h1, .today .card, .outcome, .stop:first-child, .welcome { --text: oklch(0.15 0.01 110); --muted: oklch(0.29 0.03 110); --good: oklch(0.29 0.07 150); color: var(--text); }
+    /* The page title is a full-width sign. */
+    main > section > header.hero, main > section > h1 { position: relative; isolation: isolate; max-width: none; margin: 1rem 0 2.2rem; padding: 2rem clamp(1.2rem, 4vw, 3rem) 2.6rem; background: var(--accent); border-radius: .4rem; box-shadow: 0 0 0 3px var(--edge), 10px 12px 0 3px var(--sun);
+      &::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle, var(--edge) 5px, transparent 5.5px) 0 0 / 18px 18px; mask: linear-gradient(255deg, black, transparent 62%); opacity: .3; }
+      &::after { content: ""; position: absolute; inset: auto 0 0; height: 1.1rem; background: repeating-linear-gradient(115deg, var(--edge) 0 16px, transparent 16px 32px); } }
+    main > section > h1:not(#x) { font-size: clamp(1.5rem, min(8.4vw, 2rem + 5vw), 6.4rem); text-shadow: none; }
+    .hero h1:not(#x) { text-shadow: none; margin: .15em 0 0; font-size: clamp(2.2rem, min(12.5vw, 2rem + 6vw), 7.2rem); line-height: .86; }
+    .hero .eyebrow { background: var(--edge); color: var(--accent); rotate: -3deg; } .hero .lead a { color: var(--text); }
+    main > section > h2 { width: fit-content; max-width: 100%; padding: .45rem 1.1rem .4rem .8rem; background: var(--text); color: var(--edge); rotate: -1.2deg; box-shadow: 5px 5px 0 var(--accent); font-size: 1.5rem; &::before { background: linear-gradient(105deg, var(--edge) 0 38%, transparent 39% 52%, var(--edge) 53% 90%, transparent 91%); } &::after { display: none; } }
+    .today .card:not(#x) { background: var(--case); border: 3px solid var(--edge); --accent: var(--edge); &:nth-child(1) { --case: var(--sun); rotate: -.8deg; } &:nth-child(2) { --case: var(--pink); rotate: .7deg; } &:nth-child(3) { --case: var(--blue); rotate: -.5deg; }
+      &::before { background: repeating-linear-gradient(90deg, var(--case) 0 6px, transparent 6px 13px) right 1rem center / 72px 7px no-repeat, var(--edge); } .badge { background: var(--edge); color: var(--case); } strong { font-size: 1.55rem; font-weight: 900; font-stretch: 118%; line-height: 1.05; } }
+    .outcome:not(#x) { background: var(--accent); border: 3px solid var(--edge); --lamp: var(--accent); &::before { background: repeating-linear-gradient(90deg, var(--lamp) 0 6px, transparent 6px 13px) right 1rem center / 72px 7px no-repeat, var(--edge); } .chance b { color: var(--accent); font-size: clamp(3.6rem, 2.6rem + 5vw, 6.4rem); font-weight: 900; } }
+    .stop:first-child { --accent: var(--edge); background: linear-gradient(var(--edge), var(--edge)) 0 0 / 100% 1.15rem no-repeat, var(--sun); border: 3px solid var(--edge); .bar i { background: var(--sun); } .stop-head .gain, .e-ether, [class*=" e-"] { background: var(--edge); } .stop-head .gain { color: oklch(0.85 0.13 158); }
+      &::before { background: var(--edge); color: var(--sun); } }
+    :is(.sheet-head, .report-head) { border: 10px solid oklch(0.3 0.008 110); outline: 3px solid var(--edge); outline-offset: 0; border-radius: 2.2rem; box-shadow: inset 0 0 0 4px var(--edge), inset 0 0 5rem oklch(0 0 0 / .6), 0 8px 0 3px var(--edge); background: radial-gradient(circle, color-mix(in oklab, var(--el) 80%, white) 2.6px, transparent 3px) 0 0 / 13px 13px, linear-gradient(120deg, color-mix(in oklab, var(--el) 62%, black), color-mix(in oklab, var(--el) 22%, black) 70%); }
+    .report-text { padding-inline: 1rem; margin: 1rem 0; background: oklch(0.12 0.005 110 / .82); border-radius: .6rem; } .report-name { font-size: clamp(2.4rem, 1.8rem + 3.4vw, 4.4rem); line-height: .95; color: color-mix(in oklab, var(--el) 60%, white); }
+    .total { padding: .8rem; background: oklch(0.12 0.005 110 / .82); border-radius: .8rem; }
+    .shortcuts li:nth-child(4n + 2) { --accent: var(--sun); } .shortcuts li:nth-child(4n + 3) { --accent: var(--pink); } .shortcuts li:nth-child(4n) { --accent: var(--blue); }
+    .shortcuts a { border: 3px solid var(--edge); box-shadow: inset 0 0 0 2px var(--line), 0 5px 0 2px var(--edge); strong { font-weight: 800; font-stretch: 112%; } }
+    body::before { inset: 0; height: auto; background: radial-gradient(circle, var(--line) 4px, transparent 4.5px) 0 0 / 18px 18px; mask: linear-gradient(25deg, black, transparent 45%, transparent 60%, black); }
+    @media (width <= 48rem) {
+      main > section > header.hero, main > section > h1 { padding-inline: 1.2rem; margin-right: 10px; }
+      .report-text { grid-column: 1 / -1; padding: .8rem 1rem; }
+      .tabs:not(.sub) > [aria-current] { translate: 0 3px; }
+      .tabs:not(.sub) > :nth-child(2) { --accent: var(--sun); } .tabs:not(.sub) > :nth-child(3) { --accent: var(--pink); } .tabs:not(.sub) > :nth-child(4) { --accent: var(--blue); }
+      .tabs:not(.sub) > :not([aria-current]) .icon { color: var(--accent); }
+    }
+  }
+}

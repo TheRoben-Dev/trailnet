@@ -56,3 +56,33 @@
     @media (width <= 48rem) { .tabs:not(.sub) > [aria-current] .icon { color: oklch(0.96 0.025 82); background: none; } .tabs:has([aria-current])::before { scale: 1.12 1; } }
   }
 }
+/* Third version: the box art. A blood-red sky with black ink on it, black paint behind titles, and paper for everything you use. */
+@layer theme {
+  :root[data-game=rdr2] {
+    --bg: oklch(0.16 0.015 40); overflow-x: clip;
+    .scene { height: 44rem; --a: oklch(0.49 0.2 28); --b: oklch(0.47 0.19 29); --c: oklch(0.53 0.21 30); --d: oklch(0.45 0.18 27); background: oklch(0.47 0.19 28); mask: linear-gradient(black 55%, transparent);
+      &::before { background: oklch(0.13 0.02 30); opacity: .85; mask-size: max(100%, 64rem) auto; } &::after { opacity: .45; } }
+    body::before { background: oklch(0.45 0.16 28); opacity: .55; }
+    .eyebrow { color: oklch(0.96 0.03 82); font-size: 1.3rem; } main > section > header .lead, main > section > h1 ~ .lead { color: oklch(0.97 0.02 82); font-weight: 500; }
+    main > section > h1, main > section > header h1, .guide-head h1 { font-size: clamp(3.3rem, 1.9rem + 7vw, 7.4rem); line-height: .86; font-weight: 900; rotate: -1.6deg; padding: .3em .5em .2em .3em; &::before { background: oklch(0.12 0.015 35); inset: -.12em -.5em -.12em -.7em; } }
+    main > section > h1 { margin-bottom: .55em; }
+    :is(.brand, .sync) { color: oklch(0.98 0.02 82); }
+    /* Every panel and list is paper now. */
+    :is(.panel, .card, .list a, .shortcuts a, .chapter, .trackers, .aims, .rdr-species li, .facts > div, .guide .scroll-x, .notice) {
+      --raise: oklch(0.83 0.055 80); --lift: oklch(0.77 0.06 78); --bg: oklch(0.88 0.045 82); --text: oklch(0.21 0.03 45); --muted: oklch(0.35 0.04 45); --line: oklch(0.6 0.06 65); --line-strong: oklch(0.42 0.05 50);
+      --accent: oklch(0.43 0.165 27); --on-accent: oklch(0.95 0.03 82); --sun: var(--accent); --good: oklch(0.36 0.09 150); --warn: oklch(0.4 0.11 55); --bad: oklch(0.43 0.165 27); color: var(--text);
+      background: radial-gradient(120% 90% at 50% 45%, transparent 55%, oklch(0.5 0.08 55 / .4)), var(--raise); border-color: var(--line-strong); }
+    :is(.panel, .card, .list a, .shortcuts a, .aims, .chapter, .notice) :is(button:not(.primary, .link, [aria-pressed=true]), input:not([type=checkbox]), select):not(#x) { background: oklch(0.91 0.035 84); color: var(--text); }
+    .aims { margin: 1rem 0; padding: .4rem 1.2rem; border: 0; outline: 2px solid var(--line-strong); outline-offset: -7px; box-shadow: 0 .8rem 1.5rem -.7rem black; > summary { padding: .9rem .4rem; > span:first-of-type { font-size: 1.6rem; font-weight: 800; text-transform: uppercase; } } input[type=checkbox] { background: oklch(0.91 0.035 84); &:checked { background: var(--accent); } } }
+    .rdr-species input[type=checkbox] { background: oklch(0.91 0.035 84); &:checked { background: var(--accent); } }
+    .today .card { flex-direction: column; align-items: center; text-align: center; padding: 2.1rem 1.6rem; strong { font-size: clamp(2.2rem, 1.8rem + 1.4vw, 3rem); font-weight: 900; line-height: .86; margin: .3rem 0 .5rem; } small { font-size: 1.15rem; letter-spacing: .16em; } .badge { width: 4.4rem; height: 4.4rem; font-size: 1.7rem; border-block: 5px double var(--accent); } > span:last-child > span { font-size: 1.05rem; } }
+    .today { > :nth-child(odd) { rotate: -1.6deg; } > :nth-child(even) { rotate: 1.4deg; } }
+    main > section > h2 { font-size: 2.8rem; font-weight: 900; padding-top: 1.4rem; }
+    .map { border: 0; outline: 0; box-shadow: 0 0 0 7px oklch(0.83 0.055 80), 0 0 0 9px oklch(0.42 0.05 50), 0 1.4rem 2rem black; background: oklch(0.8 0.055 80); }
+    .map-frame { background: radial-gradient(circle, transparent 50%, oklch(0.5 0.08 55 / .4)); }
+    .map-land { fill: oklch(0.72 0.07 72); stroke: oklch(0.3 0.05 45); stroke-width: 2.4; } .map-roads { stroke: oklch(0.42 0.06 50 / .75); } .map-rails { stroke: oklch(0.2 0.03 40); stroke-opacity: .85; }
+    .map-names { text { fill: oklch(0.19 0.03 40); stroke: oklch(0.85 0.05 80); } circle { fill: oklch(0.19 0.03 40); } .spot text { fill: oklch(0.3 0.04 42); } .state text { fill: oklch(0.42 0.17 27); opacity: .85; font-weight: 800; } }
+    .tabs { background: oklch(0.12 0.015 35); }
+    @media (width <= 48rem) { .scene { height: 38rem; } .tabs:not(.sub) { border-top: 0; box-shadow: 0 -4px 0 var(--red); } .today .card strong { font-size: 2.5rem; } }
+  }
+}
