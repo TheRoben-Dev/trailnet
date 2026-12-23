@@ -8,21 +8,21 @@ from xml.etree import ElementTree
 
 import httpx
 
-from trailnet.games import AccountError, AccountResult
+from .games import AccountError, AccountResult
 
-APP = 1174180
+NAME = r"[a-z0-9_.:-]{1,100}"  # What a fact's key may hold.
 ID = r"[A-Za-z0-9_-]{2,32}"
 MAX = 2_000_000
 
 
-def address(who: str) -> str:
+def address(app: int, who: str) -> str:
     kind = "profiles" if re.fullmatch(r"7656119\d{10}", who) else "id"
-    return f"https://steamcommunity.com/{kind}/{who}/stats/{APP}/"
+    return f"https://steamcommunity.com/{kind}/{who}/stats/{app}/"
 
 
-async def get(client: httpx.AsyncClient, who: str) -> str:
+async def get(client: httpx.AsyncClient, app: int, who: str) -> str:
     try:
-        response = await client.get(address(who), params={"xml": "1", "l": "english"}, follow_redirects=True)
+        response = await client.get(address(app, who), params={"xml": "1", "l": "english"}, follow_redirects=True)
     except httpx.HTTPError as error:
         raise AccountError("unavailable", 502, 120) from error
     if response.status_code == 429:
@@ -32,7 +32,7 @@ async def get(client: httpx.AsyncClient, who: str) -> str:
     return response.text
 
 
-def read(text: str) -> dict[str, object]:
+def read(text: str) -> dict[str, dict[str, str | None]]:
     """Only which achievements are done and when. The profile's name and picture are left out."""
     # Steam's answer has no document type. One would allow entities that grow without end.
     if "<!DOCTYPE" in text or "<!ENTITY" in text:
@@ -47,14 +47,14 @@ def read(text: str) -> dict[str, object]:
     found = root.find("achievements")
     if root.tag != "playerstats" or found is None:
         raise AccountError("private", 403, 60)
-    done = {}
+    done: dict[str, str | None] = {}
     for a in found.iter("achievement"):
         name, at = a.findtext("apiname", "").strip().lower(), a.findtext("unlockTimestamp", "").strip()
-        if a.get("closed") == "1" and re.fullmatch(r"achievement\d+", name):
+        if a.get("closed") == "1" and re.fullmatch(NAME, name):
             done[name] = datetime.fromtimestamp(int(at), UTC).strftime("%Y-%m-%d") if at.isdigit() else None
     return {"achievements": done}
 
 
-async def lookup(client: httpx.AsyncClient, who: str) -> AccountResult:
-    data = read(await get(client, who))
-    return AccountResult({**data, "source": {"label": "Steam", "url": address(who)}}, 300)
+async def lookup(client: httpx.AsyncClient, who: str, app: int) -> AccountResult:
+    data = read(await get(client, app, who))
+    return AccountResult({**data, "source": {"label": "Steam", "url": address(app, who)}}, 300)

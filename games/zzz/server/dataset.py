@@ -10,7 +10,7 @@ from typing import Any
 
 from trailnet_shared import notices
 
-from . import upgrades, warps
+from . import achievements, upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
 Data = dict[str, Any]
@@ -47,6 +47,8 @@ def build(inputs: dict[str, Data], load: Callable[[str], Any]) -> Data:
         said += [r for who, aid in names.items() if re.search(rf"\b{re.escape(who)}\b", title) and (r := agent_tag(aid, spoilers, newest))]
         return {"all": [table["after"][kind], rule, *said]}
 
+    if resources is not None and "achievements" in inputs:
+        files["achievements"] = achievements.build(inputs["achievements"], load("achievements"), roster, quests, rules["terms"])
     return files | {
         "roster": roster, "gear": gear, "builds": recommendations(builds, roster, overrides),
         "news": notices.build(board, rules, roster, quests) if board else None,

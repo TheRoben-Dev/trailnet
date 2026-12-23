@@ -9,6 +9,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -22,10 +23,11 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Route
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from . import steam
 from .config import Config
 from .db import MAX_NAME, Store
 from .files import read_json, write_bytes
-from .games import AccountError, Game, load_games
+from .games import AccountError, AccountResult, Game, load_games
 from .push import Gone, PushError, Sender, Target, new_key, valid_target
 from .reminders import Reminders
 from .sync import published_root
@@ -34,6 +36,8 @@ log = logging.getLogger("trailnet.app")
 MAX_BODY = 2_000_000
 MAX_CACHED_ACCOUNTS = 200
 ID = re.compile(r"[a-f0-9]{32}")
+STEAM = "~steam"  # Not a possible game id.
+Lookup = Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]]
 IMMUTABLE = "public, max-age=31536000, immutable"
 
 
@@ -107,7 +111,8 @@ async def body(request: Request) -> dict[str, Any]:
 
 
 class Accounts:
-    """Account lookups with a cache that honours the upstream TTL, one request at a time per game."""
+    """Account lookups with a cache that honours the upstream TTL, one request at a time per game. Steam counts as one more
+    game, because its limits cover all of them together."""
 
     def __init__(self, games: dict[str, Game], user_agent: str):
         self.games = games
@@ -115,13 +120,22 @@ class Accounts:
         self.cache: dict[tuple[str, str], tuple[float, float, dict[str, Any]]] = {}
         self.failures: dict[tuple[str, str], tuple[float, AccountError]] = {}
         self.blocked: dict[str, float] = {}
-        self.locks = {g: asyncio.Lock() for g in games}
+        self.locks = {g: asyncio.Lock() for g in [*games, STEAM]}
 
     async def get(self, game: str, account: str) -> dict[str, Any]:
         module = self.games[game].server
         if module.account is None or not re.fullmatch(module.account_id, account):
             raise AccountError("invalid_id", 400)
-        key = (game, account)
+        return await self._lookup(game, account, module.account, account)
+
+    async def steam(self, game: str, who: str) -> dict[str, Any]:
+        app = self.games[game].steam
+        if app is None or not re.fullmatch(steam.ID, who):
+            raise AccountError("invalid_id", 400)
+        return await self._lookup(STEAM, f"{app}/{who.lower()}", partial(steam.lookup, app=app), who)
+
+    async def _lookup(self, game: str, name: str, ask: Lookup, account: str) -> dict[str, Any]:
+        key = (game, name)
         async with self.locks[game]:
             now = time.time()
             hit = self.cache.get(key)
@@ -135,7 +149,7 @@ class Accounts:
                 code, status = (failed[1].code, failed[1].status) if failed else ("rate_limited", 429)
                 raise AccountError(code, status, int(wait) + 1)
             try:
-                result = await module.account(self.client, account)
+                result = await ask(self.client, account)
             except AccountError as error:
                 pause = error.retry_after or 60
                 self.failures[key] = (now + pause, error)
@@ -275,8 +289,9 @@ def create_app(config: Config | None = None) -> Starlette:
         game = request.path_params["game"]
         if game not in games:
             return problem("not_found", 404)
+        lookup = accounts.steam if "/steam/" in request.url.path else accounts.get
         try:
-            return fresh(await accounts.get(game, request.path_params["account"]))
+            return fresh(await lookup(game, request.path_params["account"]))
         except AccountError as error:
             return problem(error.code, error.status, retryAfter=error.retry_after)
 
@@ -384,6 +399,7 @@ def create_app(config: Config | None = None) -> Starlette:
         ("/api/profiles/{id}", delete_profile, ["DELETE"]),
         ("/api/profiles/{id}/exchange", exchange, ["POST"]),
         ("/api/games/{game}/account/{account}", account, ["GET"]),
+        ("/api/games/{game}/steam/{account}", account, ["GET"]),
         ("/api/push", push_key, ["GET"]),
         ("/api/push/{action}", push_device, ["POST"]),
         ("/api/updates", updates, ["GET"]),

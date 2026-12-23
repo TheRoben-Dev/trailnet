@@ -65,6 +65,7 @@ Use these before making something new.
 | An icon | `Icon`, inside `.badge` when it leads a card |
 | A score from 0 to 100 | `Ring` |
 | Hidden content | `Redacted`. Never write your own marker. |
+| Connecting Steam | `SteamPanel`, with what the game makes of it inside |
 | Where data comes from | `Provenance` |
 | A map with things to find, a list of goals | `MapPage`, `MapView` and `Checklist` in `games/shared/web`. Marker icons are drawn for TrailNet, in the module |
 | Star Rail: picture, face with score, stars, set, cone | `Picture`, `Face`, `Stars`, `SetLink`, `ConeLink` in `games/hsr/web/parts.tsx`. ZZZ has its own in `games/zzz/web/parts.tsx`, with `Rank` instead of `Stars` |
@@ -76,9 +77,9 @@ the start page. Its icon follows its `capability`: draw new ones in `web/src/cor
 round lines without fills.
 
 On phones the tabs become the bar at the bottom, so nothing else may be fixed there. Navigation never scrolls sideways. Below
-`64rem` it has five places: Home, the first three pages in the module's list, and More, which opens a sheet with the rest. So
-list the pages players open most first. Titles in the bar need to fit in about 4.5rem. A game with five places or fewer shows
-them all and has no More.
+`64rem`, or `76rem` for a game with more than eleven pages, it has five places: Home, the first three pages in the module's list,
+and More, which opens a sheet with the rest. So list the pages players open most first. Titles in the bar need to fit in about
+4.5rem. A game with five places or fewer shows them all and has no More.
 
 ## Motion
 

@@ -7,6 +7,7 @@ activities-470       turnbasedgamedata: the last two endgame cycles, and every c
 upgrades-470         turnbasedgamedata: level curves, synthesis recipes and the Trailblaze Power runs cost
 missions-470         turnbasedgamedata: the first missions, up to the end of the Xianzhou Luofu story
 showcase-real-480    Enka.Network on 2026-12-23: four characters, without the account's ID, name and texts
+achievements-4.7     Mar-7th/StarRailRes, AGPL-3.0: a few achievements of every group and version
 notices-480         the game's notice board on 2026-12-22, with some notices cut short and pictures left out
 """
 
@@ -47,4 +48,5 @@ def inputs(game: Any) -> dict[str, Any]:
         "resources": resources, "builds": builds, "activities": part(game, "activities").normalize(read("activities")),
         "upgrades": part(game, "upgrades").normalize(read("upgrades")),
         "news": part(game, "news").normalize(notices["list"], notices["content"]),
+        "achievements": {**part(game, "achievements").normalize(read("achievements")), "gameVersion": resources["gameVersion"]},
     }

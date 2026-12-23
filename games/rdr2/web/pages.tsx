@@ -1,3 +1,4 @@
+import { STEAM } from "@core/achievements";
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
 import type { PageProps } from "@core/types";
@@ -116,7 +117,7 @@ export function Summary({ game }: { game: Game }): JSX.Element {
     <div class="today">
       <A to="/rdr2/map" class="card"><span class="badge"><Icon name="map" /></span><span><small>Map</small><strong>{found === 0 ? "Start exploring" : `${found} found`}</strong><span>Collectibles, legendary animals and more</span></span></A>
       <A to="/rdr2/checklist" class="card"><span class="badge"><Icon name="checklist" /></span><span><small>100% checklist</small><strong>{done} of {goals.length} goals</strong><span>{next ? `Furthest along: ${next.name.toLowerCase()}, ${reached(next)} of ${next.goal}` : now !== null ? `Your save is at ${now}%` : "See what counts"}</span></span></A>
-      {game.facts.steam === undefined && now === null && (
+      {!Object.keys(game.facts).some((k) => k.startsWith(STEAM)) && now === null && (
         <A to="/rdr2/sync" class="card"><span class="badge"><Icon name="account-import" /></span><span><small>Already playing?</small><strong>Bring in your progress</strong><span>From Steam or a PC save, without a login</span></span></A>
       )}
     </div>

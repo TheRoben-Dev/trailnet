@@ -1,7 +1,6 @@
 """RDOMap's files as they were on 2026-12-23 (commit edae49d, public domain), trimmed to what the adapters read.
 
 rdomap.json.gz       story collectibles, sights, plants and English names. Of each animal group, every sixth spawn.
-steam-made-up.xml    written by hand after Steam's public answer. No real profile is in it.
 """
 
 from __future__ import annotations
