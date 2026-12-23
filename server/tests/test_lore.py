@@ -41,6 +41,20 @@ def test_mistakes_are_reported(source: str, word: str) -> None:
     assert any(word in p for p in compile_story(source, {"p1"}, {"sea"})[1])
 
 
+def test_a_story_can_have_a_video() -> None:
+    node, problems = compile_story(story(gate="requires: p1\nvideo: { id: a-b_c123456, seconds: 90 }"), {"p1"}, {"sea"})
+    assert node is not None and node["video"] == {"id": "a-b_c123456", "seconds": 90} and problems == []
+
+
+@pytest.mark.parametrize("video", [
+    "a-b_c123456", "{ id: a-b_c123456 }", '{ id: "x/../12345", seconds: 9 }',
+    '{ id: a-b_c123456, seconds: "9" }', "{ id: 'a?b=c123456', seconds: 9 }",
+])
+def test_a_video_must_be_an_id_and_a_length(video: str) -> None:
+    node, problems = compile_story(story(gate=f"requires: p1\nvideo: {video}"), {"p1"}, {"sea"})
+    assert node is None and "video" in problems[0]
+
+
 def test_a_shelf_keeps_its_name_to_itself_unless_told_otherwise() -> None:
     shelf = {"id": "sea", "title": "T", "about": "A"}
     [bare, gated, free], problems = compile_shelves([shelf, {**shelf, "requires": "p1"}, {**shelf, "spoilerFree": True}], {"p1"})

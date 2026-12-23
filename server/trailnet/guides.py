@@ -192,10 +192,12 @@ def parse_attrs(text: str) -> dict[str, str]:
     return {m[1]: m[2] if m[2] is not None else (m[3] or "") for m in ATTR.finditer(text)}
 
 
-def read_entry(source: str, points: set[str], kind: str, extra: frozenset[str] = frozenset()) -> tuple[Node, Node, Compiler] | list[str]:
+def read_entry(
+    source: str, points: set[str], kind: str, extra: frozenset[str] = frozenset(), may: frozenset[str] = frozenset()
+) -> tuple[Node, Node, Compiler] | list[str]:
     """Reads one Markdown file. Returns its metadata, the compiled entry and the compiler, or the problems that make it unusable.
 
-    `kind` is what its id starts with, and `extra` holds the metadata fields only this kind has.
+    `kind` is what its id starts with, `extra` holds the metadata fields only this kind has, and `may` those of them that can be left out.
     """
     match = re.match(r"^---\n(.*?)\n---\n(.*)$", source, re.S)
     if not match:
@@ -208,7 +210,7 @@ def read_entry(source: str, points: set[str], kind: str, extra: frozenset[str] =
         return ["metadata is not a mapping"]
     required = REQUIRED | extra
     problems = [f"metadata field {k!r} is missing" for k in sorted(required - set(meta))]
-    problems += [f"metadata field {k!r} is unknown" for k in sorted(set(meta) - required - OPTIONAL)]
+    problems += [f"metadata field {k!r} is unknown" for k in sorted(set(meta) - required - OPTIONAL - may)]
     if problems:
         return problems
     if not re.fullmatch(rf"{kind}-\d{{3}}", str(meta["id"])):

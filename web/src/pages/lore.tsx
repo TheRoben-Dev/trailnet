@@ -5,12 +5,15 @@ import { Blocks, headings } from "../core/guide";
 import { Icon } from "../core/icons";
 import { plain } from "../core/redact";
 import { A } from "../core/router";
-import type { RawTexts, SafeBlock, Shelf, Story } from "../core/types";
+import type { RawTexts, SafeBlock, Shelf, Story, Video } from "../core/types";
 import { Notice, Provenance, useTitle } from "../core/ui";
 import { Missing, Waiting } from "./shell";
 
 const read = (game: LoadedGame, story: Story): boolean => game.context.facts[`lore/${story.id}`] === true;
 const visible = (shelf: Shelf): Story[] => (shelf.title === null ? [] : shelf.stories.filter((s) => !s.hidden));
+
+/** How long a video is, like 5:43. */
+const length = ({ seconds }: Video): string => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 /** The first story the player may read and hasn't finished. */
 export function nextStory(game: LoadedGame): Story | undefined {
@@ -22,10 +25,10 @@ export function StoryCard({ game, story }: { game: LoadedGame; story: Story }): 
   return (
     <li>
       <A to={`/${game.manifest.id}/lore/${story.id}`}>
-        <span class="badge"><Icon name={done ? "check" : "lore"} /></span><strong>{story.title}</strong>
+        <span class="badge"><Icon name={done ? "check" : story.video ? "video" : "lore"} /></span><strong>{story.title}</strong>
         {story.summary && <span class="muted">{story.summary}</span>}
         <span class="tags">
-          <span>{story.minutes} min</span>
+          <span>{story.video ? `Video ${length(story.video)}` : `${story.minutes} min`}</span>
           {done && <span>Finished</span>}
           {story.guide?.status === "draft" && <span class="warn-text">Written by AI, draft</span>}
         </span>
@@ -62,7 +65,7 @@ export function LorePage({ game }: { game: LoadedGame }): JSX.Element {
   return (
     <section>
       <h1>Lore</h1>
-      <p class="lead">Books, letters and archives from the game itself, as far as you've come. Nothing here runs ahead of your trail.</p>
+      <p class="lead">Books, letters and archives from the game itself{all.some((s) => s.video) && ", and its official short films"}, as far as you've come. Nothing here runs ahead of your trail.</p>
       {all.length > 0 && (
         <>
           <p class="lore-count">
@@ -109,6 +112,38 @@ function useBlocks(game: LoadedGame, story: Story | undefined): SafeBlock[] | "l
   return texts === "loading" || !texts ? texts : game.show(story, texts);
 }
 
+/**
+ * An official video, in place of its first picture: that comes from YouTube and can give the story away.
+ * Nothing is asked of YouTube before the player presses play. YouTube only plays for a page that says where it is, and the
+ * rest of TrailNet never does, so the frame has a referrer policy of its own. It sends the address of the server and no page.
+ */
+function Film({ video, title }: { video: Video; title: string }): JSX.Element {
+  const [offline, setOffline] = useState(!navigator.onLine);
+  const [playing, play] = useState(false);
+  useEffect(() => {
+    const look = (): void => setOffline(!navigator.onLine);
+    look(); // It may have changed since the first drawing.
+    addEventListener("online", look);
+    addEventListener("offline", look);
+    return () => { removeEventListener("online", look); removeEventListener("offline", look); };
+  }, []);
+  return (
+    <figure class="film">
+      <div class="film-screen">
+        {playing
+          ? <iframe title={title} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          : (
+            <button type="button" disabled={offline} aria-label={`Play the video, ${length(video)}`} onClick={() => play(true)}>
+              <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" /></svg></span>
+              <span>{offline ? "Needs an internet connection" : length(video)}</span>
+            </button>
+          )}
+      </div>
+      <figcaption class="muted">The official video, loaded from YouTube when you press play. <a href={`https://www.youtube.com/watch?v=${video.id}`} rel="noreferrer" target="_blank">Watch on YouTube</a></figcaption>
+    </figure>
+  );
+}
+
 export function StoryPage({ game, id }: { game: LoadedGame; id: string }): JSX.Element {
   const shelf = game.shelves.find((s) => s.stories.some((x) => x.id === id));
   const story = shelf?.stories.find((s) => s.id === id);
@@ -128,10 +163,11 @@ export function StoryPage({ game, id }: { game: LoadedGame; id: string }): JSX.E
         <p class="eyebrow"><A to={base}>Lore</A>{shelf.title && !story.hidden && <> · {shelf.title}</>}</p>
         <h1>{story.title}</h1>
         {story.summary && <p class="lead">{story.summary}</p>}
-        {!story.hidden && <p class="muted">{story.minutes} min read</p>}
+        {!story.hidden && <p class="muted">{story.video && `${length(story.video)} video · `}{story.minutes} min read</p>}
       </header>
+      {story.video && <Film key={story.id} video={story.video} title={story.title} />}
       {guide?.local && <Notice>This story comes from a local file on your server.</Notice>}
-      {guide?.status === "draft" && !story.hidden && <Notice kind="warn">Draft. Written by AI and not reviewed by a person yet.</Notice>}
+      {guide?.status === "draft" && !story.hidden && <Notice kind="warn">{story.video ? "The text below is a draft. It was written by AI and isn't reviewed by a person yet." : "Draft. Written by AI and not reviewed by a person yet."}</Notice>}
       {toc.length > 3 && (
         <details class="story-toc">
           <summary>In this story</summary>

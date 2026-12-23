@@ -10,6 +10,10 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Steam fills in GTA V's 77 achievements, from Legacy or Enhanced, and suggests how far you are in the story. A PC save does too: TrailNet reads only its name.
 - Lore from Los Santos: the news on the radio and the web, what people post, a letter in fifty pieces and a holy book, opened as you play.
 - GTA V's pages look like the money from a bank job: engraved green banknotes, held together by a gold paper strap.
+- The developers' own short films and story scenes are in the Lore tab, 60 for Star Rail and 55 for Zenless Zone Zero, in the order of the story. Each one has a text on
+  where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
+- Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.
+- Zenless: the link back to Lore above a story can be seen again.
 - ARK: Survival Ascended, with 273 creatures. Say a creature's level and see what to feed it, how much, how long it takes and how many narcotics to bring,
   at the rates of your own server. The official servers' rates are read from Studio Wildcard at every sync, so events count.
 - A nursery with a clock for every egg and young one, that can remind you on the day somebody grows up.

@@ -82,6 +82,7 @@ class Guard:
                     (
                         b"content-security-policy",
                         b"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                        b"frame-src https://www.youtube-nocookie.com; "
                         b"object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                     ),
                 ]
