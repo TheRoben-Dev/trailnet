@@ -39,6 +39,7 @@ A chubby potion with a star on it, on purple with soft dots. Rounded shapes, eac
 black. `web/public/icon.svg` is the original. When it changes, draw the PNGs again: `icon-192.png` and `icon-512.png` as it is,
 `icon-mask.png` (512) and `apple-touch-icon.png` (180) with the background out to every corner and the potion at 88% and 95%, because
 phones cut the corners themselves.
+Inside the app the potion stands alone, without a background: `logo.svg`, the same drawing.
 
 ## Type
 

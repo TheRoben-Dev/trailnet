@@ -50,7 +50,7 @@ export function Shell(): JSX.Element {
       <a class="skip" href="#main">Skip to content</a>
       <Scene />
       <header class="top">
-        <A to="/" class="brand"><img src="/icon.svg" alt="" width="36" height="36" />TrailNet</A>
+        <A to="/" class="brand"><img src="/logo.svg" alt="" width="32" height="40" />TrailNet</A>
         <button type="button" class="search-open" onClick={() => setSearching(true)}>
           <Icon name="search" /><span>Search</span><kbd>/</kbd>
         </button>
