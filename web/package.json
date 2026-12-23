@@ -20,6 +20,7 @@
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource-variable/rokkitt": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

@@ -1,8 +1,8 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
 belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
-Warframe, its names, texts and images belong to Digital Extremes.
+Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
 
 ## Data
 
@@ -21,6 +21,10 @@ Warframe, its names, texts and images belong to Digital Extremes.
 | Warframe: things that give mastery, pictures, place names, drop tables | [warframe-items](https://github.com/WFCD/warframe-items), [warframe-drop-data](https://github.com/WFCD/warframe-drop-data) and [warframe-worldstate-data](https://github.com/WFCD/warframe-worldstate-data) by the Warframe Community Developers, Copyright (c) 2017 Kaptard, 2017 Christopher Kaster and 2016 Matej Voboril | MIT, below, game content by Digital Extremes | An excerpt without images, as a test fixture |
 | Warframe: star chart and lore texts | [warframe-public-export-plus](https://www.npmjs.com/package/warframe-public-export-plus), Copyright (c) 2024-2026 Calamity, Inc. and Copyright (c) 2026 AMelonInsideLemon | MIT, below, game content by Digital Extremes | An excerpt as a test fixture. No lore texts |
 | Warframe: names of the achievements | Steam's public list | Names by Digital Extremes | `games/warframe/content/achievements.yaml` |
+| No Man's Sky: items, refining, cooking and glyphs | [nms-items-interface](https://github.com/rdlu/nms-items-interface) by rdlu | GPL-3.0 for the repository, game content by Hello Games | An excerpt without texts and glyphs, as a test fixture |
+| No Man's Sky: crafting, lore texts and pictures | [assistantapps-nomanssky-info](https://www.npmjs.com/package/assistantapps-nomanssky-info) and the [Assistant for No Man's Sky](https://github.com/AssistantNMS/App) by AssistantApps | ISC for the package and GPL-3.0 for the app, game content by Hello Games | An excerpt without texts and images, as a test fixture |
+| No Man's Sky: names in a save file | [MBINCompiler](https://github.com/monkeyman192/MBINCompiler) by monkeyman192 | MIT | Names of the fields TrailNet reads |
+| No Man's Sky: names of the achievements | Steam's public list | Names by Hello Games | `games/nms/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -35,6 +39,7 @@ Your server downloads everything else directly from these sources.
 - [Archivo](https://github.com/Omnibus-Type/Archivo), Copyright 2020 The Archivo Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Rokkitt](https://github.com/googlefonts/RokkittFont), Copyright 2016 The Rokkit Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [El Messiri](https://github.com/Gue3bara/El-Messiri), Copyright 2015 The El Messiri Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Unbounded](https://github.com/googlefonts/unbounded), Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 
