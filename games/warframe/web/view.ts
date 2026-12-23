@@ -86,8 +86,13 @@ export function makeView(files: Record<string, unknown>, { see, facts }: { see: 
     return [...new Set([...nodes, ...steam, ...(facts[OPERATOR] === 1 ? [raw.proof.operator] : [])])];
   };
 
+  const news = raw.news.map(({ id, title, at, url, added, req }) => {
+    const open = added.filter((a) => see(a.req));
+    return { id, title: see(req) ? title : "A new update", at, url, added: open.map((a) => a.text), hidden: added.length - open.length };
+  });
+
   return {
-    groups, systems: [...systems.values()].sort((a, b) => a.name.localeCompare(b.name)), hiddenSpots, skills, points, rank, floor: startOf(rank), next: startOf(rank + 1), official,
+    news, groups, systems: [...systems.values()].sort((a, b) => a.name.localeCompare(b.name)), hiddenSpots, skills, points, rank, floor: startOf(rank), next: startOf(rank + 1), official,
     item: (id) => items.get(id) ?? null,
     live: (l, now): Live => {
       const running = l.fissures.filter((f) => f.from <= now && f.until > now);

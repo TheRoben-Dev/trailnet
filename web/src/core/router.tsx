@@ -1,5 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { switchFirst } from "./updates";
 
 const listeners = new Set<() => void>();
 let visits = 0;
@@ -14,6 +15,12 @@ export function navigate(to: string, replace = false, from?: Element): void {
   const moved = new URL(to, location.href).pathname !== location.pathname;
   history[replace ? "replaceState" : "pushState"](null, "", to);
   arrive();
+  const wait = moved ? switchFirst() : null;
+  if (wait) void wait.then(() => draw(moved, from));
+  else draw(moved, from);
+}
+
+function draw(moved: boolean, from?: Element): void {
   const show = (): void => {
     for (const l of listeners) l();
     scrollTo({ top: 0, behavior: "instant" });

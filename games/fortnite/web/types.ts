@@ -9,9 +9,12 @@ export interface Offer {
   price: number; /** The price before a discount. */ was: number | null; until: string | null; image: string | null; /** What else is in it. */ holds: string[];
 }
 export interface RawGoal { id: string; name: string; goal?: number; note?: string; /** Counts the named places ticked on the map. */ places?: boolean }
+/** What the game says is new. */
+export interface News { date: string | null; items: { title: string; text: string }[] }
 export interface Files {
   map: { picture: string | null; places: RawPlace[] };
   shop: { date: string | null; offers: Offer[] };
+  news: News;
   season: Season;
   checklist: { checked: string; source: { label: string; url: string }; groups: { id: string; name: string; until?: string; items: RawGoal[] }[] };
 }
@@ -26,6 +29,6 @@ export type Window = "season" | "lifetime";
 export interface Stats { name: string; level: number | null; at: string; stats: Record<Window, Partial<Record<Mode, Counts>>> }
 export interface View {
   map: MapData; places: Place[]; landings: Landing[]; shop: { date: string | null; items: ShopItem[]; wishes: Wish[] };
-  goals: GoalGroup[]; season: Season; over: boolean; checked: string; source: { label: string; url: string }; stats: Stats | null;
+  news: News; goals: GoalGroup[]; season: Season; over: boolean; checked: string; source: { label: string; url: string }; stats: Stats | null;
 }
 export type Game = GameContext<View>;

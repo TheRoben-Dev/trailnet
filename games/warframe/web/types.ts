@@ -14,8 +14,12 @@ export interface Files {
     modified: number | null; places: string[]; /** By name: the number of a place, the chance in percent, and the stage of a bounty. */ items: Record<string, [number, number, string?][]>;
     ahead: { places: Record<string, Req>; items: Record<string, Req> };
   };
+  news: RawNews[];
   proof: { operator: string; steam: Record<string, string> };
 }
+interface RawNews { id: string; title: string; at: string; url: string; added: { text: string; req?: Req }[]; req?: Req }
+/** An update of the game. What's hidden in it is only counted. */
+export interface News { id: string; title: string; at: string; url: string; added: string[]; hidden: number }
 export interface Way { text: string; req?: Req }
 export interface Part { name: string; count: number; /** Something that gives mastery itself. */ item?: string; /** Its name in the drop table. */ drop?: string }
 export interface RawItem {
@@ -64,6 +68,7 @@ export interface Drops {
 }
 
 export interface View {
+  news: News[];
   groups: Group[]; systems: System[]; hiddenSpots: number; skills: Skill[];
   /** Mastery points from everything above, the rank they make, and where the next one starts. */
   points: number; rank: number; floor: number; next: number; /** What the game's own profile says. */ official: number | null;

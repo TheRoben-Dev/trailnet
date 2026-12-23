@@ -13,6 +13,14 @@ HERE = Path(__file__).parent / "fixtures"
 SERVER = HERE.parents[4] / "server"
 if str(SERVER) not in sys.path:
     sys.path.insert(0, str(SERVER))
+# Two of the messages in the game that day, and an invented one that sells something.
+NEWS = {"date": "2026-12-22T14:00:44Z", "motds": [
+    {"title": "The Hammer Is Down", "body": "Wield the power of Thor! Mjolnir is unlocked and waiting on the Continent.",
+     "sortingPriority": 70, "hidden": False},
+    {"title": "A New Era Begins Now", "body": "Explore an uncharted Continent, win a match to become an Infinite. Wield powerful new loot, and more.",
+     "sortingPriority": 100, "hidden": False},
+    {"title": "Look Your Best", "body": "Get it in the Item Shop.", "sortingPriority": 90, "hidden": False},
+]}
 CHANGED = datetime(2026, 12, 18, 1, 30, 17, tzinfo=UTC)
 
 
@@ -33,7 +41,7 @@ def inputs(game: Any) -> dict[str, Any]:
     for offer in shop["offers"][1:]:
         offer["until"] = None
     shop["offers"][0]["until"] = "2099-01-01T00:00:00Z"
-    return {"map": upstream.island(data["map"], CHANGED), "shop": shop}
+    return {"map": upstream.island(data["map"], CHANGED), "shop": shop, "news": upstream.news(NEWS)}
 
 
 def player(url: str) -> dict[str, Any]:

@@ -4,6 +4,11 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- A new start page. Every game's card has the same shape, with a picture from the game and two lines on what matters now, such as where to farm,
+  who you can pull or what's in the shop.
+- What's new: a feed of what was added to each game, beside the games on a computer and below them on a phone. Pick which games are in it. New characters and
+  events you haven't reached are only counted.
+- Coming up: events, banners and seasons that end soon, across your games. And one guide to read from each game, another every day.
 - Warframe, with everything that gives mastery: 814 Warframes, weapons and companions, the star chart on both paths, and intrinsics. Tick them off, or bring your ranks in
   from the game with your account id. No login. Each one says how to get it.
 - Live Void Fissures by difficulty and relic, today's Sortie, the weekly Archon Hunt, and when Baro Ki'Teer comes and what he has that you haven't mastered.

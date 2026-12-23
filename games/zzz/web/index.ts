@@ -4,7 +4,7 @@ import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
 import { Marks, NewsPage, PlannerPage, UpgradePage, WarpPage } from "./pulls";
 import { OwnedPicker, Roster } from "./roster";
-import { Summary } from "./summary";
+import { glance, Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
@@ -38,5 +38,6 @@ export default defineGame<View>({
   reminders: [{ key: "events", label: "Events about to end", about: "Events with a date in the game's notices, from your Inter-Knot Level." }],
   Marks,
   Summary,
+  glance,
   Setup: OwnedPicker,
 });

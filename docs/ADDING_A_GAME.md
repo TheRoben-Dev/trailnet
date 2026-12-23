@@ -123,6 +123,19 @@ from `web/src/styles.css`, and prefix your own classes. [DESIGN.md](DESIGN.md) d
 
 A module that fails to load, sync, build or draw is reported and switched off on its own. The others keep working.
 
+## The start page
+
+`glance(game)` in the web half gives a game's part of the start page. Every card has the same shape, so it returns content and no markup:
+
+- `pictures`: addresses of pictures the player may see. The first three that load are shown, and one alone fills the width. A game without portraits can
+  use its artwork from Steam: name `steam_news.cover(app)` in `assets`, as `games/rdr2/server` does, and set `focus` to the part to keep. Never commit one.
+- `lines`: the most useful thing now comes first, such as where to farm or what's in the shop. The card shows two.
+- `dates`: what ends or leaves, for Coming up.
+- `updates`: what was added to the game, for the feed. Each has a date, a link and a few short lines. Leave out what sells something. `pullGlance` in
+  `games/shared/web/glance.ts` makes it from a game's version notes, and `trailnet_shared.steam_news` reads a game's announcements on Steam.
+
+Use only what `view` returns, so nothing hidden gets out. Without `glance` a card falls back to progress, achievements and guides.
+
 ## Guides
 
 One Markdown file per guide, `content/guides/guide-NNN.md`. Use a number: the file name is in the address and must not give anything away.

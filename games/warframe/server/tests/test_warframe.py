@@ -142,9 +142,10 @@ def test_it_builds_without_any_data() -> None:
 
 def test_pictures(saved: dict[str, Any], files: dict[str, Any]) -> None:
     wanted = GAME.server.assets(saved)
+    assert wanted.pop("cover.jpg").startswith("https://shared.fastly.steamstatic.com/")
     assert {i["image"] for i in files["mastery"]["items"] if i["image"]} == set(wanted)
     assert all(re.fullmatch(r"[0-9a-f]{8}\.png", n) and u.startswith(upstream.PICTURES) and " " not in u for n, u in wanted.items())
-    assert GAME.server.assets({}) == {}
+    assert set(GAME.server.assets({})) == {"cover.jpg"}
 
 
 def packed(files: dict[str, Any]) -> bytes:
@@ -260,3 +261,12 @@ def test_the_saved_texts_are_made_up() -> None:
     words = raw()["codex"]["dict.en"]
     assert all("ade-up" in v or v == "" for k, v in words.items() if k.startswith(("/x/", "/y/", "/z/")))
     assert max(len(v) for k, v in words.items() if not k.startswith(("/x/", "/y/", "/z/"))) < 80
+
+
+def test_updates(files: dict[str, Any]) -> None:
+    """Kinds of things are open, and a name without a rule waits for the newest quest. Sales are left out."""
+    place, tau = files["news"]
+    last = [p["id"] for p in files["progress"]["points"] if p["kind"] == "main"][-1]
+    assert place["req"] and "req" not in tau and "headings" not in tau
+    assert {a["text"]: a.get("req") for a in tau["added"]} == {
+        "67th Warframe: Madeupname": last, "New Warframe: Volt": None, "New Faction: The Haulers": last, "New Game Modes": None}

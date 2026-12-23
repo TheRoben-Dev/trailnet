@@ -144,6 +144,24 @@ export interface GamePage<V> {
   path: string; title: string; capability: Capability; nav?: boolean; /** One line for the start page. */ about?: string; component: ComponentType<PageProps<V>>;
 }
 
+/** Something with a date that the player may want to know about on the start page. */
+export interface Dated { name: string; /** What happens then, as in "ends". */ verb: string; at: string; to: string }
+/** An update of the game for the feed on the start page: what came with it, in a few short lines. */
+export interface Update {
+  id: string; title: string; at: string; /** A page of ours, or an https address elsewhere. */ to: string;
+  added: { label?: string; text: string }[];
+}
+/** What a game says on the start page. Every game's card has the same shape, so a module gives content and no markup. */
+export interface Glance {
+  /** The card shows the first three that load, side by side, and one alone fills the width. Only what the player may see. */
+  pictures: string[];
+  /** The part to keep when a picture is cut to size, as in CSS `object-position`. */ focus?: string;
+  /** What's worth knowing now, the most useful first. The card shows two, and fills up with its own. */
+  lines: { label: string; text: string; to: string }[];
+  dates: Dated[];
+  updates: Update[];
+}
+
 /** The web half of a game module. `view` is the only place that sees unredacted data. */
 export interface GameModule<V = unknown> {
   pages: GamePage<V>[];
@@ -158,6 +176,8 @@ export interface GameModule<V = unknown> {
   Marks?: ComponentType<{ game: GameContext<V> }>;
   /** The module's part of the game's home screen. */
   Summary?: ComponentType<{ game: GameContext<V> }>;
+  /** The module's part of the start page. */
+  glance?(game: GameContext<V>): Glance;
   /** Extra controls on the progress page, such as marking owned characters. */
   Setup?: ComponentType<{ game: GameContext<V> }>;
 }

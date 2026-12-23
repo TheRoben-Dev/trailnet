@@ -14,6 +14,13 @@ HERE = Path(__file__).parent / "fixtures"
 SERVER = HERE.parents[4] / "server"
 if str(SERVER) not in sys.path:
     sys.path.insert(0, str(SERVER))
+# The titles and some headings of one real update, and an invented one that is named after a place from the story.
+NEWS = {"items": [
+    {"id": "9", "title": "Update 99: Return to Höllvania", "at": "2026-12-20T16:00:00Z",
+     "url": "https://store.steampowered.com/news/app/230410/view/9", "headings": []},
+    {"id": "8", "title": "Warframe: Tau - Free Update Available Now", "at": "2026-12-09T16:00:00Z", "url": "https://store.steampowered.com/news/app/230410/view/8",
+     "headings": ["Awaken To A New System", "67th Warframe: Madeupname", "New Warframe: Volt", "New Faction: The Haulers", "New Game Modes", "Packs & Merch"]},
+]}
 MADE_UP = "0123456789abcdef01234567"
 
 
@@ -32,7 +39,7 @@ def inputs(game: Any) -> dict[str, Any]:
     upstream, data = part(game, "upstream"), raw()
     return {
         "items": {"schema": upstream.SCHEMA, "version": "1.0", "items": upstream.items(data["items"])}, "drops": upstream.drops(data["drops"], data["info"]),
-        "nodes": upstream.nodes(data["nodes"]), "codex": {"schema": upstream.SCHEMA, "version": "1.0", **upstream.codex(data["codex"])},
+        "nodes": upstream.nodes(data["nodes"]), "codex": {"schema": upstream.SCHEMA, "version": "1.0", **upstream.codex(data["codex"])}, "news": NEWS,
     }
 
 

@@ -1,7 +1,7 @@
 import { STEAM } from "@core/achievements";
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
-import type { PageProps } from "@core/types";
+import type { Glance, PageProps } from "@core/types";
 import { Notice, Provenance, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
@@ -122,4 +122,16 @@ export function Summary({ game }: { game: Game }): JSX.Element {
       )}
     </div>
   );
+}
+
+export function glance({ view }: Game): Glance {
+  const goals = view.goals.flatMap((g) => g.goals), found = view.map.layers.reduce((n, l) => n + l.points.filter((p) => p.done).length, 0);
+  return {
+    pictures: ["/data/assets/rdr2/cover.jpg"], focus: "88% 10%",
+    lines: [
+      { label: "100% checklist", text: `${goals.filter((g) => reached(g) === g.goal).length} of ${goals.length} goals`, to: "/rdr2/checklist" },
+      { label: "Map", text: found === 0 ? "Start exploring" : `${found} found`, to: "/rdr2/map" },
+    ],
+    dates: [], updates: view.news.slice(0, 2).map((n) => ({ id: n.id, title: n.title, at: n.at, to: n.url, added: [] })),
+  };
 }

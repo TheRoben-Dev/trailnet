@@ -285,6 +285,7 @@ Checked on 2026-12-23. The game names no version anywhere these sources could te
 |---|---|---|---|
 | Collectibles, legendary animals and fish, sights | jeanropke/RDOMap | `markers` | Works |
 | Where animals, fish and plants live | jeanropke/RDOMap | `wildlife` | Works, recorded in Red Dead Online |
+| Announcements | Steam, `ISteamNews` | `news` | Works, no key. Mostly monthly bonuses in Red Dead Online |
 | Roads, railways, outline of the land | jeanropke/RDR2CollectorsMap and RDOMap | repo file, by `tools/ground.py` | Works, the outline is an estimate |
 | Missions and their order | Red Dead Wiki and GTABase, compared | repo file | Names and order only |
 | What counts for 100% | Red Dead Wiki, PowerPyx, GamesRadar, compared | repo file | Numbers only |
@@ -330,6 +331,7 @@ Checked on 2026-12-23, game version 44.10, Infinite: Season 1.
 |---|---|---|---|
 | Map picture, places and their coordinates | Fortnite-API.com `/v1/map` | `map` | Works, no key |
 | Item shop, prices, end dates, pictures | Fortnite-API.com `/v2/shop` | `shop` | Works, no key |
+| What's new, as the game says it | Fortnite-API.com `/v2/news/br` | `news` | Works, no key. Messages that sell something are left out |
 | A player's matches, wins and eliminations | Fortnite-API.com `/v2/stats/br/v2` | on request | Needs a free key, see "Player data" |
 | Season dates, map scale | Epic's news, and measured on the map | repo file | By hand, every season |
 | Longer quests of the season | Guides, compared | repo file | By hand, every season |
@@ -365,6 +367,7 @@ Checked on 2026-12-23.
 | What drops where | Digital Extremes' public drop tables, as JSON by WFCD's warframe-drop-data | `drops` | Works |
 | Star chart, mastery of each place, lore texts | `warframe-public-export-plus` on npm | `codex` | Works |
 | Names of places, missions and modifiers | WFCD's warframe-worldstate-data | `nodes` | Works |
+| What each update added | Steam's announcements, `ISteamNews` | `news` | Works, no key. Only titles and headings, see below |
 | Open fissures, Sortie, Archon Hunt, Baro Ki'Teer | The game's own world state | on request | Works, seen on 2026-12-23: every place, mission and modifier of that evening was known |
 | A player's ranks and places | The game's own public profile | on request | Works for an account that doesn't exist. A real one is read as in published examples, not yet tried live |
 | Achievements: names and goals | Steam's list, compared | repo file | Works |
@@ -399,3 +402,9 @@ The server asks the game when somebody has the page open, and one answer serves 
 
 `content/spoilers.yaml` holds words and places with the quest that has to be finished first. It's checked against names in the whole drop table. When an update brings
 new enemies, places or weapons that give something away, add them there.
+
+## Steam's announcements and pictures
+
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe and Red Dead Redemption 2. TrailNet keeps titles, dates, links and headings, never the text, because
+  it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for both games on 2026-12-23.

@@ -15,9 +15,11 @@ log = logging.getLogger("trailnet.fortnite")
 def build(sources: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict[str, Any]:
     season, checklist = load("season"), load("checklist")
     island, shop = sources.get("map"), sources.get("shop") or {"date": None, "offers": []}
+    news = sources.get("news") or {"date": None, "items": []}
     return {
         "map": {"picture": island["picture"]["name"] if island else None, "places": placed(island["places"], season["map"]) if island else []},
         "shop": {"date": shop["date"], "offers": [{**o, "image": picture(o)} for o in shop["offers"]]},
+        "news": {k: news[k] for k in ("date", "items")},
         "season": {k: season[k] for k in ("id", "name", "version", "island", "ends", "source")},
         "checklist": checklist, "achievements": load("achievements"),
         "progress": {"points": [], "chapters": []},

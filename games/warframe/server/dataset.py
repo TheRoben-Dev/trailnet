@@ -8,6 +8,8 @@ from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import quote
 
+from trailnet_shared import steam_news
+
 from trailnet.lore import Terms, every
 
 from . import lore
@@ -136,8 +138,32 @@ def components(i: Data, drops: Data) -> tuple[list[Data], str | None]:
     return sorted(parts.values(), key=lambda p: (p["name"] != "Blueprint", "drop" not in p and "item" not in p)), listed(i["name"])
 
 
+# Headings that name a kind of thing and nothing from the story.
+PLAIN = re.compile(r"New (Gameplay|Game Modes?|Damage Types?|Enemies|Weapons|Missions?|Quests?|Mods|Arcanes|Augments|Companions?)")
+FRAME = re.compile(r"(?:\d+(?:st|nd|rd|th)|New) Warframe: (.+)")
+
+
+def news(listed: list[Data], items: list[Data], rules: Rules, last: str) -> list[Data]:
+    """What each update says is new. A name we have no rule for waits for the newest quest."""
+    known = {i["name"]: i for i in items}
+    out = []
+    for n in listed:
+        added = []
+        for text in n["headings"]:
+            frame = FRAME.fullmatch(text)
+            if PLAIN.fullmatch(text):
+                added.append({"text": text})
+            elif frame and frame[1] in known:
+                added.append({"text": text, **needs(rules.item(known[frame[1]]))})
+            elif frame or text.startswith("New "):
+                added.append({"text": text, "req": last})
+        out.append({**{k: n[k] for k in ("id", "title", "at", "url")}, "added": added, **needs(rules.terms.req(n["title"]))})
+    return out
+
+
 def assets(sources: dict[str, Data]) -> dict[str, str]:
-    return {name: f"{PICTURES}/{quote(i['image'])}" for i in sources.get("items", {}).get("items", []) if (name := picture(i))}
+    items = sources.get("items", {}).get("items", [])
+    return {"cover.jpg": steam_news.cover(230410), **{name: f"{PICTURES}/{quote(i['image'])}" for i in items if (name := picture(i))}}
 
 
 def build(sources: dict[str, Data], load: Callable[[str], Any]) -> Data:
@@ -152,6 +178,7 @@ def build(sources: dict[str, Data], load: Callable[[str], Any]) -> Data:
         "nodes": {"nodes": nodes, **{k: names.get(k, {}) for k in ("missions", "modifiers", "bosses")}},
         "drops": dropping(drops, nodes, rules, progress["points"]),
         "proof": {"operator": quests["operator"], "steam": quests["steam"]},
+        "news": news(sources.get("news", {}).get("items", []), items, rules, [p["id"] for p in progress["points"] if p["kind"] == "main"][-1]),
         "achievements": load("achievements"),
         "progress": progress,
         "entries": lore.entries(codex, load("entries"), items, rules.terms),

@@ -1,5 +1,5 @@
 import { defineGame } from "@core/types";
-import { Goals, Map, Summary, Wildlife } from "./pages";
+import { glance, Goals, Map, Summary, Wildlife } from "./pages";
 import { SyncPage } from "./sync";
 import type { View } from "./types";
 import { entities, makeView } from "./view";
@@ -17,4 +17,5 @@ export default defineGame<View>({
   gameVersion: () => null,
   trackers: [],
   Summary,
+  glance,
 });

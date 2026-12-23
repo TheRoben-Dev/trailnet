@@ -13,11 +13,11 @@ type RawTitle = Gated & { text: string };
 interface Dates { from: string; to: string | null; until?: string; level?: number }
 export interface RawNews {
   serverOffset: number; version: string | null; calendar: (Dates & { news: string; name: RawTitle })[];
-  items: (Dates & { id: string; kind: string; title: RawTitle; safeTitle: string; blocks: RawBlock[] })[];
+  items: (Dates & { id: string; kind: string; title: RawTitle; safeTitle: string; blocks: RawBlock[]; /** What a version brings. */ added?: { section: string; names: RawTitle[] }[] })[];
 }
 
 export interface NewsEvent extends Dates { news: string; name: string | Hidden }
-export interface NewsItem extends Dates { id: string; kind: string; title: string; titleHidden: Hidden | null; partly: boolean; blocks: SafeBlock[] }
+export interface NewsItem extends Dates { id: string; kind: string; title: string; titleHidden: Hidden | null; partly: boolean; blocks: SafeBlock[]; /** What a version brings, and how much of it is hidden. */ added: { section: string; names: string[]; hidden: number }[] }
 export interface News { serverOffset: number; version: string | null; items: NewsItem[]; calendar: NewsEvent[] }
 
 interface Context { see: See; revealed: ReadonlySet<string>; maySee(ref: string): boolean }
@@ -87,6 +87,10 @@ export function newsView(raw: RawNews, { see, revealed, maySee }: Context): News
       return {
         ...dates(n), id: n.id, kind: n.kind, title: titled ? n.title.text : n.safeTitle,
         titleHidden: titled || covered ? null : { t: "hidden", key, hint: "The title names something you haven't reached." },
+        added: (n.added ?? []).map(({ section, names }) => {
+          const seen = names.filter(open);
+          return { section, names: seen.map((x) => x.text), hidden: names.length - seen.length };
+        }),
         partly: blocks.some((b) => b.t === "hidden"), blocks,
       };
     }),

@@ -1,6 +1,6 @@
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
-import type { PageProps } from "@core/types";
+import type { Glance, PageProps } from "@core/types";
 import { Notice, Ring, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
@@ -178,4 +178,20 @@ export function Summary({ game }: { game: Game }): JSX.Element {
       {game.facts[OFFICIAL] === undefined && <A to="/warframe/sync" class="card"><span class="badge"><Icon name="account-import" /></span><span><small>Already playing?</small><strong>Bring in your ranks</strong><span>From the game's own profile, without a login</span></span></A>}
     </div>
   );
+}
+
+export function glance({ view, facts }: Game): Glance {
+  const { rank, next, points, groups } = view, near = groups.flatMap((g) => g.items).filter((i) => !i.done && i.have > 0).sort((a, b) => b.have / b.cap - a.have / a.cap)[0];
+  return {
+    pictures: ["/data/assets/warframe/cover.jpg"], focus: "46% 0%",
+    lines: [
+      points === 0 && facts[OFFICIAL] === undefined ? { label: "Mastery", text: "Bring in your ranks", to: "/warframe/sync" } : { label: rankName(rank), text: `${count(next - points)} to the next`, to: "/warframe/mastery" },
+      near ? { label: "Furthest along", text: `${near.name}, rank ${near.have} of ${near.cap}`, to: `/warframe/mastery/${near.id}` } : { label: "Right now", text: "Fissures, Sortie and Baro", to: "/warframe/fissures" },
+    ],
+    dates: [],
+    updates: view.news.slice(0, 2).map((n) => ({
+      id: n.id, title: n.title, at: n.at, to: n.url,
+      added: [...(n.added.length > 0 ? [{ text: n.added.join(", ") }] : []), ...(n.hidden > 0 ? [{ text: `${n.added.length > 0 ? "And " : ""}${n.hidden} ${n.hidden === 1 ? "thing" : "things"} beyond your trail` }] : [])],
+    })),
+  };
 }
