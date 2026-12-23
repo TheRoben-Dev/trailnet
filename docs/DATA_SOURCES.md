@@ -225,8 +225,8 @@ Rail: nothing on your devices is touched.
 - **License:** none stated, asks for credit. Ids, numbers, names, the ability's condition and achievement texts are used, and no dialogue. The Lore
   page shows the texts named under [Lore](#lore).
 - **Achievements:** `AchievementTemplateTb` has 815, of which 2 have no text yet and are left out. No column was found that marks secret ones.
-  No sign was found that the Steam version has achievements: players ask for them there, and no list shows any. Steam's own pages
-  couldn't be checked. If it gets them, `steam` in `game.json` turns on the automatic part, once Steam's names for them are matched to these ids.
+  The Steam version (app 4162040) has no achievements: its store page doesn't list them as a feature, and Steam's public list for it is empty
+  (2026-12-23). If it gets them, `steam` in `game.json` turns on the automatic part, once Steam's names are matched to these ids.
 - **Freshness:** the GitHub copy is at 3.2, so agents from 3.3 and 3.4 have stats but no recommendation, costs or partners yet. The
   original is on another site, whose robots.txt keeps programs away from raw files, so TrailNet doesn't use it.
 
@@ -308,8 +308,9 @@ Rockstar's own tiles are not used, committed or loaded. The ground is drawn from
 - **Steam:** `steamcommunity.com/id/<name>/stats/1174180/?xml=1`. No key, no login. Once a player has connected a profile, their app asks when it's
   opened and then about once an hour, and the server keeps an answer for five minutes. Only the ids and dates of unlocked achievements are
   kept, not the name shown there or the picture. They count every playthrough on the account, so the player confirms before the story progress changes.
-  This was never run against a real profile, and how a private one answers was not seen live. Anything without a list of achievements is
-  reported as private. The ids were matched to names with the open-source project mayberts/Cairn and the order in both lists.
+  Checked with real answers on 2026-12-23: all 51 ids and names agree with Steam's, and dates were read from public profiles of other games. A profile that isn't public answers with `privacyState` and no
+  list, and one without stats for the game can get a web page. Both are reported as private. Some games have a name in their address, such as
+  `stats/Portal2`. Steam redirects there and drops `xml=1`, so the lookup asks for it again.
 - **PC save:** the first 260 bytes hold the name shown in the game's list of saves, unencrypted. The browser reads them on the player's device, and
   nothing is uploaded. That the name is the last *finished* mission comes from two independent projects that read saves. The rest of the
   file is encrypted with a key inside the game's program, so TrailNet doesn't open it.
