@@ -106,15 +106,29 @@ Only original text, no copying from guide sites. Leave out what no source suppor
 
 ## Lore
 
-Stories about the game's universe, for a game that has one worth reading about. Add the `lore` capability, name the shelves in
-`content/lore/shelves.yaml`, and write one file per story, `content/lore/lore-NNN.md`:
+For a game with a universe worth reading about. Add the `lore` capability and name the shelves in `content/lore/shelves.yaml`:
 
 ```yaml
 - { id: jarilo, title: Jarilo-VI, about: The last city in the snow., requires: m1010101 }   # or spoilerFree: true
 ```
 
-A story is written like a guide, with the same tags. `topic` is the shelf, `order` its place there, and `requires` or
-`spoilerFree: true` is always needed. A shelf's name stays hidden until its own rule is met, whatever its stories say.
+A shelf's name stays hidden until its own rule is met, whatever stands on it.
+
+**Use the game's own texts first.** Download them as a source, never commit them, and return them from `build` as `entries`:
+
+```python
+from trailnet.lore import Terms, entry, every
+entry(key, shelf, title, summary, [(heading, text, gate), ...], req, refs)   # gate and req: a progress point, {"all": [...]} or None
+```
+
+- `req` is the last part of the main story the text gives away. Leave out a text you can't place, and never guess early.
+- Combine it with `Terms(names).req(text)`, so a text also waits for every character and place it names.
+- Text with the game's markup goes in as it is. `passages` turns it into paragraphs and drops what it doesn't know.
+- Entries are listed in `lore.json`. Their text goes to a file of its own, which the app loads when somebody opens one.
+- Use invented texts for the fixtures.
+
+**Write a story only for what the game has no text about**: `content/lore/lore-NNN.md`, like a guide, with the same tags. `topic` is the shelf,
+`order` its place there, and `requires` or `spoilerFree: true` is always needed.
 
 - Gate a story by the last mission it gives away. A character's name counts too: write `{{char:1308}}`, and the link follows the
   character's own rule. `web/tests/lore.test.ts` reads every story as a player who has just reached it, and fails on names that are still ahead.

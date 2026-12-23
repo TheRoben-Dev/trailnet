@@ -2,11 +2,11 @@ import { createContext, type ComponentChildren, type JSX } from "preact";
 import { useCallback, useContext, useEffect, useMemo, useState } from "preact/hooks";
 import modules from "virtual:games";
 import { Progress } from "./progress";
-import { guideText, makeSee, redactGuide, redactLore, type SpoilerSettings } from "./redact";
+import { guideText, makeSee, redactGuide, redactLore, redactText, type SpoilerSettings } from "./redact";
 import { usePath, useVisit } from "./router";
 import { Store } from "./store";
 import type {
-  DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, RawLore, SafeGuide, See, Shelf,
+  DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, RawLore, RawTexts, SafeBlock, SafeGuide, See, Shelf, Story,
   Value,
 } from "./types";
 import { applyIfSafe } from "./updates";
@@ -15,6 +15,12 @@ import { applyIfSafe } from "./updates";
 export interface LoadedGame {
   manifest: Manifest; module: GameModule; index: GameIndex; ready: boolean; error: string | null;
   progress: Progress; guides: SafeGuide[]; shelves: Shelf[]; context: GameContext; see: See; entities: Entity[];
+  /** The version of the game the data is from. */
+  version: string | null;
+  /** The game's own lore texts, not redacted: they are only for `show`. Null when they can't be loaded. */
+  texts(): Promise<RawTexts | null>;
+  /** One of those texts, as far as the player may see it now. Null when it isn't among them. */
+  show(story: Story, texts: RawTexts): SafeBlock[] | null;
 }
 export interface Hit { to: string; title: string; label: string; icon?: string; snippet?: string }
 interface AppState {
@@ -45,12 +51,28 @@ async function fetchFiles(game: string, entry: GameIndex): Promise<Files> {
   return Object.fromEntries(loaded);
 }
 
-/** Every guide and story the player may read, with its address and what it is. */
-function reads(game: string, guides: SafeGuide[], shelves: Shelf[]): [string, SafeGuide, string][] {
+interface Read { to: string; title: string; summary: string; refs: string[]; label: string; text: string }
+
+/** Every guide and story the player may read. The game's own texts are found by their title and summary. */
+function reads(game: string, guides: SafeGuide[], shelves: Shelf[]): Read[] {
   return [
-    ...guides.map((g): [string, SafeGuide, string] => [`/${game}/guides/${g.id}`, g, "Guide"]),
-    ...shelves.flatMap((s) => s.stories.map((g): [string, SafeGuide, string] => [`/${game}/lore/${g.id}`, g, "Story"])),
-  ].filter(([, g]) => !g.hidden);
+    ...guides.filter((g) => !g.hidden).map((g) => ({ ...g, to: `/${game}/guides/${g.id}`, label: "Guide", text: guideText(g) })),
+    ...shelves.flatMap((s) => s.stories).filter((s) => !s.hidden)
+      .map((s) => ({ ...s, to: `/${game}/lore/${s.id}`, label: "Lore", text: s.guide ? guideText(s.guide) : s.summary })),
+  ];
+}
+
+const textsAt = (game: string, version: string): string => `/data/${game}/${version}/texts.json`;
+const loadedTexts = new Map<string, Promise<RawTexts | null>>();
+
+/** The game's own lore texts. They are only read when someone opens one, and kept until the page closes. */
+function texts(game: string, version: string | undefined): Promise<RawTexts | null> {
+  if (!version) return Promise.resolve(null);
+  const url = textsAt(game, version);
+  const loading = loadedTexts.get(url) ?? fetch(url).then((r) => (r.ok ? r.json() as Promise<RawTexts> : null)).catch(() => null);
+  loadedTexts.set(url, loading);
+  void loading.then((t) => { if (!t) loadedTexts.delete(url); });
+  return loading;
 }
 
 /** Saves the index only after its files are saved, then drops older ones. Offline use never sees half a sync. */
@@ -58,10 +80,14 @@ async function keepOffline(response: Response, index: DataIndex): Promise<void> 
   if (!("caches" in window)) return;
   const cache = await caches.open("trailnet-data-v1");
   await cache.put("/data/index.json", response);
-  const current = new Set(Object.entries(index.games).map(([game, g]) => `${game}/${g.version ?? ""}`));
+  const current = new Set(Object.entries(index.games).flatMap(([game, g]) => [`${game}/${g.version ?? ""}`, `${game}/${g.texts ?? ""}`]));
   for (const request of await cache.keys()) {
     const version = /^\/data\/([^/]+\/[^/]+)\//.exec(new URL(request.url).pathname)?.[1];
     if (version && !current.has(version)) await cache.delete(request);
+  }
+  // Last, because these are large: everything else already works offline by now.
+  for (const [game, { texts: version }] of Object.entries(index.games)) {
+    if (version && !(await cache.match(textsAt(game, version)))) await cache.add(textsAt(game, version));
   }
 }
 
@@ -135,16 +161,19 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
     let entities: Entity[] = [];
     let guides: SafeGuide[] = [];
     let shelves: Shelf[] = [];
+    let version: string | null = null;
+    let show: LoadedGame["show"] = () => null;
     const ready = Object.keys(raw).length > 0;
     if (ready) {
       try {
         view = module.view(raw, { see, facts, revealed });
         entities = module.entities(raw, facts).filter((e) => see(e.req, e.scope) || revealed.has(`${e.kind}:${e.id}`));
         const lookup = new Map(entities.map((e) => [`${e.kind}:${e.id}`, e]));
-        const currentVersion = module.gameVersion(raw);
+        const currentVersion = version = module.gameVersion(raw);
         const ctx = { see, revealed, currentVersion, resolve: (k: string, id: string) => lookup.get(`${k}:${id}`) ?? null };
         guides = ((raw.guides as { guides: RawGuide[] }).guides ?? []).map((g) => redactGuide(g, ctx));
         shelves = redactLore((raw.lore as RawLore | undefined) ?? { shelves: [], stories: [] }, ctx);
+        show = (story, all) => (all[story.id] ? redactText(story, all[story.id]!, ctx) : null);
       } catch (e) {
         console.error(`${manifest.id} failed`, e);
         error = "This game's data couldn't be read.";
@@ -155,12 +184,12 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       id: manifest.id, manifest, view, facts, see, base: `/${manifest.id}`, index: entry,
       set: (changes: Record<string, Value>) => store.set(manifest.id, changes),
       resolve: (kind, id) => lookup.get(`${kind}:${id}`) ?? null,
-      guidesFor: (kind, id) => reads(manifest.id, guides, shelves).filter(([, g]) => g.refs.includes(`${kind}:${id}`))
-        .map(([to, g]) => ({ to, title: g.title, summary: g.summary })),
+      guidesFor: (kind, id) => reads(manifest.id, guides, shelves).filter((r) => r.refs.includes(`${kind}:${id}`))
+        .map((r) => ({ to: r.to, title: r.title, summary: r.summary || r.label })),
       reveal: (key) => setReveals({ here, keys: new Set([...revealed, key]) }),
       asset: (p) => (p ? `/data/assets/${manifest.id}/${p}` : undefined),
     };
-    return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, shelves, context, see, entities };
+    return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, shelves, context, see, entities, version, show, texts: () => texts(manifest.id, entry.texts) };
   }), [index, files, settings, revealed, here, store, tick]);
 
   const search = useCallback((query: string): Hit[] => {
@@ -178,11 +207,10 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       for (const e of game.entities) {
         add(e.name, `${e.keywords ?? ""} ${e.label}`, { to: e.to, title: e.name, label: e.label, ...(e.icon ? { icon: e.icon } : {}) });
       }
-      for (const [to, g, label] of reads(game.manifest.id, game.guides, game.shelves)) {
-        const text = guideText(g);
+      for (const { to, title, label, text } of reads(game.manifest.id, game.guides, game.shelves)) {
         const at = text.toLowerCase().indexOf(words[0]!);
-        add(g.title, text, {
-          to, title: g.title, label,
+        add(title, text, {
+          to, title, label,
           snippet: text.slice(Math.max(0, at - 40), at + 80).replace(/\s+/g, " ").trim(),
         });
       }

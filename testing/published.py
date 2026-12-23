@@ -29,7 +29,7 @@ saved = importlib.import_module(SAVED[game.id]) if game.id in SAVED else None
 files = game.server.build(saved.inputs(game) if saved else {}, load)
 points = {p["id"] for p in files["progress"]["points"]}
 files["guides"] = {"guides": compile_guides([game.content / "guides"], game.id, points)[0]}
-files["lore"] = compile_lore(game.content / "lore", points)[0]
+files["lore"], files["texts"], _ = compile_lore(game.content / "lore", points, None, files.pop("entries", ()))
 if saved:
     files["overrides"] = {}
     account = sys.modules[game.server.account.__module__]

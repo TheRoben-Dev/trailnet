@@ -216,7 +216,8 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
 
 const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
-  "/hsr/lore", "/hsr/lore/lore-001", "/hsr/lore/lore-019", "/hsr/lore/lore-035", "/lanternfall/lore/lore-001", "/zzz/lore", "/zzz/lore/lore-010",
+  "/lanternfall/lore/lore-001", "/zzz/lore/lore-001",
+  ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
   "/zzz/progress", "/zzz/guides"];
 
@@ -308,26 +309,29 @@ test("news: the calendar, one hidden part revealed, and offline", async ({ conte
   await expect(page.locator("main")).not.toContainText("Now, Lay Laughter");
 });
 
-test("lore: a story reads offline, is kept as finished, and leads to the next one", async ({ context, request }) => {
+test("lore: a book from the game reads offline, is kept as finished, and leads to the next one", async ({ context, request }) => {
   const p = await profile(request, "Reader", { hsr: { ...MIDWAY } });
   const page = await openAs(context, p, "/hsr/lore");
-  await expect(page.getByRole("heading", { name: "Penacony" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(3);
   await context.setOffline(true);
-  await page.getByRole("link", { name: "Start reading" }).click();
-  const title = page.getByRole("heading", { level: 1 }), first = await title.textContent();
-  await expect(page.locator(".story-text > p").first()).toBeVisible();
+  await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
+  await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(page.locator(".story-text")).toContainText("My umbrella is gone.");
+  await expect(page.locator(".guide-foot")).toContainText("The game's own text, © COGNOSPHERE.");
+  await expect(page.locator("main")).not.toContainText("Written by AI");
   await page.getByRole("button", { name: "Mark as finished" }).click();
   await expect(page.getByRole("button", { name: "Finished" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("navigation", { name: "More stories" }).getByRole("link").first().click();
-  await expect(title).not.toHaveText(first!);
+  await expect(title).toHaveText("Lost umbrella report (continued)");
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.getByRole("link", { name: "Lore", exact: true }).first().click();
   await expect(page.locator(".lore-count")).toContainText("1 of ");
   await expect(page.getByRole("link", { name: "Continue reading" })).toBeVisible();
-  // The rest waits in one place that doesn't say which worlds are still ahead.
-  await page.locator(".lore-later summary").click();
-  await expect(page.locator(".lore-later li").first()).toContainText("A story beyond your trail");
+  // The rest is only a number, which doesn't say which worlds are still ahead.
+  await expect(page.locator(".lore-later")).toContainText("beyond your trail");
 });
 
 test("keyboard: skip link, search and results", async ({ context, request }) => {

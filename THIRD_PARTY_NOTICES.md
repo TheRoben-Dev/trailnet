@@ -9,9 +9,9 @@ belong to COGNOSPHERE.
 |---|---|---|---|
 | Build recommendations | [Fribbels HSR Optimizer](https://github.com/fribbels/hsr-optimizer), Copyright (c) 2024 Fribbels | MIT, below | An excerpt, as a test fixture |
 | Characters, light cones, relics, images | [StarRailRes](https://github.com/Mar-7th/StarRailRes) by Mar-7th | AGPL-3.0 for the repository, game content by COGNOSPHERE | An excerpt without images, as a test fixture |
-| Mission names and order | [turnbasedgamedata](https://gitlab.com/Dimbreath/turnbasedgamedata) by Dimbreath | None stated, game content by COGNOSPHERE | `games/hsr/content/quests.yaml` and a test fixture |
+| Star Rail: mission names and order, lore texts | [turnbasedgamedata](https://gitlab.com/Dimbreath/turnbasedgamedata) by Dimbreath | None stated, game content by COGNOSPHERE | `games/hsr/content/quests.yaml` and a test fixture. No lore texts |
 | Zenless Zone Zero: agents, W-Engines, drive discs, images | [API-docs](https://github.com/EnkaNetwork/API-docs) by Enka.Network | None stated, game content by COGNOSPHERE | An excerpt without images, as a test fixture |
-| Zenless Zone Zero: recommendations, costs, story chapters | [ZenlessData](https://github.com/malu-no996/ZenlessData) | None stated, asks for credit, game content by COGNOSPHERE | `games/zzz/content/quests.yaml` and a test fixture |
+| Zenless Zone Zero: recommendations, costs, story chapters, lore texts | [ZenlessData](https://github.com/malu-no996/ZenlessData) | None stated, asks for credit, game content by COGNOSPHERE | `games/zzz/content/quests.yaml` and a test fixture. No lore texts |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 
 Your server downloads everything else directly from these sources.

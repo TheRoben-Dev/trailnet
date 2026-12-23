@@ -17,8 +17,8 @@ from saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-resources, builds, quests, account, activities, news, upgrades, warps = (
-    part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities", "news", "upgrades", "warps"))
+resources, builds, quests, account, activities, lore, news, upgrades, warps = (
+    part(GAME, n) for n in ("resources", "builds", "quests", "account", "activities", "lore", "news", "upgrades", "warps"))
 
 
 @pytest.fixture(scope="module")
@@ -228,8 +228,8 @@ def test_news_dates(saved: dict[str, Any]) -> None:
 
 def test_news_hides_what_it_does_not_know(saved: dict[str, Any]) -> None:
     items = {i["id"]: i for i in feed(saved)["items"]}
-    mission, last = items["1495"], "m1054705"
-    assert mission["title"]["req"] == last and "Film Reel" not in mission["safeTitle"]
+    mission = items["1495"]
+    assert mission["title"]["req"] == {"all": ["m1054804", {"all": ["m1054705"]}]} and "Film Reel" not in mission["safeTitle"]
     free = [news.plain(line) for b in mission["blocks"] if not b.get("req") for line in news.lines(b)]
     assert "Trailblaze Level ≥ 21" in free and not any("Finality" in t or "Planarcadia" in t for t in free)
     robin = next(b for b in items["1433"]["blocks"] if "will return" in str(b))
@@ -277,7 +277,7 @@ def test_banners_come_from_the_notices(saved: dict[str, Any]) -> None:
     fate = [b for b in banners if b.get("news") == "1480"]
     assert {b["type"] for b in fate} == {"collabCharacter", "collabCone"} and all(b["to"] is None for b in fate)
     # What our data doesn't know waits for the newest story, as in the news. A banner no notice has yet stays as it was entered.
-    assert all(b["req"] == "m1054705" for b in banners if "name" in b)
+    assert all(b["req"] == "m1054804" for b in banners if "name" in b)
     assert by_id["b480-aventurine"]["checked"] and "news" not in by_id["b480-aventurine"]
     assert not {"Natasha", "Pela", "Hanya"} & {b.get("name") for b in banners}
 
@@ -432,3 +432,41 @@ def test_cycles_listed_ahead_do_not_push_out_the_current_one() -> None:
         raw["ScheduleDataChallengeBoss"].append({"ID": 9000 + i, "BeginTime": f"209{i}-01-01 04:00:00", "EndTime": f"209{i}-02-01 04:00:00"})
         raw["ChallengeBossMazeConfig"].append({**stage, "GroupID": 9000 + i})
     assert "3022" in [c["id"] for c in activities.normalize(raw)["cycles"]["as"]]
+
+
+def test_the_games_own_texts(saved: dict[str, Any]) -> None:
+    def load(name: str) -> Any:
+        return yaml.safe_load((GAME.content / f"{name}.yaml").read_text("utf-8"))
+
+    entries = GAME.server.build(saved, load)["entries"]
+    found = {(e["topic"], e["title"], str(e.get("req"))): e for e in entries}
+    said = str(entries)
+    # What nobody placed, what the bookshelf doesn't show and what isn't out yet are left out, not even listed as hidden.
+    assert not [w for w in ("ZQUNPLACED", "ZQUNSHELVED", "ZQUNRELEASED", "ZQNOBODY") if w in said]
+    # Volumes that came out later wait for their own part of the story.
+    report = found["station", "Lost umbrella report", "m1000402"]
+    assert "Part 3" not in str(report) and ("station", "Lost umbrella report (continued)", "m1011503") in found
+    assert "Trailblazer" in str(report) and "them" in str(report) and "<" not in str(report)
+    # The archive entry is open, and its later version waits for the mission the game itself names.
+    akivili = found["aeons", "Akivili the Trailblaze", "None"]
+    assert "...A train?" in str(akivili) and [b["req"] for b in akivili["blocks"] if b["t"] == "gate"] == ["m1033101"]
+    assert ("archive", "Penacony (Location)", "m1030701") in found
+    # Every part of the log waits for its own mission.
+    log = next(e for e in entries if e["topic"] == "chronicle")
+    assert log["req"] == "m1000101" and [b["req"] for b in log["blocks"]][:2] == ["m1000101", "m1000201"]
+    acheron = next(e for e in entries if e["refs"] == ["char:1308"])
+    assert "m1034109" in str(acheron["req"]) and acheron["blocks"][-1]["req"] == "m1033101"
+    assert [e["title"] for e in entries if e["topic"] == "relics"] == ["Passerby of Wandering Cloud", "Space Sealing Station"]
+    with pytest.raises(SourceError):
+        lore.validate(saved["lore"])
+
+
+def test_texts_reject_a_changed_schema() -> None:
+    raw = read("lore")
+    del raw["tables"]["LocalbookConfig"][0]["BookSeriesID"]
+    with pytest.raises(SourceError):
+        lore.normalize(raw["tables"], raw["texts"])
+
+
+def test_text_keys() -> None:
+    assert lore.xxh64(b"") == 0xEF46DB3751D8E999 and lore.xxh64(b"RelicStoryContent_31011") == 7037785275127053561

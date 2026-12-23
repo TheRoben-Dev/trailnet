@@ -10,6 +10,7 @@ The published directory is versioned by format, so a rolled back app never reads
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import logging
 import shutil
@@ -28,6 +29,7 @@ from .lore import compile_lore
 
 log = logging.getLogger("trailnet.sync")
 FORMAT = 1
+TEXTS = "texts"  # The game's own lore texts. They are large and rarely change, so they have a version of their own.
 KEEP_VERSIONS = 3
 MAX_ASSET = 4_000_000
 
@@ -148,10 +150,13 @@ def build_game(config: Config, game: Game) -> dict[str, Any]:
     for problem in problems:
         log.error("%s guide: %s", game.id, problem)
     files["guides"] = {"guides": guides}
-    files["lore"], problems = compile_lore(game.content / "lore", points, config.overrides / game.id / "lore")
+    own = files.pop("entries", ())
+    files["lore"], texts, problems = compile_lore(game.content / "lore", points, config.overrides / game.id / "lore", own)
     for problem in problems:
         log.error("%s lore: %s", game.id, problem)
     files["overrides"] = used
+    if texts:
+        files[TEXTS] = texts
     return files
 
 
@@ -172,16 +177,18 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
         entry = index["games"].get(game.id, {})
         try:
             files = {name: dumps(value) for name, value in build_game(config, game).items()}
+            texts = files.pop(TEXTS, None)
             digest = hashlib.sha256()
             for name in sorted(files):
                 digest.update(name.encode() + b"\0" + files[name] + b"\0")
             version = digest.hexdigest()[:16]
-            target = root / game.id / version
-            if not (target / ".complete").exists():
-                for name, body in files.items():
-                    write_bytes(target / f"{name}.json", body)
-                write_bytes(target / ".complete", b"")
-            entry = {"version": version, "files": sorted(files), "publishedAt": now_iso(), "error": None}
+            done: dict[str, Any] = {"version": version, "files": sorted(files), "publishedAt": now_iso(), "error": None}
+            if texts is not None:
+                stand = "t" + hashlib.sha256(texts).hexdigest()[:15]
+                _write(root / game.id / stand, {TEXTS: texts}, packed=True)
+                done[TEXTS] = stand
+            _write(root / game.id / version, files)
+            entry = done
             log.info("%s published %s", game.id, version)
         except Exception as error:
             healthy = False
@@ -192,15 +199,25 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
     index["generatedAt"] = now_iso()
     write_json(root / "index.json", index)
     for game in games:
-        _prune(root / game.id, index["games"][game.id].get("version"))
+        _prune(root / game.id, {index["games"][game.id].get(k) for k in ("version", TEXTS)})
     return healthy
 
 
-def _prune(root: Path, current: str | None) -> None:
+def _write(target: Path, files: dict[str, bytes], packed: bool = False) -> None:
+    if (target / ".complete").exists():
+        return
+    for name, body in files.items():
+        write_bytes(target / f"{name}.json", body)
+        if packed:
+            write_bytes(target / f"{name}.json.gz", gzip.compress(body, mtime=0))
+    write_bytes(target / ".complete", b"")
+
+
+def _prune(root: Path, current: set[str | None]) -> None:
     if not root.is_dir():
         return
     versions = sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime, reverse=True)
-    for old in [p for p in versions if p.name != current][KEEP_VERSIONS - 1 :]:
+    for old in [p for p in versions if p.name not in current][KEEP_VERSIONS - 1 :]:
         shutil.rmtree(old, ignore_errors=True)
 
 

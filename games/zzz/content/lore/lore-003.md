@@ -12,7 +12,7 @@ author: Claude (AI)
 reviewed: 2026-12-23
 status: draft
 spoilerFree: true
-related: [lore-001, lore-005, lore-006]
+related: [lore-001, lore-005]
 ---
 Anyone can get into a Hollow. You just walk. Whole professions have grown up around the other half of the problem.
 

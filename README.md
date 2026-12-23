@@ -12,7 +12,7 @@ and is built so other games can be added without changing the core.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
 - **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
-- **Lore:** the history and stories behind each game, retold for slow reading and opened as you play.
+- **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
 It runs on your own server, is reachable only inside your tailnet, and keeps its data and itself up to date.

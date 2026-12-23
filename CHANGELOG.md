@@ -4,9 +4,11 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
-- Lore: stories about the worlds, people and powers behind the game, written for reading slowly. 35 for Honkai: Star Rail and 23 for
-  Zenless Zone Zero, all drafts until reviewed. A story opens once you've finished the mission it would give away.
-- Mark stories as finished to keep your place on every device. They work offline and show up in search and on character pages.
+- Lore: the games' own texts, for reading slowly. About 1,000 books, letters, archive entries and character stories from Honkai: Star
+  Rail, and about 250 agent files, Hollow manual pages, films and letters from Zenless Zone Zero. Your server downloads them with the
+  next sync. Five short introductions for Zenless are written by AI, and marked as drafts.
+- A text opens once you've finished the part of the main story it belongs to. What can't be placed in the story isn't shown at all.
+- Mark texts as finished to keep your place on every device. They work offline, and search finds them by title and subject.
 
 ## 0.5.0 (2026-12-23)
 

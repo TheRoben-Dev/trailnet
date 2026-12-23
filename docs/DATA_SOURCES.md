@@ -65,8 +65,8 @@ configuration tables is the project StarRailRes itself is built from.
 - **Schema:** each mission has `Type` (Main, Companion, Branch, Gap, Daily), `ChapterID`, `TakeParam` (mission ids and
   account level needed to start it) and `TakeOperation` (And, Or).
 - **Freshness:** version constant 470, so 4.7. Last commit 2026-12-20.
-- **License:** none stated. TrailNet publishes names, ids and order only, and no dialogue or descriptions. The stories on
-  the Lore page were written after reading the texts in it (see [Lore](#lore)).
+- **License:** none stated. The mission list uses names, ids and order only. The Lore page shows the books and
+  archive texts in it (see [Lore](#lore)).
 - **Is it "game file access"?** I read that rule as "never touch your game installation". This is a public repository
   and nothing on your devices is read. If you meant it more strictly, remove `quests` from the module's
   sources. The copy of the list in the repo keeps working.
@@ -214,8 +214,8 @@ Rail: nothing on your devices is touched.
   If a row no longer matches, the sync fails and the last good copy stays.
 - **Partners:** who sets off an Additional Ability is read from the ability's text. The table doesn't say who has a Defensive Assist, so
   TrailNet counts Defense agents only.
-- **License:** none stated, asks for credit. Ids, numbers, names and the ability's condition are used, and no dialogue. The same
-  goes for [Lore](#lore).
+- **License:** none stated, asks for credit. Ids, numbers, names and the ability's condition are used, and no dialogue. The Lore
+  page shows the texts named under [Lore](#lore).
 - **Freshness:** the GitHub copy is at 3.2, so agents from 3.3 and 3.4 have stats but no recommendation, costs or partners yet. The
   original is on another site, whose robots.txt keeps programs away from raw files, so TrailNet doesn't use it.
 
@@ -247,10 +247,20 @@ is in HoYoverse's own notice.
 
 ## Lore
 
-The stories in `games/*/content/lore` are original texts. Claude wrote them after reading the games' own books, dialogue and mission
-summaries in the two mirrors above, at version 4.7 of Star Rail and 3.2 of Zenless Zone Zero, and checked names and events against them.
+What stands on the Lore page is the games' own text, word for word. Your server downloads it during a sync, like the pictures. None of it is
+in this repository, and the test fixtures for it are invented.
 
-- Nothing is copied from the games except names and now and then a short line that somebody says. No wiki or guide site was used.
-- Moods, comparisons and small touches of a scene are the narrator's. What happens, and to whom, comes from the texts.
-- Each story lists the parts of the game it draws on. All are drafts until a person has read them.
-- The worlds and characters belong to COGNOSPHERE and HoYoverse.
+| Game | What | From |
+|---|---|---|
+| Star Rail | Bookshelf books, archive entries, character stories, relic stories, the mission log and Herta's notes on the Aeons | turnbasedgamedata, with the English text map |
+| Zenless Zone Zero | Hollow manual pages, agent files, film descriptions, drive disc liner notes and letters | ZenlessData, with the English text map |
+
+- **When a text opens** is decided in `games/*/content/entries.yaml`. Books wait for the end of the story they came out with. Archive entries use
+  the condition the game itself has. Each part of the mission log waits for its own mission. On top of that, a text waits for every
+  character, place and system it names, by the same list that hides them in news.
+- **What isn't placed isn't published.** Books from a later version stay out until someone adds their range, and `trailnet check` stays green.
+- Left out because nothing says when they are safe to read: light cone texts, loading screens, dialogue, Inter-Knot posts and beta content.
+- Placeholders are filled in without knowing the player: "Trailblazer" for the name, and they or them where the game asks for a gender.
+- Five introductions for Zenless (`games/zzz/content/lore`) are written by AI, because the game has no text of its own to read about those
+  basics. They are drafts until a person has reviewed them.
+- The texts belong to COGNOSPHERE and HoYoverse. The page says so under each one, with the source and the time of the last sync.

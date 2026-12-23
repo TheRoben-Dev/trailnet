@@ -6,13 +6,13 @@ import { edit, openAs, profile, visit } from "./util";
 const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 const EVERY = [...new Set([...markers(JSON.stringify(lantern))])].sort();
-const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", "/progress"].map((p) => `/lanternfall${p}`);
+const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`);
 
 const story = hsr.progress.points.filter((p) => p.kind === "main").map((p) => p.id);
 const PROFILES: [string, Facts, Facts, string[]][] = [
   ["new", {}, {}, []],
   ["midway", finished(lantern.progress, "reef"), finished(hsr.progress, "m1021501"),
-    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQFINALE", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
+    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFINALE", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
       "ZQLOREBODY", "ZQLOREINLINE", "ZQLORESUMMARY", "ZQLORETITLE", "ZQMISSION", "ZQSECTION", "ZQSHELF", "ZQSIDE", "ZQABOUT"]],
   ["finished", finished(lantern.progress, "ending", "either"), finished(hsr.progress, ...story), EVERY],
 ];

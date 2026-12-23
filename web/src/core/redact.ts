@@ -1,5 +1,5 @@
 import type {
-  Block, Entity, Hidden, RawBlock, RawGuide, RawInline, RawLore, Req, SafeBlock, SafeGuide, SafeInline, See, Shelf,
+  Block, Entity, Hidden, RawBlock, RawGuide, RawInline, RawLore, Req, SafeBlock, SafeGuide, SafeInline, See, Shelf, Story,
 } from "./types";
 
 export interface SpoilerSettings { story: boolean; roster: boolean }
@@ -43,6 +43,7 @@ class Redactor {
     return nodes.flatMap((n): SafeInline[] => {
       switch (n.t) {
         case "text": case "code": return [{ t: n.t, v: n.v }];
+        case "br": return [{ t: "br" }];
         case "b": case "i": return [{ t: n.t, c: this.inline(n.c) }];
         case "a": return [{ t: "a", href: n.href, c: this.inline(n.c) }];
         case "ref": {
@@ -63,7 +64,7 @@ class Redactor {
     return nodes.flatMap((n): SafeBlock[] => {
       switch (n.t) {
         case "h": return [{ t: "h", level: n.level, id: n.id, c: this.inline(n.c) }];
-        case "p": return [{ t: "p", c: this.inline(n.c) }];
+        case "p": return [{ t: "p", c: this.inline(n.c), ...(n.align ? { align: n.align } : {}) }];
         case "ul": case "ol": return [{ t: n.t, items: n.items.map((i) => this.inline(i)) }];
         case "table":
           return [{ t: "table", head: n.head.map((c) => this.inline(c)), rows: n.rows.map((r) => r.map((c) => this.inline(c))) }];
@@ -98,14 +99,30 @@ export function redactGuide(guide: RawGuide, ctx: RedactContext): SafeGuide {
   return { ...meta, blocks: safe, hidden: false, missing: redactor.missing, outdated };
 }
 
-/** Stories follow the rules of guides. A shelf's name is hidden on its own, because it can name a place still ahead. */
+const BEYOND = "A story beyond your trail", AHEAD = "Covers story you haven't reached yet.";
+
+/** Everything on the shelves. A shelf's name is hidden on its own, because it can name a place still ahead. */
 export function redactLore(lore: RawLore, ctx: RedactContext): Shelf[] {
   return lore.shelves.map(({ req, ...shelf }) => ({
     id: shelf.id,
     ...(ctx.see(req) ? { title: shelf.title, about: shelf.about } : { title: null, about: "" }),
-    stories: lore.stories.filter((s) => s.topic === shelf.id)
-      .map((s) => redactGuide({ ...s, safeTitle: s.safeTitle ?? "A story beyond your trail" }, ctx)),
+    stories: [
+      ...lore.stories.filter((s) => s.topic === shelf.id).map((s): Story => {
+        const guide = redactGuide({ ...s, safeTitle: s.safeTitle ?? BEYOND }, ctx);
+        return { id: guide.id, title: guide.title, summary: guide.summary, minutes: guide.hidden ? 0 : minutes(guide), refs: guide.refs, hidden: guide.hidden, guide };
+      }),
+      ...(lore.entries ?? []).filter((e) => e.topic === shelf.id).map((e): Story => (
+        ctx.see(e.req) || ctx.revealed.has(e.id)
+          ? { id: e.id, title: e.title, summary: e.summary, minutes: e.minutes, refs: e.refs, hidden: false }
+          : { id: e.id, title: BEYOND, summary: AHEAD, minutes: 0, refs: [], hidden: true }
+      )),
+    ],
   }));
+}
+
+/** The text of one of the game's own entries, or only a marker while the whole entry is hidden. */
+export function redactText(story: Story, raw: RawBlock[], ctx: RedactContext): SafeBlock[] {
+  return story.hidden ? [{ t: "hidden", key: story.id }] : new Redactor(story.id, ctx).blocks(raw);
 }
 
 /** Minutes it takes to read what the player may see. */
@@ -114,7 +131,7 @@ export function minutes(story: SafeGuide): number {
 }
 
 export function plain(nodes: SafeInline[]): string {
-  return nodes.map((n) => ("v" in n ? n.v : "c" in n ? plain(n.c) : n.hint ?? "…")).join("");
+  return nodes.map((n) => ("v" in n ? n.v : "c" in n ? plain(n.c) : n.t === "br" ? " " : n.hint ?? "…")).join("");
 }
 
 /** Searchable text of a redacted guide. Hidden parts are gone before this runs. */

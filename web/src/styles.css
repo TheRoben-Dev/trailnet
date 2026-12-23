@@ -261,8 +261,8 @@
 
   /* Stories get the whole page to themselves: one centred column, more air than a guide, and a thread of light that follows the reader. */
   .lore-count { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin: 1.4rem 0; }
-  .shelf { margin-top: 2.6rem; > h2 { font-size: 1.8rem; margin: 0; } > p { margin: .3rem 0 0; max-width: 60ch; } }
-  .lore-later { margin-top: 2.6rem; > p { padding: 0 .6rem; margin: 0; } > .list { padding: 0 .6rem .8rem; } }
+  .shelf { > summary > h2 { font-size: 1.35rem; margin: 0; } > p { margin: 0; padding: 0 .6rem; max-width: 60ch; } > .list { padding: 0 .6rem .8rem; } }
+  .lore-later { margin-top: 1.6rem; }
   .story { max-width: 42rem; margin-inline: auto;
     > header { padding: clamp(1rem, 5vw, 3.2rem) 0 clamp(.6rem, 2vw, 1.4rem); h1 { font-size: clamp(2.4rem, 1.7rem + 3.4vw, 4rem); margin: .35em 0 .3em; } .lead { font-size: 1.35rem; line-height: 1.5; } .eyebrow { margin: 0; } }
     .list { grid-template-columns: 1fr; }
@@ -272,6 +272,8 @@
     > p:first-child::first-letter { font: 700 3.5em/.82 var(--head); float: left; padding: .06em .12em 0 0; color: var(--accent); }
     .redacted { font-size: 1.0625rem; line-height: 1.55; }
   }
+  .to-center { text-align: center; }
+  .to-right { text-align: right; }
   .story-toc { border-block: 1px solid var(--line); margin: 1rem 0; ol { margin: 0 0 1rem; } li { padding: .3rem 0; } }
   .story-end { text-align: center; margin: 3rem 0 0; }
   .story-progress { display: none; }

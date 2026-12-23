@@ -3,13 +3,13 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { Progress, pointKey } from "@core/progress";
 import { makeSee } from "@core/redact";
-import type { Facts, ProgressData, RawGuide, RawLore, Req, See } from "@core/types";
+import type { Facts, ProgressData, RawGuide, RawLore, RawTexts, Req, See } from "@core/types";
 
 const root = resolve(import.meta.dirname, "../..");
 const venv = resolve(root, ".venv/bin/python");
 export const python = existsSync(venv) ? venv : "python3";
 
-export type Published = Record<string, unknown> & { progress: ProgressData; guides: { guides: RawGuide[] }; lore: RawLore };
+export type Published = Record<string, unknown> & { progress: ProgressData; guides: { guides: RawGuide[] }; lore: RawLore; texts: RawTexts };
 export function published(game: string): Published {
   return JSON.parse(execFileSync(python, [resolve(root, "testing/published.py"), game], { encoding: "utf8", maxBuffer: 1e8 })) as Published;
 }
@@ -30,16 +30,21 @@ export function seeFor(data: ProgressData, facts: Facts, show = { story: false, 
 
 /** The address of every page to read: guides and stories. */
 export function reading(game: Published): string[] {
-  return ["/guides", ...game.guides.guides.map((g) => `/guides/${g.id}`), "/lore", ...game.lore.stories.map((s) => `/lore/${s.id}`)];
+  return ["/guides", ...game.guides.guides.map((g) => `/guides/${g.id}`), "/lore", ...[...game.lore.stories, ...game.lore.entries ?? []].map((s) => `/lore/${s.id}`)];
 }
 
 interface Named { name: string; req?: Req }
 interface Roster { characters: Record<string, Named>; cones: Record<string, Named>; sets: Record<string, Named & { places: Named[] }> }
 const names = (list: Named[], see: See, scope?: "roster"): string[] => list.filter((x) => x.name && x.req && !see(x.req, scope)).map((x) => x.name);
-const texts = (game: Published, see: See): string[] => [
-  ...[...game.guides.guides, ...game.lore.stories].filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
-  ...game.lore.shelves.filter((s) => s.req && !see(s.req)).map((s) => s.about),
-];
+const texts = (game: Published, see: See): string[] => {
+  const entries = game.lore.entries ?? [], open = new Set(entries.filter((e) => !e.req || see(e.req)).map((e) => e.summary));
+  return [
+    ...[...game.guides.guides, ...game.lore.stories].filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
+    // An entry of the game is often named after its subject, which other pages may name, so only its summary counts. Volumes of one series share theirs, and a character's says only their Path or faction.
+    ...entries.filter((e) => !open.has(e.summary) && e.summary && e.refs.length === 0).map((e) => e.summary),
+    ...game.lore.shelves.filter((s) => s.req && !see(s.req)).map((s) => s.about),
+  ];
+};
 
 /** Every Star Rail name a profile must not see. Mission titles count once the mission can't be started yet. */
 export function hsrSecrets(hsr: Published, facts: Facts): string[] {
