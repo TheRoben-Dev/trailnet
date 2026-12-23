@@ -21,7 +21,7 @@ CAPABILITIES = {
     "roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder",
     "guides", "lore", "news", "progress", "map", "checklist", "finder", "achievements",
     "drop-picker", "item-shop", "live", "mastery", "drops", "recipes", "recipe-planner", "portals", "bases",
-    "creatures", "nursery",
+    "creatures", "nursery", "calendar", "collection", "bundles", "villagers", "crops",
 }
 
 SHARED = "trailnet_shared"

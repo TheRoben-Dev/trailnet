@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets }
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), stardew = published("games/stardew");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -295,5 +295,28 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.prog
     seen += await everything(page) + await search(page, ARK);
     expect(ARK.filter((n) => !open.includes(n) && seen.includes(n))).toEqual([]);
     expect(open.filter((n) => !seen.includes(n))).toEqual([]);
+  });
+}
+
+const STARDEW = ["Sandy", "Krobus", "Ginger Island", "Leo", "Mini-Forge", "Hopper"], EVERYTHING = finished(stardew.progress, ...stardew.progress.points.map((p) => p.id));
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(stardew.progress, "s03"), STARDEW.slice(0, 1)], ["finished", EVERYTHING, STARDEW]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Stardew Valley names`, async ({ context, request }) => {
+    test.setTimeout(90_000);
+    const page = await openAs(context, await profile(request, name, { stardew: { ...facts } }));
+    let seen = "";
+    for (const path of ["", "/today", "/collection", "/bundles", "/villagers", "/crops", "/perfection", "/sync", "/progress", "/achievements", "/lore", ...stardew.lore.entries!.map((e) => `/lore/${e.id}`), ...["72d93daa", "c9e738a8", "53833b29"].map((p) => `/villagers/${p}`), "/collection/59c858fe", "/collection/6f4be848", "/collection/2ec04cc1", "/guides", ...stardew.guides.guides.map((g) => `/guides/${g.id}`)]) {
+      await visit(page, `/stardew${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50);
+      seen += await everything(page);
+    }
+    // Every group of the collection has its own list.
+    await visit(page, "/stardew/collection");
+    for (const group of await page.locator("main [role=group] button, main .segmented button").all()) { await group.click(); seen += await everything(page); }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, STARDEW);
+    const has = (word: string): boolean => new RegExp(`\\b${word}\\b`).test(seen);
+    expect(STARDEW.filter((n) => !open.includes(n) && has(n))).toEqual([]);
+    expect(open.filter((n) => !has(n))).toEqual([]);
   });
 }

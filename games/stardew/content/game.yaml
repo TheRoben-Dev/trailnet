@@ -1,0 +1,65 @@
+# What the game's own data doesn't say. Check it after a big update.
+version: "1.6.15"
+# How the game weighs perfection, from its tracker. `goal` is only for what isn't counted from one of the collections.
+perfection:
+  - { id: ship, name: Produce and forage shipped, weight: 15, about: Put one of each in the shipping bin }
+  - { id: fish, name: Fish caught, weight: 10, about: "One of each, the crab pot's too" }
+  - { id: cook, name: Dishes cooked, weight: 10, about: Every recipe at least once }
+  - { id: craft, name: Things crafted, weight: 10, about: Every recipe at least once }
+  - { id: slayer, name: Monster hunts, weight: 10, about: Every goal on the guild's poster }
+  - { id: friends, name: Great friends, weight: 11, about: "Everybody's hearts full. Eight are enough for those you could marry" }
+  - { id: levels, name: Farmer level, weight: 5, goal: 50, about: Ten levels in each of the five skills }
+  - { id: stardrops, name: Stardrops, weight: 10, about: All seven }
+  - { id: walnuts, name: Golden walnuts, weight: 5, goal: 130, about: They're all on the island, req: s07 }
+  - { id: obelisks, name: Obelisks, weight: 4, goal: 4, about: "Earth, water, desert and island", req: s07 }
+  - { id: clock, name: Gold Clock, weight: 10, goal: 1, about: "10,000,000 g from the wizard's book", req: s02 }
+# The guild's goals by the package's id: what a save calls the monsters, and where to go.
+slayer:
+  Slimes: { kills: [Green Slime, Frost Jelly, Sludge, Tiger Slime], where: "All over the mines, and in the Secret Woods" }
+  Shadows: { kills: [Shadow Guy, Shadow Girl, Shadow Shaman, Shadow Brute, Shadow Sniper], where: "The mines, floors 81 to 119" }
+  Bats: { kills: [Bat, Frost Bat, Lava Bat, Iridium Bat], where: "The mines, from floor 31" }
+  Skeletons: { kills: [Skeleton, Skeleton Mage], where: "The mines, floors 71 to 79" }
+  Insects: { kills: [Bug, Grub, Fly], where: "The mines, floors 1 to 29" }
+  Duggy: { kills: [Duggy, Magma Duggy], where: "The mines, floors 6 to 29, where the ground can be dug" }
+  DustSpirits: { kills: [Dust Spirit], where: "The mines, floors 41 to 79" }
+  Crabs: { kills: [Rock Crab, Lava Crab, Iridium Crab], where: "The mines, floors 1 to 29 and from 80" }
+  Mummies: { kills: [Mummy], where: The cavern in the desert. Only a bomb keeps them down, req: s03 }
+  Dinos: { kills: [Pepper Rex], where: "The cavern in the desert, on overgrown floors", req: s03 }
+  Serpents: { kills: [Serpent, Royal Serpent], where: The cavern in the desert, req: s03 }
+  FlameSpirits: { kills: [Magma Sprite, Magma Sparker], where: Inside the volcano, req: s07 }
+# The stardrops by the package's id.
+stardrops:
+  CF_Fair: { name: From the fair, about: "2,000 star tokens at the Stardew Valley Fair, fall 16" }
+  CF_Mines: { name: From the mines, about: "In the chest on floor 100" }
+  CF_Spouse: { name: From somebody you love, about: At 12.5 hearts with your spouse or roommate }
+  CF_Sewer: { name: From underneath the town, about: "20,000 g at the shop in the sewers", req: w01 }
+  CF_Statue: { name: From an old statue, about: Bring a Sweet Gem Berry to the Secret Woods }
+  CF_Fish: { name: From Willy, about: In the mail after you've caught every fish }
+  museumComplete: { name: From Gunther, about: For a complete museum }
+# People the player may not have met yet.
+people: { Sandy: s03, Dwarf: w05, Krobus: w01, Leo: s07 }
+# Where recipes come from that the package only calls "Special" and doesn't list in a shop or an order either.
+recipes:
+  Ancient Seeds: From Gunther for an Ancient Seed
+  Big Stone Chest: Sold by Dwarf
+  Cask: "With the cellar, the last change to your house"
+  Challenge Bait: From the cave for masters
+  Deluxe Scarecrow: "In the mail, once you own all eight rarecrows"
+  Drum Block: Robin sends it at 6 hearts
+  Fairy Dust: A quest on Ginger Island
+  Fish Smoker: Sold by Willy
+  Flute Block: Robin sends it at 6 hearts
+  Garden Pot: "From Evelyn, once the greenhouse stands"
+  Jack-O-Lantern: Sold at Spirit's Eve
+  Mini-Forge: From the cave for masters
+  Mini-Jukebox: From Gus at 5 hearts
+  Mystic Tree Seed: From the cave for masters
+  Ostrich Incubator: The field office on Ginger Island
+  Statue Of Blessings: From the cave for masters
+  Statue Of The Dwarf King: From the cave for masters
+  Tea Sapling: From Caroline at 2 hearts
+  Treasure Totem: From the cave for masters
+  Tub o' Flowers: Sold at the Flower Dance
+  "Warp Totem: Desert": Traded in the desert
+  "Warp Totem: Island": Traded on Ginger Island
+  Wild Bait: From Linus at 4 hearts

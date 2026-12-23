@@ -1,0 +1,77 @@
+/* Stardew Valley is the notice board in front of the general store: brown planks, a torn note with a pin for what matters now, and frames made of square dots. */
+@import "@fontsource/jersey-10/400.css";
+@layer theme {
+  [data-game=stardew] {
+    --bg: oklch(0.225 0.04 48); --raise: oklch(0.18 0.03 42); --lift: oklch(0.31 0.045 48);
+    --line: oklch(0.45 0.065 48); --line-strong: oklch(0.71 0.1 62);
+    --text: oklch(0.965 0.03 88); --muted: oklch(0.85 0.05 78); --on-accent: oklch(0.25 0.07 30);
+    --sun: oklch(0.86 0.135 80); --head: "Jersey 10", "Trebuchet MS", sans-serif;
+    --round-s: 0rem; --round: 0rem; --round-l: 0rem; --shade: none;
+    --paper-ink: oklch(0.27 0.085 28); --red: oklch(0.57 0.19 30);
+  }
+  :root[data-game=stardew] {
+    /* The board itself, the same wherever you scroll. */
+    .scene { position: fixed; height: 100%; mask: none; background: url("./planks.svg") 0 0 / 960px 216px; image-rendering: pixelated; > i, &::after { display: none; } }
+
+    h1, h2, h3, h4, legend { font-weight: 400; letter-spacing: .015em; line-height: 1.08; }
+    h1 { font-size: clamp(3rem, 2.3rem + 2.8vw, 4.6rem); line-height: .9; text-shadow: 3px 3px 0 oklch(0.14 0.03 40); }
+    .hero h1 { font-size: clamp(3.4rem, 2.4rem + 4.4vw, 6rem); }
+    h2 { font-size: 2.1rem; } h3 { font-size: 1.6rem; }
+    .guide h2, .story h2 { font-size: 2.2rem; }
+    .eyebrow { font-size: 1.6rem; font-weight: 400; }
+    dd, .facts dd { font-weight: 400; font-size: 1.55rem; line-height: 1.1; }
+
+    /* These letters are small for their size. */
+    summary, thead th { font-size: 1.3rem; font-weight: 400; }
+    .check strong, .ach strong, .aims strong { font: 400 1.35rem/1.1 var(--head); }
+
+    /* A wooden box with a light edge. Every frame has its own colour behind it, for the moment before the picture is there. */
+    :is(.panel, .card, .trackers, .chapter, .facts > div, .guide .scroll-x) { background: #26170f padding-box; border: 9px solid transparent; border-image: url("./box.svg") 3 fill / 9px stretch; }
+    :is(.list, .shortcuts) a { background: #26170f padding-box; border: 6px solid transparent; border-image: url("./slot.svg") 2 fill / 6px stretch; strong { font-size: 1.55rem; font-weight: 400; line-height: 1.05; } &:hover { background-color: #4d3027; border-image-source: url("./key.svg"); } }
+
+    /* What matters now hangs on the board: torn paper with a pin through it. The variables turn with it. */
+    :is(.today .card, .welcome, .aims-top, .ach-top) {
+      --text: var(--paper-ink); --muted: oklch(0.37 0.085 35); --accent: oklch(0.38 0.12 30); --sun: oklch(0.45 0.13 35); --good: oklch(0.4 0.1 145); --bg: oklch(0.79 0.1 70); --raise: oklch(0.84 0.105 72); --lift: oklch(0.88 0.09 78);
+      --line: oklch(0.66 0.1 60); --line-strong: oklch(0.45 0.1 40); --on-accent: oklch(0.965 0.03 88);
+      position: relative; color: var(--text); padding: .2rem .1rem; background: #f7e4b3 padding-box; border: 24px solid transparent; border-image: url("./paper.svg") 8 fill / 24px / 0 round;
+      &::after { content: ""; position: absolute; top: -15px; left: 50%; width: 18px; height: 21px; background: url("./pin.svg") 0 0 / 100% 100%; } }
+    .today { gap: .8rem; .card { strong { font-size: 2.05rem; font-weight: 400; line-height: 1; } small { font: 400 1.35rem/1.1 var(--head); } } }
+
+    .badge { width: 3.3rem; height: 3.3rem; border-radius: 0; background: #4d3027 padding-box; border: 6px solid transparent; border-image: url("./key.svg") 2 fill / 6px stretch; }
+    .today .badge { width: 4.2rem; height: 4.2rem; background-color: #e9cf9a; border-image-source: url("./key-paper.svg"); }
+
+    :is(button, .button):not(.link, .more, .redacted-inline, .sdv-cal button, .sdv-things button) { border-radius: 0; background: #4d3027 padding-box; box-shadow: none; border: 6px solid transparent; border-image: url("./key.svg") 2 fill / 6px stretch; padding: .2rem .9rem; font-size: 1.35rem; font-weight: 400;
+      &:hover:not(:disabled) { filter: brightness(1.12); } }
+    :is(button, .button).primary:not(:disabled), .chips button[aria-pressed=true] { border-image-source: url("./key-gold.svg"); color: oklch(0.25 0.07 30); background-color: #ffc55c; }
+    :is(input:not([type=checkbox], .visually-hidden), select) { border-radius: 0; border: 3px solid var(--line-strong); }
+    .switch input[type=checkbox], .switch input[type=checkbox]::before { border-radius: 0; }
+    .tags > :is(span, li) { border-radius: 0; }
+
+    /* The calendar beside the board is paper, so its ink is dark. */
+    .sdv-cal button { position: relative; display: block; aspect-ratio: 1.05; min-width: 0; min-height: 0; align-self: start; padding: .1rem .3rem; border: 0; border-radius: 0; border-image: none; background: oklch(0.92 0.07 88); color: var(--paper-ink);
+      font-size: clamp(1.05rem, .8rem + 1vw, 1.45rem); line-height: 1; text-align: left; overflow: hidden;
+      &:hover:not(:disabled) { filter: none; background: oklch(0.96 0.06 90); }
+      &.past { background: oklch(0.76 0.06 78); } &.now { z-index: 1; outline: 4px solid var(--red); } &[aria-pressed=true]:not(.now) { box-shadow: inset 0 0 0 3px oklch(0.45 0.1 40); }
+      &:focus-visible { z-index: 2; outline: 4px solid var(--text); } }
+    /* A shelf of things, green once you've had one. */
+    .sdv-things :is(a, button) { width: 100%; height: 100%; display: grid; justify-items: center; align-content: start; gap: .3rem; padding: .35rem .15rem; color: var(--text); text-decoration: none; text-align: center;
+      font: 400 1.12rem/1 var(--head); background: #26170f padding-box; border: 6px solid transparent; border-image: url("./slot.svg") 2 fill / 6px stretch; overflow-wrap: anywhere; &:hover { filter: brightness(1.2); } }
+    .sdv-things .got :is(a, button) { border-image-source: url("./slot-done.svg"); background-color: #e9a24c; color: var(--paper-ink); }
+
+    /* Square like everything else. It fills from the top. */
+    .ring::before { border-radius: 0; }
+
+    .brand { font-size: 1.9rem; font-weight: 400; }
+    .top .search-open.search-open.search-open { font-size: 1.1rem; }
+    .profile { font-size: 1.3rem; }
+    :is(.profile, .search-open) { font-weight: 400; backdrop-filter: none; }
+    .profile { border-radius: 0; border: 6px solid transparent; border-image: url("./key.svg") 2 fill / 6px stretch; background: #4d3027 padding-box; padding: .1rem .5rem; .initial { border-radius: 0; background: var(--sun); } }
+
+    /* The row of things at hand. The one you hold is gold with a red line around it. */
+    .tabs { &::before { display: none; } :is(a, .more) { font-weight: 400; border-radius: 0; } }
+    @media (width > 48rem) { .tabs { background: #26170f padding-box; backdrop-filter: none; box-shadow: none; border: 9px solid transparent; border-image: url("./box.svg") 3 fill / 9px stretch; border-radius: 0; padding: .1rem; gap: .25rem;
+      :is(a, .more) { font-size: 1.38rem; border: 6px solid transparent; background: #4d3027 padding-box; border-image: url("./key.svg") 2 fill / 6px stretch; &[aria-current] { color: oklch(0.25 0.07 30); background-color: #ffc55c; border-image-source: url("./key-chosen.svg"); } } } }
+    @media (width <= 48rem) { .tabs:not(.sub) { border-radius: 0; border: 0; border-top: 6px solid var(--line); background: var(--raise);
+      > :is(a, button) { font-weight: 400; font-size: 1.12rem; .icon { border-radius: 0; } &[aria-current] .icon { background: var(--accent); color: oklch(0.25 0.07 30); outline: 3px solid var(--red); } } } }
+  }
+}

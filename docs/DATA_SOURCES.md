@@ -1,7 +1,8 @@
 # Data sources
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
-[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi) and [ARK: Survival Ascended's](#ark-survival-ascended).
+[Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi), [ARK: Survival Ascended's](#ark-survival-ascended)
+and [Stardew Valley's](#stardew-valley).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -405,9 +406,9 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky and ARK. TrailNet keeps titles, dates, links and headings, never the text,
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, ARK and Stardew Valley. TrailNet keeps titles, dates, links and headings, never the text,
   because it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
-- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all four games on 2026-12-23.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all five games on 2026-12-23.
 
 # No Man's Sky
 
@@ -540,3 +541,39 @@ has the names of its tamer and tribe, which TrailNet doesn't keep. The layout wa
 Not used: save files (the player's own server only, hundreds of megabytes), and anything about other people's servers. The game has no public page or API with a player's creatures.
 
 By hand after a big update: `updates.yaml`, `checklist.yaml`, `achievements.yaml`, `story.yaml` and `entries.yaml`.
+
+# Stardew Valley
+
+Checked on 2026-12-23. The game is at 1.6.15.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Things to ship, catch, donate, cook and craft | `stardew-valley-data` on npm | `valley` | Works: 154, 72, 95, 81 and 149 |
+| People, gifts, bundles, crops, festivals, monster hunts | The same package | `valley` | Works |
+| Lore: lost books, secret notes, journal scraps | The same package | `valley` | Works, 36 texts |
+| Pictures | The same project on GitHub | `valley` | Works, every thing has one |
+| Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
+| Achievements | Steam's list | repo file | Names, and goals in our own words |
+| Player progress | The player's save, and Steam | | See below |
+
+## stardew-valley-data
+
+- **License:** MIT for the project. The names, texts and pictures are ConcernedApe's, so each server downloads them for its own players. The repository only has a small excerpt as a
+  fixture, whose books and notes are invented.
+- One request asks for the newest version. Only then is the archive downloaded, and its checksum has to be the one npm states.
+- **By hand, in `content/game.yaml`,** because the package doesn't have it: the weights of perfection, where to find the stardrops, how many monsters each hunt asks for and where they
+  live, which people wait for a step of the story, and where a few recipes come from.
+- Notes that are only a picture, and a few that spoil more than they tell, aren't in the Lore tab.
+
+## Saves
+
+The player chooses the file of their farm, and the browser reads it. It's XML, or the same packed with zlib. TrailNet keeps which things are done, hearts, bundles, skills, hunts and the
+date. Nothing else is kept, and the file is never uploaded. **It hasn't been tried with somebody's real farm yet,** only with small public test files and made-up ones.
+
+A farm with mixed bundles has its own list of them, in the save. TrailNet shows that list once a save is loaded, and the usual one until then.
+
+## Not used
+
+The official wiki. Its robots.txt refuses AI crawlers, so nothing here was read from it.
+
+By hand after a big update: `game.yaml`, `updates.yaml`, `achievements.yaml`, `spoilers.yaml` and `entries.yaml`.

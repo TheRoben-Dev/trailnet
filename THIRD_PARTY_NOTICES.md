@@ -3,7 +3,7 @@
 TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
 belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
-ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
+ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard. Stardew Valley, its names, texts and images belong to ConcernedApe.
 
 ## Data
 
@@ -33,6 +33,9 @@ ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
 | ARK: Survival Ascended: pictures of creatures | [species-images](https://github.com/arkutils/species-images), Copyright (c) 2025 arkutils contributors | MIT, below, game content by Studio Wildcard | A list of names as a test fixture |
 | ARK: Survival Ascended: explorer notes | [ARK Official Community Wiki](https://ark.wiki.gg/wiki/Explorer_Notes) | CC BY-NC-SA 4.0, texts by Studio Wildcard | Nothing. The test fixtures are invented |
 | ARK: Survival Ascended: names of the achievements | Steam's public list | Names by Studio Wildcard, descriptions written for TrailNet | `games/ark/content/achievements.yaml` |
+| Stardew Valley: things, people, bundles, books and notes | [stardew-valley-data](https://www.npmjs.com/package/stardew-valley-data), Copyright (c) Christopher Pezza | MIT, below, game content by ConcernedApe | An excerpt as a test fixture, with the books and notes replaced by invented texts |
+| Stardew Valley: pictures | The same project on GitHub | Game content by ConcernedApe | Nothing |
+| Stardew Valley: names of the achievements | Steam's public list | Names by ConcernedApe, descriptions written for TrailNet | `games/stardew/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -49,6 +52,7 @@ Your server downloads everything else directly from these sources.
 - [El Messiri](https://github.com/Gue3bara/El-Messiri), Copyright 2015 The El Messiri Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Unbounded](https://github.com/googlefonts/unbounded), Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Sansita Swashed](https://github.com/Omnibus-Type/Sansita-Swashed), Copyright 2020 The Sansita Swashed Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Jersey 10](https://github.com/scfried/soft-type-jersey), Copyright 2023 The Soft Type Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Skranji](https://fonts.google.com/specimen/Skranji), Copyright (c) 2012 by Font Diner, Inc DBA Neapolitan, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image

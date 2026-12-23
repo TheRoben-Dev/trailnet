@@ -4,6 +4,13 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Stardew Valley, with a calendar of birthdays, festivals and what to do before the season ends, and the fish that bite today.
+- Load your save and everything fills in: shipped, caught, donated, cooked and crafted, hearts, bundles (also mixed ones), monster hunts, stardrops and the
+  date. It's read in your browser and never uploaded. On a console you tick things off by hand.
+- Collection says where each of 551 things comes from and who wants it. Crops says what still ripens in time and what it earns. Perfection adds up all of it.
+- Lore: the library's lost books, secret notes and what washes ashore. People, places and things from later stay hidden until you're there.
+- 49 Stardew Valley achievements that fill in from Steam, ten draft guides, and its updates in What's new.
+- Stardew Valley's pages look like the notice board in town: planks, paper notes and a red pin on what matters now.
 - ARK: Survival Ascended, with 273 creatures. Say a creature's level and see what to feed it, how much, how long it takes and how many narcotics to bring,
   at the rates of your own server. The official servers' rates are read from Studio Wildcard at every sync, so events count.
 - A nursery with a clock for every egg and young one, that can remind you on the day somebody grows up.

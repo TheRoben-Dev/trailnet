@@ -24,7 +24,7 @@ def load(name: str) -> object:
 
 # The module with a game's saved data, and the showcases in it, for games that have those. The invented game has neither.
 SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved", "fortnite": "fortnite_saved", "warframe": "warframe_saved", "nms": "nms_saved",
-         "gtavi": "gtavi_saved", "ark": "ark_saved"}
+         "gtavi": "gtavi_saved", "ark": "ark_saved", "stardew": "stardew_saved"}
 SHOWCASES = {"hsr": {"showcase": "showcase-made-up", "realShowcase": "showcase-real"}, "zzz": {"showcase": "showcase-made-up"}}
 saved = importlib.import_module(SAVED[game.id]) if game.id in SAVED else None
 files = game.server.build(saved.inputs(game) if saved else {}, load)
