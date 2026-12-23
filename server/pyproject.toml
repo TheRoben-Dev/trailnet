@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9", "ruff>=0.12,<1", "mypy>=1.15,<2", "types-PyYAML"]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "mypy>=1.15,<2", "types-PyYAML"]
 
 [project.scripts]
 trailnet = "trailnet.cli:main"
