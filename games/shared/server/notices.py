@@ -7,6 +7,7 @@ moment everywhere, given in UTC+8, and the server's own time. Both are turned in
 from __future__ import annotations
 
 import html
+import itertools
 import re
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta, timezone
@@ -297,6 +298,30 @@ def events(blocks: list[Node], asks: re.Pattern[str]) -> list[Node]:
     return out
 
 
+NEW = re.compile(r"\d+\. New (.+)")
+BY_NAME = re.compile("Characters|Light Cones|W-Engines|Events")
+
+
+def added(blocks: list[Node]) -> list[tuple[str, list[str]]]:
+    """What a version brings: the names under each "New ..." heading. They're headings themselves, or lists of one."""
+    out = []
+    for i, b in enumerate(blocks):
+        found = NEW.fullmatch(plain(b["c"]).strip()) if b["t"] == "h" else None
+        if not found:
+            continue
+        part = list(itertools.takewhile(lambda x, level=b["level"]: x["t"] != "h" or x["level"] > level, blocks[i + 1:]))  # type: ignore[misc]
+        names = [plain(x["c"]) for x in part if x["t"] == "h"] or [plain(x["items"][0]) for x in part if x["t"] == "ul" and len(x["items"]) == 1]
+        if names:
+            out.append((found[1], [n.strip() for n in names]))
+    return out
+
+
+def short(name: str) -> str:
+    """5-Star Character Ellen (Destruction: Ice) is Ellen."""
+    name = re.sub(r"^(?:\d-Star|[SAB]-Rank) (?:Character |Agent |W-Engine |Bangboo )?|^Adds a new area: ", "", name)
+    return re.sub(r'^"([^"]*)"$', r"\1", re.sub(r" \([^()]*\)(?=\"?$)", "", name))
+
+
 def after(text: str) -> str | None:
     found = re.search(r"After the Version (\d+\.\d+) update", text, re.IGNORECASE)
     return found[1] if found else None
@@ -364,6 +389,21 @@ def build(source: dict[str, Any], rules: dict[str, Any], roster: dict[str, Any],
             "safeTitle": f"{kind['safeTitle']} for version {version[1]}" if version else kind["safeTitle"],
             "from": item["from"], "to": ends, "blocks": blocks, **({"level": min(levels)} if levels else {}),
         }
+        if kind.get("events"):
+            news = []
+            for section, names in added(item["blocks"]):
+                shown = []
+                for name in names:
+                    if sale.search(name):
+                        continue
+                    # As in the calendar and on banners, only what is named counts. A character or weapon we don't know waits for the story.
+                    rule = mark(name, closed and not BY_NAME.fullmatch(section))
+                    if section != "Events" and BY_NAME.fullmatch(section) and "refs" not in rule:
+                        rule = mark(name, closed)
+                    shown.append({"text": short(name), **rule})
+                if shown:
+                    news.append({"section": section, "names": shown})
+            entry["added"] = news
         items.append(entry)
         if kind.get("calendar") and ends:
             since = next((v for b in item["blocks"] for line in lines(b) if (v := after(plain(line)))), "")

@@ -1,6 +1,6 @@
 import { defineGame } from "@core/types";
 import { Drop } from "./drop";
-import { Goals, Map, Summary } from "./pages";
+import { glance, Goals, Map, Summary } from "./pages";
 import { Shop } from "./shop";
 import { StatsPage } from "./stats";
 import type { View } from "./types";
@@ -21,4 +21,5 @@ export default defineGame<View>({
   trackers: [],
   reminders: [{ key: "shop", label: "Items on your wishlist", about: "When something you marked is in the shop and about to leave" }],
   Summary,
+  glance,
 });

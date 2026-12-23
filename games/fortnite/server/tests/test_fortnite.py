@@ -144,3 +144,11 @@ def test_content_fits_together() -> None:
     assert len({i["id"] for i in items}) == len(items) and all(i["id"].startswith(load("season")["id"]) for i in items)
     assert all(i.get("places") or i["goal"] > 0 for i in items)
     assert len(load("achievements")["items"]) == 46
+
+
+def test_news(saved: dict[str, Any]) -> None:
+    """The most important first, and nothing that sells."""
+    assert [i["title"] for i in GAME.server.build(saved, load)["news"]["items"]] == ["A New Era Begins Now", "The Hammer Is Down"]
+    assert GAME.server.build({}, load)["news"] == {"date": None, "items": []}
+    with pytest.raises(SourceError):
+        upstream.news({"date": "2026-12-22T14:00:44Z", "motds": [{"title": "No text"}]})

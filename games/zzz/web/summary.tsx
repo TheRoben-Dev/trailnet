@@ -1,10 +1,13 @@
 import { A } from "@core/router";
+import type { Glance } from "@core/types";
 import type { JSX } from "preact";
 import { Import, imported, Lineup } from "./check";
 import { plan } from "./farm";
 import { Icon } from "@core/icons";
 import { calendar, timeLeft } from "../../shared/web/news";
+import { image } from "./images";
 import { Picture, type Game } from "./parts";
+import { pullGlance } from "../../shared/web/glance";
 import { bannerState } from "../../shared/web/warps";
 import { isHidden } from "./types";
 
@@ -38,4 +41,12 @@ export function Summary({ game }: { game: Game }): JSX.Element {
       )}
     </>
   );
+}
+
+export function glance({ view }: Game): Glance {
+  const all = [...view.characters.values()], own = [...imported(view), ...all.filter((c) => c.owned)];
+  return pullGlance(view, {
+    base: "/zzz", now: "Channels now", crew: [...own, ...all].map((c) => c.id), portrait: (id) => image("card", id),
+    farm: plan(view).stops[0]?.stage.name,
+  });
 }

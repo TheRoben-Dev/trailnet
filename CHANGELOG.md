@@ -2,6 +2,14 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- A new start page. Every game's card has the same shape, with a picture from the game and two lines on what matters now, such as where to farm,
+  who you can pull or what's in the shop.
+- What's new: a feed of what was added to each game, beside the games on a computer and below them on a phone. Pick which games are in it. New characters and
+  events you haven't reached are only counted.
+- Coming up: events, banners and seasons that end soon, across your games. And one guide to read from each game, another every day.
+
 ## 0.9.0 (2026-12-23)
 
 - Fortnite, with the island as it is now. Tick off the places you've been, and let the drop picker choose where to land. Write down how each

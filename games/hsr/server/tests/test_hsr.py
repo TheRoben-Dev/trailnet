@@ -239,6 +239,15 @@ def test_news_hides_what_it_does_not_know(saved: dict[str, Any]) -> None:
     assert all(i["title"].get("req") for i in bare["items"] if "Phase I" in i["title"]["text"]) and all(e["name"].get("req") for e in bare["calendar"])
 
 
+def test_news_says_what_a_version_added(saved: dict[str, Any]) -> None:
+    added = {a["section"]: a["names"] for a in next(i for i in feed(saved)["items"] if i["kind"] == "Version")["added"]}
+    assert {"Story", "Characters", "Light Cones", "Area", "Events"} <= set(added)
+    # A name comes without its rarity and Path, and waits for the character's own rule. Whoever isn't in our data waits for the story.
+    assert all("Star" not in n["text"] and n["text"][-1] != ")" and (n.get("refs") or n.get("req")) for n in added["Characters"] + added["Light Cones"])
+    assert all(n.get("req") for section in ("Story", "Area") for n in added[section])
+    assert "Gift of Odyssey" in [n["text"] for n in added["Events"] if not n.get("req")]
+
+
 def test_news_never_sells(saved: dict[str, Any]) -> None:
     data = feed(saved)
     assert "1437" in {i["id"] for i in saved["news"]["items"]} and "1437" not in {i["id"] for i in data["items"]}

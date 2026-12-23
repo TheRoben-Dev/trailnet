@@ -32,7 +32,8 @@ To make one:
 
 1. **Pick one idea, a thing from the game's world you could hold**, and write it in a sentence at the top of the file. Take every choice from it.
 2. **Set the variables** in `[data-game=<id>]`: the ground, lines, corners, `--head`, and `--sun` if amber doesn't fit. The accent stays in
-   `game.json`. This alone should already feel like the game. A game's card on the start page uses them too.
+   `game.json`. This alone should already feel like the game. A game's card on the start page uses the colours
+   and `--head`, and nothing else: its shape is the same for every game. See [The start page](#the-start-page).
 3. **Dress the shared parts** in `:root[data-game=<id>]`: the light and lines in `.scene`, titles, panels, buttons and keys, `.badge`, `.ring`,
    `.bar`, and the tabs both as a row and as the bar on a phone. Restyle the shared classes, so pages that come later are themed by themselves.
 4. **Draw it yourself**, in CSS or a small SVG used as a mask. No logos, fonts or pictures taken from the game's own interface.
@@ -40,6 +41,22 @@ To make one:
 6. **Show Roben screenshots** of it on a phone and a desktop before it's merged.
 
 `npm test` fails on a game without a theme, on rules that reach outside their game, and on colours that are hard to read.
+
+## The start page
+
+It answers "what's going on in my games", in TrailNet's own look. From the top: the games, what's coming up, the feed, something to read, achievements.
+
+- **Every game's card has one shape.** The same corners, shadow, picture height, two lines and four places, so the shelf reads as one. A game
+  shows itself through its picture, colours and title font. Never style a card for a single game.
+- **A picture on every card,** from the game: characters the player may see, the current map, or its own artwork, downloaded by the server.
+  Never one that's drawn to fill the space.
+- **Two lines that say something now:** what to do next, or what's current. A title or a shortcut isn't enough.
+- **Coming up** takes the room beside or below the last card, so the grid never ends in a hole.
+- **What's new** says what was added to each game in short lines. The player picks the games. It stands beside the games from `66rem`, and below them
+  on smaller windows.
+- What's hidden is only counted, in pictures, names and the feed alike.
+
+A module fills all of it with `glance`. [ADDING_A_GAME.md](ADDING_A_GAME.md#the-start-page) says how.
 
 ## Colour
 

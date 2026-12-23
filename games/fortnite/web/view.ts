@@ -44,7 +44,7 @@ export function makeView(files: Record<string, unknown>, facts: Facts, now = Dat
       ground: { left: 0, top: 0, width: 100, height: 100, land: "", ...(raw.map.picture ? { picture: `/data/assets/fortnite/${raw.map.picture}` } : {}) },
       places: places.filter((p) => !p.landmark).map((p) => ({ name: p.name, x: p.x, y: p.y, size: "pin" as const })), groups: [{ id: "places", name: "Places" }], layers,
     },
-    places, landings, shop: { date: raw.shop.date, items, wishes }, goals, season: raw.season, over: now > Date.parse(`${raw.season.ends}T23:59:59Z`),
+    places, landings, shop: { date: raw.shop.date, items, wishes }, news: raw.news, goals, season: raw.season, over: now > Date.parse(`${raw.season.ends}T23:59:59Z`),
     checked: raw.checklist.checked, source: raw.checklist.source, stats: readStats(facts[STATS]),
   };
 }

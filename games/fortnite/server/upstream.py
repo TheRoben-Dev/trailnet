@@ -12,7 +12,7 @@ import httpx
 from trailnet.games import SourceError
 
 SITE = "https://fortnite-api.com"
-MAP, SHOP = f"{SITE}/v1/map", f"{SITE}/v2/shop"
+MAP, SHOP, NEWS = f"{SITE}/v1/map", f"{SITE}/v2/shop", f"{SITE}/v2/news/br"
 SCHEMA = 1
 
 
@@ -128,3 +128,29 @@ def offer(entry: dict[str, Any]) -> dict[str, Any] | None:
 def validate_shop(value: dict[str, Any]) -> None:
     if len(value["offers"]) < 10:
         raise SourceError(f"only {len(value['offers'])} offers")
+
+
+# --- news -------------------------------------------------------------------
+
+# TrailNet never urges anyone to spend.
+SALE = re.compile(r"V-Bucks|Item Shop|\bCrew\b|Battle Pass|\bBundle|purchase|\bbuy\b", re.IGNORECASE)
+
+
+def fetch_news(client: httpx.Client, previous: dict[str, Any] | None) -> dict[str, Any]:
+    return news(get(client, NEWS))
+
+
+def news(data: dict[str, Any]) -> dict[str, Any]:
+    """What the game itself says is new, the most important first. The whole list has one date."""
+    try:
+        at = datetime.fromisoformat(data["date"]).astimezone(UTC)
+        listed = sorted((m for m in data["motds"] or [] if not m.get("hidden")), key=lambda m: -m["sortingPriority"])
+        items = [{"title": " ".join(m["title"].split()), "text": " ".join(m["body"].split())} for m in listed]
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        raise SourceError(f"the news has a new form: {error!r}") from error
+    return {"schema": SCHEMA, "date": f"{at:%Y-%m-%dT%H:%M:%SZ}", "items": [i for i in items if not SALE.search(f"{i['title']} {i['text']}")]}
+
+
+def validate_news(value: dict[str, Any]) -> None:
+    if not all(i["title"] for i in value["items"]):
+        raise SourceError("news without a title")

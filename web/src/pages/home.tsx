@@ -1,10 +1,11 @@
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useMemo, useState } from "preact/hooks";
 import { useApp, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
-import { ago, useTitle } from "../core/ui";
+import type { Dated, Glance } from "../core/types";
+import { ago, useTitle, when } from "../core/ui";
 import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
 
@@ -13,6 +14,7 @@ const HELLO = { dawn: "Good morning", day: "Hello", dusk: "Good evening", night:
 export function Home(): JSX.Element {
   const { games, store } = useApp();
   useTitle("TrailNet");
+  const cards = useMemo(() => games.map((game) => ({ game, glance: glanceOf(game) })), [games]);
   if (!store.profile) return <FirstRun />;
   return (
     <section>
@@ -20,15 +22,14 @@ export function Home(): JSX.Element {
         <p class="eyebrow">{HELLO[light()]}</p>
         <h1>Where to, {store.profile.name}?</h1>
       </header>
-      <ul class="games">
-        {games.map((g) => (
-          <li key={g.manifest.id} data-game={g.manifest.id} style={{ "--accent": g.manifest.theme.accent }}>
-            <h2><A to={`/${g.manifest.id}`}>{g.manifest.name}</A></h2>
-            <Status game={g} />
-            <nav aria-label={g.manifest.name}>{sections(g).map((s) => <A key={s.to} to={s.to}><Icon name={s.icon} />{s.title}</A>)}</nav>
-          </li>
-        ))}
-      </ul>
+      <div class="start">
+        <ul class="games" style={{ "--rest": String(2 - games.length % 2) }}>
+          {cards.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} />)}
+          <ComingUp cards={cards} />
+        </ul>
+        <Feed cards={cards} />
+      </div>
+      <Reading games={games} />
       <Overview games={games} />
     </section>
   );
@@ -54,6 +55,56 @@ function Overview({ games }: { games: LoadedGame[] }): JSX.Element | null {
   );
 }
 
+const NOTHING: Glance = { pictures: [], lines: [], dates: [], updates: [] };
+interface CardData { game: LoadedGame; glance: Glance }
+
+/** What the module says, filled up to two lines with what every game has. */
+function glanceOf(game: LoadedGame): Glance {
+  const { module, manifest: { id, capabilities: has }, progress, achievements: a, guides } = game;
+  if (!game.ready) return NOTHING;
+  let own = NOTHING;
+  try {
+    own = module.glance?.(game.context) ?? own;
+  } catch (e) {
+    console.error(`${id} has no card`, e);
+  }
+  const open = guides.filter((g) => !g.hidden).length;
+  const lines = [
+    ...(has.includes("progress") && progress.data.points.length > 0 && progress.done.size === 0 ? [{ label: "Start here", text: "Say how far you are", to: `/${id}/progress` }] : []),
+    ...own.lines,
+    ...(a ? [{ label: "Achievements", text: `${a.done} of ${a.total}`, to: `/${id}/achievements` }] : []),
+    ...(has.includes("guides") ? [{ label: "Guides", text: `${open} to read`, to: `/${id}/guides` }] : []),
+  ];
+  return { ...own, lines: lines.slice(0, 2) };
+}
+
+/** The same shape for every game. Only colours, the title's font and the content are the game's own. */
+function Card({ game, glance }: CardData): JSX.Element {
+  const { id, name, theme } = game.manifest, all = sections(game);
+  return (
+    <li data-game={id} style={{ "--accent": theme.accent }}>
+      <Cover pictures={glance.pictures} focus={glance.focus} />
+      <h2><A to={`/${id}`}>{name}</A></h2>
+      <Status game={game} />
+      <ul class="now">{glance.lines.map((l) => <li key={l.to}><A to={l.to}><small>{l.label}</small><strong>{l.text}</strong></A></li>)}</ul>
+      <nav aria-label={name}>
+        {all.slice(0, 3).map((s) => <A key={s.to} to={s.to}><Icon name={s.icon} /><span>{s.title}</span></A>)}
+        <A to={`/${id}`}><Icon name="more" /><span>All {all.length}<span class="visually-hidden"> pages of {name}</span></span></A>
+      </nav>
+    </li>
+  );
+}
+
+/** Not every picture has a source, so the next one takes the place of one that's missing. */
+function Cover({ pictures, focus }: { pictures: string[]; focus?: string | undefined }): JSX.Element {
+  const [missing, setMissing] = useState<ReadonlySet<string>>(new Set());
+  return (
+    <div class="cover" aria-hidden="true">
+      {pictures.filter((p) => !missing.has(p)).slice(0, 3).map((src) => <img key={src} src={src} alt="" style={focus ? { objectPosition: focus } : undefined} onError={() => setMissing((m) => new Set([...m, src]))} />)}
+    </div>
+  );
+}
+
 function Status({ game }: { game: LoadedGame }): JSX.Element {
   const done = game.progress.done.size;
   return (
@@ -61,6 +112,85 @@ function Status({ game }: { game: LoadedGame }): JSX.Element {
       {game.error ?? (game.index.version ? `Data updated ${ago(game.index.publishedAt)}` : "Waiting for the first sync")}
       {done > 0 && ` · ${done} ${done === 1 ? "mission" : "missions"} done`}
     </p>
+  );
+}
+
+/** Everything with a date, the first to end on top. It takes the room that's left beside the cards. */
+function ComingUp({ cards }: { cards: CardData[] }): JSX.Element {
+  const now = Date.now();
+  const soonest = <T extends Dated>(list: T[]): T[] => list.filter((d) => Date.parse(d.at) > now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  // A few from each game, so that one with many events leaves room for the others.
+  const dates = soonest(cards.flatMap(({ game, glance }) => soonest(glance.dates).slice(0, 3).map((d) => ({ ...d, game })))).slice(0, 7);
+  return (
+    <li class="soon">
+      <h2>Coming up</h2>
+      {dates.length === 0 ? <p class="muted">Nothing ends soon in what you've unlocked so far. Events and banners show up here.</p> : (
+        <ol>
+          {dates.map((d) => (
+            <li key={`${d.game.manifest.id}/${d.name}/${d.at}`} style={{ "--accent": d.game.manifest.theme.accent }}>
+              <A to={d.to}><span class="left num">{until(d.at, now)}</span><span><strong>{d.name}</strong><small>{d.game.manifest.name} · {d.verb} {when(d.at)}</small></span></A>
+            </li>
+          ))}
+        </ol>
+      )}
+    </li>
+  );
+}
+
+/** What was added in each game, the newest first. The player picks the games, and every device follows. */
+function Feed({ cards }: { cards: CardData[] }): JSX.Element | null {
+  const { store } = useApp();
+  const facts = store.facts("core"), able = cards.filter((c) => c.glance.updates.length > 0);
+  if (able.length === 0) return null;
+  const on = (id: string): boolean => facts[`feed/${id}`] !== false;
+  const items = able.filter((c) => on(c.game.manifest.id)).flatMap(({ game, glance }) => glance.updates.map((u) => ({ ...u, game })))
+    .sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
+  return (
+    <section class="panel feed" aria-labelledby="feed">
+      <h2 id="feed">What's new</h2>
+      <div class="chips" role="group" aria-label="Games in the feed">
+        {able.map(({ game: { manifest: { id, name, theme } } }) => (
+          <button type="button" key={id} style={{ "--accent": theme.accent }} aria-pressed={on(id)} onClick={() => store.set("core", { [`feed/${id}`]: !on(id) })}>{on(id) && <Icon name="check" />}{name}</button>
+        ))}
+      </div>
+      {items.length === 0 && <p class="muted">Pick a game above to see what was added to it.</p>}
+      <ol>
+        {items.map((u) => (
+          <li key={`${u.game.manifest.id}/${u.id}`} style={{ "--accent": u.game.manifest.theme.accent }}>
+            <p class="from"><strong>{u.game.manifest.name}</strong> · {day(u.at)}</p>
+            <h3>{u.to.startsWith("/") ? <A to={u.to}>{u.title}</A> : <a href={u.to} rel="noreferrer" target="_blank">{u.title}</a>}</h3>
+            {u.added.length > 0 && <ul>{u.added.map((x) => <li key={x.label ?? x.text}>{x.label && <strong>{x.label}: </strong>}{x.text}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+const day = (stamp: string): string => new Date(stamp).toLocaleDateString(undefined, { dateStyle: "medium" });
+
+/** "5 h" or "12 d", where there's room for no more. */
+function until(at: string, now: number): string {
+  const hours = (Date.parse(at) - now) / 3_600_000;
+  return hours < 1 ? "<1 h" : hours < 48 ? `${Math.floor(hours)} h` : `${Math.floor(hours / 24)} d`;
+}
+
+/** One thing to read from each game, another one every day. */
+function Reading({ games }: { games: LoadedGame[] }): JSX.Element | null {
+  const day = Math.floor(Date.now() / 86_400_000);
+  const picks = games.flatMap((game) => {
+    const open = game.guides.filter((g) => !g.hidden), guide = open[day % open.length];
+    return guide ? [{ game, guide }] : [];
+  });
+  if (picks.length === 0) return null;
+  return (
+    <><h2>Something to read</h2>
+      <ul class="list reading">
+        {picks.map(({ game, guide }) => (
+          <li key={game.manifest.id} style={{ "--accent": game.manifest.theme.accent }}>
+            <A to={`/${game.manifest.id}/guides/${guide.id}`}><span class="badge"><Icon name={guide.topic} /></span><small>{game.manifest.name}</small><strong>{guide.title}</strong><span class="muted">{guide.summary}</span></A>
+          </li>
+        ))}
+      </ul></>
   );
 }
 

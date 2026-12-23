@@ -128,3 +128,19 @@ def test_every_achievement_steam_knows_is_listed(files: dict[str, Any]) -> None:
     order = {p["id"]: p["order"] for p in files["progress"]["points"]}
     for name, point in files["steam"]["story"].items():
         assert name == "achievement1" or order[items[name]["req"]] in (order[point], order[point] - 1)
+
+
+def test_announcements() -> None:
+    steam = sys.modules["trailnet_shared.steam_news"]
+    raw = {"appnews": {"newsitems": [
+        {"gid": "7", "title": " Older ", "date": 1777989677, "contents": "Names someone from the story"},
+        {"gid": "1833968530900662", "title": "A Bustling Frontier", "date": 1780410594, "contents": "T..."},
+    ]}}
+    found = steam.announcements(raw, 1174180)
+    assert [n["title"] for n in found["items"]] == ["A Bustling Frontier", "Older"] and "story" not in str(found)
+    assert found["items"][0]["url"] == "https://store.steampowered.com/news/app/1174180/view/1833968530900662"
+    for broken in ({}, {"appnews": {"newsitems": [{"gid": "x/../y", "title": "A", "date": 1}]}}):
+        with pytest.raises(SourceError):
+            steam.announcements(broken, 1174180)
+    with pytest.raises(SourceError):
+        steam.validate({"items": []})

@@ -1,7 +1,7 @@
 # What the map shows. Positions of markers come from RDOMap when the server syncs. Place names stand here because only their
 # positions matter to it: 176 units to the right, 144 down, read from RDOMap's labels (Unlicense).
 # `late` closes off a part of the map: no marker, animal or name in it is shown before the mission in `req`.
-late: { req: c6m21, right: 95, below: 95 }
+late: { req: c6m21, right: 95, below: 95, names: [Cholla Springs, "Gaptooth Ridge", "Rio Bravo", "Río Bravo", "Hennigan's Stead", Armadillo, MacFarlane] }
 groups:
   - { id: total, name: Counts for 100% }
   - { id: exotics, name: Exotics }

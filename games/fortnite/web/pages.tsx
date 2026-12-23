@@ -1,6 +1,6 @@
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
-import type { PageProps } from "@core/types";
+import type { Glance, PageProps } from "@core/types";
 import { Notice, Provenance, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { goalKey, reached } from "../../shared/web/checklist";
@@ -46,4 +46,23 @@ export function Summary({ game }: { game: Game }): JSX.Element {
       {!view.over && <A to="/fortnite/checklist" class="card"><span class="badge"><Icon name="checklist" /></span><span><small>{view.season.name}</small><strong>{days} {days === 1 ? "day" : "days"} left</strong><span>{done} of {goals.length} goals reached</span></span></A>}
     </div>
   );
+}
+
+export function glance({ view }: Game): Glance {
+  const goals = view.goals.flatMap((g) => g.goals), here = view.shop.wishes.flatMap((w) => w.offer ?? []), island = view.map.ground.picture;
+  return {
+    pictures: island ? [island] : [],
+    lines: [
+      here[0] ? { label: "From your wishlist", text: `${here[0].name} is in the shop`, to: "/fortnite/shop" } : { label: "Item shop", text: `${view.shop.items.length} offers today`, to: "/fortnite/shop" },
+      { label: view.season.name, text: view.over ? "This season has ended" : `${goals.filter((g) => reached(g) === g.goal).length} of ${goals.length} goals reached`, to: "/fortnite/checklist" },
+    ],
+    dates: [
+      ...here.flatMap((o) => (o.until ? [{ name: o.name, verb: "leaves the shop", at: o.until, to: "/fortnite/shop" }] : [])),
+      ...(view.over ? [] : [{ name: view.season.name, verb: "ends", at: `${view.season.ends}T23:59:59Z`, to: "/fortnite/checklist" }]),
+    ],
+    updates: view.news.date && view.news.items.length > 0 ? [{
+      id: view.news.date, title: "New on the island", at: view.news.date, to: "https://www.fortnite.com/news",
+      added: view.news.items.slice(0, 4).map((n) => ({ label: n.title, text: n.text })),
+    }] : [],
+  };
 }

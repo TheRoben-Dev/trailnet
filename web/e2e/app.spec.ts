@@ -517,6 +517,28 @@ test("phone: nothing in the header overlaps, also without a connection", async (
   await context.close();
 });
 
+test("start page: every game's card has the same shape, and the feed follows the games you pick", async ({ browser, request }) => {
+  const p = await profile(request, "Shelf"), context = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: "reduce" });
+  const page = await openAs(context, p), cards = page.locator(".games > li[data-game]");
+  const shapes = await cards.evaluateAll((all) => all.map((e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return [s.borderRadius, s.boxShadow, Math.round(b.width), e.querySelectorAll(".now > li").length, e.querySelectorAll("nav a").length > 1].join(); }));
+  expect(shapes.length).toBeGreaterThan(4);
+  expect(new Set(shapes).size).toBe(1);
+  const feed = page.getByRole("region", { name: "What's new" }), pick = feed.getByRole("button", { name: "Fortnite" });
+  await expect(feed).toContainText("The Hammer Is Down");
+  const left = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.x, top = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.y;
+  expect(await left(feed)).toBeGreaterThan(await left(cards.nth(1)));
+  await pick.click();
+  await expect(pick).toHaveAttribute("aria-pressed", "false");
+  await expect(feed).not.toContainText("The Hammer Is Down");
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  // Another device, a phone, has the same choice, and the feed below the games.
+  const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), other = await openAs(phone, p);
+  await expect(other.getByRole("region", { name: "What's new" }).getByRole("button", { name: "Fortnite" })).toHaveAttribute("aria-pressed", "false");
+  expect(await top(other.getByRole("region", { name: "What's new" }))).toBeGreaterThan(await top(other.locator(".games > li[data-game]").last()));
+  await phone.close();
+  await context.close();
+});
+
 test("phone: the bar fits every place, and More opens the rest", async ({ browser, request }) => {
   const context = await browser.newContext({ viewport: { width: 360, height: 760 }, reducedMotion: "reduce" });
   const page = await openAs(context, await profile(request, "Thumb", { hsr: { ...MIDWAY } }), "/hsr");

@@ -7,7 +7,7 @@ const lantern = published("testing/games/lanternfall"), hsr = published("games/h
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
-const LANTERN = ["", "/keepers", "/achievements", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`);
+const LANTERN = ["/", ...["", "/keepers", "/achievements", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`)];
 
 /** Guides are read by readAll, which is quicker with this many. */
 const notGuide = (path: string): boolean => !path.startsWith("/guides/");
@@ -93,7 +93,8 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
       await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
-    seen += await readAll(page, "hsr", hsr.guides.guides);
+    await visit(page, "/");
+    seen += await everything(page) + await readAll(page, "hsr", hsr.guides.guides);
     seen += await search(page, hidden.slice(0, 80));
     const text = seen.toLowerCase().replaceAll("&amp;", "&");
     expect(hidden.filter((n) => text.includes(n.toLowerCase()))).toEqual([]);
@@ -117,7 +118,8 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
       await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
-    seen += await readAll(page, "zzz", zzz.guides.guides);
+    await visit(page, "/");
+    seen += await everything(page) + await readAll(page, "zzz", zzz.guides.guides);
     seen += await search(page, hidden.slice(0, 80), "fortnite");
     const said = zzzSaid(zzz, hsr, facts, seen.replaceAll("&amp;", "&"));
     expect(hidden.filter(said)).toEqual([]);
@@ -141,7 +143,8 @@ for (const [name, facts] of [["new", {}], ["midway", finished(rdr2.progress, "c4
       await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
-    seen += await search(page, LATER);
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, LATER);
     const text = seen.replaceAll("&amp;", "&"), hidden = [...LATER, ...titles];
     if (p("c6m21")) expect(LATER.filter((n) => !text.includes(n))).toEqual([]);
     else {
