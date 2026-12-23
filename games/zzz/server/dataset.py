@@ -10,7 +10,7 @@ from typing import Any
 
 from trailnet_shared import notices
 
-from . import lore, upgrades, warps
+from . import achievements, lore, upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
 Data = dict[str, Any]
@@ -51,6 +51,8 @@ def build(inputs: dict[str, Data], load: Callable[[str], Any]) -> Data:
     if "lore" in inputs:
         files["entries"] = lore.entries(
             inputs["lore"], texts, roster["characters"], roster["sets"], rules["terms"], lambda t: None if t == "open" else t)
+    if resources is not None and "achievements" in inputs:
+        files["achievements"] = achievements.build(inputs["achievements"], load("achievements"), roster, quests, rules["terms"])
     return files | {
         "roster": roster, "gear": gear, "builds": recommendations(builds, roster, overrides),
         "news": notices.build(board, rules, roster, quests) if board else None,

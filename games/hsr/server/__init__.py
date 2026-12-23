@@ -2,7 +2,7 @@
 
 from trailnet.games import ServerModule, Source
 
-from . import account, activities, builds, lore, news, quests, resources, upgrades, warps
+from . import account, achievements, activities, builds, lore, news, quests, resources, upgrades, warps
 from .dataset import build
 from .reminders import reminders
 
@@ -22,6 +22,8 @@ module = ServerModule(
                "no license stated; numbers only, content © COGNOSPHERE", upgrades.fetch, upgrades.validate),
         Source("lore", "turnbasedgamedata: books and archive", "https://gitlab.com/Dimbreath/turnbasedgamedata",
                "no license stated; the game's own texts © COGNOSPHERE, fetched for this server only", lore.fetch, lore.validate),
+        Source("achievements", "StarRailRes: achievements", "https://github.com/Mar-7th/StarRailRes",
+               "AGPL-3.0; game content © COGNOSPHERE", achievements.fetch, achievements.validate),
     ],
     build=build,
     account=account.lookup,

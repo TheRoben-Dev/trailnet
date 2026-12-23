@@ -5,15 +5,16 @@ import { edit, openAs, profile, visit } from "./util";
 
 const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
-const EVERY = [...new Set([...markers(JSON.stringify(lantern))])].sort();
-const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`);
+// What the game itself keeps secret stays hidden however far the player is.
+const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
+const LANTERN = ["", "/keepers", "/achievements", "/guides", "/guides/guide-001", "/guides/guide-002", "/lore", "/lore/lore-001", "/lore/lore-002", "/lore/lore-003", ...lantern.lore.entries!.map((e) => `/lore/${e.id}`), "/progress"].map((p) => `/lanternfall${p}`);
 
 const story = hsr.progress.points.filter((p) => p.kind === "main").map((p) => p.id);
 const PROFILES: [string, Facts, Facts, string[]][] = [
   ["new", {}, {}, []],
   ["midway", finished(lantern.progress, "reef"), finished(hsr.progress, "m1021501"),
-    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFINALE", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
-      "ZQLOREBODY", "ZQLOREINLINE", "ZQLORESUMMARY", "ZQLORETITLE", "ZQMISSION", "ZQSECTION", "ZQSHELF", "ZQSIDE", "ZQABOUT"]],
+    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQCROSSING", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFINALE", "ZQFRIEND", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
+      "ZQLOREBODY", "ZQLOREINLINE", "ZQLORESUMMARY", "ZQLORETITLE", "ZQMISSION", "ZQSECTION", "ZQSHELF", "ZQSIDE", "ZQTIDE", "ZQABOUT"]],
   ["finished", finished(lantern.progress, "ending", "either"), finished(hsr.progress, ...story), EVERY],
 ];
 
@@ -43,11 +44,12 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     for (const path of LANTERN) {
       await visit(page, path);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
       for (const chip of await page.locator('main .chips button[aria-pressed="false"]').all()) { await chip.click(); seen += await everything(page); }
       seen += await everything(page);
     }
-    seen += await search(page, EVERY);
+    seen += await search(page, [...EVERY, "ZQSECRET", "ZQQUIET"]);
     // Search snippets may cut a marker short.
     expect(markers(seen).filter((m) => !allowed.some((a) => a.startsWith(m)))).toEqual([]);
     // And what they have reached does show up, so the check above isn't passing on empty pages.
@@ -61,10 +63,11 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     const hidden = hsrSecrets(hsr, hsrFacts);
     let seen = "";
     const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
-      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", ...reading(hsr)];
+      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/achievements", ...reading(hsr)];
     for (const path of paths) {
       await visit(page, `/hsr${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
     seen += await search(page, hidden.slice(0, 80));
@@ -84,9 +87,10 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     const hidden = zzzSecrets(zzz, facts);
     let seen = "";
     for (const path of ["", "/agents", "/agents/1191", "/agents/1371", "/agents/1601", "/gear/set-32500", "/gear/set-33100", "/gear/cone-14137", "/check", "/farm", "/teams", "/upgrades/1191", "/upgrades/1371", "/warps", "/pulls", "/news", "/news/266", "/news/1373", "/news/267",
-      "/progress", ...reading(zzz)]) {
+      "/progress", "/achievements", ...reading(zzz)]) {
       await visit(page, `/zzz${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
     seen += await search(page, hidden.slice(0, 80));
@@ -106,10 +110,10 @@ for (const [name, facts] of [["new", {}], ["midway", finished(rdr2.progress, "c4
     // One mission is called the same as the game.
     const titles = rdr2.progress.points.filter((m) => m.title !== "Red Dead Redemption" && facts[`q/${m.id}`] !== true && !m.requires.every((r) => facts[`q/${r}`] === true)).map((m) => m.title);
     let seen = "";
-    for (const path of ["", "/map", "/map/graves", "/map/graves/am", "/map/legends/buffalo", "/checklist", "/wildlife", "/wildlife/bear", "/wildlife/armadillo", "/sync", "/progress", "/guides", ...rdr2.guides.guides.map((g) => `/guides/${g.id}`)]) {
+    for (const path of ["", "/map", "/map/graves", "/map/graves/am", "/map/legends/buffalo", "/checklist", "/wildlife", "/wildlife/bear", "/wildlife/armadillo", "/sync", "/progress", "/achievements", "/guides", ...rdr2.guides.guides.map((g) => `/guides/${g.id}`)]) {
       await visit(page, `/rdr2${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
-      await page.waitForTimeout(50); // The list on the map page is drawn once it's opened.
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
       seen += await everything(page);
     }
     seen += await search(page, LATER);

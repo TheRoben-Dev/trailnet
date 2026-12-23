@@ -9,6 +9,13 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   next sync. Five short introductions for Zenless are written by AI, and marked as drafts.
 - A text opens once you've finished the part of the main story it belongs to. What can't be placed in the story isn't shown at all.
 - Mark texts as finished to keep your place on every device. They work offline, and search finds them by title and subject.
+- Achievements, a new page for every game, with an overview on the start page.
+- Red Dead Redemption 2: connect your public Steam profile once, and your achievements fill in by themselves and stay up to date. No login. A
+  profile you entered under Sync before is used right away.
+- Honkai: Star Rail and Zenless Zone Zero don't publish which achievements you have, so you tick those yourself, one by one or a whole group at once.
+- You can tick any achievement by hand. Steam never removes your ticks.
+- Achievements that would give the story away stay hidden, and so do the ones Star Rail itself keeps secret.
+- Games with many pages show More instead of the full row on windows narrower than about 1200 pixels.
 
 ## 0.6.0 (2026-12-23)
 

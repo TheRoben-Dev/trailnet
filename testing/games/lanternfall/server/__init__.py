@@ -15,7 +15,8 @@ def build(_: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict[str,
         entry("log", "deep", "ZQENTRYTITLE", "ZQENTRYABOUT", [(None, "ZQENTRYBODY", None)], "reef"),
         entry("last", "harbor", "ZQENTRYLAST", "", [(None, "ZQENTRYEND", None)], "ending"),
     ]
-    return {"progress": world["progress"], "keepers": world["keepers"], "entries": entries}
+    return {"progress": world["progress"], "keepers": world["keepers"], "entries": entries,
+            "achievements": world["achievements"]}
 
 
 module = ServerModule(build=build)

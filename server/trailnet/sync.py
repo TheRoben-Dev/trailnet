@@ -21,6 +21,7 @@ from typing import Any
 import httpx
 import yaml
 
+from . import achievements
 from .config import Config
 from .files import dumps, now_iso, read_json, write_bytes, write_json
 from .games import Game, load_games
@@ -145,6 +146,9 @@ def build_game(config: Config, game: Game) -> dict[str, Any]:
     files = game.server.build({k: v for k, v in inputs.items() if v is not None}, load)
     progress = files.setdefault("progress", {"points": [], "chapters": []})
     points = {p["id"] for p in progress["points"]}
+    if "achievements" in files:
+        for problem in achievements.problems(files["achievements"], points):
+            log.error("%s achievement %s", game.id, problem)
     local_guides = config.overrides / game.id / "guides"
     guides, problems = compile_guides([game.content / "guides", local_guides], game.id, points, local_guides)
     for problem in problems:

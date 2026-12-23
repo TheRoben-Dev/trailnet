@@ -15,7 +15,7 @@ from pathlib import Path
 from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
-# The module with each game's saved data. The made-up showcase or Steam profile is next to it.
+# The module with each game's saved data. The made-up showcase is next to it.
 SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved"}
 VENV = ROOT / ".venv/bin/python"
 if VENV.exists() and Path(sys.prefix) != ROOT / ".venv":
@@ -41,7 +41,7 @@ def stub_steam(steam: ModuleType, profile: str) -> None:
     """`nobody` doesn't exist, `hermit` is private, and any other name gets the made-up profile."""
     failures = {"nobody": ("not_found", 404, 60), "hermit": ("private", 403, 60)}
 
-    async def get(client: object, who: str) -> str:
+    async def get(client: object, app: int, who: str) -> str:
         if who in failures:
             raise steam.AccountError(*failures[who])
         return profile
@@ -62,7 +62,7 @@ def main() -> None:
         os.environ["TRAILNET_GAMES"] = str(games_dir)
         os.environ.setdefault("TRAILNET_STATIC", str(ROOT / "web/dist-e2e"))
     import uvicorn
-    from trailnet import app, push
+    from trailnet import app, push, steam
     from trailnet.config import Config
     from trailnet.db import migrate
     from trailnet.files import now_iso, write_json
@@ -83,11 +83,10 @@ def main() -> None:
                 write_json(root / f"{name}.json", value)
             stamp = {"ok": True, "error": None, "syncedAt": now_iso(), "checkedAt": now_iso()}
             write_json(root / "status.json", {s.name: stamp for s in game.server.sources})
-        account = sys.modules[game.server.account.__module__]
-        if game.id == "rdr2":
-            stub_steam(account, (tests / "fixtures/steam-made-up.xml").read_text())
-        else:
+        if game.server.account:
+            account = sys.modules[game.server.account.__module__]
             stub_lookup(account, json.loads((tests / "fixtures/showcase-made-up.json").read_text()))
+    stub_steam(steam, (ROOT / "server/tests/fixtures/steam-made-up.xml").read_text())
     if not publish(config, games):
         raise SystemExit("the fixtures could not be published")
 

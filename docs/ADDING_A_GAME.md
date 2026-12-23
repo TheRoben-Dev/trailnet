@@ -20,7 +20,34 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
-`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+`farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`,
+`achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+
+## Achievements
+
+Every game should have them. The core has the page, the ticks, the overview on the start page and the Steam part, so a module has no code for the web:
+
+1. List the capability `achievements`.
+2. Return a file `achievements` from `build`, from a source or from `content/achievements.yaml`:
+
+```yaml
+groups: [{ id: sea, name: Out at sea }]
+items:
+  - { id: crossing, group: sea, name: Dry feet, about: Cross without a boat, req: reef }
+manual: Why it can't be automatic, shown to the player     # only for a game without a source for it
+version: "4.7"                                             # or list: { label, url, checked } for a list kept by hand
+```
+
+3. If the game's Steam version has achievements, put its app id in `game.json` as `"steam": 1174180`, and use Steam's own names for them as ids, in lower
+   case. Then they fill in by themselves for whoever connects a profile. A Steam profile is connected once for all games.
+
+An item can have `req` (what has to be finished), `refs` (entries that have to be known, such as `char:1308`) and `secret: true` (the game itself hides
+it until it's earned). The page counts what it hides and says no more. One the player has is always shown. When the text comes from a game's
+tables, `games/shared/server/achievements.py` finds the names in it and holds back what it can't judge.
+
+A tick made by hand is the fact `ach/<id>`, and what Steam says is `steam/<id>`. They're apart so that neither overwrites the other. A module can read
+`steam/<id>` to suggest story progress, as `games/rdr2/web/sync.tsx` does with `SteamPanel`, but the player has to confirm it. `cli check` fails on a missing
+group, a double id or an unknown progress point.
 
 ## Maps and checklists
 

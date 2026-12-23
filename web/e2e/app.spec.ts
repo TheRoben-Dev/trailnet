@@ -219,7 +219,7 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/s
   "/lanternfall/lore/lore-001", "/zzz/lore/lore-001",
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
-  "/zzz/progress", "/zzz/guides", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001"];
+  "/zzz/progress", "/zzz/guides", "/hsr/achievements", "/zzz/achievements", "/rdr2/achievements", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -275,13 +275,18 @@ test("RDR2: tapping, dragging and zooming the map", async ({ context, request })
 test("RDR2: Steam and a save both offer to set the progress, and nothing changes before that", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Sync"), "/rdr2/sync");
   const steam = page.getByLabel(/Your Steam profile/);
-  for (const [who, text] of [["https://example.com/", "isn't a Steam profile"], ["nobody", "no profile with that name"], ["hermit", "Game details"]] as const) {
+  const connect = async (who: string): Promise<void> => {
     await steam.fill(who);
-    await page.getByRole("button", { name: "Import" }).click();
-    await expect(page.getByRole("alert")).toContainText(text);
+    await page.getByRole("button", { name: "Connect", exact: true }).click();
+  };
+  await connect("https://example.com/");
+  await expect(page.locator(".steam")).toContainText("isn't a Steam profile");
+  for (const [who, text] of [["nobody", "no profile with that name"], ["hermit", "Game details"]] as const) {
+    await connect(who);
+    await expect(page.locator(".steam .notice")).toContainText(text);
+    await page.getByRole("button", { name: "Disconnect" }).click();
   }
-  await steam.fill("https://steamcommunity.com/id/made-up");
-  await page.getByRole("button", { name: "Import" }).click();
+  await connect("https://steamcommunity.com/id/made-up");
   await expect(page.locator("main")).toContainText("Banking, the Old American Art. That marks 59 missions");
   await page.getByRole("button", { name: "Add to the checklist" }).click();
   const title = "(Autosave) A Really Big Bastard (71.5%) - 07/17/21 22:47:38", bytes = Buffer.alloc(600);
@@ -295,6 +300,51 @@ test("RDR2: Steam and a save both offer to set the progress, and nothing changes
   await expect(page.locator("main")).toContainText("already includes");
   await page.getByRole("link", { name: "Map" }).first().click();
   await expect(page.locator(".map-side")).toContainText("Graves");
+});
+
+test("achievements: Steam fills them in on every device, and ticks made by hand stay", async ({ context, browser, request }) => {
+  const p = await profile(request, "Collector"), page = await openAs(context, p, "/rdr2/achievements");
+  const row = (name: string) => page.locator(".ach-list li", { hasText: name }).getByRole("checkbox");
+  const open = async (): Promise<void> => page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+  await open();
+  await row("Lending a Hand").check();
+  await expect(page.locator(".ach-top")).toContainText("1 of 51 earned");
+  await page.getByLabel(/Your Steam profile/).fill("made-up");
+  await page.getByRole("button", { name: "Connect", exact: true }).click();
+  await expect(page.locator(".steam")).toContainText("Steam answered");
+  await expect(page.locator(".ach-top")).toContainText("11 of 51 earned");
+  await open();
+  await expect(row("Back in the Mud")).toBeDisabled();
+  await expect(row("Lending a Hand")).toBeEnabled();
+  // Another device needs nothing set up, and asking again keeps the tick.
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  const other = await openAs(await browser.newContext(), p, "/rdr2/achievements");
+  await expect(other.locator(".ach-top")).toContainText("11 of 51 earned");
+  await page.getByRole("button", { name: "Refresh" }).click();
+  await expect(page.locator(".steam")).toContainText("Steam answered");
+  await expect(row("Lending a Hand")).toBeChecked();
+  await page.getByRole("link", { name: "Home" }).first().click();
+  await expect(page.locator("main")).toContainText("11 of 51");
+  await visit(page, "/rdr2/achievements");
+  await page.getByRole("button", { name: "Disconnect" }).click();
+  await expect(page.locator(".ach-top")).toContainText("1 of 51 earned");
+});
+
+test("achievements: by hand, offline, with a whole group at once and an undo", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "By hand"), "/lanternfall/achievements");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Tick all 2 shown here" }).click();
+  await page.getByRole("button", { name: "Tick them" }).click();
+  await expect(page.locator(".ach-top")).toContainText("2 of 5 earned");
+  await page.getByRole("button", { name: "Undo the last 2" }).click();
+  await expect(page.locator(".ach-top")).toContainText("0 of 5 earned");
+  // A hidden one can still be ticked by whoever knows its name.
+  await page.getByRole("searchbox").fill("ZQCROSSING");
+  await expect(page.locator(".empty")).toContainText("full name");
+  await page.getByRole("searchbox").fill("zqcrossing dry feet");
+  await page.getByRole("checkbox", { name: /Dry feet/ }).check();
+  await page.getByRole("searchbox").fill("");
+  await expect(page.locator(".ach-top")).toContainText("1 of 5 earned");
 });
 
 test("ZZZ: an import gives scores, places to farm and a squad, offline", async ({ context, request }) => {
@@ -431,7 +481,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);
   await more.click();
   const sheet = page.getByRole("dialog", { name: "More in Honkai: Star Rail" });
-  await expect(sheet.getByRole("link")).toHaveText(["Upgrades", "Teams", "Pull calculator", "Pull planner", "News", "Guides", "Lore", "Progress"]);
+  await expect(sheet.getByRole("link")).toHaveText(["Upgrades", "Teams", "Pull calculator", "Pull planner", "News", "Guides", "Lore", "Achievements", "Progress"]);
   const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -447,9 +497,9 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   await sheet.getByRole("link", { name: "Teams" }).click();
   await expect(sheet).toBeHidden();
   // Between a phone and a wide window, the same places are at the top. Nothing scrolls sideways at any width.
-  for (const width of [390, 768, 800, 1023, 1024, 1100, 1280, 1440]) {
+  for (const width of [390, 768, 800, 1023, 1024, 1100, 1215, 1216, 1280, 1440]) {
     await page.setViewportSize({ width, height: 760 });
-    await expect(more).toBeVisible({ visible: width < 1024 });
+    await expect(more).toBeVisible({ visible: width < 1216 });
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   await page.setViewportSize({ width: 360, height: 760 });
@@ -458,6 +508,6 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   // A game with few pages needs no More.
   await visit(page, "/lanternfall");
   await expect(page.locator(".tabs .more")).toHaveCount(0);
-  await expect(page.locator(".tabs a")).toHaveText(["Home", "Keepers", "Guides", "Lore", "Progress"]);
+  await expect(page.locator(".tabs a")).toHaveText(["Home", "Keepers", "Guides", "Lore", "Achievements", "Progress"]);
   await context.close();
 });

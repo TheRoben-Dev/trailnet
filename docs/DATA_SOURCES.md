@@ -16,6 +16,8 @@ announced for 2026-12-23.
 | How much a run drops | none found | the player | No permitted source |
 | Player showcase | Enka.Network, then Mihomo | on request | Enka works, Mihomo see "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
+| Achievements: names, goals, which are secret | Mar-7th/StarRailRes | `achievements` | Works |
+| Which achievements a player has | none found | the player | No permitted source |
 | News and events | HoYoverse's in-game notice board | `news` | Works, no stated terms |
 | Current banners and dates | The game's own notice board | every sync | Works |
 
@@ -32,6 +34,10 @@ announced for 2026-12-23.
 - **Limits:** served by raw.githubusercontent.com. One sync reads about 12 files and only downloads images it lacks.
 - **Drop places:** `items.json` lists where each relic set comes from (`come_from`). Farm next uses that.
 - **Gaps:** no missions, no drop odds, no trace priority, no "released" flag.
+- **Achievements:** `achievements.json` has 1,993 (4.7), of which 806 are marked as hidden until earned. The names of the nine groups come from
+  the client's table `AchievementSeries`. No version is stated per achievement. The fourth and fifth digit of an id follow the version
+  that added it, which is a pattern and not a documented rule. TrailNet uses it to keep story texts back, and an id that doesn't fit waits for the
+  newest story. Some achievements exclude each other, so having all of them may be impossible.
 
 ## fribbels/hsr-optimizer
 
@@ -190,6 +196,8 @@ Checked on 2026-12-23 by fetching each source and reading real responses. Game v
 | Recommended sets, main stats, substats, skill order, partners | ZenlessData: the game's own recommendations | `builds` | Works, at 3.2 |
 | Costs, EXP, bosses, Routine Cleanup stages | ZenlessData | `upgrades` | Works, at 3.2 |
 | Story chapters | ZenlessData | `quests` | Works, at 3.2 |
+| Achievements | ZenlessData | `achievements` | Works, at 3.2 |
+| Which achievements a player has | none found | the player | No permitted source |
 | News, events, channel dates | HoYoverse's in-game notice board | `news` | Works, no stated terms |
 | Player showcase | Enka.Network | on request | Only run on made-up answers so far |
 | How much a run drops, weaknesses in Shiyu Defense and Deadly Assault | none found | the player | No permitted source |
@@ -214,8 +222,11 @@ Rail: nothing on your devices is touched.
   If a row no longer matches, the sync fails and the last good copy stays.
 - **Partners:** who sets off an Additional Ability is read from the ability's text. The table doesn't say who has a Defensive Assist, so
   TrailNet counts Defense agents only.
-- **License:** none stated, asks for credit. Ids, numbers, names and the ability's condition are used, and no dialogue. The Lore
+- **License:** none stated, asks for credit. Ids, numbers, names, the ability's condition and achievement texts are used, and no dialogue. The Lore
   page shows the texts named under [Lore](#lore).
+- **Achievements:** `AchievementTemplateTb` has 815, of which 2 have no text yet and are left out. No column was found that marks secret ones.
+  No sign was found that the Steam version has achievements: players ask for them there, and no list shows any. Steam's own pages
+  couldn't be checked. If it gets them, `steam` in `game.json` turns on the automatic part, once Steam's names for them are matched to these ids.
 - **Freshness:** the GitHub copy is at 3.2, so agents from 3.3 and 3.4 have stats but no recommendation, costs or partners yet. The
   original is on another site, whose robots.txt keeps programs away from raw files, so TrailNet doesn't use it.
 
@@ -276,7 +287,8 @@ Checked on 2026-12-23. The game names no version anywhere these sources could te
 | Roads, railways, outline of the land | jeanropke/RDR2CollectorsMap and RDOMap | repo file, by `tools/ground.py` | Works, the outline is an estimate |
 | Missions and their order | Red Dead Wiki and GTABase, compared | repo file | Names and order only |
 | What counts for 100% | Red Dead Wiki, PowerPyx, GamesRadar, compared | repo file | Numbers only |
-| Player progress | Steam's public achievements, or the name of a PC save | on request | See below |
+| Achievements: names and goals | PowerPyx and rdr2.org, compared | repo file | Names, and goals in our own words |
+| Player progress | Steam's public achievements, or the name of a PC save | Steam by itself once connected, a save on request | See below |
 
 ## RDOMap
 
@@ -293,9 +305,11 @@ Rockstar's own tiles are not used, committed or loaded. The ground is drawn from
 
 ## Player data
 
-- **Steam:** `steamcommunity.com/id/<name>/stats/1174180/?xml=1`, one request when the player asks, cached for five minutes. No key, no login. Only the
-  ids and dates of unlocked achievements are kept, not the name or picture. They count every playthrough on the account, so the player confirms.
-  How a private profile answers was not seen live. Anything without a list of achievements is reported as private.
+- **Steam:** `steamcommunity.com/id/<name>/stats/1174180/?xml=1`. No key, no login. Once a player has connected a profile, their app asks when it's
+  opened and then about once an hour, and the server keeps an answer for five minutes. Only the ids and dates of unlocked achievements are
+  kept, not the name shown there or the picture. They count every playthrough on the account, so the player confirms before the story progress changes.
+  This was never run against a real profile, and how a private one answers was not seen live. Anything without a list of achievements is
+  reported as private. The ids were matched to names with the open-source project mayberts/Cairn and the order in both lists.
 - **PC save:** the first 260 bytes hold the name shown in the game's list of saves, unencrypted. The browser reads them on the player's device, and
   nothing is uploaded. That the name is the last *finished* mission comes from two independent projects that read saves. The rest of the
   file is encrypted with a key inside the game's program, so TrailNet doesn't open it.

@@ -212,8 +212,10 @@
       &:hover { background: oklch(1 0 0 / .07); } &:focus-visible { outline-offset: -3px; border-radius: 99rem; }
       &[aria-current] { color: var(--on-accent); background: var(--accent); } }
     &.sub { margin-top: .4rem; position: static; }
-    @media (width >= 64rem) { > .more { display: none; } }
+    @media (width >= 64rem) { &:not(.many) > .more { display: none; } }
     @media (width < 64rem) { > .rest { display: none; } }
+    @media (width >= 76rem) { > .more { display: none; } }
+    @media (width < 76rem) { &.many > .rest { display: none; } }
   }
   /* The pages that don't fit in the bar on a phone or a tablet. On a phone it comes up from the bar. */
   .sheet { @media (max-width: 48rem) { width: 100%; max-width: none; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--round-l) var(--round-l) 0 0; } }
@@ -245,6 +247,14 @@
   .first-run { max-width: 40rem; .panel { padding: clamp(1.3rem, 4vw, 2rem); } }
 
   .checks { display: grid; gap: .1rem; .check { padding: .5rem .8rem; border-radius: var(--round-s); &:hover { background: oklch(1 0 0 / .05); } &:has(:checked) { color: var(--muted); } } input[type=checkbox] { border-radius: 50%; &:checked { background: var(--good); border-color: var(--good); } } }
+  .ach-top { display: flex; align-items: center; gap: 1.4rem; h2, p { margin: 0; } p { margin-top: .3rem; } }
+  .ach { > .row, > p, > .redacted { margin-inline: .6rem; } > summary > .finished { font: 600 .95rem var(--body); } }
+  .ach-list { list-style: none; margin: 0; padding: 0 0 .6rem; display: grid; gap: 0 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    li { content-visibility: auto; contain-intrinsic-size: auto 4.5rem; }
+    .check { height: 100%; align-items: start; padding: .6rem; border-radius: var(--round-s); &:hover { background: oklch(1 0 0 / .05); } &:has(:checked) strong { color: var(--good); } &:has(:disabled) { cursor: default; } }
+    strong { font: 600 1.05rem/1.3 var(--head); } small { line-height: 1.4; margin-top: .1rem; } .ach-steam { color: var(--text); } }
+  .earned { > p { margin: 0; } ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+    li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; border-bottom: 3px solid; border-image: linear-gradient(90deg, var(--accent) calc(var(--share) * 100%), color-mix(in oklab, var(--line-strong) 25%, transparent) 0) 1; a { font: 600 1.05rem var(--head); } } }
   .chapter { background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); margin: .6rem 0; padding: 0 .5rem; > summary { padding: .9rem .6rem; > .muted { margin-left: auto; font: 500 .95rem var(--body); } > .finished { color: var(--good); display: inline-flex; gap: .35rem; align-items: center; } } }
   .trackers { border: 1px solid var(--line); background: var(--raise); border-radius: var(--round); display: grid; gap: .9rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); margin: 1.1rem 0; padding: 1rem 1.2rem 1.2rem; box-shadow: var(--shade); legend { float: left; width: 100%; padding: 0; grid-column: 1 / -1; } }
   legend { font: 600 1.2rem var(--head); padding: 0 .4rem; }
@@ -305,7 +315,8 @@
   /* Ten or more pages don't fit next to their icons, however wide the window is. */
   @media (width > 48rem) { .tabs:has(> :nth-child(10)) a .icon { display: none; } }
   @media (48rem < width < 88rem) { .tabs :is(a, .more) .icon { display: none; } }
-  @media (64rem <= width < 72rem) { .tabs { gap: 0; :is(a, .more) { padding-inline: .42rem; font-size: .92rem; } } }
+  @media (64rem <= width < 72rem) { .tabs:not(.many) :is(a, .more) { padding-inline: .5rem; font-size: .95rem; } }
+  @media (width >= 76rem) { .tabs.many a { padding-inline: .5rem; font-size: .95rem; } }
   @media (max-width: 24rem) { .tabs:not(.sub) > :is(a, button) { font-size: .74rem; } }
   @media (max-width: 26rem) { .tabs.sub { gap: 0; a { padding-inline: .5rem; font-size: .9rem; } } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
 }

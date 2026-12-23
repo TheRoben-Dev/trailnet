@@ -53,5 +53,6 @@ def build(sources: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dic
         "wildlife": {"species": sorted(species, key=lambda s: s["name"])},
         "checklist": load("checklist"),
         "steam": quests["steam"],
+        "achievements": load("achievements"),
         "progress": story(quests),
     }

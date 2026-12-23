@@ -19,7 +19,7 @@ from .files import read_json
 log = logging.getLogger("trailnet.games")
 CAPABILITIES = {
     "roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder",
-    "guides", "lore", "news", "progress", "map", "checklist", "finder",
+    "guides", "lore", "news", "progress", "map", "checklist", "finder", "achievements",
 }
 
 SHARED = "trailnet_shared"
@@ -107,6 +107,11 @@ class Game:
     server: ServerModule
 
     @property
+    def steam(self) -> int | None:
+        """The game's app on Steam. With it, the core reads achievements from a public profile."""
+        return self.manifest.get("steam")
+
+    @property
     def content(self) -> Path:
         return self.path / "content"
 
@@ -157,6 +162,8 @@ def load_game(path: Path) -> Game:
     unknown = set(manifest.get("capabilities", [])) - CAPABILITIES
     if unknown:
         raise ValueError(f"{path}: unknown capabilities {sorted(unknown)}")
+    if "steam" in manifest and type(manifest["steam"]) is not int:
+        raise ValueError(f"{path}: steam must be the number of the game's app on Steam")
     return Game(str(game), str(manifest["name"]), path, manifest, _load_server(path, str(game)))
 
 

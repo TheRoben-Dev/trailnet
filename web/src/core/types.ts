@@ -94,6 +94,21 @@ export interface Entity {
   scope?: Scope;
 }
 
+/** One achievement as published. Only `core/achievements.ts` may read these. */
+export interface RawAchievement {
+  id: string; group: string; name: string; about?: string; req?: Req;
+  /** Entries it names, like `char:1308`. Every one of them has to be visible to the player. */
+  refs?: string[];
+  /** The game itself doesn't show it before it's earned. */
+  secret?: boolean;
+}
+export interface AchievementData {
+  groups: { id: string; name: string }[]; items: RawAchievement[];
+  /** Why these can only be ticked by hand. */ manual?: string;
+  /** The game version of the names, when a source called `achievements` syncs them. */ version?: string;
+  /** Where the names are from, when they're written in the repository. */ list?: { label: string; url: string; checked: string };
+}
+
 export interface SourceStatus {
   name: string; label: string; url: string; license: string; ok: boolean; stale: boolean;
   syncedAt?: string; checkedAt?: string; error?: string | null;
@@ -105,9 +120,9 @@ export interface DataIndex { generatedAt: string | null; appVersion: string; gam
 
 export type Capability =
   | "roster" | "build-check" | "account-import" | "pull-calculator" | "pull-planner" | "farming" | "upgrade-planner" | "team-builder" | "guides"
-  | "lore" | "news" | "progress" | "map" | "checklist" | "finder";
+  | "lore" | "news" | "progress" | "map" | "checklist" | "finder" | "achievements";
 export interface Manifest {
-  id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
+  id: string; name: string; capabilities: Capability[]; /** The game's app on Steam, if achievements can be read there. */ steam?: number; theme: { accent: string }; notice: string;
 }
 export interface Tracker {
   key: string; group: string; label: string; type: "number" | "flag"; max?: number; req?: Req;

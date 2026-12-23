@@ -1,13 +1,15 @@
 import { createContext, type ComponentChildren, type JSX } from "preact";
 import { useCallback, useContext, useEffect, useMemo, useState } from "preact/hooks";
 import modules from "virtual:games";
+import { achievementsView, type Achievements } from "./achievements";
 import { Progress } from "./progress";
 import { guideText, makeSee, redactGuide, redactLore, redactText, type SpoilerSettings } from "./redact";
 import { usePath, useVisit } from "./router";
+import { SteamSync } from "./steam";
 import { Store } from "./store";
 import type {
-  DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, RawLore, RawTexts, SafeBlock, SafeGuide, See, Shelf, Story,
-  Value,
+  AchievementData, DataIndex, Entity, GameContext, GameIndex, GameModule, Manifest, ProgressData, RawGuide, RawLore, RawTexts, SafeBlock,
+  SafeGuide, See, Shelf, Story, Value,
 } from "./types";
 import { applyIfSafe } from "./updates";
 
@@ -21,10 +23,12 @@ export interface LoadedGame {
   texts(): Promise<RawTexts | null>;
   /** One of those texts, as far as the player may see it now. Null when it isn't among them. */
   show(story: Story, texts: RawTexts): SafeBlock[] | null;
+  /** Null when the game has none, or their names haven't arrived yet. */
+  achievements: Achievements | null;
 }
 export interface Hit { to: string; title: string; label: string; icon?: string; snippet?: string }
 interface AppState {
-  store: Store; games: LoadedGame[]; index: DataIndex | null; offline: boolean; settings: SpoilerSettings;
+  store: Store; steam: SteamSync; games: LoadedGame[]; index: DataIndex | null; offline: boolean; settings: SpoilerSettings;
   setSetting(key: keyof SpoilerSettings, show: boolean): void;
   search(query: string): Hit[]; refresh(): Promise<void>;
 }
@@ -93,6 +97,7 @@ async function keepOffline(response: Response, index: DataIndex): Promise<void> 
 
 export function Provider({ children }: { children: ComponentChildren }): JSX.Element {
   const [store] = useState(() => new Store());
+  const [steam] = useState(() => new SteamSync(store, registry.flatMap(([m]) => (m.steam ? [m.id] : []))));
   const [tick, bump] = useState(0);
   const [index, setIndex] = useState<DataIndex | null>(null);
   const [offline, setOffline] = useState(false);
@@ -104,7 +109,9 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
   const revealed = reveals.here === here ? reveals.keys : NONE;
 
   useEffect(() => store.subscribe(() => bump((n) => n + 1)), [store]);
+  useEffect(() => steam.subscribe(() => bump((n) => n + 1)), [steam]);
   useEffect(() => void store.sync(), [store]);
+  useEffect(() => { steam.start(); return () => steam.stop(); }, [steam]);
   useEffect(() => { applyIfSafe(); }, [path, store.current]);
 
   const refresh = useCallback(async () => {
@@ -163,6 +170,7 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
     let shelves: Shelf[] = [];
     let version: string | null = null;
     let show: LoadedGame["show"] = () => null;
+    let achievements: Achievements | null = null;
     const ready = Object.keys(raw).length > 0;
     if (ready) {
       try {
@@ -174,6 +182,7 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
         guides = ((raw.guides as { guides: RawGuide[] }).guides ?? []).map((g) => redactGuide(g, ctx));
         shelves = redactLore((raw.lore as RawLore | undefined) ?? { shelves: [], stories: [] }, ctx);
         show = (story, all) => (all[story.id] ? redactText(story, all[story.id]!, ctx) : null);
+        if (raw.achievements) achievements = achievementsView(raw.achievements as AchievementData, { see, facts, revealed, visible: (ref) => lookup.has(ref) });
       } catch (e) {
         console.error(`${manifest.id} failed`, e);
         error = "This game's data couldn't be read.";
@@ -189,7 +198,7 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
       reveal: (key) => setReveals({ here, keys: new Set([...revealed, key]) }),
       asset: (p) => (p ? `/data/assets/${manifest.id}/${p}` : undefined),
     };
-    return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, shelves, context, see, entities, version, show, texts: () => texts(manifest.id, entry.texts) };
+    return { manifest, module, index: entry, ready: ready && !error, error, progress, guides, shelves, context, see, entities, achievements, version, show, texts: () => texts(manifest.id, entry.texts) };
   }), [index, files, settings, revealed, here, store, tick]);
 
   const search = useCallback((query: string): Hit[] => {
@@ -219,7 +228,7 @@ export function Provider({ children }: { children: ComponentChildren }): JSX.Ele
   }, [games]);
 
   const value: AppState = {
-    store, games, index, offline, settings, search, refresh,
+    store, steam, games, index, offline, settings, search, refresh,
     setSetting: (key, show) => store.set("core", { [`show/${key}`]: show }),
   };
   return <Context.Provider value={value}>{children}</Context.Provider>;

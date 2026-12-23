@@ -1,0 +1,58 @@
+# How achievements are sorted and when they stop being a spoiler. Their names come from StarRailRes, the names of the
+# groups from the client's table AchievementSeries, both checked on 2026-12-23.
+#
+# What an achievement names (characters, places, missions) always has to be known to the player. Outside groups with
+# `open: true` that isn't enough, because story text may name nothing we know. There, `added` counts too.
+manual: HoYoverse doesn't publish which achievements you have, so TrailNet can't read them. Tick them here instead.
+groups:
+  - { id: "1", name: "I, Trailblazer", open: true }
+  - { id: "2", name: Vestige of Luminflux, open: true }
+  - { id: "3", name: The Rail Unto the Stars }
+  - { id: "4", name: Fathom the Unfathomable }
+  - { id: "5", name: The Memories We Share }
+  - { id: "6", name: Glory of the Unyielding, open: true }
+  - { id: "7", name: Eager for Battle }
+  - { id: "8", name: Moment of Joy }
+  - { id: "9", name: Universe in a Nutshell }
+
+# The fourth and fifth digit of an id follow the version that added it: 20 to 29 for 1.x, 30 to 37 for 2.x, 40 to 48 for 3.x,
+# 50 and up for 4.x, and less for 1.0. That's a pattern in the data and not a documented rule. It was compared with the missions
+# that achievements name. Each entry is the end of the story of that version or a later one. A number that isn't here
+# waits for the newest story.
+added:
+  "0-1": m1011503
+  "2-9": m1021501
+  "10-11": m1021501
+  "12-29": m1021702
+  "30": m1030701
+  "31": m1031801
+  "32": m1033101
+  "33-36": m1034109
+  "37": m1036106
+  "40": m1040114
+  "41": m1040213
+  "42": m1040310
+  "43": m1040410
+  "44": m1040505
+  "45": m1040612
+  "46": m1043677
+  "47-48": m1043710
+  "50": m1054007
+  "51": m1054110
+  "52": m1054212
+  "53": m1054307
+  "54": m1054417
+  "55": m1054506
+  "56": m1054604
+  "57": m1054705
+
+# Descriptions that tell nothing about the story, whenever they were added.
+safe:
+  - "Log in for a total of \\d+ days"
+  - "Defeat \\d+ enemies with [\\w -]+ (DMG|ATK)"
+  - "Open Treasures \\d+ times on the Herta Space Station"
+  - "Win a battle with (a team that has 3 characters of the same Type|all four allies having HP percentages equal to or less than 5%)"
+  - "Defeat an enemy when a character has less than 1% of HP left"
+  - "Allies act for \\d+ times in a single battle"
+  - "Revive 2 downed character\\(s\\) in a single battle"
+  - "Use a Technique to defeat all enemies upon entering battle"
