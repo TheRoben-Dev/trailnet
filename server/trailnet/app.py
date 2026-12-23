@@ -30,6 +30,7 @@ from .files import read_json, write_bytes
 from .games import AccountError, AccountResult, Game, load_games
 from .push import Gone, PushError, Sender, Target, new_key, valid_target
 from .reminders import Reminders
+from .signin import Account, SignIn, SignInError, Visitor
 from .sync import published_root
 
 log = logging.getLogger("trailnet.app")
@@ -38,7 +39,10 @@ MAX_CACHED_ACCOUNTS = 200
 ID = re.compile(r"[a-f0-9]{32}")
 STEAM = "~steam"  # Not a possible game id.
 LIVE = "~live"
+COOKIE = "trailnet"
 Lookup = Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]]
+Handler = Callable[[Request], Awaitable[Response]]
+ANYONE, MEMBER, ADMIN = "anyone", "member", "admin"
 IMMUTABLE = "public, max-age=31536000, immutable"
 
 
@@ -209,6 +213,7 @@ def age_hours(stamp: str | None) -> float:
 def create_app(config: Config | None = None) -> Starlette:
     config = config or Config.load()
     store = Store(config.db)
+    signin = SignIn(store)
     games = {g.id: g for g in load_games(config.games)}
     accounts = Accounts(games, config.user_agent, store.service_key)
     published = published_root(config.data)
@@ -271,24 +276,95 @@ def create_app(config: Config | None = None) -> Starlette:
             raise HTTPException(503, "maintenance")
 
     async def profiles(request: Request) -> Response:
+        """With accounts, there is one profile here: your own."""
+        visitor: Visitor = request.state.visitor
         if request.method == "GET":
-            return fresh({"profiles": await asyncio.to_thread(store.profiles)})
+            found = await asyncio.to_thread(store.profiles)
+            admin = visitor.me is not None and visitor.me.admin
+            return fresh({"profiles": [p for p in found if visitor.owns(p["id"])], "accounts": visitor.accounts, "admin": admin})
         value = await body(request)
         name, profile = value.get("name"), value.get("id")
         if not isinstance(name, str) or not 0 < len(name.strip()) <= MAX_NAME:
             return problem("invalid_name", 400)
         if not isinstance(profile, str) or not ID.fullmatch(profile):
             return problem("invalid_id", 400)
+        if not visitor.owns(profile):
+            return problem("forbidden", 403)
         writable()
-        await asyncio.to_thread(store.save_profile, profile, name.strip())
+        if visitor.accounts:
+            await asyncio.to_thread(signin.rename, profile, name)
+        else:
+            await asyncio.to_thread(store.save_profile, profile, name.strip())
         return fresh({"id": profile})
 
     async def delete_profile(request: Request) -> Response:
+        visitor: Visitor = request.state.visitor
+        if not visitor.owns(request.path_params["id"]):
+            return problem("forbidden", 403)
         writable()
-        await asyncio.to_thread(store.delete_profile, request.path_params["id"])
+        await asyncio.to_thread(signin.remove if visitor.accounts else store.delete_profile, request.path_params["id"])
+        return fresh({})
+
+    def signed_in(request: Request, token: str) -> Response:
+        reply = fresh({})
+        # Tailscale Serve ends the TLS and says so in a header. Over plain http, a Secure cookie would never come back.
+        secure = "https" in (request.url.scheme, request.headers.get("x-forwarded-proto"))
+        reply.set_cookie(COOKIE, token, max_age=400 * 86400, secure=secure, httponly=True, samesite="strict")
+        return reply
+
+    async def session(request: Request) -> Response:
+        if request.method == "DELETE":
+            await asyncio.to_thread(signin.sign_out, request.cookies.get(COOKIE))
+            reply = fresh({})
+            reply.delete_cookie(COOKIE, httponly=True, samesite="strict")
+            return reply
+        value = await body(request)
+        writable()
+        return signed_in(request, await asyncio.to_thread(signin.sign_in, value.get("name"), value.get("pin")))
+
+    async def start_accounts(request: Request) -> Response:
+        value = await body(request)
+        writable()
+        return signed_in(request, await asyncio.to_thread(signin.start, str(value.get("id")), value.get("pin")))
+
+    def myself(request: Request) -> Account:
+        me: Account | None = request.state.visitor.me
+        if me is None:
+            raise SignInError("accounts_off", 409)
+        return me
+
+    async def own_pin(request: Request) -> Response:
+        me, value = myself(request), await body(request)
+        writable()
+        return signed_in(request, await asyncio.to_thread(signin.change_pin, me, value.get("current"), value.get("pin")))
+
+    async def all_accounts(request: Request) -> Response:
+        myself(request)
+        if request.method == "GET":
+            return fresh({"accounts": await asyncio.to_thread(signin.accounts)})
+        value = await body(request)
+        writable()
+        return fresh({"id": await asyncio.to_thread(signin.create, value.get("name"), value.get("pin"))})
+
+    async def one_account(request: Request) -> Response:
+        me, profile = myself(request), request.path_params["id"]
+        value = {} if request.method == "DELETE" else await body(request)
+        writable()
+        if request.method == "DELETE":
+            await asyncio.to_thread(signin.remove, profile)
+        elif "pin" in value:
+            if profile == me.id:  # That one asks for the current PIN.
+                return problem("forbidden", 403)
+            await asyncio.to_thread(signin.set_pin, profile, value["pin"])
+        elif "name" in value:
+            await asyncio.to_thread(signin.rename, profile, value["name"])
+        else:
+            await asyncio.to_thread(signin.set_admin, profile, value.get("admin"))
         return fresh({})
 
     async def exchange(request: Request) -> Response:
+        if not request.state.visitor.owns(request.path_params["id"]):
+            return problem("forbidden", 403)
         value = await body(request)
         facts, since, sent = value.get("facts"), value.get("since"), value.get("now")
         if not isinstance(facts, list) or len(facts) > 20_000 or not isinstance(since, int) or not isinstance(sent, int):
@@ -370,6 +446,8 @@ def create_app(config: Config | None = None) -> Starlette:
             ZoneInfo(str(zone))
         except (ValueError, OSError, KeyError):
             return problem("invalid_timezone", 400)
+        if not request.state.visitor.owns(str(profile)):
+            return problem("forbidden", 403)
         writable()
         saved = await asyncio.to_thread(store.save_device, target.endpoint, str(profile), target.p256dh, target.auth, str(zone), int(time.time()))
         return fresh({}) if saved else problem("no_profile", 404)
@@ -435,6 +513,22 @@ def create_app(config: Config | None = None) -> Starlette:
         code = error.detail if re.fullmatch(r"[a-z_]+", error.detail) else "http_error"
         return problem(code, error.status_code, **extra)
 
+    async def on_sign_in_error(_: Request, error: Exception) -> Response:
+        assert isinstance(error, SignInError)
+        return problem(error.code, error.status, **({"retryAfter": error.retry_after} if error.retry_after else {}))
+
+    def gate(handler: Handler, access: str) -> Handler:
+        async def checked(request: Request) -> Response:
+            visitor = await asyncio.to_thread(signin.visitor, request.cookies.get(COOKIE))
+            if visitor.accounts and visitor.me is None:
+                return problem("signed_out", 401)
+            if access == ADMIN and visitor.me is not None and not visitor.me.admin:
+                return problem("forbidden", 403)
+            request.state.visitor = visitor
+            return await handler(request)
+
+        return handler if access == ANYONE else checked
+
     @asynccontextmanager
     async def lifespan(_: Starlette) -> AsyncIterator[None]:
         loop = asyncio.create_task(reminders.run())
@@ -442,31 +536,36 @@ def create_app(config: Config | None = None) -> Starlette:
         loop.cancel()
         await accounts.client.aclose()
 
-    Handler = Callable[[Request], Awaitable[Response]]
-    routes: list[tuple[str, Handler, list[str]]] = [
-        ("/health", health, ["GET"]),
-        ("/api/profiles", profiles, ["GET", "POST"]),
-        ("/api/profiles/{id}", delete_profile, ["DELETE"]),
-        ("/api/profiles/{id}/exchange", exchange, ["POST"]),
-        ("/api/games/{game}/account/{account}", account, ["GET"]),
-        ("/api/games/{game}/steam/{account}", account, ["GET"]),
-        ("/api/games/{game}/live", live, ["GET"]),
-        ("/api/games/{game}/key", service_key, ["POST"]),
-        ("/api/push", push_key, ["GET"]),
-        ("/api/push/{action}", push_device, ["POST"]),
-        ("/api/updates", updates, ["GET"]),
-        ("/api/updates/auto", set_auto, ["POST"]),
-        ("/api/updates/{action}", request_update, ["POST"]),
-        ("/api/changelog", changelog, ["GET"]),
-        ("/data/index.json", index, ["GET"]),
-        ("/data/{game}/{version}/{name}.json", data_file, ["GET"]),
-        ("/data/assets/{path:path}", asset, ["GET"]),
-        ("/{path:path}", static, ["GET"]),
+    # Who may ask, once the server has accounts. Before that, everyone may.
+    routes: list[tuple[str, Handler, list[str], str]] = [
+        ("/health", health, ["GET"], ANYONE),
+        ("/api/profiles", profiles, ["GET", "POST"], MEMBER),
+        ("/api/profiles/{id}", delete_profile, ["DELETE"], MEMBER),
+        ("/api/profiles/{id}/exchange", exchange, ["POST"], MEMBER),
+        ("/api/session", session, ["POST", "DELETE"], ANYONE),
+        ("/api/session/pin", own_pin, ["POST"], MEMBER),
+        ("/api/accounts", all_accounts, ["GET", "POST"], ADMIN),
+        ("/api/accounts/start", start_accounts, ["POST"], ANYONE),
+        ("/api/accounts/{id}", one_account, ["POST", "DELETE"], ADMIN),
+        ("/api/games/{game}/account/{account}", account, ["GET"], MEMBER),
+        ("/api/games/{game}/steam/{account}", account, ["GET"], MEMBER),
+        ("/api/games/{game}/live", live, ["GET"], MEMBER),
+        ("/api/games/{game}/key", service_key, ["POST"], ADMIN),
+        ("/api/push", push_key, ["GET"], MEMBER),
+        ("/api/push/{action}", push_device, ["POST"], MEMBER),
+        ("/api/updates", updates, ["GET"], MEMBER),
+        ("/api/updates/auto", set_auto, ["POST"], ADMIN),
+        ("/api/updates/{action}", request_update, ["POST"], ADMIN),
+        ("/api/changelog", changelog, ["GET"], MEMBER),
+        ("/data/index.json", index, ["GET"], ANYONE),
+        ("/data/{game}/{version}/{name}.json", data_file, ["GET"], ANYONE),
+        ("/data/assets/{path:path}", asset, ["GET"], ANYONE),
+        ("/{path:path}", static, ["GET"], ANYONE),
     ]
     return Starlette(
-        routes=[Route(path, handler, methods=methods) for path, handler, methods in routes],
+        routes=[Route(path, gate(handler, access), methods=methods) for path, handler, methods, access in routes],
         middleware=[Middleware(Guard)],
-        exception_handlers={HTTPException: on_http_error},
+        exception_handlers={HTTPException: on_http_error, SignInError: on_sign_in_error},
         lifespan=lifespan,
     )
 
