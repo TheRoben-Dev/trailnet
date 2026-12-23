@@ -27,6 +27,8 @@ work = Path(tempfile.mkdtemp(prefix="trailnet-e2e-"))
 published: dict[str, str] = {}
 releases: dict[str, Path] = {}
 latest = {"version": ""}
+requests: list[str] = []
+limited = {"on": True}  # Without a token, nothing may depend on the API.
 
 
 def sh(*args: str, check: bool = True, **kw) -> str:
@@ -46,7 +48,18 @@ class Releases(http.server.BaseHTTPRequestHandler):
         parts = self.path.strip("/").split("/")
         if parts[0] == "asset":
             body = (releases[parts[1]] / parts[2]).read_bytes()
+        elif "repos" not in parts and "releases" in parts:  # The public download links
+            requests.append("web")
+            v = latest["version"] if parts[-3:-1] == ["latest", "download"] else parts[-2].removeprefix("v")
+            body = (releases[v] / parts[-1]).read_bytes()
         elif "releases" in parts:
+            requests.append("api")
+            if limited["on"]:
+                self.send_response(403)
+                self.send_header("x-ratelimit-remaining", "0")
+                self.send_header("x-ratelimit-reset", str(int(time.time()) + 1800))
+                self.end_headers()
+                return
             v = latest["version"] if parts[-1] == "latest" else parts[-1].removeprefix("v")
             assets = [{"name": n, "url": f"{API}/asset/{v}/{n}"} for n in ("release.json", "trailnet-host.tar.gz")]
             body = json.dumps({"tag_name": f"v{v}", "body": f"Notes for {v}", "assets": assets}).encode()
@@ -73,7 +86,9 @@ def make(version: str, patch: str = "", deploy=None) -> None:
     if deploy:
         deploy(source)
     out = work / version
-    sh(str(source / "make-release.sh"), version, f"{REGISTRY}/trailnet@{digest}", str(out))
+    notes = work / f"notes-{version}.md"
+    notes.write_text(f"Notes for {version}\n")
+    sh(str(source / "make-release.sh"), version, f"{REGISTRY}/trailnet@{digest}", str(out), str(notes))
     releases[version] = out
 
 
@@ -188,7 +203,7 @@ def main() -> None:
     sh("docker", "cp", str(REPO / "deploy/install.sh"), f"{BOX}:/root/install.sh")
     latest["version"] = "0.1.0"
 
-    install = ["/root/install.sh", "--api", API]
+    install = ["/root/install.sh", "--web", API, "--api", API]
     box("sh", "-c", "python3 -m http.server 8420 --bind 127.0.0.1 >/dev/null 2>&1 & echo $! > /tmp/pid; sleep 1")
     out = box(*install, check=False)
     assert "already in use" in out, out
@@ -208,7 +223,18 @@ def main() -> None:
     box("sh", "-c", "echo off > /var/lib/trailnet/control/auto-update")
     wait("first tick", lambda: "inactive" in box("systemctl", "is-active", "trailnet.service", check=False))
 
-    # The button: an empty file that a systemd path unit notices.
+    assert "api" not in requests, requests
+    box("sh", "-c", "echo secret > /etc/trailnet/github-token")
+    ctl("check")
+    shown = api("GET", "/api/updates")[1]
+    assert "too many requests" in shown["lastError"] and shown["retryAt"] and "api" in requests, shown
+    limited["on"] = False
+    ctl("check")
+    shown = api("GET", "/api/updates")[1]
+    assert not shown["lastError"] and not shown["retryAt"] and shown["changelog"] == "Notes for 0.1.0", shown
+    ok("installs without GitHub's API, and says when to try again when the API is used up")
+
+    # The button: an empty file that a systemd path unit notices. This update uses the token, and the later ones don't.
     latest["version"] = "0.1.1"
     assert api("POST", "/api/updates/update")[0] == 202
     wait("update from the button", lambda: version() == "0.1.1")
@@ -220,7 +246,10 @@ def main() -> None:
     wait("a sync by the new version", lambda: json.loads(ctl("status")).get("syncedBy") == "0.1.1", 180)
     wait("the end of that run", lambda: "inactive" in box("systemctl", "is-active", "trailnet.service", check=False))
     intact()
+    assert api("GET", "/api/updates")[1]["changelog"] == "Notes for 0.1.1"
     ok("Update now: new image, Compose file, updater and systemd units, a sync for new sources, progress kept")
+    box("rm", "/etc/trailnet/github-token")
+    limited["on"] = True
 
     assert edit("after-0.1.1") == 200
     latest["version"] = "0.1.2"

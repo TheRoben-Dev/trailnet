@@ -209,6 +209,16 @@ test("a new source is waiting, not failed, and shows up once it has synced", asy
   await expect(source).toContainText("Synced", { timeout: 20_000 });
 });
 
+test("updates: a failed check says why and when the server tries again", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Limit"), "/");
+  await page.route("**/api/updates", (route) => route.fulfill({ json: {
+    installed: "0.9.0", latest: "0.9.0", auto: true, pending: [], lastCheck: new Date().toISOString(), history: [],
+    lastError: "update check failed: GitHub has had too many requests from this network and asks to wait", retryAt: new Date(Date.now() + 1_800_000).toISOString(),
+  } }));
+  await visit(page, "/settings/updates");
+  await expect(page.getByText("Couldn't check for updates: GitHub has had too many requests")).toContainText(/tries again by itself around .*\d:\d\d.* still running 0\.9\.0/);
+});
+
 test("updates: the buttons ask the host and nothing else", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Updates"), "/settings/updates");
   await page.getByRole("button", { name: "Check now" }).click();
@@ -561,6 +571,7 @@ test("start page: every game's card has the same shape, and the feed follows the
   await expect(feed).toContainText("The Hammer Is Down");
   const left = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.x, top = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.y;
   expect(await left(feed)).toBeGreaterThan(await left(cards.nth(1)));
+  expect(Math.abs(await top(feed) - await top(cards.first()))).toBeLessThan(2);
   await pick.click();
   await expect(pick).toHaveAttribute("aria-pressed", "false");
   await expect(feed).not.toContainText("The Hammer Is Down");
@@ -697,8 +708,8 @@ test("Warframe: things are ticked, found and counted, offline too", async ({ con
   await page.getByRole("checkbox", { name: "E Prime is done", exact: true }).check();
   await expect(standing).toContainText("3,976 more mastery");
   await page.getByRole("link", { name: "Drops" }).first().click();
-  // The page before it has a search field of the same name.
-  await expect(page.getByRole("heading", { name: "Drops", level: 1 })).toBeVisible();
+  // The page before has a Search too, and it's there until this one is drawn.
+  await expect(page.getByRole("heading", { level: 1, name: "Drops" })).toBeVisible();
   await page.getByLabel("Search", { exact: true }).fill("rhino prime chassis");
   await page.getByRole("link", { name: "Rhino Prime Chassis Blueprint" }).click();
   await expect(page.locator("main")).toContainText("Part of Rhino Prime");

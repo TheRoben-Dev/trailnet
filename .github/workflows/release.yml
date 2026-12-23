@@ -66,8 +66,8 @@ jobs:
         env:
           IMAGE: ${{ steps.image.outputs.name }}@${{ steps.build.outputs.digest }}
         run: |
-          deploy/make-release.sh "$VERSION" "$IMAGE" "$PWD/out"
           python3 deploy/changelog.py notes "$VERSION" >notes.md
+          deploy/make-release.sh "$VERSION" "$IMAGE" "$PWD/out" notes.md
           cp deploy/install.sh out/
           gh release create "$TAG" out/* --verify-tag --title "TrailNet $VERSION" --notes-file notes.md --latest
 

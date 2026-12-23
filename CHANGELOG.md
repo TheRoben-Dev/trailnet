@@ -4,6 +4,14 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off
+  what you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
+- GTA VI's 55 trophies and 168 missions, and three guides. The game shares nothing about a player without a login, so progress is entered by hand.
+- What's new also covers GTA VI's title updates.
+- GTA VI's pages look like the key of a motel room beside a pool at night: pink plastic, a brass ring and light on the water.
+
+## 0.11.0 (2026-12-23)
+
 - No Man's Sky, with a planner for anything you can craft, refine or cook. Say what you want to make, and it works back to what you have to gather, minus
   what you already have. Each part can be made another way if you'd rather, from 2,957 recipes.
 - Portals: coordinates to glyphs and back, the glyphs you've found, and the places you want to return to. Bases is a logbook with addresses and your notes.
@@ -13,11 +21,9 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   stay hidden until you've got there.
 - No Man's Sky's pages look like a science fiction paperback from the seventies: a sky in flat bands, wide thin letters and hexagon badges.
 - Star Rail's pages are redrawn after the game's own line art: gold orbits with small planets and moons on them, and a ring seal around every build score.
-- Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off
-  what you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
-- GTA VI's 55 trophies and 168 missions, and three guides. The game shares nothing about a player without a login, so progress is entered by hand.
-- What's new also covers GTA VI's title updates.
-- GTA VI's pages look like the key of a motel room beside a pool at night: pink plastic, a brass ring and light on the water.
+- Looking for updates and downloading them no longer runs into GitHub's limit of 60 requests an hour for your whole network.
+- When a check for updates fails, the Updates page says why and when it tries again, instead of saying that an update didn't work. It tries again within
+  minutes, or when GitHub says it may, and not hours later.
 
 ## 0.10.0 (2026-12-23)
 
