@@ -108,6 +108,7 @@ State lives in `.state/`. For live reload, keep the server running and start `np
 | Web types, lint, unit tests | `cd web && npm run typecheck && npm run lint && npm test` |
 | Server lint, types, tests | `pip install -e 'server[dev]'`, then `cd server && ruff check . ../games && mypy && pytest` |
 | Modules, content, spoiler tags | `cd server && python -m trailnet.cli check` |
+| Names in guides that give the story away, after a sync | `cd server && python ../testing/guide_names.py ../.state/data` |
 | Browser tests, including spoiler leaks | `cd web && npm run e2e` |
 | Install, update, rollback, power loss (Docker) | `python3 testing/lumen/run.py` |
 

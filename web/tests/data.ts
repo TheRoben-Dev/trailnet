@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Progress, pointKey } from "@core/progress";
 import { makeSee } from "@core/redact";
@@ -54,11 +54,14 @@ export function hsrSecrets(hsr: Published, facts: Facts): string[] {
   const gear = [...Object.values(materials), ...Object.values(roster.sets)];
   // Some missions are named after a kind of place. That word is fine once the player may see such a place.
   const open = new Set([...hsr.progress.points.filter((p) => !closed.includes(p)).map((p) => p.title), ...gear.flatMap((s) => s.places.filter((p) => !p.req || see(p.req)).map((p) => p.name))]);
+  // Guest characters the content calls free of story. The saved roster is older than some, and then their banner falls back to a mission.
+  const spoilers = readFileSync(resolve(root, "games/hsr/content/spoilers.yaml"), "utf8");
+  const guests = new Set(hsr.guides.guides.filter((g) => g.refs.some((r) => spoilers.includes(`"${r.replace("char:", "")}": open`))).map((g) => g.title.split(":")[0]!));
   return [
     ...names(Object.values(roster.characters), see, "roster"),
     ...names(Object.values(roster.cones), see, "roster"),
     ...names(gear, see), ...names(gear.flatMap((s) => s.places), see),
-    ...names(hsr.banners as Named[], see, "roster"),
+    ...names((hsr.banners as Named[]).filter((b) => !guests.has(b.name)), see, "roster"),
     ...closed.map((p) => p.title).filter((t) => t.length > 5 && ![...open].some((o) => o.includes(t))),
     ...texts(hsr, see),
   ];

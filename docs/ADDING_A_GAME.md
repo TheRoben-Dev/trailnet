@@ -143,6 +143,11 @@ The boss is [[a name|requires=m1|hint=someone you know]].
 
 Only original text, no copying from guide sites. Leave out what no source supports.
 
+After a sync, `cd server && python ../testing/guide_names.py ../.state/data` finds characters and sets that a guide names in plain text
+before the player may know them. Use a reference such as `{{char:1308}}` instead, or give the guide a `requires`.
+
+The Guides page groups by `topic`, shows the portrait when `refs` has exactly one entry, and also searches the names and labels in `refs`.
+
 ## Lore
 
 For a game with a universe worth reading about. Add the `lore` capability and name the shelves in `content/lore/shelves.yaml`:

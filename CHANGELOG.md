@@ -2,6 +2,14 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- 281 new guides: Star Rail now has 160, and Zenless Zone Zero 129. There's one for nearly every character and agent, and others on
+  combat, gear, teams, bosses, endgame and what to spend your daily energy on. All are drafts: written by AI from the games' own
+  texts and tables, with their sources listed, and not reviewed by a person yet.
+- Guides has search, topics and portraits, and remembers where you were when you go back. Guides beyond your progress are counted at the
+  end and not listed one by one.
+
 ## 0.7.0 (2026-12-23)
 
 - Lore: the games' own texts, for reading slowly. About 1,000 books, letters, archive entries and character stories from Honkai: Star
