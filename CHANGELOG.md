@@ -6,6 +6,9 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 - Teams: picks teams from the characters you own for the current Memory of Chaos, Pure Fiction and Apocalyptic Shadow, for
   Echo of War bosses and caverns, or for any weaknesses you choose. Each pick says why, and nobody is in two teams at once.
+- A friendlier look in blue and purple, with soft light that follows the time of day, portraits everywhere and a new logo.
+- On phones, a game's pages sit in a bar at the bottom of the screen.
+- The start pages show what to do next, and the build check sums up each character in a sentence.
 
 ## 0.1.0 (2026-12-22)
 

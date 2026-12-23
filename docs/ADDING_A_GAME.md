@@ -47,10 +47,11 @@ points:
 - `view(files, { see, facts, revealed })` is **the only place that sees unredacted data**. Leave out or replace whatever `see(requirement)` refuses.
   Pages get its result and nothing else.
 - `entities(files, facts)`: things guides can link to and search can find, each with its own requirement.
-- `pages`, `trackers`, and optionally `Summary` for the game's home and `Setup` for the progress page.
+- `pages`: each one's `capability` also picks its icon (`web/src/core/icons.tsx`), and `about` is its line on the start page.
+- `trackers`, and optionally `Summary` for the game's home and `Setup` for the progress page.
 
 Store a player's facts with `game.set({ key: value })`. They're kept apart per game and synced. Use the theme's CSS variables
-from `web/src/styles.css`, and prefix your own classes.
+from `web/src/styles.css`, and prefix your own classes. [DESIGN.md](DESIGN.md) describes the look and the parts to reuse.
 
 A module that fails to load, sync, build or draw is reported and switched off on its own. The others keep working.
 

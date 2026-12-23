@@ -1,9 +1,9 @@
 import { A } from "@core/router";
 import type { PageProps } from "@core/types";
-import { Notice, useTitle } from "@core/ui";
+import { Notice, Ring, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
-import { Credit, Empty, Picture, type Game } from "./parts";
+import { Credit, Empty, Picture, tone, type Game } from "./parts";
 import { ELEMENTS } from "./roster";
 import { Planner, SIZE, type Part, type Pick, type Squad } from "./teams";
 import { isHidden, JOBS, type Activity, type View } from "./types";
@@ -43,7 +43,7 @@ export function TeamsPage({ game }: PageProps<View>): JSX.Element {
     <section>
       <h1>Teams</h1>
       <p class="lead">Picked from the {mine.length} characters you own, for the enemies you're about to fight.</p>
-      <div class="panel team-form">
+      <div class="panel fields team-form">
         <label class="team-activity">Activity<select value={activity ? chosen : ANY} onChange={(e) => { setChosen(e.currentTarget.value); setStage(null); }}>
           <option value={ANY}>Any fight, choose the weaknesses</option>
           {(Object.keys(GROUPS) as Activity["kind"][]).map((kind) => {
@@ -57,7 +57,7 @@ export function TeamsPage({ game }: PageProps<View>): JSX.Element {
         )}
         <label>Build around<select value={include} onChange={(e) => setInclude(e.currentTarget.value)}>
           <option value="">Anyone</option>{mine.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        <label class="check team-wide"><input type="checkbox" checked={sustain} onChange={(e) => setSustain(e.currentTarget.checked)} /><span>Always bring a healer or shielder</span></label>
+        <label class="check switch team-wide"><input type="checkbox" checked={sustain} onChange={(e) => setSustain(e.currentTarget.checked)} /><span>Always bring a healer or shielder</span></label>
         {!activity && (
           <div class="team-wide"><span id="weak-label">Enemies are weak to</span>
             <div class="chips" role="group" aria-labelledby="weak-label">{ELEMENTS.map((e) => (
@@ -99,7 +99,7 @@ function Side({ game, title, weak, squad, others, leave, none }: {
 }): JSX.Element {
   return (
     <section class="team-side" aria-label={title}>
-      <div class="team-title"><h2>{title}</h2>{weak.length > 0 && <p>Weak to {weak.map((e) => <span key={e} class={`element e-${e.toLowerCase()}`}>{e}</span>)}</p>}</div>
+      <div class="team-title"><h2>{title}</h2>{weak.length > 0 && <p class="team-weak">Weak to {weak.map((e) => <span key={e} class={`e-${e.toLowerCase()}`}>{e}</span>)}</p>}</div>
       {squad ? <Card game={game} squad={squad} leave={leave} /> : <Empty>{none}</Empty>}
       {others.length > 0 && (
         <details><summary>{others.length} other {others.length === 1 ? "team" : "teams"} you could bring</summary>
@@ -119,7 +119,7 @@ function Card({ game, squad, leave }: { game: Game; squad: Squad; leave(id: stri
           const c = characters.get(p.id)!;
           return (
             <li key={p.id} class={`e-${c.element.toLowerCase()}`}>
-              <A to={`/hsr/characters/${p.id}`} class="member"><Picture kind="character" id={p.id} name={c.name} size={64} />
+              <A to={`/hsr/characters/${p.id}`} class="member"><Picture kind="character" id={p.id} name={c.name} size={64} class="round" />
                 <span><strong>{c.name}</strong><small>{c.element}{p.matches && <b class="good-text"> · hits a weakness</b>}</small><small>{p.reason === "lead" ? "Lead" : JOBS[p.job]}{p.level !== null && ` · level ${p.level}`}</small></span></A>
               <p class="squad-why">{why(p, lead, (id) => characters.get(id)?.name ?? "someone")}</p>
               <button type="button" class="quiet" aria-label={`Leave out ${c.name}`} onClick={() => leave(p.id)}>Leave out</button>
@@ -128,13 +128,14 @@ function Card({ game, squad, leave }: { game: Game; squad: Squad; leave(id: stri
         })}
       </ul>
       {!squad.sustain && <p class="warn-text">Nobody here heals or shields.</p>}
-      <details><summary>Fit <b class="num">{Math.round(squad.score)}</b> of 100{squad.exact ? ", a team straight from the source" : ""}</summary>
+      <div class="squad-fit"><Ring score={squad.score} tone={tone(squad.score)} size="3.6rem"><b class="num" aria-hidden="true">{Math.round(squad.score)}</b></Ring>
+        <details><summary><span class="visually-hidden">Fit {Math.round(squad.score)} of 100. </span>{squad.exact ? "Straight from the source" : "The closest you own to a team from the source"}</summary>
         <dl class="stats">
           <Points label="Close to a team from the source" part={squad.parts.team} />
           {squad.parts.weakness && <Points label="Elements the enemies are weak to" part={squad.parts.weakness} />}
           <Points label={`Levels${squad.picks.some((p) => p.level === null) ? ", unknown ones count as half" : ""}`} part={squad.parts.level} />
           <Points label={`Build checks${squad.picks.some((p) => p.build === null) ? ", unknown ones count as half" : ""}`} part={squad.parts.build} />
-        </dl></details>
+        </dl></details></div>
     </div>
   );
 }

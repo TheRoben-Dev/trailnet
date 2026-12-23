@@ -86,6 +86,11 @@ export function Provenance({ source, version }: { source: SourceStatus | undefin
   );
 }
 
+/** A score from 0 to 100 as a ring around whatever is inside it. */
+export function Ring({ score, tone, size, children }: { score: number; tone?: "good" | "low" | undefined; size: string; children: ComponentChildren }): JSX.Element {
+  return <span class={`ring ${tone ?? ""}`} style={{ "--p": String(Math.round(score)), "--size": size }}>{children}</span>;
+}
+
 export function Blazes({ value, of = 5, label }: { value: number; of?: number; label: string }): JSX.Element {
   return (
     <span class="blazes" role="img" aria-label={label}>

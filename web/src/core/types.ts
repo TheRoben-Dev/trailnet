@@ -111,7 +111,7 @@ export interface GameContext<V = unknown> {
   asset(path: string | undefined): string | undefined;
 }
 export interface GamePage<V> {
-  path: string; title: string; capability: Capability; nav?: boolean; component: ComponentType<PageProps<V>>;
+  path: string; title: string; capability: Capability; nav?: boolean; /** One line for the start page. */ about?: string; component: ComponentType<PageProps<V>>;
 }
 
 /** The web half of a game module. `view` is the only place that sees unredacted data. */
@@ -122,7 +122,7 @@ export interface GameModule<V = unknown> {
   entities(files: Record<string, unknown>, facts: Facts): Entity[];
   gameVersion(files: Record<string, unknown>): string | null;
   trackers: Tracker[];
-  /** A short summary for the game's home screen. */
+  /** The module's part of the game's home screen. */
   Summary?: ComponentType<{ game: GameContext<V> }>;
   /** Extra controls on the progress page, such as marking owned characters. */
   Setup?: ComponentType<{ game: GameContext<V> }>;

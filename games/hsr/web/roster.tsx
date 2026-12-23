@@ -48,6 +48,7 @@ function Browse({ game }: { game: Game }): JSX.Element {
   return (
     <section>
       <h1>Characters</h1>
+      <p class="lead">Tap someone to see how to build them. <A to="/hsr/progress">Mark the ones you own</A></p>
       <FilterBar view={view} filters={filters} change={setFilters} />
       {view.missing.names.length + view.missing.hidden > 0 && (
         <Notice kind="warn">
@@ -55,10 +56,10 @@ function Browse({ game }: { game: Game }): JSX.Element {
         </Notice>
       )}
       <p class="muted" role="status">
-        {list.length} shown{view.hiddenCharacters > 0 && `, ${view.hiddenCharacters} beyond your trail`}. <A to="/hsr/progress">Mark the ones you own</A>
+        {list.length} shown{view.hiddenCharacters > 0 && `, ${view.hiddenCharacters} beyond your trail`}
       </p>
       <ul class="roster">{list.map((c) => <li key={c.id}><Tile c={c} /></li>)}</ul>
-      {list.length === 0 && <p class="empty">Nobody you've met fits those filters.</p>}
+      {list.length === 0 && <p class="empty">Nobody you've met fits that. Try fewer filters.</p>}
       <Credit game={game} name="resources" />
     </section>
   );
@@ -67,9 +68,9 @@ function Browse({ game }: { game: Game }): JSX.Element {
 function Tile({ c }: { c: SafeCharacter }): JSX.Element {
   return (
     <A to={`/hsr/characters/${c.id}`} class={`tile e-${c.element.toLowerCase()} ${c.owned ? "owned" : ""}`}>
-      <Picture kind="character" id={c.id} name={c.name} size={72} />
-      <span class="tile-text"><strong>{c.name}</strong><small>{c.element} · {c.path}</small>
-        <small><Stars n={c.rarity} />{c.owned && <b class="own"> Owned{c.eidolon !== undefined ? ` · E${c.eidolon}` : ""}</b>}</small></span>
+      <Picture kind="preview" id={c.id} name={c.name} size={240} morph />
+      {c.owned && <b class="own">Owned{c.eidolon !== undefined ? ` · E${c.eidolon}` : ""}</b>}
+      <span class="tile-text"><Stars n={c.rarity} /><strong>{c.name}</strong><small>{c.element} · {c.path}</small></span>
     </A>
   );
 }
@@ -88,7 +89,7 @@ export function OwnedPicker({ game }: { game: Game }): JSX.Element {
       <div class="pick">
         {sorted(view).filter((c) => matches(c, filters)).sort((a, b) => a.name.localeCompare(b.name)).map((c) => (
           <button type="button" key={c.id} aria-pressed={c.owned} onClick={() => game.set({ [ownKey(c.id)]: c.owned ? null : true })}>
-            <Picture kind="character" id={c.id} name={c.name} size={40} />{c.name}
+            <Picture kind="character" id={c.id} name={c.name} size={40} class="round" />{c.name}
           </button>
         ))}
       </div>
