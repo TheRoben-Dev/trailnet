@@ -10,6 +10,7 @@ const PATHS: Record<string, string> = {
   farming: "M5 20c0-4 2-5 5-5h4c3 0 5-1.5 5-4.5S17 6 14 6H9M9 6l3-3M9 6l3 3M5 20h.01",
   "upgrade-planner": "M4 20h4v-5H4v5ZM10 20h4V10h-4v10ZM16 20h4V5h-4v15ZM4.5 9.5 11 3M7 3h4v4",
   "pull-calculator": "M12 3l2.3 5.7L20 11l-5.7 2.3L12 19l-2.3-5.7L4 11l5.7-2.3L12 3ZM19 17v4M17 19h4",
+  "pull-planner": "M5 5.5h14v14H5v-14ZM5 10h14M9 3v4M15 3v4M9 14.8l2 2 4-4",
   guides: "M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13",
   progress: "M6 21V4M6 5c4-2.5 7 2.5 12 0v9c-5 2.5-8-2.5-12 0",
   "account-import": "M12 4v10M8 10.5l4 4 4-4M5 19.5h14",

@@ -95,6 +95,39 @@ test("the calculator answers from the numbers entered, offline", async ({ contex
   await expect(page.locator("body")).not.toContainText(/[€$£]\s?\d|top.?up/i);
 });
 
+test("the planner spreads pulls over banners, offline, and keeps hidden names hidden", async ({ context, request }) => {
+  const p = await profile(request, "Planner", { hsr: { ...MIDWAY, "warp/passes": 200, "plan/daily": 0 } });
+  const page = await openAs(context, p);
+  await page.clock.setFixedTime("2026-12-24T12:00:00Z");
+  await visit(page, "/hsr/pulls");
+  await context.setOffline(true);
+  await expect(page.getByText("Your plan is empty")).toBeVisible();
+  await page.getByRole("group", { name: "Characters", exact: true }).getByRole("button").first().click();
+  const goals = page.locator(".goal");
+  await expect(goals).toHaveCount(1);
+  await expect(goals.first().locator(".goal-chance")).toContainText("100%");
+  // Two banners that end together can change places, also when only one of them comes from a notice.
+  await page.getByRole("button", { name: /\(soon\)$/ }).click();
+  const last = goals.nth(1).getByRole("heading"), moved = await last.textContent();
+  await goals.nth(1).getByRole("button", { name: /^Pull for / }).click();
+  await expect(goals.first().getByRole("heading")).toHaveText(moved!);
+  await goals.first().getByRole("button", { name: /^Remove / }).click();
+  await expect(goals).toHaveCount(1);
+  await page.getByText("Add one that isn't announced yet").click();
+  await page.getByLabel("Name, if you like").fill("My favourite");
+  await page.locator(".plan-choose").getByLabel("Pull by").fill("2027-03-01");
+  await page.getByRole("button", { name: "Add to plan" }).click();
+  await expect(goals).toHaveCount(2);
+  await expect(goals.nth(1)).toContainText("My favourite");
+  await expect(goals.nth(1).locator(".goal-chance")).not.toContainText("100%");
+  await expect(page.locator(".outcome")).toContainText("chance of everything in your plan");
+  await goals.nth(1).getByLabel("Extra jade").fill("32000");
+  await expect(page.locator(".outcome .chance")).toContainText("100%");
+  await expect(page.locator("main")).not.toContainText("Summeretto");
+  await page.getByRole("button", { name: "Remove My favourite from the plan" }).click();
+  await expect(goals).toHaveCount(1);
+});
+
 test("teams come from owned characters, follow choices and name nobody hidden", async ({ context, request }) => {
   const mine = Object.fromEntries(["1001", "1002", "1003", "1005", "1013", "1105"].map((id) => [`own/${id}`, true]));
   const p = await profile(request, "Teams", { hsr: mine });
@@ -154,15 +187,15 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
   await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
 });
 
-const PAGES = ["/", "/settings", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
-  "/hsr/gear/set-117", "/hsr/warps", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
+const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
+  "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001"];
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) {
   test(`${name}: every page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const showcase = hsr.showcase as Parameters<typeof import("../../games/hsr/web/showcase").pack>[0];
     const { pack } = await import("../../games/hsr/web/showcase");
-    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, ...pack(showcase) }, lanternfall: finished(lantern.progress, "arrive") });
+    const p = await profile(request, "Axe", { hsr: { ...MIDWAY, "own/1308": true, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2, ...pack(showcase) }, lanternfall: finished(lantern.progress, "arrive") });
     const page = await openAs(context, p);
     for (const path of PAGES) {
       await visit(page, path);

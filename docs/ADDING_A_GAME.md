@@ -15,7 +15,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 
 ## game.json
 
-`id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`,
+`id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
 `farming`, `upgrade-planner`, `team-builder`, `news`, `guides`, `progress`. The app shows only pages whose capability is listed.
 
 ## The server half
@@ -29,6 +29,9 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 - `account(client, id)`: looks up a public account. The core adds caching, one request at a time, and back-off. Raise `AccountError`
   for answers the player should see.
 - `assets(sources)`: image names and where to download them. Use neutral ids as names, never titles.
+- `reminders(files, player)`: everything with a date that a player may want to hear about, as a list of `Reminder`. The core picks
+  what is due and sends it. `player.see(requirement)` follows the same rules as in the web half. A name is sent as it is, so use a
+  neutral one, or leave the entry out, when it refuses.
 
 A `progress` file lists points and chapters:
 
@@ -48,6 +51,7 @@ points:
   Pages get its result and nothing else.
 - `entities(files, facts)`: things guides can link to and search can find, each with its own requirement.
 - `pages`: each one's `capability` also picks its icon (`web/src/core/icons.tsx`), and `about` is its line on the start page.
+- `reminders`: the kinds the server half can remind of, each with a switch under Settings. `Marks` is for things the player picks one by one.
 - `trackers`, and optionally `Summary` for the game's home and `Setup` for the progress page.
 
 Store a player's facts with `game.set({ key: value })`. They're kept apart per game and synced. Use the theme's CSS variables

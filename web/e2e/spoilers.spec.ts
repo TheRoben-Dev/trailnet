@@ -22,6 +22,7 @@ function secrets(facts: Facts): string[] {
     ...Object.values(roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...Object.values(roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...gear.flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
+    ...(hsr.banners as { name?: string; req?: Req }[]).filter((b) => b.name && b.req && !see(b.req, "roster")).map((b) => b.name!),
     ...closed.map((p) => p.title).filter((t) => t.length > 5 && ![...open].some((o) => o.includes(t))),
     ...hsr.guides.guides.filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
   ];
@@ -72,12 +73,12 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
   });
 
   test(`${name} profile: no hidden Star Rail names`, async ({ context, request }) => {
-    const p = await profile(request, name, { hsr: { ...hsrFacts } });
+    const p = await profile(request, name, { hsr: { ...hsrFacts, "plan/goal/b480-robin": 1, "plan/goal/b480-ellen": 2 } });
     const page = await openAs(context, p);
     const hidden = secrets(hsrFacts);
     let seen = "";
     const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
-      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
+      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
     for (const path of paths) {
       await visit(page, `/hsr${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });

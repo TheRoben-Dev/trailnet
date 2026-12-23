@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 from starlette.applications import Starlette
@@ -25,6 +26,8 @@ from .config import Config
 from .db import MAX_NAME, Store
 from .files import read_json, write_bytes
 from .games import AccountError, Game, load_games
+from .push import Gone, PushError, Sender, Target, new_key, valid_target
+from .reminders import Reminders
 from .sync import published_root
 
 log = logging.getLogger("trailnet.app")
@@ -170,6 +173,8 @@ def create_app(config: Config | None = None) -> Starlette:
     games = {g.id: g for g in load_games(config.games)}
     accounts = Accounts(games, config.user_agent)
     published = published_root(config.data)
+    sender = Sender(store.push_key(new_key), accounts.client)
+    reminders = Reminders(config, store, games, sender)
 
     def data_index() -> dict[str, Any]:
         index: dict[str, Any] = read_json(published / "index.json", {"games": {}, "generatedAt": None})
@@ -275,6 +280,39 @@ def create_app(config: Config | None = None) -> Starlette:
         except AccountError as error:
             return problem(error.code, error.status, retryAfter=error.retry_after)
 
+    async def push_key(_: Request) -> Response:
+        return fresh({"key": sender.public})
+
+    def target_in(value: dict[str, Any]) -> Target:
+        fields = [value.get(k) for k in ("endpoint", "p256dh", "auth")]
+        if not all(isinstance(f, str) for f in fields) or not valid_target(target := Target(*map(str, fields))):
+            raise HTTPException(400, "invalid_device")
+        return target
+
+    async def push_device(request: Request) -> Response:
+        value = await body(request)
+        if request.path_params["action"] == "remove":
+            writable()
+            await asyncio.to_thread(store.remove_device, str(value.get("endpoint")))
+            return fresh({})
+        target = target_in(value)
+        if request.path_params["action"] == "test":
+            try:
+                await sender.send(target, {"title": "Reminders work", "body": "This is what they look like on this device.", "url": "/settings/reminders"}, 300)
+            except PushError as error:
+                return problem("push_gone" if isinstance(error, Gone) else "push_failed", 502)
+            return fresh({})
+        if request.path_params["action"] != "save":
+            return problem("not_found", 404)
+        zone, profile = value.get("timezone"), value.get("profile")
+        try:
+            ZoneInfo(str(zone))
+        except (ValueError, OSError, KeyError):
+            return problem("invalid_timezone", 400)
+        writable()
+        saved = await asyncio.to_thread(store.save_device, target.endpoint, str(profile), target.p256dh, target.auth, str(zone), int(time.time()))
+        return fresh({}) if saved else problem("no_profile", 404)
+
     async def updates(_: Request) -> Response:
         auto = await asyncio.to_thread(lambda: read_text(config.control / "auto-update") != "off")
         pending = [n for n in ("check", "update") if (config.control / f"request-{n}").exists()]
@@ -334,7 +372,9 @@ def create_app(config: Config | None = None) -> Starlette:
 
     @asynccontextmanager
     async def lifespan(_: Starlette) -> AsyncIterator[None]:
+        loop = asyncio.create_task(reminders.run())
         yield
+        loop.cancel()
         await accounts.client.aclose()
 
     Handler = Callable[[Request], Awaitable[Response]]
@@ -344,6 +384,8 @@ def create_app(config: Config | None = None) -> Starlette:
         ("/api/profiles/{id}", delete_profile, ["DELETE"]),
         ("/api/profiles/{id}/exchange", exchange, ["POST"]),
         ("/api/games/{game}/account/{account}", account, ["GET"]),
+        ("/api/push", push_key, ["GET"]),
+        ("/api/push/{action}", push_device, ["POST"]),
         ("/api/updates", updates, ["GET"]),
         ("/api/updates/auto", set_auto, ["POST"]),
         ("/api/updates/{action}", request_update, ["POST"]),

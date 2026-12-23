@@ -15,7 +15,7 @@ announced for 2026-12-23.
 | Player showcase | Enka.Network, then Mihomo | on request | Enka works, Mihomo see "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
 | News and events | HoYoverse's in-game notice board | `news` | Works, no stated terms |
-| Current banners and dates | HoYoverse announcements, entered by hand | repo file | No automatic source |
+| Current banners and dates | The game's own notice board | every sync | Works |
 
 ## Mar-7th/StarRailRes
 
@@ -130,12 +130,20 @@ setting labelled community estimate. The often quoted 78.125% for light cones ha
 
 ## Banners
 
-There is no automatic source I'm willing to use. The client tables list banners with empty dates, HoYoverse's
-announcement pages load their text from an undocumented API, and the rest are guide sites. The first half of 4.8 was
-checked against the in-game notice on 2026-12-23. The second half comes from a secondary report of the official preview, and
-the file says so. So banners are a small file,
-`games/hsr/content/banners.yaml`, taken from HoYoverse's announcements and shipped with releases. A local file on the
-server can update it at once. The notice board below has the same dates, but only as text, so it isn't read into the calculator yet. Expired and missing banners are labelled, and the calculator works without any.
+Read from the game's own notice board, described below, by `games/hsr/server/warps.py`:
+
+- **Event warps** have a table with the period and the featured 5-star character or light cone.
+- **Collaboration warps** without an end are described in a sentence. They're listed with no end date.
+- **Which counter:** a warp counts as a collaboration warp only if the notice calls it one. The 4.8 warps with Ellen and Astra Yao
+  are ordinary event warps and share the normal counter, as their notice says.
+- **Kept after the notice is gone:** the first phase's notice disappears when the second starts, but some of its banners run on.
+  The sync remembers those until they end, and keeps a banner's id when its dates move.
+- **Names we don't have yet** stay hidden until the newest known story is finished, as in the news.
+
+The notice for a phase usually appears only shortly before it. `games/hsr/content/banners.yaml` can hold what has been announced earlier,
+taken by hand. The second half of 4.8 is there, from a secondary report of the official preview, and the file says so. The notice
+replaces it as soon as it's out. A local file on the server wins over both. The client tables list banners with empty dates, and
+the rest are guide sites, so neither is used.
 
 ## News and events
 

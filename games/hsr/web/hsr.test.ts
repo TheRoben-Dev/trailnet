@@ -200,6 +200,20 @@ describe("farm next", () => {
   });
 });
 
+describe("banners", () => {
+  it("hides names that aren't in the data until the newest story, or until revealed", () => {
+    const shark = (v: View) => v.banners.find((b) => b.news === "1433" && b.kind === "cone")!;
+    expect(shark(view(MIDWAY)).name).toEqual({ t: "hidden", key: `cone:${shark(view(MIDWAY)).id}` });
+    expect(shark(view(MIDWAY, [`cone:${shark(view(MIDWAY)).id}`])).name).toBe("No Shifts on Rainy Days");
+    expect(shark(view(DONE)).name).toBe("No Shifts on Rainy Days");
+  });
+  it("has light cones, and warps without an end", () => {
+    const { banners } = view(DONE);
+    expect(banners.find((b) => b.featured === "23063")).toMatchObject({ kind: "cone", type: "cone", to: "2027-01-13T10:59:00Z" });
+    expect(banners.filter((b) => b.to === null).every((b) => b.type.startsWith("collab"))).toBe(true);
+  });
+});
+
 describe("news", () => {
   const news = (facts: Facts, revealed: string[] = [], shown?: { story: boolean; roster: boolean }): News => view(facts, revealed, shown).news!;
   const notice = (n: News, id: string): NewsItem => n.items.find((i) => i.id === id)!;

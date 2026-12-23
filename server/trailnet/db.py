@@ -10,7 +10,7 @@ import json
 import sqlite3
 import time
 import uuid
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -30,6 +30,17 @@ MIGRATIONS: list[str] = [
     CREATE INDEX facts_seq ON facts(profile_id, seq);
     CREATE TABLE counter (id INTEGER PRIMARY KEY CHECK (id = 1), seq INTEGER NOT NULL);
     INSERT INTO counter VALUES (1, 0);
+    """,
+    """
+    CREATE TABLE push_key (id INTEGER PRIMARY KEY CHECK (id = 1), key TEXT NOT NULL);
+    CREATE TABLE push_devices (
+      endpoint TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id), p256dh TEXT NOT NULL,
+      auth TEXT NOT NULL, timezone TEXT NOT NULL, last_run INTEGER NOT NULL
+    ) WITHOUT ROWID;
+    CREATE TABLE push_told (
+      endpoint TEXT NOT NULL REFERENCES push_devices(endpoint) ON DELETE CASCADE, key TEXT NOT NULL,
+      until INTEGER NOT NULL, PRIMARY KEY (endpoint, key)
+    ) WITHOUT ROWID;
     """,
 ]
 SCHEMA = len(MIGRATIONS)
@@ -125,6 +136,58 @@ class Store:
         with self.session() as con, transaction(con):
             con.execute("UPDATE profiles SET deleted = 1 WHERE id = ?", (profile_id,))
             con.execute("DELETE FROM facts WHERE profile_id = ?", (profile_id,))
+            con.execute("DELETE FROM push_devices WHERE profile_id = ?", (profile_id,))
+
+    def facts(self, profile_id: str) -> dict[str, dict[str, Any]]:
+        """Every fact that is set, by game."""
+        out: dict[str, dict[str, Any]] = {}
+        with self.session() as con:
+            for r in con.execute("SELECT game, key, value FROM facts WHERE profile_id = ?", (profile_id,)):
+                if (value := json.loads(r["value"])) is not None:
+                    out.setdefault(r["game"], {})[r["key"]] = value
+        return out
+
+    def push_key(self, new: Callable[[], str]) -> str:
+        """Devices sign up with this key, so it is made once and kept with the profiles, backups included."""
+        with self.session() as con, transaction(con):
+            row = con.execute("SELECT key FROM push_key").fetchone()
+            if row is None:
+                con.execute("INSERT INTO push_key VALUES (1, ?)", (new(),))
+                row = con.execute("SELECT key FROM push_key").fetchone()
+            return str(row["key"])
+
+    def save_device(self, endpoint: str, profile_id: str, p256dh: str, auth: str, timezone: str, now: int) -> bool:
+        """A device gets reminders for one profile. False if that profile is gone."""
+        with self.session() as con, transaction(con):
+            if con.execute("SELECT 1 FROM profiles WHERE id = ? AND deleted = 0", (profile_id,)).fetchone() is None:
+                return False
+            con.execute("DELETE FROM push_devices WHERE endpoint = ? AND profile_id != ?", (endpoint, profile_id))
+            con.execute(
+                "INSERT INTO push_devices VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET"
+                " p256dh = excluded.p256dh, auth = excluded.auth, timezone = excluded.timezone",
+                (endpoint, profile_id, p256dh, auth, timezone, now),
+            )
+            return True
+
+    def remove_device(self, endpoint: str) -> None:
+        with self.session() as con:
+            con.execute("DELETE FROM push_devices WHERE endpoint = ?", (endpoint,))
+
+    def devices(self) -> list[dict[str, Any]]:
+        with self.session() as con:
+            return [dict(r) for r in con.execute("SELECT * FROM push_devices")]
+
+    def told(self, endpoint: str) -> set[str]:
+        with self.session() as con:
+            return {r["key"] for r in con.execute("SELECT key FROM push_told WHERE endpoint = ?", (endpoint,))}
+
+    def tell(self, endpoint: str, now: int, keys: dict[str, int]) -> None:
+        """Remembers a finished round and what was in it, until each of those has passed."""
+        with self.session() as con, transaction(con):
+            found = con.execute("UPDATE push_devices SET last_run = ? WHERE endpoint = ?", (now, endpoint)).rowcount
+            con.execute("DELETE FROM push_told WHERE until < ?", (now,))
+            if found:
+                con.executemany("INSERT OR REPLACE INTO push_told VALUES (?, ?, ?)", [(endpoint, k, t) for k, t in keys.items()])
 
     def exchange(
         self, profile_id: str, since: int, facts: list[dict[str, Any]], clock_offset: int = 0

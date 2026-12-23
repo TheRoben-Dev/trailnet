@@ -265,7 +265,7 @@
       &::before { border-radius: 1.1rem; }
     }
   }
-  @media (48rem < width < 72rem) { .tabs a .icon { display: none; } }
+  @media (48rem < width < 88rem) { .tabs a .icon { display: none; } }
   @media (max-width: 26rem) { .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
 }
 

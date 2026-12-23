@@ -40,6 +40,24 @@ Never use `tailscale funnel`, because that puts it on the public internet. HTTPS
 Open `https://<server>.<tailnet>.ts.net` and install it: on Android and desktop Chrome or Edge from the address bar or
 menu, on iPhone with Share, then Add to Home Screen.
 
+## Reminders
+
+Notifications work over the tailnet address as it is. Only two connections leave the tailnet:
+
+- The server posts each notification to the push service of the device's browser: `fcm.googleapis.com` (Chrome, Edge, Android),
+  `*.push.apple.com` (Safari, iPhone, iPad), `*.push.services.mozilla.com` (Firefox) or `*.notify.windows.com`. It has to be
+  able to reach those over HTTPS, and it never posts anywhere else.
+- The push service delivers it, so it arrives even when Tailscale is off on the phone. Opening it then shows the copy of the
+  app saved on the device.
+
+A push service can see your server's IP address, which device a message is for, when it's sent and how large it is. It also
+sees the address of the TrailNet repository, because Apple requires a contact. The text is encrypted for the device
+(RFC 8291). Nothing is sent for a device until someone switches reminders on there.
+
+On iPhone and iPad, TrailNet has to be on the Home Screen first. The server's key is in the profile database, so a restored
+backup keeps every device signed up. A server set up from nothing makes a new key, and each device signs up again by
+itself the next time the app is opened on it.
+
 ## Settings
 
 Edit `/etc/trailnet/trailnet.env`. Changes apply at the next tick. A new port also needs
@@ -109,7 +127,7 @@ update (`update-...`) with the command above.
 
 Files under `/etc/trailnet/overrides/<game>/` are laid over the ones in `games/<game>/content/`, and the app labels what came
 from them. An invalid file is ignored and reported. They are read at the next sync, or right away with
-`trailnetctl sync`. For example, a banner that isn't in a release yet:
+`trailnetctl sync`. For example, a banner that the game's notices don't have yet:
 
 ```yaml
 # /etc/trailnet/overrides/hsr/banners.yaml   A list replaces the whole list

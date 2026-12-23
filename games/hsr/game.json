@@ -1,7 +1,7 @@
 {
   "id": "hsr",
   "name": "Honkai: Star Rail",
-  "capabilities": ["roster", "build-check", "account-import", "pull-calculator", "farming", "upgrade-planner", "team-builder", "news", "guides", "progress"],
+  "capabilities": ["roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder", "news", "guides", "progress"],
   "theme": { "accent": "#a8b9ff" },
   "notice": "Honkai: Star Rail, its names and its images are property of COGNOSPHERE."
 }

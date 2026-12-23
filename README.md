@@ -8,6 +8,8 @@ added without changing the core.
 - **Upgrades:** what a character still needs for the level and traces you want, and the Trailblaze Power it takes.
 - **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
+- **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
+- **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
 It runs on your own server, is reachable only inside your tailnet, and keeps its data and itself up to date.
