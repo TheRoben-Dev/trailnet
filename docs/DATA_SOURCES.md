@@ -9,7 +9,7 @@ announced for 2026-12-23.
 | Build weights, sets, main stats, teams | fribbels/hsr-optimizer | `builds` | Works |
 | Missions, order, prerequisites | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
 | Enemy weaknesses, endgame cycles | Dimbreath/turnbasedgamedata (GitLab) | `activities` | Works |
-| Player showcase | Enka.Network, then Mihomo | on request | See "Not tested live" |
+| Player showcase | Enka.Network, then Mihomo | on request | Enka works, Mihomo see "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
 | News and events | HoYoverse's in-game notice board | `news` | Works, no stated terms |
 | Current banners and dates | HoYoverse announcements, entered by hand | repo file | No automatic source |
@@ -150,7 +150,8 @@ under Notices: version notes, events, warps and mission descriptions.
 
 ## Not tested live
 
-- **Showcase import:** the environment TrailNet was built in couldn't reach Enka.Network or Mihomo. The import is
-  tested with a made-up response in the documented shape.
+- **Mihomo:** it only answered "Queue timeout" on 2026-12-22 and 2026-12-23, so the fallback has only run on saved answers.
+  Enka.Network works: on 2026-12-23 a real showcase of eight characters imported completely, and all 240 relic stats
+  matched the values Enka calculates itself.
 - **The optimizer's file list:** the build environment couldn't use GitHub's API for that repository. The "Live sources" workflow
   on GitHub runs the complete sync against every real source, weekly and after each change to an adapter.

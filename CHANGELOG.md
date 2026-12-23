@@ -10,6 +10,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - On phones, a game's pages sit in a bar at the bottom of the screen.
 - The start pages show what to do next, and the build check sums up each character in a sentence.
 - A News page with the game's own notices, and every event with the time it has left. Story you haven't reached stays hidden.
+- The showcase import is checked against a real account.
 
 ## 0.1.0 (2026-12-22)
 

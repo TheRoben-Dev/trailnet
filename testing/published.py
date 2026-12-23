@@ -27,5 +27,6 @@ files["guides"] = {"guides": compile_guides([game.content / "guides"], game.id, 
 if game.id == "hsr":
     files["overrides"] = {}
     account = sys.modules[game.server.account.__module__]
-    files["showcase"] = {**account.enka(read("showcase-made-up")).data, "fetchedAt": "2026-12-22T12:00:00Z", "stale": False}
+    for key, name in {"showcase": "showcase-made-up", "realShowcase": "showcase-real"}.items():
+        files[key] = {**account.enka(read(name)).data, "fetchedAt": "2026-12-22T12:00:00Z", "stale": False}
 sys.stdout.buffer.write(dumps(json.loads(dumps(files))))
