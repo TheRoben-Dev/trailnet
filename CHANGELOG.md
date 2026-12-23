@@ -16,6 +16,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   machine with keys, tape and block meters, Red Dead Redemption 2 a survey map with red paint and notices on old paper, and Fortnite a loading
   screen with slanted blue bands and yellow buttons.
 - In the build check, a score no longer covers the "Finished" label.
+- A new icon: a potion. If TrailNet is on your home screen, remove it and add it again to see it there.
 
 ## 0.8.0 (2026-12-23)
 
