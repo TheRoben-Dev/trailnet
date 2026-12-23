@@ -8,6 +8,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   target you pick. A few characters come with one from the source. A missed target costs points and shows up in Fix first.
 - Build history: each refresh that changes something keeps the version before it. The build check shows how the score moved
   and which relics did it.
+- Teams keeps showing the current endgame cycle when the game data already lists several later ones.
 
 ## 0.2.1 (2026-12-23)
 
