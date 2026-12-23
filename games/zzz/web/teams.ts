@@ -45,6 +45,7 @@ interface Member { c: SafeCharacter; job: Job; level: number | null; build: numb
 const levelShare = (m: Member): number => (m.level === null ? 0.5 : Math.min(1, m.level / MAX_LEVEL));
 const buildShare = (m: Member): number => (m.build === null ? 0.5 : m.build / 100);
 
+const ORDER = Object.keys(JOBS) as Job[];
 interface Trio { all: [Member, Member, Member]; score: number }
 
 export class Planner {
@@ -65,7 +66,10 @@ export class Planner {
       for (const lead of this.members) {
         if (lead.job !== "damage") continue;
         this.members.forEach((a, i) => {
-          if (a !== lead) for (const b of this.members.slice(i + 1)) if (b !== lead) out!.push({ all: [lead, a, b], score: total(parts([lead, a, b], weak)) });
+          if (a !== lead) for (const b of this.members.slice(i + 1)) if (b !== lead) {
+            const all: Trio["all"] = ORDER.indexOf(a.job) <= ORDER.indexOf(b.job) ? [lead, a, b] : [lead, b, a];
+            out!.push({ all, score: total(parts(all, weak)) });
+          }
         });
       }
       // Squads often tie. Then an S-Rank goes first.

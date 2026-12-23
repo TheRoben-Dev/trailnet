@@ -69,7 +69,8 @@ def agent(a: dict[str, Any]) -> dict[str, Any]:
         "id": str(a["Id"]), "level": int(a["Level"]), "ascension": max(0, int(a.get("PromotionLevel", 1)) - 1), "eidolon": mindscape,
         "core": int(a.get("CoreSkillEnhancement") or 0),
         "cone": {
-            "id": str(engine["Id"]), "level": int(engine["Level"]), "ascension": int(engine.get("BreakLevel") or 0), "rank": int(engine.get("UpgradeLevel") or 1),
+            "id": str(engine["Id"]), "level": int(engine["Level"]), "ascension": int(engine.get("BreakLevel") or 0),
+            "rank": int(engine.get("UpgradeLevel") or 1),
         } if engine and engine.get("Id") else None,
         "skills": {str(s["Index"]): int(s["Level"]) for s in skills(a.get("SkillLevelList"))},
         "discs": [disc(d["Slot"], d["Equipment"]) for d in a.get("EquippedList") or [] if d.get("Equipment")],

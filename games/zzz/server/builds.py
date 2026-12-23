@@ -23,7 +23,8 @@ KNOWN: dict[str, list[tables.Row]] = {
          "slot5": [31703, 12102], "slot6": [12102], "main": [32500, 31000], "other": [32500, 32700]},
     ],
     SKILLS: [{"agent": 1011, "first": [5, 1], "second": [0, 3], "third": [2, 6]}],
-    AGENTS: [{"agent": 1021, "camp": 1, "code": "Tsubaki", "name": "Avatar_Female_Size01_Tsubaki"}, {"agent": 1191, "camp": 2, "code": "Ellen", "name": "Avatar_Female_Size02_Ellen"}],
+    AGENTS: [{"agent": 1021, "camp": 1, "code": "Tsubaki", "name": "Avatar_Female_Size01_Tsubaki"},
+             {"agent": 1191, "camp": 2, "code": "Ellen", "name": "Avatar_Female_Size02_Ellen"}],
     CAMPS: [{"camp": 1, "name": "CampGentleHouse"}, {"camp": 2, "name": "CampVictoriaHousekeepingCo."}],
 }
 SPECIALTIES = ("Attack", "Stun", "Anomaly", "Support", "Defense", "Rupture", "Armorer")

@@ -44,8 +44,8 @@ def fetch(client: httpx.Client, previous: dict[str, Any] | None) -> dict[str, An
 
 
 def normalize(raw: dict[str, Any]) -> dict[str, Any]:
-    text = raw["locs"]["en"]
     try:
+        text = raw["locs"]["en"]
         agents = {}
         for aid, a in raw["avatars"].items():
             kinds = a["ElementTypes"]

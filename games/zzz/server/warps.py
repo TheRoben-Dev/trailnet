@@ -6,7 +6,6 @@ from datetime import UTC, datetime
 from typing import Any
 
 import httpx
-from trailnet_shared import notices
 from trailnet_shared.banners import merge, remember
 from trailnet_shared.notices import validate
 

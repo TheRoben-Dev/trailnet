@@ -3,7 +3,7 @@ import { finished, published, seeFor } from "../tests/data";
 import type { Facts, Req } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 const EVERY = [...new Set([...markers(JSON.stringify(lantern))])].sort();
 const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-002", "/progress"].map((p) => `/lanternfall${p}`);
@@ -89,6 +89,37 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     expect(hidden.filter((n) => text.includes(n.toLowerCase()))).toEqual([]);
     expect(text.includes("acheron")).toBe(name === "finished");
     if (name !== "finished") expect(hidden.length).toBeGreaterThan(50);
+  });
+}
+
+const chapters = zzz.progress.points.map((p) => p.id);
+for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40601")], ["finished", finished(zzz.progress, ...chapters)]] as [string, Facts][]) {
+  test(`${name} profile: no hidden Zenless Zone Zero names`, async ({ context, request }) => {
+    const { characters, cones, sets } = zzz.roster as Roster, see = seeFor(zzz.progress, facts);
+    const items = (zzz.upgrades as { items: Record<string, { name: string; req?: Req }> }).items;
+    const goals = Object.fromEntries((zzz.banners as { id: string }[]).map((b, i) => [`plan/goal/${b.id}`, i + 1]));
+    const page = await openAs(context, await profile(request, name, { zzz: { ...facts, ...goals } }));
+    const hidden = [
+      ...[characters, cones].flatMap((t) => Object.values(t).filter((x) => x.req && !see(x.req, "roster")).map((x) => x.name)),
+      ...[sets, items].flatMap((t) => Object.values(t).filter((x) => x.req && !see(x.req)).map((x) => x.name)),
+    ];
+    let seen = "";
+    for (const path of ["", "/agents", "/agents/1191", "/agents/1371", "/agents/1601", "/gear/set-32500", "/gear/set-33100", "/gear/cone-14137", "/check", "/farm", "/teams", "/upgrades/1191", "/upgrades/1371", "/warps", "/pulls", "/news",
+      "/progress", "/guides", ...zzz.guides.guides.map((g) => `/guides/${g.id}`)]) {
+      await visit(page, `/zzz${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      seen += await everything(page);
+    }
+    seen += await search(page, hidden.slice(0, 80));
+    // Names the player may see can hold a hidden one, like Shining Aria. And search covers Star Rail, which has two of the agents as guests.
+    const open = [...Object.values(sets).filter((s) => !s.req || see(s.req)), ...Object.values(roster.characters).filter((c) => !c.req)].map((x) => x.name).filter((n) => hidden.some((h) => n.includes(h)));
+    const text = open.reduce((all, n) => all.replaceAll(n, ""), seen.replaceAll("&amp;", "&"));
+    expect(open.length).toBeLessThan(4);
+    // Names are matched as whole words, because some are ordinary words or part of another agent's name.
+    const said = (n: string): boolean => new RegExp(`(?<![\\p{L}\\p{N}])${n.replace(/[.*+?^$()|[\]{}\\/]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u").test(text);
+    expect(hidden.filter(said)).toEqual([]);
+    expect(said("Yixuan")).toBe(name === "finished");
+    if (name !== "finished") expect(hidden.length).toBeGreaterThan(30);
   });
 }
 

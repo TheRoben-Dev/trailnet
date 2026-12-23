@@ -6,18 +6,35 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import sys
 import tempfile
 from pathlib import Path
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / "games/hsr/server/tests/fixtures"
+# The module with each game's saved data. The made-up showcase is next to it.
+SAVED = {"hsr": "saved", "zzz": "zzz_saved"}
 VENV = ROOT / ".venv/bin/python"
 if VENV.exists() and Path(sys.prefix) != ROOT / ".venv":
     os.execv(VENV, [str(VENV), *sys.argv])
 sys.path.insert(0, str(ROOT / "server"))
+
+
+def stub_lookup(account: ModuleType, showcase: dict[str, object]) -> None:
+    """A UID from 700000002 to 700000005 gets an answer of its own, and any other the made-up showcase."""
+    empty = {"ttl": 60, "detailInfo": {"uid": 700000002, "level": 30}, "PlayerInfo": {"SocialDetail": {"ProfileDetail": {"Uid": 700000002, "Level": 30}}}}
+    failures = {"700000003": ("not_found", 404, 300), "700000004": ("unavailable", 502, 120), "700000005": ("rate_limited", 429, 120)}
+
+    async def get(client: object, url: str) -> dict[str, object]:
+        uid = url.rsplit("/", 1)[1]
+        if uid in failures:
+            raise account.AccountError(*failures[uid])
+        return empty if uid == "700000002" else showcase
+
+    account.get = get
 
 
 def main() -> None:
@@ -27,7 +44,8 @@ def main() -> None:
     if len(sys.argv) <= 2:
         games_dir = state / "games"
         games_dir.mkdir()
-        (games_dir / "hsr").symlink_to(ROOT / "games/hsr")
+        for name in SAVED:
+            (games_dir / name).symlink_to(ROOT / "games" / name)
         (games_dir / "lanternfall").symlink_to(ROOT / "testing/games/lanternfall")
         os.environ["TRAILNET_GAMES"] = str(games_dir)
         os.environ.setdefault("TRAILNET_STATIC", str(ROOT / "web/dist-e2e"))
@@ -42,33 +60,18 @@ def main() -> None:
     config = Config.load()
     migrate(config.db)
     games = load_games(config.games)
-    hsr = next((g for g in games if g.id == "hsr"), None)
-    if hsr:
+    for game in games:
+        if game.id not in SAVED:
+            continue
+        tests = ROOT / "games" / game.id / "server/tests"
         if len(sys.argv) <= 2:
-            sys.path.insert(0, str(FIXTURES.parent))
-            from saved import inputs
-
-            root = config.data / "sources" / "hsr"
-            for name, value in inputs(hsr).items():
+            sys.path.insert(0, str(tests))
+            root = config.data / "sources" / game.id
+            for name, value in importlib.import_module(SAVED[game.id]).inputs(game).items():
                 write_json(root / f"{name}.json", value)
             stamp = {"ok": True, "error": None, "syncedAt": now_iso(), "checkedAt": now_iso()}
-            write_json(root / "status.json", {s.name: stamp for s in hsr.server.sources})
-        account = sys.modules[hsr.server.account.__module__]
-        AccountError = account.AccountError
-        showcase = json.loads((FIXTURES / "showcase-made-up.json").read_text())
-
-        async def get(client: object, url: str) -> dict[str, object]:
-            uid = url.rsplit("/", 1)[1]
-            if uid == "700000002":
-                return {"detailInfo": {"uid": 700000002, "level": 30}, "ttl": 60}
-            failures = {
-                "700000003": ("not_found", 404, 300), "700000004": ("unavailable", 502, 120), "700000005": ("rate_limited", 429, 120),
-            }
-            if uid in failures:
-                raise AccountError(*failures[uid])
-            return showcase
-
-        account.get = get
+            write_json(root / "status.json", {s.name: stamp for s in game.server.sources})
+        stub_lookup(sys.modules[game.server.account.__module__], json.loads((tests / "fixtures/showcase-made-up.json").read_text()))
     if not publish(config, games):
         raise SystemExit("the fixtures could not be published")
 
