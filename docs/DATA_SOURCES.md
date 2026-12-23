@@ -574,7 +574,7 @@ Checked on 2026-12-23. The last content update was Monument of Triumph, on 2026-
 - **License:** Bungie's terms for its API. The texts and pictures are Bungie's, so each server downloads its own. The fixture has invented lore.
 - The table of items alone is about 200 MB. Tables are read row by row, and only when the manifest's version changed.
 - **Weapons:** the newest version of each name. Left out: older versions, the Adept and Timelost ones, and those that always have the same perks.
-- **Gaps:** about half of the weapons have no source in the tables. Where the game shows a rule instead of a source, TrailNet shows nothing. Triumphs that the game keeps
+- **Gaps:** about 230 of the weapons have no source in the tables. Where the game shows a rule instead of a source, TrailNet shows nothing. Triumphs that the game keeps
   secret are counted, and shown when the player asks.
 
 ## A player, and this week
