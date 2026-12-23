@@ -58,8 +58,8 @@
       font: 400 1.12rem/1 var(--head); background: #26170f padding-box; border: 6px solid transparent; border-image: url("./slot.svg") 2 fill / 6px stretch; overflow-wrap: anywhere; &:hover { filter: brightness(1.2); } }
     .sdv-things .got :is(a, button) { border-image-source: url("./slot-done.svg"); background-color: #e9a24c; color: var(--paper-ink); }
 
-    /* Square like everything else. It fills from the top. */
-    .ring::before { border-radius: 0; }
+    /* A square frame, like everything else. It fills from the top. */
+    .ring::before { border-radius: 0; padding: var(--band, .6rem); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 
     .brand { font-size: 1.9rem; font-weight: 400; }
     .top .search-open.search-open.search-open { font-size: 1.1rem; }

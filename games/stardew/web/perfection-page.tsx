@@ -20,7 +20,7 @@ export function PerfectionPage({ game }: PageProps<View>): JSX.Element {
       <h1>Perfection</h1>
       <p class="lead">The long run, weighed the way the game weighs it.</p>
       <div class="panel aims-top"><Ring score={view.percent} size="6.5rem"><b class="num">{Math.floor(view.percent)}%</b></Ring>
-        <div><h2>{view.percent >= 100 ? "Perfect" : next ? `Most to gain: ${next.name.toLowerCase()}` : "Nearly there"}</h2><p class="muted">{next ? `${next.about}. It counts for ${next.weight}% in all.` : "What's left is beyond your trail for now."}</p></div></div>
+        <div><h2>{view.percent >= 100 ? "Perfect" : next ? `Next up: ${next.name.toLowerCase()}` : "Nearly there"}</h2><p class="muted">{next ? `${next.about}. It counts for ${next.weight}% in all.` : "What's left is beyond your trail for now."}</p></div></div>
       <ul class="sdv-parts">{view.parts.map((p) => (
         <li key={p.id} class="panel"><h2>{p.name}</h2><Meter have={p.have} goal={p.goal} />
           <p><strong class="num">{count(p.have)} of {count(p.goal)}</strong> <span class="muted">· worth {p.weight}%</span></p>

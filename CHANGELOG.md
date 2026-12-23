@@ -10,7 +10,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Collection says where each of 551 things comes from and who wants it. Crops says what still ripens in time and what it earns. Perfection adds up all of it.
 - Lore: the library's lost books, secret notes and what washes ashore. People, places and things from later stay hidden until you're there.
 - 49 Stardew Valley achievements that fill in from Steam, ten draft guides, and its updates in What's new.
-- Stardew Valley's pages look like the notice board in town: planks, paper notes and a red pin on what matters now.
+- Stardew Valley's pages look like the notice board in town: planks, paper notes and a pin through what matters now.
 - The developers' own short films and story scenes are in the Lore tab, 60 for Star Rail and 55 for Zenless Zone Zero, in the order of the story. Each one has a text on
   where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
 - Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.
