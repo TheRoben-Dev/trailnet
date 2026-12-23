@@ -6,6 +6,7 @@ import type {
   Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, Materials, SetChoice, Shown, Team, Upgrades, Variant, View,
 } from "./types";
 
+export const speedKey = (id: string): string => `spd/${id}`;
 export const ownKey = (id: string, detail?: "level" | "eidolon" | "cone" | "rank"): string => `own/${id}${detail ? `/${detail}` : ""}`;
 const hidden = (kind: string, id: string): Hidden => ({ t: "hidden", key: `${kind}:${id}` });
 
@@ -88,7 +89,7 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
       weights: b.weights, mains: b.mains, overridden: b.overridden === true, ...(b.note ? { note: b.note } : {}),
       cones: [...(conesOf.get(id) ?? [])].map((c): Seen<string> => (cones.has(c) ? c : hidden("cone", c))),
       variants: b.variants.map((v): Variant => ({
-        role: v.role, substats: v.substats, sets: v.sets.map(choice), planars: v.planars.map(choice),
+        role: v.role, substats: v.substats, speed: v.speed ?? null, sets: v.sets.map(choice), planars: v.planars.map(choice),
         teams: v.teams.map(team).sort((x, y) => y.owned - x.owned),
       })),
     };
@@ -101,10 +102,11 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     if (c.twin) continue;
     if (!charSeen(id)) { hiddenCharacters++; continue; }
     const number = (k: "level" | "eidolon" | "rank"): object => (typeof facts[ownKey(id, k)] === "number" ? { [k]: facts[ownKey(id, k)] } : {});
-    const cone = facts[ownKey(id, "cone")];
+    const cone = facts[ownKey(id, "cone")], goal = facts[speedKey(id)];
     characters.set(id, {
       ...c, id, owned: facts[ownKey(id)] === true, ...number("level"), ...number("eidolon"), ...number("rank"),
       ...(typeof cone === "string" && cones.has(cone) ? { cone } : {}),
+      ...(typeof goal === "number" ? { speedGoal: goal } : {}),
       shown: mine.shown.get(id) ?? null, build: build(id), enhanced: build(`${id}b1`), job: job(id),
     });
   }

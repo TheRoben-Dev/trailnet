@@ -8,6 +8,9 @@ game and syncs on its own, so changing two different things on two devices never
 An edit is saved on the device first and queued. The device sends its queue when it can, and gets every fact it hasn't
 seen. This happens on every change, on opening the app, on reconnecting, and every so often while it's open.
 
+Each imported character is one fact, `show/<id>`. Versions it replaced are facts of their own, `past/<uid>/<id>/<time>`, so two
+devices that import at different times both add to the same history. Large queues are sent in parts of about 1 MB.
+
 ## The conflict rule
 
 **The latest edit of the same fact wins.** Exact ties go to the larger device id, so all devices agree.

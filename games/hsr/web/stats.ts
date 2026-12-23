@@ -57,6 +57,13 @@ export function statSheet(character: SafeCharacter, shown: Shown, cone: Cone | u
   return lines;
 }
 
+/** Speed outside battle, and what it would be without any relic, trace or bonus. Null for a character without data. */
+export function speedOf(character: SafeCharacter, shown: Shown, cone: Cone | undefined, sets: ReadonlyMap<string, GearSet>): { base: number; now: number } | null {
+  if (!character.base) return null;
+  const now = statSheet(character, shown, cone, sets).find((l) => l.label === "SPD")!.value;
+  return { base: baseStats(character, shown, cone).spd!, now };
+}
+
 /** Truncates like the game does, so numbers match the in-game sheet. */
 export function show(value: number, percent: boolean): string {
   return percent ? `${(Math.floor(value * 1000 + 1e-6) / 10).toFixed(1)}%` : String(Math.floor(value + 1e-6));

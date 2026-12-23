@@ -4,6 +4,7 @@ A self-hosted game companion you install as an app. It starts with Honkai: Star 
 added without changing the core.
 
 - **Build check:** import your public showcase by UID and see what holds each character back, with the math shown.
+  Set speed targets, and see how your relics improve.
 - **Farm next:** where farming would help your characters most.
 - **Upgrades:** what a character still needs for the level and traces you want, and the Trailblaze Power it takes.
 - **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns.
