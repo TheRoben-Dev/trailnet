@@ -3,6 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { LoadedGame } from "../core/app";
 import { Blocks, headings } from "../core/guide";
 import { Icon } from "../core/icons";
+import { plain } from "../core/redact";
 import { A } from "../core/router";
 import type { RawTexts, SafeBlock, Shelf, Story } from "../core/types";
 import { Notice, Provenance, useTitle } from "../core/ui";
@@ -89,6 +90,9 @@ export function LorePage({ game }: { game: LoadedGame }): JSX.Element {
   );
 }
 
+/** Whether a text starts with a paragraph that can carry a large first letter, and not with a date or a heading. */
+const opens = ([first]: SafeBlock[]): boolean => first?.t === "p" && !first.align && /^\p{L}.{100}/su.test(plain(first.c));
+
 /** The blocks of a story. The game's own texts are loaded when one is opened, and hidden again as soon as progress says so. */
 function useBlocks(game: LoadedGame, story: Story | undefined): SafeBlock[] | "loading" | null {
   const [texts, setTexts] = useState<RawTexts | "loading" | null>("loading");
@@ -134,7 +138,7 @@ export function StoryPage({ game, id }: { game: LoadedGame; id: string }): JSX.E
           <ol>{toc.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
         </details>
       )}
-      <div class="story-text" aria-busy={blocks === "loading"}>
+      <div class={`story-text ${Array.isArray(blocks) && opens(blocks) ? "opens" : ""}`} aria-busy={blocks === "loading"}>
         {blocks === "loading" ? <p class="muted">Opening…</p>
           : blocks ? <Blocks blocks={blocks} game={game.context} />
           : <Notice kind="warn">This text isn't on your device yet. Open it once while you're connected to your server.</Notice>}

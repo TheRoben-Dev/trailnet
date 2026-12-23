@@ -269,7 +269,7 @@
   }
   .story-text { font-size: 1.2rem; line-height: 1.78; overflow-wrap: break-word;
     > p { margin: 1.15em 0; } > h2 { font-size: 1.75rem; margin: 2.2em 0 .5em; } > h3 { margin-top: 1.8em; } li { margin: .4em 0; }
-    > p:first-child::first-letter { font: 700 3.5em/.82 var(--head); float: left; padding: .06em .12em 0 0; color: var(--accent); }
+    &.opens > p:first-child::first-letter { font: 700 3.5em/.82 var(--head); float: left; padding: .06em .12em 0 0; color: var(--accent); }
     .redacted { font-size: 1.0625rem; line-height: 1.55; }
   }
   .to-center { text-align: center; }
