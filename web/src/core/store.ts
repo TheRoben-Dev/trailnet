@@ -161,18 +161,18 @@ export class Store {
   }
 
   private async exchanges(): Promise<void> {
-    try {
-      do {
-        this.again = false;
+    do {
+      this.again = false;
+      try {
         await this.exchange();
-      } while (this.again);
-    } catch {
-      this.state = "offline";
-    } finally {
-      this.running = null;
-      this.asked = true;
-      this.changed();
-    }
+      } catch {
+        this.state = "offline";
+      }
+      // Also after a failure: somebody may have signed in while the last try was under way.
+    } while (this.again);
+    this.running = null;
+    this.asked = true;
+    this.changed();
   }
 
   private async exchange(): Promise<void> {

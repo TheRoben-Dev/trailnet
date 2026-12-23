@@ -4,10 +4,10 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 import { edit, id, profile, visit } from "./util";
 
 // Accounts change the whole server, so each of these tests has one of its own.
-let port = 8450, ORIGIN = "", server: ChildProcess;
+let port = 0, ORIGIN = "", server: ChildProcess;
 test.describe.configure({ mode: "serial" });
 test.beforeEach(async () => {
-  ORIGIN = `http://127.0.0.1:${++port}`;
+  ORIGIN = `http://127.0.0.1:${port = 8450 + test.info().parallelIndex}`;
   server = spawn("python3", [resolve(import.meta.dirname, "../../testing/e2e_server.py"), String(port)], { stdio: "inherit" });
   await expect.poll(() => fetch(`${ORIGIN}/health`).then((r) => r.ok, () => false), { timeout: 20_000 }).toBe(true);
 });
@@ -31,6 +31,10 @@ test("accounts: from open profiles to an admin, a new user, and back out", async
 
   // Bo's phone has been used before, with everything open.
   const phone = await device(browser);
+  const seen: string[] = [];
+  phone.on("response", (r) => { if (r.url().includes("/api/") || r.status() >= 400) seen.push(`${r.status()} ${r.request().method()} ${r.url()}`); });
+  phone.on("requestfailed", (r) => seen.push(`failed ${r.url()} ${r.failure()?.errorText ?? ""}`));
+  phone.on("console", (m) => seen.push(m.text()));
   await visit(phone, "/settings");
   await phone.getByRole("button", { name: "Bo", exact: true }).click();
   await visit(phone, "/lanternfall/progress");
@@ -70,6 +74,10 @@ test("accounts: from open profiles to an admin, a new user, and back out", async
   await signIn(phone, "Bo", "1111");
   await expect(phone.getByText("don't go together")).toBeVisible();
   await signIn(phone, "bo", "8063");
+  // TEMPORARY: a failure that only happens on GitHub.
+  await phone.getByLabel("Lamps lit").waitFor({ timeout: 5000 }).catch(async () => {
+    console.log("STATE", (await phone.locator("body").innerText()).slice(0, 700), await phone.evaluate(() => ["tn.access", "tn.current", "tn.profiles"].map((k) => localStorage.getItem(k))), seen.slice(-25));
+  });
   await expect(phone.getByLabel("Lamps lit")).toHaveValue("7"); // On the page that was asked for.
   expect(await stored(phone)).not.toContain(annaId);
   await visit(phone, "/settings");
