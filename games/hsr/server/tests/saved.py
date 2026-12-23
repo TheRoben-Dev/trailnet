@@ -1,10 +1,8 @@
-"""Saved upstream responses, trimmed to what the adapters read. Nothing in them is made up except the showcase
-and what is named below.
+"""Saved upstream responses, trimmed to what the adapters read. Nothing in them is made up except the showcase.
 
 starrailres-4.7      Mar-7th/StarRailRes, AGPL-3.0: 20 characters and the light cones they need, every relic set
 optimizer-6be966a    fribbels/hsr-optimizer, MIT: the source files the adapter reads
 activities-470       turnbasedgamedata: the last two endgame cycles, and every cavern and boss with its enemies' weaknesses
-                     The Apocalyptic Shadow group and schedule rows are stand-ins until the source can be read again
 missions-470         turnbasedgamedata: the first missions, up to the end of the Xianzhou Luofu story
 notices-480         the game's notice board on 2026-12-22, with some notices cut short and pictures left out
 """
