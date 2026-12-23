@@ -10,6 +10,7 @@ export function Text({ nodes, game }: { nodes: SafeInline[]; game: GameContext }
       {nodes.map((n, i) => {
         switch (n.t) {
           case "text": return n.v;
+          case "br": return <br key={i} />;
           case "code": return <code key={i}>{n.v}</code>;
           case "b": return <strong key={i}><Text nodes={n.c} game={game} /></strong>;
           case "i": return <em key={i}><Text nodes={n.c} game={game} /></em>;
@@ -31,7 +32,7 @@ export function Blocks({ blocks, game }: { blocks: SafeBlock[]; game: GameContex
             const Tag = `h${b.level}` as "h2" | "h3" | "h4";
             return <Tag key={b.id} id={b.id}><Text nodes={b.c} game={game} /></Tag>;
           }
-          case "p": return <p key={i}><Text nodes={b.c} game={game} /></p>;
+          case "p": return <p key={i} class={b.align && `to-${b.align}`}><Text nodes={b.c} game={game} /></p>;
           case "ul": return <ul key={i}>{b.items.map((x, j) => <li key={j}><Text nodes={x} game={game} /></li>)}</ul>;
           case "ol": return <ol key={i}>{b.items.map((x, j) => <li key={j}><Text nodes={x} game={game} /></li>)}</ol>;
           case "table":

@@ -18,8 +18,8 @@ from zzz_saved import inputs, part, read
 from trailnet.games import AccountError, SourceError, load_game
 
 GAME = load_game(Path(__file__).parents[2])
-account, builds, dataset, news, resources, tables, upgrades, warps = (
-    part(GAME, n) for n in ("account", "builds", "dataset", "news", "resources", "tables", "upgrades", "warps"))
+account, builds, dataset, lore, news, resources, tables, upgrades, warps = (
+    part(GAME, n) for n in ("account", "builds", "dataset", "lore", "news", "resources", "tables", "upgrades", "warps"))
 
 
 def load(name: str) -> Any:
@@ -78,7 +78,7 @@ def test_builds_come_from_the_game(files: dict[str, Any]) -> None:
 
 def test_every_tag_is_a_part_of_the_story(files: dict[str, Any], caplog: pytest.LogCaptureFixture) -> None:
     spoilers, points = load("spoilers"), {p["id"] for p in files["progress"]["points"]}
-    dataset.check_tags(spoilers, load("news"), points)
+    dataset.check_tags(spoilers, load("news"), points, lore.tags(load("entries")))
     assert caplog.text == ""
     roster = files["roster"]
     newest = dataset.notices.newest(files["progress"])
@@ -203,3 +203,22 @@ def test_news_rejects_a_changed_schema() -> None:
 
 def test_no_account_is_sent_to_the_notice_board() -> None:
     assert news.QUERY["uid"] == "1" and "auth" not in json.dumps(news.QUERY)
+
+
+def test_the_games_own_texts(files: dict[str, Any], saved: dict[str, Any]) -> None:
+    found = {e["title"]: e for e in files["entries"]}
+    assert "req" not in found["Anby"] and found["Anby"]["refs"] == ["char:1011"] and "req" not in found["The Long Queue"]
+    assert found["Yixuan"]["req"] == "q40821" and found["Paper Swordsman"]["req"] == "q100302000"
+    # Liner notes are split by when their discs open, so an early profile doesn't wait for the last one.
+    assert sorted(str(e.get("req")) for e in files["entries"] if e["title"] == "Liner notes") == ["None", "q40821"]
+    assert [b["c"][0]["v"] for b in found["Letters in drift bottles"]["blocks"] if b["t"] == "h"] == ["Bottle 1", "Bottle 2"]
+    # What nobody placed isn't published at all, not even as something hidden.
+    assert "ZQUNPLACED" not in str(files["entries"]) and "ZQUNWANTED" not in str(saved["lore"])
+    with pytest.raises(SourceError):
+        lore.validate(saved["lore"])
+
+
+def test_texts_reject_a_changed_schema() -> None:
+    raw = read("lore")
+    with pytest.raises(SourceError):
+        lore.normalize([{"A": 1}], raw["texts"])

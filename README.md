@@ -68,6 +68,7 @@ up as you play.
 - **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2.
   Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
+- **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
 > TrailNet is a fan project and is not affiliated with HoYoverse or Rockstar Games. The HoYoverse game names and the

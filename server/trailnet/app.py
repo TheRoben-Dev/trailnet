@@ -359,7 +359,11 @@ def create_app(config: Config | None = None) -> Starlette:
         path = published / p["game"] / p["version"] / f"{p['name']}.json"
         if not all(re.fullmatch(r"[a-z0-9-]+", p[k]) for k in ("game", "version", "name")) or not path.is_file():
             return problem("not_found", 404)
-        return FileResponse(path, headers={"Cache-Control": IMMUTABLE}, media_type="application/json")
+        headers = {"Cache-Control": IMMUTABLE, "Vary": "Accept-Encoding"}
+        packed = path.with_name(f"{path.name}.gz")
+        if "gzip" in request.headers.get("accept-encoding", "") and packed.is_file():
+            path, headers = packed, {**headers, "Content-Encoding": "gzip"}
+        return FileResponse(path, headers=headers, media_type="application/json")
 
     async def asset(request: Request) -> Response:
         root = (config.data / "assets").resolve()

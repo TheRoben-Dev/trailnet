@@ -1,7 +1,7 @@
 {
   "id": "lanternfall",
   "name": "Lanternfall",
-  "capabilities": ["roster", "achievements", "guides", "progress"],
+  "capabilities": ["roster", "achievements", "guides", "lore", "progress"],
   "steam": 480,
   "theme": { "accent": "#e59a6f" },
   "notice": "Lanternfall doesn't exist. It's an invented game for tests."

@@ -4,6 +4,11 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Lore: the games' own texts, for reading slowly. About 1,000 books, letters, archive entries and character stories from Honkai: Star
+  Rail, and about 250 agent files, Hollow manual pages, films and letters from Zenless Zone Zero. Your server downloads them with the
+  next sync. Five short introductions for Zenless are written by AI, and marked as drafts.
+- A text opens once you've finished the part of the main story it belongs to. What can't be placed in the story isn't shown at all.
+- Mark texts as finished to keep your place on every device. They work offline, and search finds them by title and subject.
 - Achievements, a new page for every game, with an overview on the start page.
 - Red Dead Redemption 2: connect your public Steam profile once, and your achievements fill in by themselves and stay up to date. No login. A
   profile you entered under Sync before is used right away.

@@ -71,7 +71,8 @@ configuration tables is the project StarRailRes itself is built from.
 - **Schema:** each mission has `Type` (Main, Companion, Branch, Gap, Daily), `ChapterID`, `TakeParam` (mission ids and
   account level needed to start it) and `TakeOperation` (And, Or).
 - **Freshness:** version constant 470, so 4.7. Last commit 2026-12-20.
-- **License:** none stated. TrailNet uses names, ids and order only, and no dialogue or descriptions.
+- **License:** none stated. The mission list uses names, ids and order only. The Lore page shows the books and
+  archive texts in it (see [Lore](#lore)).
 - **Is it "game file access"?** I read that rule as "never touch your game installation". This is a public repository
   and nothing on your devices is read. If you meant it more strictly, remove `quests` from the module's
   sources. The copy of the list in the repo keeps working.
@@ -221,7 +222,8 @@ Rail: nothing on your devices is touched.
   If a row no longer matches, the sync fails and the last good copy stays.
 - **Partners:** who sets off an Additional Ability is read from the ability's text. The table doesn't say who has a Defensive Assist, so
   TrailNet counts Defense agents only.
-- **License:** none stated, asks for credit. Ids, numbers, names, the ability's condition and achievement texts are used, and no dialogue.
+- **License:** none stated, asks for credit. Ids, numbers, names, the ability's condition and achievement texts are used, and no dialogue. The Lore
+  page shows the texts named under [Lore](#lore).
 - **Achievements:** `AchievementTemplateTb` has 815, of which 2 have no text yet and are left out. No column was found that marks secret ones.
   The Steam version (app 4162040) has no achievements: its store page doesn't list them as a feature, and Steam's public list for it is empty
   (2026-12-23). If it gets them, `steam` in `game.json` turns on the automatic part, once Steam's names are matched to these ids.
@@ -253,6 +255,26 @@ same precautions: two requests per sync and `uid=1`.
 
 The percentages are on the in-game details page, which has no public URL. The file links to a page that quotes it. That the count carries over
 is in HoYoverse's own notice.
+
+## Lore
+
+What stands on the Lore page is the games' own text, word for word. Your server downloads it during a sync, like the pictures. None of it is
+in this repository, and the test fixtures for it are invented.
+
+| Game | What | From |
+|---|---|---|
+| Star Rail | Bookshelf books, archive entries, character stories, relic stories, the mission log and Herta's notes on the Aeons | turnbasedgamedata, with the English text map |
+| Zenless Zone Zero | Hollow manual pages, agent files, film descriptions, drive disc liner notes and letters | ZenlessData, with the English text map |
+
+- **When a text opens** is decided in `games/*/content/entries.yaml`. Books wait for the end of the story they came out with. Archive entries use
+  the condition the game itself has. Each part of the mission log waits for its own mission. On top of that, a text waits for every
+  character, place and system it names, by the same list that hides them in news.
+- **What isn't placed isn't published.** Books from a later version stay out until someone adds their range, and `trailnet check` stays green.
+- Left out because nothing says when they are safe to read: light cone texts, loading screens, dialogue, Inter-Knot posts and beta content.
+- Placeholders are filled in without knowing the player: "Trailblazer" for the name, and they or them where the game asks for a gender.
+- Five introductions for Zenless (`games/zzz/content/lore`) are written by AI, because the game has no text of its own to read about those
+  basics. They are drafts until a person has reviewed them.
+- The texts belong to COGNOSPHERE and HoYoverse. The page says so under each one, with the source and the time of the last sync.
 
 # Red Dead Redemption 2
 

@@ -10,7 +10,7 @@ from typing import Any
 
 from trailnet_shared import notices
 
-from . import achievements, upgrades, warps
+from . import achievements, lore, upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
 Data = dict[str, Any]
@@ -21,7 +21,8 @@ def build(inputs: dict[str, Data], load: Callable[[str], Any]) -> Data:
     resources, builds, costs = inputs.get("resources"), inputs.get("builds") or {}, inputs.get("upgrades")
     spoilers, rules, overrides = load("spoilers"), load("news"), load("builds") or {}
     newest = notices.newest(quests)
-    check_tags(spoilers, rules, {p["id"] for p in quests["points"]})
+    texts = load("entries")
+    check_tags(spoilers, rules, {p["id"] for p in quests["points"]}, lore.tags(texts))
     files: Data = {
         "progress": {"points": quests["points"], "chapters": quests["chapters"], "kinds": quests["kinds"]}, "rates": load("rates"),
     }
@@ -47,6 +48,9 @@ def build(inputs: dict[str, Data], load: Callable[[str], Any]) -> Data:
         said += [r for who, aid in names.items() if re.search(rf"\b{re.escape(who)}\b", title) and (r := agent_tag(aid, spoilers, newest))]
         return {"all": [table["after"][kind], rule, *said]}
 
+    if "lore" in inputs:
+        files["entries"] = lore.entries(
+            inputs["lore"], texts, roster["characters"], roster["sets"], rules["terms"], lambda t: None if t == "open" else t)
     if resources is not None and "achievements" in inputs:
         files["achievements"] = achievements.build(inputs["achievements"], load("achievements"), roster, quests, rules["terms"])
     return files | {
@@ -123,9 +127,9 @@ def leaves(req: Any) -> list[str]:
     return [f"(malformed: {req!r})"]
 
 
-def check_tags(spoilers: Data, rules: Data, points: set[str]) -> None:
+def check_tags(spoilers: Data, rules: Data, points: set[str], texts: Data) -> None:
     bosses = spoilers["bosses"]
-    for table in (spoilers["characters"], spoilers["sets"], bosses["after"], bosses["names"], bosses["items"], rules["terms"]):
+    for table in (spoilers["characters"], spoilers["sets"], bosses["after"], bosses["names"], bosses["items"], rules["terms"], *texts.values()):
         for name, req in table.items():
             for leaf in leaves(req):
                 if leaf not in points:

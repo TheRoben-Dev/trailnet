@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
-from . import achievements, news, upgrades, warps
+from . import achievements, lore, news, upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
 CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown by default.
@@ -18,7 +18,8 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     resources, builds = inputs.get("resources"), inputs.get("builds")
     spoilers, farming, rules, materials = load("spoilers"), load("farming"), load("news"), load("upgrades")
     points = {p["id"] for p in quests["points"]}
-    check_tags(spoilers, farming, rules, materials, points)
+    texts = load("entries")
+    check_tags(spoilers, farming, rules, materials, points, lore.tags(texts))
     files: dict[str, Any] = {
         "progress": {"points": quests["points"], "chapters": quests["chapters"], "kinds": quests["kinds"]},
         "rates": load("rates"),
@@ -64,6 +65,8 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
             req = CLOSED
         sets[sid] = {**s, "places": places, "req": None if req == "open" else req}
     roster = {"gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets, "missing": missing}
+    if "lore" in inputs:
+        files["entries"] = lore.entries(inputs["lore"], texts, quests, characters, sets, rules["terms"], lambda t: None if t == "open" else t)
     if "achievements" in inputs:
         files["achievements"] = achievements.build(inputs["achievements"], load("achievements"), roster, quests, rules["terms"])
     return files | {
@@ -131,7 +134,12 @@ def leaves(req: Any) -> list[str]:
 
 
 def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], rules: dict[str, Any], materials: dict[str, Any],
-               points: set[str]) -> None:
+               points: set[str], texts: dict[str, dict[str, Any]]) -> None:
+    for what, table in texts.items():
+        for name, req in table.items():
+            for leaf in leaves(req):
+                if leaf not in points:
+                    log.error("spoiler tag for %s %s points to %s, which is not a mission; it stays hidden", what, name, leaf)
     tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"], rules["terms"],
               materials["items"],
               {k: v["req"] for k, v in farming["endgame"].items()})

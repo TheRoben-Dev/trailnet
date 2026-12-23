@@ -88,6 +88,14 @@ def test_no_path_leaves_its_directory(client: TestClient, path: str) -> None:
     assert b"SQLite" not in reply.content
 
 
+@pytest.mark.parametrize(("accept", "encoding"), [("gzip, br", "gzip"), ("identity", None)])
+def test_large_texts_are_sent_packed(client: TestClient, accept: str, encoding: str | None) -> None:
+    version = client.get("/data/index.json").json()["games"]["lanternfall"]["texts"]
+    reply = client.get(f"/data/lanternfall/{version}/texts.json", headers={"Accept-Encoding": accept})
+    assert reply.headers.get("content-encoding") == encoding and reply.headers["vary"] == "Accept-Encoding"
+    assert len(reply.json()) == 3
+
+
 def test_pages_carry_the_security_headers(client: TestClient) -> None:
     reply = client.get("/lanternfall/guides/guide-001")
     assert reply.status_code == 200 and "<title>TrailNet</title>" in reply.text

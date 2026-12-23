@@ -43,7 +43,7 @@ function Sheet({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
       )}
       {!build && <Empty>No data. The recommendation source has nothing readable for this character.</Empty>}
       {build && <Recommendations game={game} build={build} />}
-      {guides.length > 0 && <><h2>Guides</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><span class="badge"><Icon name="guides" /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>)}</ul></>}
+      {guides.length > 0 && <><h2>Worth a read</h2><ul class="list">{guides.map((g) => <li key={g.to}><A to={g.to}><span class="badge"><Icon name="guides" /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>)}</ul></>}
       {build && <Credit game={game} name="builds" />}
       {!build && <Credit game={game} name="resources" />}
     </section>

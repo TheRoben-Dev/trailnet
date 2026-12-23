@@ -8,7 +8,7 @@ games/<id>/
   game.json            id, name, capabilities, theme accent, legal notice
   server/__init__.py   module = ServerModule(...)
   web/index.ts         export default defineGame({...})
-  content/             YAML files, and guides/*.md
+  content/             YAML files, guides/*.md and lore/*.md
 ```
 
 Games that work alike can share code in `games/shared`: the pull calculator, planner, news, build history and upgrades in `web/`, and notices,
@@ -21,7 +21,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
 `farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`,
-`achievements`, `guides`, `progress`. The app shows only pages whose capability is listed.
+`achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
 
 ## Achievements
 
@@ -142,6 +142,37 @@ The boss is [[a name|requires=m1|hint=someone you know]].
 ```
 
 Only original text, no copying from guide sites. Leave out what no source supports.
+
+## Lore
+
+For a game with a universe worth reading about. Add the `lore` capability and name the shelves in `content/lore/shelves.yaml`:
+
+```yaml
+- { id: jarilo, title: Jarilo-VI, about: The last city in the snow., requires: m1010101 }   # or spoilerFree: true
+```
+
+A shelf's name stays hidden until its own rule is met, whatever stands on it.
+
+**Use the game's own texts first.** Download them as a source, never commit them, and return them from `build` as `entries`:
+
+```python
+from trailnet.lore import Terms, entry, every
+entry(key, shelf, title, summary, [(heading, text, gate), ...], req, refs)   # gate and req: a progress point, {"all": [...]} or None
+```
+
+- `req` is the last part of the main story the text gives away. Leave out a text you can't place, and never guess early.
+- Combine it with `Terms(names).req(text)`, so a text also waits for every character and place it names.
+- Text with the game's markup goes in as it is. `passages` turns it into paragraphs and drops what it doesn't know.
+- Entries are listed in `lore.json`. Their text goes to a file of its own, which the app loads when somebody opens one.
+- Use invented texts for the fixtures.
+
+**Write a story only for what the game has no text about**: `content/lore/lore-NNN.md`, like a guide, with the same tags. `topic` is the shelf,
+`order` its place there, and `requires` or `spoilerFree: true` is always needed.
+
+- Gate a story by the last mission it gives away. A character's name counts too: write `{{char:1308}}`, and the link follows the
+  character's own rule. `web/tests/lore.test.ts` reads every story as a player who has just reached it, and fails on names that are still ahead.
+- Tell it, don't list it. One narrator, short scenes, 350 to 600 words, headings that work as chapter breaks. Read the game's own
+  texts first, and write in your own words. Leave out what they don't say, or make clear that it's a guess or a legend.
 
 ## Check it
 

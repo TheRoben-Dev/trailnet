@@ -41,7 +41,7 @@ def test_a_new_version_waits_for_the_newest_story() -> None:
         {"id": "4036101", "name": "New", "group": "3"}, {"id": "odd", "name": "New", "group": "3"}, {"id": "4990101", "name": "New", "group": "99"},
     ]
     files = GAME.server.build(source, load)
-    assert {i["req"] for i in files["achievements"]["items"]} == {"m1054705"}
+    assert {i["req"] for i in files["achievements"]["items"]} == {"m1054804"}
     assert files["achievements"]["items"][2]["group"] == "other"
 
 

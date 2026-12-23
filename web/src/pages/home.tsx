@@ -5,6 +5,7 @@ import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
 import { ago, useTitle } from "../core/ui";
+import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
 
 const HELLO = { dawn: "Good morning", day: "Hello", dusk: "Good evening", night: "Good evening" };
@@ -97,6 +98,7 @@ export function GameHome({ game }: { game: LoadedGame }): JSX.Element {
   const Summary = game.module.Summary;
   const has = game.manifest.capabilities;
   const next = game.progress.data.points.filter((p) => p.kind === "main" && !game.progress.done.has(p.id) && game.progress.available(p));
+  const story = has.includes("lore") ? nextStory(game) : undefined;
   return (
     <section>
       <header class="hero">
@@ -113,12 +115,13 @@ export function GameHome({ game }: { game: LoadedGame }): JSX.Element {
         </div>
       )}
       {game.ready && Summary && <Summary game={game.context} />}
-      {game.ready && has.includes("guides") && game.guides.some((g) => !g.hidden) && (
+      {game.ready && (story || has.includes("guides") && game.guides.some((g) => !g.hidden)) && (
         <><h2>Worth a read</h2>
           <ul class="list">
             {game.guides.filter((g) => !g.hidden).slice(0, 3).map((g) => (
               <li key={g.id}><A to={`/${game.manifest.id}/guides/${g.id}`}><span class="badge"><Icon name={g.topic} /></span><strong>{g.title}</strong><span class="muted">{g.summary}</span></A></li>
             ))}
+            {story && <StoryCard game={game} story={story} />}
           </ul></>
       )}
       <h2>Everything here</h2>

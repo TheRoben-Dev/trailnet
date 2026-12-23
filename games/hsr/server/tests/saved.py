@@ -1,5 +1,5 @@
 """Saved upstream responses, trimmed to what the adapters read. Nothing in them is made up except the
-showcase-made-up file.
+made-up files.
 
 starrailres-4.7      Mar-7th/StarRailRes, AGPL-3.0: 20 characters and the light cones they need, every relic set
 optimizer-6be966a    fribbels/hsr-optimizer, MIT: the source files the adapter reads
@@ -7,6 +7,7 @@ activities-470       turnbasedgamedata: the last two endgame cycles, and every c
 upgrades-470         turnbasedgamedata: level curves, synthesis recipes and the Trailblaze Power runs cost
 missions-470         turnbasedgamedata: the first missions, up to the end of the Xianzhou Luofu story
 showcase-real-480    Enka.Network on 2026-12-23: four characters, without the account's ID, name and texts
+lore-made-up         invented books and archive entries in the shape of turnbasedgamedata, because the real texts aren't ours to publish
 achievements-4.7     Mar-7th/StarRailRes, AGPL-3.0: a few achievements of every group and version
 notices-480         the game's notice board on 2026-12-22, with some notices cut short and pictures left out
 """
@@ -43,10 +44,11 @@ def inputs(game: Any) -> dict[str, Any]:
     known = set(resources["characters"])
     for key in ("characters", "released"):
         builds[key] = {k: v for k, v in builds[key].items() if k.removesuffix("b1") in known}
-    notices = read("notices")
+    notices, lore = read("notices"), read("lore")
     return {
         "resources": resources, "builds": builds, "activities": part(game, "activities").normalize(read("activities")),
         "upgrades": part(game, "upgrades").normalize(read("upgrades")),
+        "lore": part(game, "lore").normalize(lore["tables"], lore["texts"]),
         "news": part(game, "news").normalize(notices["list"], notices["content"]),
         "achievements": {**part(game, "achievements").normalize(read("achievements")), "gameVersion": resources["gameVersion"]},
     }

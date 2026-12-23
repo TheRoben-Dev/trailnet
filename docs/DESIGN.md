@@ -65,6 +65,7 @@ Use these before making something new.
 | An icon | `Icon`, inside `.badge` when it leads a card |
 | A score from 0 to 100 | `Ring` |
 | Hidden content | `Redacted`. Never write your own marker. |
+| Something long to read slowly | `.story` and `.story-text`, as on a story page: one centred column, larger text, a first letter in the accent when the text opens with a real paragraph, a thin line showing how far you are |
 | Connecting Steam | `SteamPanel`, with what the game makes of it inside |
 | Where data comes from | `Provenance` |
 | A map with things to find, a list of goals | `MapPage`, `MapView` and `Checklist` in `games/shared/web`. Marker icons are drawn for TrailNet, in the module |
