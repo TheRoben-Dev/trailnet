@@ -1,4 +1,4 @@
-"""Finds names in guides that would give away the story, and links that lead nowhere.
+"""Finds names in guides and stories that would give away the story, and links that lead nowhere.
 
     cd server && python ../testing/guide_names.py ../.state/data
 
@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from trailnet.guides import compile_guides
+from trailnet.lore import compile_lore
 
 ROOT = Path(__file__).parent.parent
 KINDS = {"char": "characters", "set": "sets", "cone": "cones"}
@@ -49,6 +50,8 @@ def check(game: str, content: Path, folder: Path) -> list[str]:
         if entry.get("req", "unknown")
     ]
     guides, problems = compile_guides([content], game, set(before))
+    lore, _, issues = compile_lore(content.parent / "lore", set(before))
+    problems += issues
 
     def walk(node: object, done: set[str], guide: str) -> None:
         if isinstance(node, list):
@@ -72,7 +75,7 @@ def check(game: str, content: Path, folder: Path) -> list[str]:
             if key not in {"req", "sources", "external"}:
                 walk(value, done, guide)
 
-    for guide in guides:
+    for guide in [*guides, *lore["stories"]]:
         walk(guide, set(), guide["id"])
     return problems
 

@@ -49,6 +49,12 @@ describe("lore", () => {
     expect(markers(redactText(story, [{ t: "gate", req: "ending", c: [{ t: "p", c: [{ t: "text", v: "ZQMORE" }] }] }] as never, ctx))).toEqual([]);
   });
 
+  it("keeps a video to itself until its story opens", () => {
+    const films = (facts: Facts) => shelves(lantern, facts).flatMap((s) => s.stories).flatMap((s) => (s.video ? [s.video.id] : []));
+    expect(films({})).toEqual(["lampfilm-01"]);
+    expect(films(finished(lantern.progress, "reef"))).toEqual(["lampfilm-01", "ZQFILMID901"]);
+  });
+
   it("estimates reading time from what is shown", () => {
     const story = shelves(lantern, {})[0]!.stories[0]!.guide!;
     expect(minutes(story)).toBeGreaterThan(0);
