@@ -61,10 +61,9 @@ def catalogue(tables: Data, app: Data) -> tuple[dict[str, Data], list[Data]]:
         total: dict[str, int] = {}
         for i, count in needs:
             total[i] = total.get(i, 0) + count
-        inputs = [[i, c] for i, c in total.items()]
-        if inputs and not (len(inputs) == 1 and inputs[0][0] == out and inputs[0][1] >= n):
+        if total and not (len(total) == 1 and total.get(out, 0) >= n):
             key = short(how, out, n, sorted(total.items()))
-            recipes.setdefault(key, {"id": key, "how": how, "out": out, "n": n, "from": inputs, "time": time, "name": name})
+            recipes.setdefault(key, {"id": key, "how": how, "out": out, "n": n, "from": [[i, c] for i, c in total.items()], "time": time, "name": name})
 
     crafted: set[str] = set()
     for t in app.get("things", []):
