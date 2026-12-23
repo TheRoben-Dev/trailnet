@@ -15,15 +15,15 @@
   }
   :root[data-game=zzz] {
     .scene { --a: oklch(0.33 0.05 125); --b: oklch(0.28 0.03 150); --c: oklch(0.36 0.075 95); --d: oklch(0.26 0.02 110);
-      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle, var(--accent) 1.6px, transparent 2px) 0 0 / 11px 11px; mask: linear-gradient(200deg, black, transparent 55%); opacity: .3; } }
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle, var(--accent) 3.4px, transparent 4px) 0 0 / 15px 15px; mask: linear-gradient(205deg, black, transparent 50%); opacity: .5; } }
     h1, h2, h3, h4, legend { font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; }
-    h1 { font-weight: 900; font-stretch: 125%; line-height: 1; text-transform: uppercase; }
-    .hero h1 { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.8rem); }
+    h1 { font-weight: 900; font-stretch: 125%; line-height: .95; text-transform: uppercase; letter-spacing: -.045em; font-size: clamp(1.7rem, min(9.4vw, 1.6rem + 4vw), 4.6rem); }
+    .hero h1 { font-size: clamp(1.9rem, min(11vw, 1.6rem + 4.6vw), 5rem); }
     .eyebrow { display: table; padding: .15rem .6rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .85rem; margin-bottom: .1rem; }
     /* The two slanted bars that mark a heading, like a tape's label. */
     main > section > h2 { display: flex; align-items: center; gap: .7rem; &::before { content: ""; flex: none; width: 1.5rem; height: 1.05rem; background: linear-gradient(105deg, var(--accent) 0 38%, transparent 39% 52%, var(--accent) 53% 90%, transparent 91%); } }
 
-    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers) { border: 2px solid var(--line); background: var(--vents), linear-gradient(oklch(1 0 0 / .035), transparent 5rem), var(--raise); }
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers) { border: 2px solid var(--line); background: linear-gradient(oklch(1 0 0 / .05), transparent 5rem) var(--raise); border-top: 0; }
     :is(.list, .shortcuts) a, .chapter, .facts > div, .toc { border-width: 2px; }
 
     /* Keys: they stand up, and go down when pressed or chosen. */
@@ -48,6 +48,36 @@
         > :is(a, button) { min-height: 3.35rem; padding-top: .15rem; background: var(--lift); font-stretch: 80%; font-weight: 700; .icon { width: 1.5rem; height: 1.75rem; padding: 0; }
           &:hover .icon { background: none; }
           &[aria-current] { background: var(--accent); color: var(--on-accent); .icon { background: none; color: inherit; } } } }
+    }
+
+    --tape: repeating-linear-gradient(115deg, var(--accent) 0 14px, var(--edge) 14px 28px);
+    .scene { &::after { opacity: .3; } }
+    body::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: 45vh; background: radial-gradient(circle, var(--line) 3px, transparent 3.5px) 0 0 / 15px 15px; mask: linear-gradient(25deg, black, transparent 60%); opacity: .8; pointer-events: none; }
+    .hero h1 { text-shadow: 4px 4px 0 var(--edge), 6px 6px 0 color-mix(in oklab, var(--accent) 75%, transparent); }
+    main > section > :is(h1, header:not(.hero) h1) { text-shadow: 4px 4px 0 var(--edge), 6px 6px 0 color-mix(in oklab, var(--accent) 75%, transparent); }
+    .eyebrow { rotate: -2deg; font-size: 1rem; padding: .3rem .8rem; box-shadow: 3px 3px 0 var(--edge); }
+    main > section > h2 { text-transform: uppercase; font-weight: 900; font-stretch: 125%; font-size: 1.6rem; &::after { content: ""; flex: 1; min-width: 1rem; height: .8rem; background: var(--tape); border-radius: 2px; } }
+
+    /* Every panel is a cassette: a printed label strip on top, with the vents in it. */
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers):not(.stop) { position: relative; padding-top: 2.35rem; overflow: clip;
+      &::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.15rem; background: repeating-linear-gradient(90deg, var(--edge) 0 5px, transparent 5px 11px) right 1rem center / 60px 7px no-repeat, linear-gradient(90deg, transparent 5.5rem, var(--edge) 0 5.8rem, transparent 0), linear-gradient(var(--accent), var(--accent)); border-bottom: 2px solid var(--edge); } }
+    .stop { overflow: visible; padding-top: 2.35rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 1.15rem no-repeat, var(--raise); &::before { height: 2.6rem; width: 2.6rem; inset: 1.1rem auto auto calc(var(--rail) * -1); border: 0; border-radius: .5rem; background: var(--lift); box-shadow: var(--key); font-weight: 900; }
+      &:first-child { background: linear-gradient(var(--sun), var(--sun)) 0 0 / 100% 1.15rem no-repeat, var(--raise); &::before { background: var(--sun); border-radius: .5rem; box-shadow: var(--key); } } }
+    .stop { background-clip: padding-box; border-radius: .5rem var(--round-l) var(--round-l); }
+    :is(.sheet-head, .report-head) { border: 4px solid var(--edge); outline: 2px solid var(--line); border-radius: 1.6rem; box-shadow: inset 0 0 4rem oklch(0 0 0 / .55), var(--shade); &::after { z-index: 1; background: repeating-linear-gradient(transparent 0 3px, oklch(0 0 0 / .17) 3px 5px); } }
+    :is(.report-text, .total, .sheet-head > div) { position: relative; z-index: 2; }
+    .report-name, .sheet-head h1 { text-transform: uppercase; font-weight: 900; font-stretch: 125%; }
+    .ring .round, .lineup .picture { border-radius: 50%; }
+    .badge { width: 3.2rem; height: 3.2rem; background: var(--accent); color: var(--on-accent); box-shadow: var(--key); .icon { stroke-width: 2.5; } }
+    .today .card:nth-child(2) { --accent: var(--sun); }
+    .bar { height: 1.1rem; }
+    .chance b, .total .ring { font-stretch: 118%; }
+    .outcome .chance b { padding: .3rem .8rem; border-radius: .5rem; background: var(--edge); color: var(--accent); box-shadow: inset 0 0 0 2px var(--line); text-shadow: 0 0 1.2rem color-mix(in oklab, var(--accent) 60%, transparent); }
+    .foot { border: 0; &::before { content: ""; display: block; height: 1rem; margin-bottom: 1.4rem; background: var(--tape); } }
+    @media (width <= 48rem) {
+      .stop::before { position: static; }
+      --dock: calc(4.7rem + var(--under));
+      .tabs:not(.sub) { border-top: 2px solid var(--edge); padding-top: 1.05rem; background: var(--tape) 0 0 / 100% .5rem no-repeat, var(--raise); }
     }
   }
 }

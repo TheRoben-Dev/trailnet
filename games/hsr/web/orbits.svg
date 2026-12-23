@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-600 -600 1200 1200" fill="none" stroke="#000">
+  <circle r="507" stroke-width="82" stroke-opacity=".13"/>
+  <circle r="268" stroke-width="100" stroke-opacity=".09"/>
   <circle r="596" stroke-width="1"/>
   <circle r="586" stroke-width="12" stroke-opacity=".7" stroke-dasharray="1.2 9.027"/>
   <circle r="578" stroke-width="26" stroke-dasharray="1.6 99.278"/>
