@@ -120,8 +120,9 @@ setting labelled community estimate. The often quoted 78.125% for light cones ha
 ## Banners
 
 There is no automatic source I'm willing to use. The client tables list banners with empty dates, HoYoverse's
-announcement pages load their text from an undocumented API, and the rest are guide sites. The 4.8 dates come from a secondary
-report of the official preview, and the file says so. So banners are a small file,
+announcement pages load their text from an undocumented API, and the rest are guide sites. The first half of 4.8 was
+checked against the in-game notice on 2026-12-23. The second half comes from a secondary report of the official preview, and
+the file says so. So banners are a small file,
 `games/hsr/content/banners.yaml`, taken from HoYoverse's announcements and shipped with releases. A local file on the
 server can update it at once. The notice board below has the same dates, but only as text, so it isn't read into the calculator yet. Expired and missing banners are labelled, and the calculator works without any.
 
