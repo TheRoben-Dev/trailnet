@@ -17,6 +17,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Lore from the game's own texts and 193 achievements that fill in from Steam. Quests, places, enemies and weapons that give the story away stay hidden
   until you've finished what they belong to.
 - Warframe's pages look like an Orokin relic: ivory and gold, long curves and void light.
+- A number you're typing is no longer wiped when the page updates at that moment, such as right after you filled in the one before it.
 
 ## 0.9.0 (2026-12-23)
 

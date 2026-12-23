@@ -1,7 +1,7 @@
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
 import type { Glance, PageProps } from "@core/types";
-import { Notice, Ring, useTitle } from "@core/ui";
+import { Notice, NumberField, Ring, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Picture, source } from "./parts";
@@ -158,7 +158,7 @@ function Skills({ game }: { game: Game }): JSX.Element {
       {[...new Set(skills.map((s) => s.group))].map((g) => (
         <fieldset key={g} class="trackers"><legend>{g}</legend>
           {skills.filter((s) => s.group === g).map((s) => (
-            <label key={s.id}>{s.name}<input type="number" inputMode="numeric" min={0} max={10} value={String(s.rank)} onChange={(e) => {
+            <label key={s.id}>{s.name}<NumberField min={0} max={10} value={String(s.rank)} onChange={(e) => {
               const rank = Math.min(10, Math.max(0, Math.round(Number(e.currentTarget.value)) || 0));
               e.currentTarget.value = String(rank);
               game.set({ [skillKey(s.id)]: rank || null });

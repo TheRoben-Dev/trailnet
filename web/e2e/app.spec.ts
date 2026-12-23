@@ -414,6 +414,21 @@ for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) for (c
   });
 }
 
+test("a number being typed survives a redraw of the page", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Typing", { hsr: { ...MIDWAY, "own/1003": true } }), "/hsr/upgrades");
+  await page.getByText("What your runs drop").click();
+  const drops = page.getByRole("group", { name: "Ascension materials" }), power = drops.getByLabel("Power spent"), found = drops.getByLabel("Ascension materials");
+  await power.evaluate((a: HTMLInputElement) => { a.value = "60"; a.dispatchEvent(new Event("input", { bubbles: true })); });
+  await found.evaluate((b: HTMLInputElement) => {
+    const a = b.closest("[role=group], fieldset")!.querySelector("input")!;
+    a.dispatchEvent(new Event("change", { bubbles: true }));
+    b.focus(); b.value = "10"; b.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  await expect(power).toHaveValue("60");
+  await expect(found).toHaveValue("10");
+});
+
 test("an upgrade plan counts what's missing, takes off what you have, and estimates power from your own runs, offline", async ({ context, request }) => {
   const p = await profile(request, "Upgrades", { hsr: { ...MIDWAY, "own/1003": true } });
   const page = await openAs(context, p, "/hsr/upgrades");

@@ -1,5 +1,5 @@
 import { A } from "@core/router";
-import { Ring } from "@core/ui";
+import { NumberField, Ring } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { reached, type Goal, type GoalGroup } from "./checklist";
@@ -50,7 +50,7 @@ function Row({ goal: g, set }: { goal: Goal; set(value: number | null): void }):
       <div class="aim-name"><strong>{g.name}</strong>{about}</div>
       <div class="aim-stepper" role="group" aria-label={g.name}>
         <button type="button" aria-label={`One less: ${g.name}`} disabled={now <= g.counted} onClick={() => change(now - 1)}>−</button>
-        <input type="number" inputMode="numeric" min={g.counted} max={g.goal} value={String(now)} aria-label={`${g.name}, out of ${g.goal}`} onChange={(e) => { change(Number(e.currentTarget.value)); e.currentTarget.value = String(Math.min(g.goal, Math.max(g.counted, Math.round(Number(e.currentTarget.value)) || 0))); }} />
+        <NumberField min={g.counted} max={g.goal} value={String(now)} aria-label={`${g.name}, out of ${g.goal}`} onChange={(e) => { change(Number(e.currentTarget.value)); e.currentTarget.value = String(Math.min(g.goal, Math.max(g.counted, Math.round(Number(e.currentTarget.value)) || 0))); }} />
         <span class="muted num" aria-hidden="true">/ {g.goal}</span>
         <button type="button" aria-label={`One more: ${g.name}`} disabled={full} onClick={() => change(now + 1)}>+</button>
       </div>

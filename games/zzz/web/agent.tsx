@@ -1,7 +1,7 @@
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
 import type { Hidden } from "@core/types";
-import { Notice, Redacted, useTitle } from "@core/ui";
+import { Notice, NumberField, Redacted, useTitle } from "@core/ui";
 import type { ComponentChildren, JSX } from "preact";
 import { ConeLink, Credit, Empty, Pair, Picture, Rank, statList, statName, type Game } from "./parts";
 import { FIXED, slotName, SLOTS, type Build, type SafeCharacter } from "./types";
@@ -49,7 +49,7 @@ function Sheet({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
 function Mine({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
   const cones = [...game.view.cones].filter(([, x]) => x.path === c.path).sort((a, b) => a[1].name.localeCompare(b[1].name));
   const number = (label: string, key: "level" | "eidolon" | "rank", max: number, min: number, value: number | undefined): JSX.Element => (
-    <label>{label}<input type="number" inputMode="numeric" min={min} max={max} value={value === undefined ? "" : String(value)} onChange={(e) => {
+    <label>{label}<NumberField min={min} max={max} value={value === undefined ? "" : String(value)} onChange={(e) => {
       const text = e.currentTarget.value;
       game.set({ [ownKey(c.id, key)]: text === "" ? null : Math.min(max, Math.max(min, Math.round(Number(text)))) });
     }} /></label>

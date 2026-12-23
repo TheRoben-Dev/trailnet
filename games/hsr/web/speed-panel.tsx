@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { NumberField } from "@core/ui";
 import { useState } from "preact/hooks";
 import type { Game } from "./parts";
 import type { Check } from "./score";
@@ -37,7 +38,7 @@ export function Speed({ game, c, shown, result }: { game: Game; c: SafeCharacter
           {STEPS.map((s) => <option key={speedFor(s)} value={speedFor(s)}>{need(speedFor(s))}: {describe(s)}</option>)}
           <option value="own">My own number</option>
         </select></label>
-        {typing && <label>Your number<input type="number" inputMode="decimal" min={80} max={300} step="0.1" value={goal ? String(goal) : ""} onChange={(e) => {
+        {typing && <label>Your number<NumberField inputMode="decimal" min={80} max={300} step="0.1" value={goal ? String(goal) : ""} onChange={(e) => {
           const n = Number(e.currentTarget.value);
           game.set({ [speedKey(c.id)]: n > 0 ? Math.min(300, Math.max(80, n)) : null });
         }} /></label>}
