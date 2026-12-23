@@ -3,6 +3,7 @@ import type { PageProps, Value } from "@core/types";
 import { Notice, Redacted, useTitle, when } from "@core/ui";
 import type { ComponentChildren, JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
+import { Mark, remindable } from "./marks";
 import type { Game } from "./parts";
 import { isHidden, type Banner, type Rates, type View, type WarpType } from "./types";
 import { copiesNeeded, inOrder, pullsFrom, pullsNeeded, rule, shortfall, within, worstCase, type Funds, type Goal } from "./warp";
@@ -150,6 +151,7 @@ function Banners({ game, current, choose }: { game: Game; current: Banner | unde
             : <>Source: {current.source.url ? <a href={current.source.url} rel="noreferrer" target="_blank">{current.source.label}</a> : current.source.label}{current.checked && `, checked ${current.checked}`}.</>}
           {current.local && " Set on your server."}</p>
       )}
+      {current && remindable(current) && <Mark game={game} banner={current} label="Remind me when this warp starts and before it ends" />}
     </>
   );
 }

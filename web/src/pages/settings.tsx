@@ -8,7 +8,7 @@ import { FirstRun } from "./home";
 export function SettingsNav({ current }: { current: string }): JSX.Element {
   return (
     <nav class="tabs sub" aria-label="Settings">
-      {[["", "Profile"], ["updates", "Updates"], ["about", "About"]].map(([p, t]) => (
+      {[["", "Profile"], ["reminders", "Reminders"], ["updates", "Updates"], ["about", "About"]].map(([p, t]) => (
         <A key={p!} to={p ? `/settings/${p}` : "/settings"} aria-current={current === p ? "page" : undefined}>{t}</A>
       ))}
     </nav>

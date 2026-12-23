@@ -4,6 +4,7 @@ from trailnet.games import ServerModule, Source
 
 from . import account, activities, builds, news, quests, resources, warps
 from .dataset import build
+from .reminders import reminders
 
 module = ServerModule(
     sources=[
@@ -22,4 +23,5 @@ module = ServerModule(
     account=account.lookup,
     account_id=r"[1-9][0-9]{8,9}",
     assets=resources.assets,
+    reminders=reminders,
 )

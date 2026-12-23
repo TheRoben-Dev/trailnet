@@ -9,6 +9,7 @@ import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
 import { GuidePage, GuidesPage } from "./guides";
 import { ProgressPage } from "./progress";
+import { RemindersPage } from "./reminders";
 import { SettingsPage } from "./settings";
 import { UpdatesPage } from "./updates";
 
@@ -94,7 +95,7 @@ function Route({ path, game, id, section, params }: {
   path: string; game: LoadedGame | undefined; id: string | undefined; section: string | undefined; params: string[];
 }): JSX.Element {
   if (path === "/") return <Home />;
-  if (id === "settings") return section === "updates" ? <UpdatesPage /> : <SettingsPage section={section} />;
+  if (id === "settings") return section === "updates" ? <UpdatesPage /> : section === "reminders" ? <RemindersPage /> : <SettingsPage section={section} />;
   if (!game) return <Missing />;
   if (!section) return <GameHome game={game} />;
   if (section === "guides" && game.manifest.capabilities.includes("guides")) {

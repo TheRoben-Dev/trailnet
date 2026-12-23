@@ -2,6 +2,7 @@ import { defineGame, type Req, type Tracker } from "@core/types";
 import { CheckPage } from "./check";
 import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
+import { Marks } from "./marks";
 import { NewsPage } from "./newspage";
 import { PlannerPage } from "./planner-page";
 import { OwnedPicker, Roster } from "./roster";
@@ -38,6 +39,11 @@ export default defineGame<View>({
     open("caverns", "Cavern of Corrosion", { any: ["m4010125", LATER] }), open("simulated", "Simulated Universe", { any: ["m4030001", LATER] }),
     open("divergent", "Divergent Universe", "m1021501"), open("forgotten", "Forgotten Hall", LATER),
   ],
+  reminders: [
+    { key: "events", label: "Events about to end", about: "Events with a date in the game's notices, from your Trailblaze Level." },
+    { key: "endgame", label: "Endgame resets", about: "Memory of Chaos, Pure Fiction and Apocalyptic Shadow, once you've unlocked them." },
+  ],
+  Marks,
   Summary,
   Setup: OwnedPicker,
 });
