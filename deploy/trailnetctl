@@ -45,7 +45,8 @@ IMAGE = re.compile(r"^[a-z0-9.:/_-]+@sha256:[0-9a-f]{64}$")
 DEFAULTS = {
     "TRAILNET_PORT": "8420",
     "TRAILNET_REPO": "TheRoben-Dev/trailnet",
-    "TRAILNET_API": "https://api.github.com",
+    "TRAILNET_WEB": "https://github.com",
+    "TRAILNET_API": "https://api.github.com",  # Only used with a token.
     "TRAILNET_CHECK_HOURS": "6",
     "TRAILNET_UPDATE_WINDOW": "00:00-24:00",
     "TRAILNET_SYNC_HOURS": "12",
@@ -57,15 +58,19 @@ MAX_INTERRUPTIONS = 2
 
 
 class Failure(Exception):
-    pass
+    """`retry_at` is set when GitHub said to wait, and holds when it will answer again."""
+
+    def __init__(self, message: str, retry_at: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_at = retry_at
 
 
 def log(message: str) -> None:
     print(message, flush=True)
 
 
-def stamp() -> str:
-    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+def stamp(at: float | None = None) -> str:
+    return datetime.fromtimestamp(time.time() if at is None else at, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def crash_point(name: str) -> None:
@@ -114,6 +119,7 @@ def update_state(**changes: object) -> dict:
     state = {**read_json(STATE), **changes}
     write(STATE, json.dumps(state, indent=1), 0o600)
     public = {k: state.get(k) for k in ("lastCheck", "latest", "changelog", "history", "lastError", "busy")}
+    public["retryAt"] = stamp(state["retryAt"]) if state.get("retryAt") else None
     write(STATUS / "updater.json", json.dumps(public))
     return state
 
@@ -155,11 +161,33 @@ def parse(version: str) -> tuple[int, ...]:
 # --- releases ---------------------------------------------------------------
 
 
+def token() -> str:
+    with contextlib.suppress(FileNotFoundError):
+        return (ETC / "github-token").read_text().strip()
+    return ""
+
+
+def refused(error: urllib.error.HTTPError, url: str) -> Failure:
+    """GitHub answers 403 or 429 when it has had too many requests, and usually says when to come back."""
+    if error.code in (403, 429):
+        now, reset, wait = time.time(), error.headers.get("x-ratelimit-reset", ""), error.headers.get("retry-after", "")
+        retry_at = None
+        if wait.isdecimal():
+            retry_at = now + int(wait)
+        elif error.headers.get("x-ratelimit-remaining") == "0" and reset.isdecimal():
+            retry_at = float(reset)
+        elif error.code == 429:
+            retry_at = now + 600
+        if retry_at is not None:
+            retry_at = min(max(retry_at, now + 60), now + 6 * 3600)
+            return Failure("GitHub has had too many requests from this network and asks to wait", retry_at)
+    return Failure(f"GitHub answered {error.code} for {url.split('?')[0]}")
+
+
 def request(url: str, accept: str) -> bytes:
     headers = {"Accept": accept, "User-Agent": f"trailnetctl/{installed() or 'none'}"}
-    token = ETC / "github-token"
-    if token.is_file():
-        headers["Authorization"] = f"Bearer {token.read_text().strip()}"
+    if token():
+        headers["Authorization"] = f"Bearer {token()}"
 
     class NoTokenOnRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, hdrs, newurl):
@@ -173,13 +201,25 @@ def request(url: str, accept: str) -> bytes:
         with opener.open(urllib.request.Request(url, headers=headers), timeout=30) as response:
             return response.read(50_000_000)
     except urllib.error.HTTPError as error:
-        raise Failure(f"GitHub answered {error.code} for {url.split('?')[0]}") from None
+        raise refused(error, url) from None
     except (urllib.error.URLError, OSError) as error:
         raise Failure(f"could not reach GitHub: {getattr(error, 'reason', error)}") from None
 
 
 def latest_release() -> dict:
+    """Without a token, GitHub's API allows 60 requests an hour for a whole network, and anything on it can use them up.
+
+    So it's only used for a private repository. Otherwise the files come from the release's public download links.
+    """
     c = config()
+    if not token():
+        base = f"{c['TRAILNET_WEB']}/{c['TRAILNET_REPO']}/releases"
+        meta = json.loads(request(f"{base}/latest/download/release.json", "application/octet-stream"))
+        version = str(meta["version"])
+        parse(version)
+        # Pinned to this version, so a release that is published in between can't mix with it.
+        assets = {name: f"{base}/download/v{version}/{name}" for name in ("release.json", "trailnet-host.tar.gz")}
+        return {"version": version, "changelog": str(meta.get("notes") or "")[:20_000], "assets": assets}
     raw = request(f"{c['TRAILNET_API']}/repos/{c['TRAILNET_REPO']}/releases/latest", "application/vnd.github+json")
     release = json.loads(raw)
     version = str(release["tag_name"]).removeprefix("v")
@@ -357,7 +397,7 @@ def update(release: dict) -> bool:
         compose(target, "pull", "--quiet")
     except Failure as error:
         # Nothing has changed yet. This is usually the network, so the next check may try again.
-        update_state(busy=False, lastError=f"could not download {new}: {error}")
+        update_state(busy=False, lastError=f"could not download {new}: {error}", retryAt=error.retry_at)
         log(f"download failed: {error}")
         return False
     crash_point("downloaded")
@@ -471,7 +511,9 @@ def check_release() -> dict | None:
     try:
         release = latest_release()
     except (Failure, KeyError, ValueError) as error:
-        update_state(lastCheck=stamp(), checkedAt=time.time(), lastError=f"update check failed: {error}")
+        # Other failures are usually the network being away for a moment, so the next tick tries again.
+        retry_at = getattr(error, "retry_at", None) or time.time() + 600
+        update_state(lastCheck=stamp(), checkedAt=time.time(), lastError=f"update check failed: {error}", retryAt=retry_at)
         log(f"check failed: {error}")
         return None
     state = read_json(STATE)
@@ -479,6 +521,7 @@ def check_release() -> dict | None:
     keep = error if error and not error.startswith(("update check failed", "could not download")) else None
     update_state(
         lastCheck=stamp(), checkedAt=time.time(), latest=release["version"], changelog=release["changelog"], lastError=keep,
+        retryAt=None,
     )
     return release
 
@@ -535,9 +578,13 @@ def tick() -> None:
         backup(BACKUPS / f"daily-{today}")
         prune_backups()
         log("daily backup done")
-    due = now - state.get("checkedAt", 0) >= float(c["TRAILNET_CHECK_HOURS"]) * 3600
+    retry_at = state.get("retryAt")
+    if retry_at:
+        due = now >= retry_at - 90  # Ticks are ten minutes apart, give or take a minute.
+    else:
+        due = now - state.get("checkedAt", 0) >= float(c["TRAILNET_CHECK_HOURS"]) * 3600
     ready = read_json(STATE).get("latest")
-    pending = bool(ready) and ready != installed() and ready not in state.get("broken", [])
+    pending = bool(ready) and ready != installed() and ready not in state.get("broken", []) and not retry_at
     if wants_update or wants_check or due or (pending and auto_enabled() and in_window(c["TRAILNET_UPDATE_WINDOW"], datetime.now())):
         release = check_release()
         if release:

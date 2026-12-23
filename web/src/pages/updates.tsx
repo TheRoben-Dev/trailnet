@@ -7,7 +7,22 @@ import { SettingsNav } from "./settings";
 interface History { at: string; from: string | null; to: string; result: string; detail: string | null }
 interface Updates {
   installed: string; auto: boolean; pending: string[]; latest?: string | null; changelog?: string | null;
-  lastCheck?: string | null; history?: History[] | null; lastError?: string | null; busy?: boolean | null;
+  lastCheck?: string | null; history?: History[] | null; lastError?: string | null; retryAt?: string | null; busy?: boolean | null;
+}
+
+const CHECK = "update check failed: ";
+
+/** The server only says when it tries again after a failed check or download. A version that didn't start waits for the player. */
+function Problem({ state }: { state: Updates }): JSX.Element | null {
+  if (!state.lastError) return null;
+  const check = state.lastError.startsWith(CHECK);
+  return (
+    <Notice kind="bad">
+      {check ? `Couldn't check for updates: ${state.lastError.slice(CHECK.length)}.` : `The last update didn't work: ${state.lastError}.`}
+      {state.retryAt && ` TrailNet tries again by itself around ${new Date(state.retryAt).toLocaleTimeString(undefined, { timeStyle: "short" })}.`}
+      {` It's still running ${state.installed}.`}
+    </Notice>
+  );
 }
 
 export function UpdatesPage(): JSX.Element {
@@ -51,7 +66,7 @@ export function UpdatesPage(): JSX.Element {
       {failed && <Notice>The server isn't answering. It may be restarting for an update.</Notice>}
       {state && (
         <>
-          {state.lastError && <Notice kind="bad">The last update didn't work: {state.lastError}. TrailNet kept running on {state.installed}.</Notice>}
+          <Problem state={state} />
           <dl class="facts">
             <div><dt>Installed</dt><dd>{state.installed}</dd></div>
             <div><dt>Latest</dt><dd>{state.latest ?? "not checked yet"}</dd></div>

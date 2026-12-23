@@ -67,7 +67,7 @@ and a new `tailscale serve` command.
 | Setting | Default | Meaning |
 |---|---|---|
 | `TRAILNET_PORT` | 8420 | Port on 127.0.0.1 |
-| `TRAILNET_CHECK_HOURS` | 6 | How often to look for a release |
+| `TRAILNET_CHECK_HOURS` | 6 | How often to look for a release. After a failed check it tries again within minutes, or when GitHub says it may |
 | `TRAILNET_UPDATE_WINDOW` | 00:00-24:00 | When automatic updates may start, in server time |
 | `TRAILNET_SYNC_HOURS` | 12 | How often to sync game data. It also syncs soon after midnight UTC, when item shops change, within minutes of an update, and an hour after a sync with problems |
 | `TRAILNET_BACKUP_HOUR` | 4 | Hour of the daily backup |
@@ -79,7 +79,8 @@ Automatic updates are switched on and off in the app, under Settings, Updates.
 
 ## Updates
 
-1. Check the latest GitHub Release and verify the checksum of its host files.
+1. Check the latest GitHub Release and verify the checksum of its host files. This uses the release's public download links and not
+   GitHub's API, which allows a whole network only 60 requests an hour without a token. With a token it uses the API.
 2. Pull the image by digest. Until here nothing has changed.
 3. Pause writes. The app keeps edits on the device and sends them later. Back up the database.
 4. Migrate, switch the image, Compose file, updater and systemd units, and start.
