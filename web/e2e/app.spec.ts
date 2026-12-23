@@ -323,7 +323,7 @@ test("achievements: Steam fills them in on every device, and ticks made by hand 
   await page.getByRole("button", { name: "Refresh" }).click();
   await expect(page.locator(".steam")).toContainText("Steam answered");
   await expect(row("Lending a Hand")).toBeChecked();
-  await page.getByRole("link", { name: "Home" }).first().click();
+  await visit(page, "/");
   await expect(page.locator("main")).toContainText("11 of 51");
   await visit(page, "/rdr2/achievements");
   await page.getByRole("button", { name: "Disconnect" }).click();
