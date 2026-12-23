@@ -20,9 +20,9 @@ export default defineGame<View>({
   pages: [
     { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage, about: "See what holds each character back" },
     { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage, about: "Where your Trailblaze Power does the most" },
+    { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
     { path: "upgrades", title: "Upgrades", capability: "upgrade-planner", nav: true, component: UpgradePage, about: "What a character still needs, and where to get it" },
     { path: "teams", title: "Teams", capability: "team-builder", nav: true, component: TeamsPage, about: "Who to bring, from the characters you own" },
-    { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
     { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage, about: "Your real odds before you warp" },
     { path: "pulls", title: "Pull planner", capability: "pull-planner", nav: true, component: PlannerPage, about: "What you can afford on the banners ahead" },

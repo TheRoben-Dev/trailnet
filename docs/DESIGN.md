@@ -72,7 +72,12 @@ Use these before making something new.
 
 A page of a game appears in the tabs when it has `nav: true`. Give it a one or two word `title`, and `about`, its line on
 the start page. Its icon follows its `capability`: draw new ones in `web/src/core/icons.tsx` on a 24 by 24 grid, as 2px
-round lines without fills. On phones the tabs become the bar at the bottom, so nothing else may be fixed there.
+round lines without fills.
+
+On phones the tabs become the bar at the bottom, so nothing else may be fixed there. Navigation never scrolls sideways. Below
+`64rem` it has five places: Home, the first three pages in the module's list, and More, which opens a sheet with the rest. So
+list the pages players open most first. Titles in the bar need to fit in about 4.5rem. A game with five places or fewer shows
+them all and has no More.
 
 ## Motion
 
@@ -91,7 +96,7 @@ Use it, as an addition. Anything not yet in every current browser needs `@suppor
 
 - Put game CSS in `@layer game { … }`, in a file next to the page. Prefix class names that only your game uses.
 - Nest rules. Size with `clamp()`, `auto-fit` and `auto-fill`, and container queries before adding a breakpoint.
-- The two breakpoints are `48rem`, where the bottom bar starts, and about `60rem` for side-by-side layouts.
+- The breakpoints are `48rem`, where the bottom bar starts, `64rem`, where every tab fits, and about `60rem` for side-by-side layouts.
 
 ## Words
 

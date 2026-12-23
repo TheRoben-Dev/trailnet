@@ -17,6 +17,6 @@
     "paths": { "@core/*": ["./src/core/*"], "preact": ["./node_modules/preact"], "preact/*": ["./node_modules/preact/*"], "vitest": ["./node_modules/vitest"] },
     "noEmit": true
   },
-  "include": ["src", "tests", "e2e", "playwright.config.ts", "../games/*/web", "../testing/games/*/web", "vite.config.ts"],
+  "include": ["src", "tests", "e2e", "screenshots", "playwright.config.ts", "screenshots.config.ts", "../games/*/web", "../testing/games/*/web", "vite.config.ts"],
   "exclude": ["src/sw.ts"]
 }

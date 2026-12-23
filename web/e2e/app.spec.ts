@@ -319,3 +319,42 @@ test("keyboard: skip link, search and results", async ({ context, request }) => 
   await expect(page).toHaveURL(/characters\/1308/);
 });
 
+
+test("phone: the bar fits every place, and More opens the rest", async ({ browser, request }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 760 }, reducedMotion: "reduce" });
+  const page = await openAs(context, await profile(request, "Thumb", { hsr: { ...MIDWAY } }), "/hsr");
+  const bar = page.getByRole("navigation", { name: "Honkai: Star Rail" }), more = bar.getByRole("button", { name: "More" });
+  await expect(bar.getByRole("link")).toHaveText(["Home", "Build check", "Farm next", "Characters"]);
+  expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);
+  await more.click();
+  const sheet = page.getByRole("dialog", { name: "More in Honkai: Star Rail" });
+  await expect(sheet.getByRole("link")).toHaveText(["Upgrades", "Teams", "Pull calculator", "Pull planner", "News", "Guides", "Progress"]);
+  const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(more).toBeFocused();
+  await more.click();
+  await sheet.getByRole("link", { name: "Teams" }).click();
+  await expect(page).toHaveURL(/\/hsr\/teams$/);
+  await expect(sheet).toBeHidden();
+  await expect(more).toHaveAttribute("aria-current", "true");
+  // The page that is open already is a way out too.
+  await more.click();
+  await sheet.getByRole("link", { name: "Teams" }).click();
+  await expect(sheet).toBeHidden();
+  // Between a phone and a wide window, the same places are at the top. Nothing scrolls sideways at any width.
+  for (const width of [390, 768, 800, 1023, 1024, 1100, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 760 });
+    await expect(more).toBeVisible({ visible: width < 1024 });
+    expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 360, height: 760 });
+  await visit(page, "/settings");
+  expect(await page.locator(".tabs").evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);
+  // A game with few pages needs no More.
+  await visit(page, "/lanternfall");
+  await expect(page.locator(".tabs .more")).toHaveCount(0);
+  await expect(page.locator(".tabs a")).toHaveText(["Home", "Keepers", "Guides", "Progress"]);
+  await context.close();
+});
