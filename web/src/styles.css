@@ -1,5 +1,5 @@
 /*
- * TrailNet is a trail at blue hour: indigo hills, a violet horizon, lamplight on whatever matters.
+ * TrailNet is a trail at blue hour: indigo dark, soft violet light, amber on whatever matters.
  * Everything that moves sits behind prefers-reduced-motion, and newer CSS only ever adds to a page that works without it.
  */
 @layer base, parts, pages, game;
@@ -110,6 +110,7 @@
 
   .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: .9rem 0; p { margin: 0; align-self: center; } &.end { justify-content: flex-end; } }
   .grow { flex: 1 1 14rem; } .narrow { max-width: 40rem; display: block; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .85rem; align-items: end; margin: .4rem 0 .7rem; @media (max-width: 48rem) { grid-template-columns: 1fr 1fr; } }
   .check { display: flex; gap: .8rem; align-items: center; padding: .5rem 0; font-size: 1.02rem; color: var(--text); cursor: pointer; }
   .panel, .card {
     background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 5%, var(--raise)), var(--raise) 45%);
@@ -182,20 +183,20 @@
   body { overflow-x: clip; }
   .shell { position: relative; max-width: 78rem; margin: 0 auto; padding: 0 max(1rem, env(safe-area-inset-right)) calc(var(--dock) + 2.5rem) max(1rem, env(safe-area-inset-left)); }
 
-  /* The landscape behind the top of every page. Its light follows the time of day. */
-  .scene { --sky: oklch(0.19 0.075 280); --low: oklch(0.36 0.115 292); --glow: oklch(0.68 0.13 330); --far: oklch(0.36 0.1 286); --mid: oklch(0.3 0.085 280);
-    position: absolute; z-index: -1; inset: 0 calc(50% - 50vw) auto; height: 25rem; overflow: clip; pointer-events: none;
-    background: radial-gradient(var(--spread, 40rem 15rem at 82% 78%), color-mix(in oklab, var(--glow) var(--strength, 62%), transparent), transparent 72%), linear-gradient(in oklch, var(--sky), var(--low) 88%);
-    mask: linear-gradient(black 80%, transparent);
-    &.dawn { --sky: oklch(0.28 0.1 272); --low: oklch(0.39 0.12 300); --glow: oklch(0.83 0.12 45); --far: oklch(0.375 0.11 292); --mid: oklch(0.335 0.095 283); }
-    &.day { --sky: oklch(0.31 0.12 268); --low: oklch(0.4 0.125 278); --glow: oklch(0.85 0.09 300); --far: oklch(0.375 0.115 280); --mid: oklch(0.335 0.1 277); }
-    &.dusk { --sky: oklch(0.24 0.09 277); --low: oklch(0.38 0.125 303); --glow: oklch(0.76 0.15 35); --far: oklch(0.36 0.11 294); --mid: oklch(0.31 0.09 283); }
-    svg { position: absolute; inset: auto 0 0; width: 100%; height: 15rem; overflow: visible; }
-    .orb { fill: oklch(0.95 0.07 88); } .halo { fill: oklch(0.95 0.08 88 / .16); } .stars { fill: oklch(0.97 0.03 90); } &.day .stars { display: none; }
-    .far { fill: var(--far); } .mid { fill: var(--mid); } .near { fill: var(--bg); }
-    .path { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-dasharray: 1 9; stroke-linecap: round; opacity: .75; } .post { stroke: oklch(0.75 0.06 257); stroke-width: 3; stroke-linecap: round; } .lamp { fill: var(--sun); } .lamplight { fill: oklch(0.85 0.13 76 / .22); }
+  /* Colour without shapes behind the top of every page: wide fields that melt into each other. Their hues follow the time of day. */
+  .scene { --a: oklch(0.42 0.17 285); --b: oklch(0.4 0.15 262); --c: oklch(0.45 0.16 322); --d: oklch(0.36 0.13 300);
+    position: absolute; z-index: -1; inset: 0 calc(50% - 50vw) auto; height: 38rem; overflow: clip; pointer-events: none; mask: linear-gradient(black, rgb(0 0 0 / .72) 38%, rgb(0 0 0 / .25) 72%, transparent);
+    &.dawn { --a: oklch(0.43 0.15 290); --b: oklch(0.42 0.14 255); --c: oklch(0.49 0.14 350); --d: oklch(0.41 0.14 325); }
+    &.day { --a: oklch(0.45 0.16 275); --b: oklch(0.45 0.13 240); --c: oklch(0.45 0.16 305); --d: oklch(0.4 0.15 285); }
+    &.dusk { --a: oklch(0.41 0.17 295); --b: oklch(0.38 0.15 270); --c: oklch(0.5 0.16 350); --d: oklch(0.38 0.14 315); }
+    i { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--hue), color-mix(in oklab, var(--hue) 74%, transparent) 28%, color-mix(in oklab, var(--hue) 34%, transparent) 56%, color-mix(in oklab, var(--hue) 9%, transparent) 80%, transparent);
+      &:nth-child(1) { --hue: var(--a); inset: -26rem auto auto -12%; width: 78%; height: 50rem; }
+      &:nth-child(2) { --hue: var(--b); inset: -20rem auto auto 26%; width: 62%; height: 46rem; }
+      &:nth-child(3) { --hue: var(--c); inset: -24rem -22% auto auto; width: 74%; height: 54rem; }
+      &:nth-child(4) { --hue: var(--d); inset: -4rem auto auto 34%; width: 80%; height: 34rem; } }
+    /* A little grain keeps the wide gradients from showing bands. */
+    &::after { content: ""; position: absolute; inset: 0; opacity: .1; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
   }
-  .shell.tall .scene { height: 34rem; svg { height: 21rem; } }
 
   .top { display: flex; align-items: center; gap: .8rem; padding: 1rem 0 .8rem; }
   .brand { display: flex; align-items: center; gap: .6rem; font: 700 1.4rem var(--head); letter-spacing: -.02em; color: var(--text); text-decoration: none; margin-right: auto; img { border-radius: .7rem; } }
@@ -255,9 +256,7 @@
   @media (max-width: 48rem) {
     :root { --dock: calc(4.9rem + env(safe-area-inset-bottom)); }
     html { scroll-padding-top: 1rem; }
-    /* The moon stays clear of the text, and pages that start with a form get only the hills. */
-    .scene { --spread: 20rem 8rem at 100% 74%; --strength: 26%; height: 17rem; svg { height: 10rem; } .stars, .path, .post, .lamp, .lamplight, .orb, .halo { display: none; } }
-    .shell.tall .scene { height: 27rem; svg { height: 17rem; } :is(.orb, .halo) { display: initial; transform: translate(685px, -126px) scale(.6); } .stars { display: initial; } }
+    .scene { height: 32rem; i:nth-child(n) { width: 150%; } i:nth-child(3) { right: -75%; } i:nth-child(1) { left: -60%; } i:nth-child(4) { left: 0; } }
     .search-open { min-width: 0; padding: 0; width: 2.75rem; justify-content: center; kbd { display: none; } > span { position: absolute; clip-path: inset(50%); } }
     .sync.synced { position: absolute; clip-path: inset(50%); }
     /* Within reach of a thumb. It scrolls sideways when a game has many pages. */
@@ -288,11 +287,7 @@
   .notice { transition: opacity .3s, translate .4s var(--spring); }
   .ring { transition: --p 1.1s cubic-bezier(.2, .8, .2, 1); }
 
-  .stars { animation: twinkle 5s ease-in-out infinite alternate; } .stars.b { animation-delay: -2.5s; } .lamplight { animation: twinkle 3.2s ease-in-out infinite alternate; }
-  @supports (animation-timeline: scroll()) {
-    .scene :is(.orb, .halo, .far, .mid) { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 30rem; }
-    .scene :is(.orb, .halo) { --by: 90px; } .scene .far { --by: 60px; } .scene .mid { --by: 28px; }
-  }
+  .scene i { animation: drift 38s ease-in-out infinite alternate; &:nth-child(2) { --x: -9%; --y: 5%; animation-duration: 47s; } &:nth-child(3) { --x: -11%; --y: 7%; animation-duration: 56s; } &:nth-child(4) { --x: 8%; --y: -6%; animation-duration: 64s; } }
   @view-transition { navigation: none; }
   ::view-transition { pointer-events: none; }
   ::view-transition-old(root) { animation: .13s ease-in both leave; }
@@ -301,7 +296,6 @@
   .tabs:not(.sub) { view-transition-name: tabs; } .top { view-transition-name: top; } .scene { view-transition-name: scene; }
 }
 .hero-art { view-transition-name: art; }
-@keyframes twinkle { to { opacity: .45; } }
-@keyframes sink { to { translate: 0 var(--by); } }
+@keyframes drift { to { translate: var(--x, 10%) var(--y, 6%); scale: 1.12; } }
 @keyframes leave { to { opacity: 0; } }
 @keyframes enter { from { opacity: 0; translate: 0 .8rem; } }

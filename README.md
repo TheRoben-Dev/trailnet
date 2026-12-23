@@ -57,6 +57,7 @@ GitHub runs all of it on every push.
 - [DEPLOY.md](docs/DEPLOY.md): install, backup, restore, rollback, Tailscale, private repositories, releases
 - [SCORING.md](docs/SCORING.md): how the build check and Farm next count
 - [SYNC.md](docs/SYNC.md): devices, conflicts, offline use, and what hiding spoilers does and doesn't promise
+- [DESIGN.md](docs/DESIGN.md): how the interface looks, and how to build new parts that fit
 - [ADDING_A_GAME.md](docs/ADDING_A_GAME.md): game modules, guides and spoiler tags
 - [DATA_SOURCES.md](docs/DATA_SOURCES.md): every source, its license and its gaps
 - [PLAN.md](docs/PLAN.md): how it's built and why

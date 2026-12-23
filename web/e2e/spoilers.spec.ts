@@ -102,6 +102,13 @@ test("progress made elsewhere, the settings and reveal once change the page at o
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Keeping your lamp lit");
   expect(markers(await everything(page))).toEqual([]);
+  // Leaving hides it again even when the player is back before the other page was drawn.
+  await page.getByRole("button", { name: /Reveal once/ }).nth(1).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Reveal once" }).click();
+  await expect(page.getByText("ZQINLINE")).toBeVisible();
+  await page.evaluate(() => { [...document.querySelectorAll("a")].find((a) => a.textContent === "Keepers")!.click(); history.back(); });
+  await expect(page).toHaveURL(/guide-001/);
+  await expect(page.getByText("ZQINLINE")).toHaveCount(0);
   // Another device finishes the reef.
   await edit(request, p, { lanternfall: { ...finished(lantern.progress, "reef") } });
   await page.evaluate(() => dispatchEvent(new Event("online")));
