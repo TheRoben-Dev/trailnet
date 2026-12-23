@@ -90,7 +90,7 @@ function About(): JSX.Element {
     <section>
       <SettingsNav current="about" />
       <h1>About TrailNet</h1>
-      <p>TrailNet is a free, self-hosted fan project. It is not affiliated with, endorsed by or sponsored by HoYoverse, Rockstar Games or any other maker of the games it covers. Game names, images and other game content belong to their owners.</p>
+      <p>TrailNet is a free, self-hosted fan project. It is not affiliated with, endorsed by or sponsored by HoYoverse, Rockstar Games, Epic Games or any other maker of the games it covers. Game names, images and other game content belong to their owners.</p>
       {games.map((g) => (
         <div key={g.manifest.id}>
           <h2>{g.manifest.name}: where the data comes from</h2>

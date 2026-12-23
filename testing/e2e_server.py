@@ -37,6 +37,18 @@ def stub_lookup(account: ModuleType, showcase: dict[str, object]) -> None:
     account.get = get
 
 
+def stub_keyed(account: ModuleType, saved: ModuleType) -> None:
+    """The key `made-up-key` works. `hermit` doesn't share their stats, and any other name gets the invented player."""
+    async def get(client: object, url: str, key: str) -> dict[str, object]:
+        if key != "made-up-key":
+            raise account.AccountError("bad_key", 409, 5)
+        if "name=hermit" in url:
+            raise account.AccountError("private", 403, 60)
+        return saved.player(url)
+
+    account.get = get
+
+
 def stub_steam(steam: ModuleType, profile: str) -> None:
     """`nobody` doesn't exist, `hermit` is private, and any other name gets the made-up profile."""
     failures = {"nobody": ("not_found", 404, 60), "hermit": ("private", 403, 60)}
@@ -76,8 +88,8 @@ def main() -> None:
         if game.id not in SAVED:
             continue
         tests = ROOT / "games" / game.id / "server/tests"
+        sys.path.insert(0, str(tests))
         if len(sys.argv) <= 2:
-            sys.path.insert(0, str(tests))
             root = config.data / "sources" / game.id
             for name, value in importlib.import_module(SAVED[game.id]).inputs(game).items():
                 write_json(root / f"{name}.json", value)
@@ -85,6 +97,9 @@ def main() -> None:
             write_json(root / "status.json", {s.name: stamp for s in game.server.sources})
         if game.server.account:
             account = sys.modules[game.server.account.__module__]
+            if game.server.account_key:
+                stub_keyed(account, importlib.import_module(SAVED[game.id]))
+                continue
             stub_lookup(account, json.loads((tests / "fixtures/showcase-made-up.json").read_text()))
     stub_steam(steam, (ROOT / "server/tests/fixtures/steam-made-up.xml").read_text())
     if not publish(config, games):

@@ -19,13 +19,14 @@ export function Drop({ game }: PageProps<View>): JSX.Element {
   const place = places.find((p) => p.id === chosen) ?? null;
   const pick = (p: Place | null): void => { choose(p?.id ?? null); if (p) go({ x: p.x, y: p.y, k: 0 }); };
   const markers = useMemo(() => map.layers.flatMap((l) => l.points).filter((m) => m.id === chosen || from.some((p) => p.id === m.id)).map((m) => ({ ...m, done: false })), [map, from, chosen]);
+  const names = useMemo(() => map.places.filter((p) => markers.some((m) => m.name === p.name)), [map, markers]);
   if (places.length === 0) return <><h1>Drop picker</h1><Notice kind="warn">No data yet. The places arrive with the server's first sync.</Notice></>;
   return (
     <section>
       <h1>Drop picker</h1>
       <p class="lead">Can't agree on a place? Press the button and jump.</p>
-      <div class="map-layout">
-        <MapView ground={map.ground} places={map.places} layers={map.layers} markers={markers} selected={markers.find((m) => m.id === chosen) ?? null}
+      <div class="map-layout fn-drop">
+        <MapView ground={map.ground} places={names} layers={map.layers} markers={markers} selected={markers.find((m) => m.id === chosen) ?? null}
           onSelect={(m) => choose(m?.id ?? null)} to={to} label="Places to land" />
         <div>
           <div class="panel fn-pick">

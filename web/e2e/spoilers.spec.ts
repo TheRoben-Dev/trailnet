@@ -46,13 +46,14 @@ async function readAll(page: Page, game: string, guides: { id: string }[]): Prom
   return pages.join("\n");
 }
 
-async function search(page: Page, words: string[]): Promise<string> {
+/** `not` leaves out the results of a game that has somebody of the same name, such as the Aria in Fortnite. */
+async function search(page: Page, words: string[], not = ""): Promise<string> {
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox", { name: "Search" });
   let found = "";
   for (const word of words) {
     await input.fill(word);
-    found += await page.locator("#hits").innerHTML();
+    found += await page.locator("#hits").evaluate((list, not) => [...list.children].filter((hit) => !not || !hit.getAttribute("data-to")?.startsWith(`/${not}/`)).map((hit) => hit.outerHTML).join(""), not);
   }
   await page.keyboard.press("Escape");
   return found;
@@ -117,7 +118,7 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
       seen += await everything(page);
     }
     seen += await readAll(page, "zzz", zzz.guides.guides);
-    seen += await search(page, hidden.slice(0, 80));
+    seen += await search(page, hidden.slice(0, 80), "fortnite");
     const said = zzzSaid(zzz, hsr, facts, seen.replaceAll("&amp;", "&"));
     expect(hidden.filter(said)).toEqual([]);
     expect(said("Yixuan")).toBe(name === "finished");

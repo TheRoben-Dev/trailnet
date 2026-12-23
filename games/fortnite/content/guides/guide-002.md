@@ -2,7 +2,7 @@
 id: guide-002
 topic: system
 title: "Where to land on Barrier Bay"
-summary: "The 14 named locations by region, and how to choose between them."
+summary: "The 15 named locations by region, and how to choose between them."
 gameVersion: "44.10"
 sources:
   - label: "The Click, locations of Barrier Bay"
@@ -14,7 +14,7 @@ reviewed: 2026-12-23
 status: draft
 related: [guide-001, guide-012]
 ---
-Barrier Bay has 14 named locations. Update 44.10 added Crackshot's Cabin for Winterfest and covered most of the island in snow.
+Barrier Bay has 15 named locations. Fourteen have been there since the season began, and update 44.10 added Crackshot's Cabin for Winterfest and covered most of the island in snow.
 
 | Region | Locations |
 |---|---|
@@ -22,7 +22,7 @@ Barrier Bay has 14 named locations. Update 44.10 added Crackshot's Cabin for Win
 | North-west coast | Biters Bay, Ripe Retreat |
 | West coast | Ruins Reef |
 | North-east | Weeping Waters, Slurp Station |
-| Middle | Peely's Point, Rifted Relics, Hungry Heights |
+| Middle | Peely's Point, Rifted Relics, Hungry Heights, Crackshot's Cabin |
 | East, by the Wall | Wallside Watch, Burdies |
 | South-west | Flaming Fields |
 | South-east | Pitcher's Pit |

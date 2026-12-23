@@ -2,6 +2,17 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Fortnite, with the island as it is now. Tick off the places you've been, and let the drop picker choose where to land. Write down how each
+  match went, and it shows which places work for you.
+- Today's item shop with prices and when each offer ends. Put things on your wishlist to hear when they're about to leave. Your server
+  fetches the new shop shortly after it changes at midnight UTC.
+- Your public Fortnite stats by display name, for this season and all time. No login. Your server needs a free key from Fortnite-API.com, which you enter
+  once on the Stats page.
+- A checklist for Infinite: Season 1, 46 Save the World trophies to tick by hand, and 12 guides to the season. The guides are drafts: written by AI and not
+  reviewed by a person yet. Epic publishes no achievements or quest progress, so nothing there fills in by itself.
+
 ## 0.8.0 (2026-12-23)
 
 - 281 new guides: Star Rail now has 160, and Zenless Zone Zero 129. There's one for nearly every character and agent, and others on

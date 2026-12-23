@@ -82,6 +82,12 @@ export function grouped<T>(all: readonly T[], by: (t: T) => string): [string, T[
   return [...out];
 }
 
+/** How long an offer stays, in words. */
+export function left(until: string, now = Date.now()): string {
+  const hours = Math.max(1, Math.round((Date.parse(until) - now) / 3_600_000));
+  return hours < 48 ? `Leaves in ${hours} h` : `Leaves in ${Math.round(hours / 24)} days`;
+}
+
 export interface Tally { place: string; name: string; times: number; average: number; wins: number }
 export function records(landings: readonly Landing[]): Tally[] {
   return grouped(landings, (l) => l.place).map(([place, all]) => ({
@@ -101,6 +107,6 @@ export function entities(files: Record<string, unknown>): Entity[] {
     ...Object.entries(PAGES).map(([id, name]): Entity => ({ kind: "page", id, name, to: `/fortnite/${id}`, label: "Page" })),
     ...guides.map((g): Entity => ({ kind: "read", id: g.id, name: g.title, to: `/fortnite/guides/${g.id}`, label: "Guide" })),
     ...map.places.map((p): Entity => ({ kind: "place", id: p.id, name: p.name, to: `/fortnite/map/${p.landmark ? "landmarks" : "named"}/${p.id}`, label: "On the map" })),
-    ...shop.offers.map((o): Entity => ({ kind: "offer", id: o.id, name: o.name, to: "/fortnite/shop", label: "In the item shop" })),
+    ...shop.offers.map((o): Entity => ({ kind: "offer", id: o.item, name: o.name, to: "/fortnite/shop", label: "In the item shop" })),
   ];
 }

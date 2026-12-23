@@ -85,7 +85,7 @@ export function Shell(): JSX.Element {
         <Route path={path} game={game} id={id} section={section} params={params} />
       </main>
       <footer class="foot">
-        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games or any other maker of the games it covers."}</p>
+        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games, Epic Games or any other maker of the games it covers."}</p>
         <p><A to="/settings/about">Credits and licenses</A></p>
       </footer>
       {searching && <Search onClose={() => setSearching(false)} />}
@@ -221,7 +221,7 @@ function Search({ onClose }: { onClose(): void }): JSX.Element {
       />
       <ul id="hits" role="listbox" aria-label="Results">
         {hits.map((h, i) => (
-          <li key={h.to} id={`hit-${i}`} role="option" aria-selected={i === active} onClick={() => go(h)}>
+          <li key={h.to} id={`hit-${i}`} role="option" data-to={h.to} aria-selected={i === active} onClick={() => go(h)}>
             {h.icon && <img src={h.icon} alt="" width="36" height="36" loading="lazy" />}
             <span><strong>{h.title}</strong><small>{h.snippet ?? h.label}</small></span>
           </li>

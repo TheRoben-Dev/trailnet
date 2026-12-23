@@ -1,4 +1,6 @@
 @layer game {
+  /* On a phone the answer comes first, and the map shows where it is. */
+  @media (width < 60rem) { .fn-drop > .map { order: 1; } }
   .fn-pick { margin-top: 0; display: grid; gap: .9rem; strong { display: block; font: 700 clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem)/1.1 var(--head); } p { margin: 0; } }
   .fn-avoid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
   .fn-table { overflow-x: auto; .link { margin-top: .6rem; } }

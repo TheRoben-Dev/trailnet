@@ -5,7 +5,7 @@ import type { MapData } from "../../shared/web/map";
 export interface Season { id: string; name: string; version: string; island: string; ends: string; source: { label: string; url: string } }
 export interface RawPlace { id: string; name: string; /** Percent of the map's width and height. */ x: number; y: number; landmark: boolean }
 export interface Offer {
-  id: string; /** The item the offer is about, the same whenever it returns. */ item: string; name: string; kind: string; section: string;
+  /** What the offer is about, the same whenever it returns. */ item: string; name: string; kind: string; section: string;
   price: number; /** The price before a discount. */ was: number | null; until: string | null; image: string | null; /** What else is in it. */ holds: string[];
 }
 export interface RawGoal { id: string; name: string; goal?: number; note?: string; /** Counts the named places ticked on the map. */ places?: boolean }

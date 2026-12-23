@@ -4,13 +4,9 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { source } from "./pages";
 import type { Game, ShopItem, View } from "./types";
-import { grouped, wishKey } from "./view";
+import { grouped, left, wishKey } from "./view";
 
 const vbucks = (n: number): string => `${n.toLocaleString("en")} V-Bucks`;
-export function left(until: string, now = Date.now()): string {
-  const hours = Math.max(1, Math.round((Date.parse(until) - now) / 3_600_000));
-  return hours < 48 ? `Leaves in ${hours} h` : `Leaves in ${Math.round(hours / 24)} days`;
-}
 
 export function Shop({ game }: PageProps<View>): JSX.Element {
   useTitle("Item shop");
@@ -36,7 +32,7 @@ export function Shop({ game }: PageProps<View>): JSX.Element {
       </div>
       {shown.length === 0 && <p class="empty">{items.length === 0 ? "Every offer TrailNet knew has ended. The next sync brings the new ones." : "Nothing in the shop fits that."}</p>}
       {sections.map(([name, list]) => (
-        <section key={name}><h2>{name}</h2><ul class="fn-shop">{list.map((i) => <Card key={i.id} game={game} item={i} />)}</ul></section>
+        <section key={name}><h2>{name}</h2><ul class="fn-shop">{list.map((i) => <Card key={i.item} game={game} item={i} />)}</ul></section>
       ))}
       <p class="muted">Prices are what the game asks. TrailNet can't buy anything.</p>
       {source(game, "shop")}
@@ -47,15 +43,16 @@ export function Shop({ game }: PageProps<View>): JSX.Element {
 const wish = (game: Game, item: string, name: string, on: boolean): void => game.set({ [wishKey(item)]: on ? name.slice(0, 200) : null });
 
 function Card({ game, item: i }: { game: Game; item: ShopItem }): JSX.Element {
+  const [missing, miss] = useState(false);
   return (
     <li>
-      <div class="fn-art">{i.image ? <img src={game.asset(i.image)} alt="" loading="lazy" width="512" height="512" /> : <span aria-hidden="true">{i.name[0]}</span>}</div>
+      <div class="fn-art">{i.image && !missing ? <img src={game.asset(i.image)} alt="" loading="lazy" width="256" height="256" onError={() => miss(true)} /> : <span aria-hidden="true">{i.name[0]}</span>}</div>
       <div class="fn-item">
         <strong>{i.name}</strong>
-        <small>{i.kind}{i.holds.length > 0 && ` with ${i.holds.length} items`}</small>
+        <small>{i.kind}{i.holds.length > 0 && ` with ${i.holds.length} ${i.holds.length === 1 ? "extra" : i.kind === "Bundle" ? "items" : "extras"}`}</small>
         <span class="num">{vbucks(i.price)}{i.was !== null && <> <s aria-label={`before ${vbucks(i.was)}`}>{i.was.toLocaleString("en")}</s></>}</span>
         {i.until && <small>{left(i.until)}</small>}
-        <button type="button" class="quiet" aria-pressed={i.wished} aria-label={`Wishlist: ${i.name}`} onClick={() => wish(game, i.item, i.name, !i.wished)}>{i.wished ? "On your wishlist" : "Add to wishlist"}</button>
+        <button type="button" class="quiet" aria-pressed={i.wished} onClick={() => wish(game, i.item, i.name, !i.wished)}>{i.wished ? "On your wishlist" : "Add to wishlist"}<span class="visually-hidden"> {i.name}</span></button>
       </div>
     </li>
   );

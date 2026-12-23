@@ -1,7 +1,7 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
-belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Games.
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 
 ## Data
 
@@ -15,6 +15,8 @@ belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Ga
 | Red Dead Redemption 2: markers, animals, plants | [RDOMap](https://github.com/jeanropke/RDOMap) by jeanropke | Unlicense (public domain) | Place names in `games/rdr2/content/map.yaml` and a test fixture |
 | Red Dead Redemption 2: roads, railways and the outline drawn from them | [RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) by jeanropke, and RDOMap | Unlicense (public domain) | `games/rdr2/content/ground.yaml` |
 | Red Dead Redemption 2: names of the achievements | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/rdr2/content/achievements.yaml` |
+| Fortnite: map, places, item shop, player stats | [Fortnite-API.com](https://fortnite-api.com) | None stated, game content by Epic Games | An excerpt without images, as a test fixture |
+| Fortnite: names of the Save the World trophies | Compared in public lists | Names by Epic Games, descriptions written for TrailNet | `games/fortnite/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 

@@ -14,6 +14,7 @@ import gzip
 import hashlib
 import logging
 import shutil
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -32,7 +33,8 @@ log = logging.getLogger("trailnet.sync")
 FORMAT = 1
 TEXTS = "texts"  # The game's own lore texts. They are large and rarely change, so they have a version of their own.
 KEEP_VERSIONS = 3
-MAX_ASSET = 4_000_000
+MAX_ASSET = 8_000_000
+KEEP_ASSETS = 14 * 86400
 
 
 def published_root(data: Path) -> Path:
@@ -81,8 +83,10 @@ def sync_assets(config: Config, game: Game, client: httpx.Client) -> None:
         return
     root = config.data / "assets" / game.id
     inputs = {s.name: read_json(config.data / "sources" / game.id / f"{s.name}.json", {}) for s in game.server.sources}
-    failed = 0
-    for name, url in game.server.assets(inputs).items():
+    wanted, failed = game.server.assets(inputs), 0
+    if game.server.prune and wanted:
+        _prune_assets(root, set(wanted))
+    for name, url in wanted.items():
         target = root / name
         if target.exists() or ".." in name:
             continue
@@ -99,6 +103,13 @@ def sync_assets(config: Config, game: Game, client: httpx.Client) -> None:
             if failed >= 10:
                 log.error("%s: too many asset failures, trying again at the next sync", game.id)
                 return
+
+
+def _prune_assets(root: Path, wanted: set[str]) -> None:
+    """Deletes images nobody names any more. A device may still show an older copy of the data, so they stay for a while."""
+    for path in root.rglob("*"):
+        if path.is_file() and path.relative_to(root).as_posix() not in wanted and time.time() - path.stat().st_mtime > KEEP_ASSETS:
+            path.unlink()
 
 
 def content_reader(config: Config, game: Game) -> tuple[Callable[[str], Any], dict[str, str]]:

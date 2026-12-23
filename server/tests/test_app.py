@@ -177,3 +177,31 @@ def test_the_steam_answer_is_cached_per_game_and_the_limit_covers_all(client: Te
     assert ask("made-up").status_code == 200 and asked == [(480, "Made-Up")]
     assert ask("busy").status_code == 429 and ask("someone").status_code == 429 and len(asked) == 2
     assert ask("a%20b").status_code == 400 and client.get("/api/games/nothing/steam/abc").status_code == 404
+
+
+def test_a_service_key_is_kept_and_never_shown(config: Config, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[str] = []
+
+    async def lookup(_: httpx.AsyncClient, account: str, key: str) -> AccountResult:
+        seen.append(key)
+        if key == "wrong-key":
+            raise AccountError("bad_key", 409, 60)
+        return AccountResult({"name": account}, 300)
+
+    games = [replace(g, server=replace(g.server, account=lookup, account_id=r".+", account_key=True)) for g in load_games(config.games)]
+    monkeypatch.setattr(app_module, "load_games", lambda _: games)
+    publish(config, games)
+    with TestClient(app_module.create_app(config), base_url="http://trailnet.test") as client:
+        def save(key: object) -> httpx.Response:
+            return client.post("/api/games/lanternfall/key", json={"key": key}, headers={"X-TrailNet": "1"})
+
+        def get() -> httpx.Response:
+            return client.get("/api/games/lanternfall/account/me")
+
+        assert get().json()["error"] == "no_key" and seen == []
+        assert save("no spaces allowed").status_code == save(5).status_code == 400
+        assert save("wrong-key").json() == {} and get().json()["error"] == "bad_key"
+        # A new key is tried at once, although the last try failed a moment ago.
+        assert save("right-key").status_code == 200 and get().json()["name"] == "me"
+        assert "right-key" not in get().text and client.get("/api/games/lanternfall/key").status_code == 404
+        assert client.post("/api/games/nothing/key", json={"key": "right-key"}, headers={"X-TrailNet": "1"}).status_code == 404
