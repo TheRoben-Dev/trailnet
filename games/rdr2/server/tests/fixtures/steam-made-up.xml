@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<playerstats>
+  <privacyState>public</privacyState>
+  <visibilityState>3</visibilityState>
+  <game><gameFriendlyName><![CDATA[1174180]]></gameFriendlyName><gameName><![CDATA[Red Dead Redemption 2]]></gameName></game>
+  <player><steamID64>76561190000000000</steamID64><customURL><![CDATA[made-up]]></customURL></player>
+  <achievements>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/1.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 1]]></name>
+      <apiname><![CDATA[achievement1]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1700086400</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/2.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 2]]></name>
+      <apiname><![CDATA[achievement2]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1700172800</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/3.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 3]]></name>
+      <apiname><![CDATA[achievement3]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1700259200</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/4.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 4]]></name>
+      <apiname><![CDATA[achievement4]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1700345600</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/5.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 5]]></name>
+      <apiname><![CDATA[achievement5]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1700432000</unlockTimestamp>
+    </achievement>
+    <achievement closed="0">
+      <iconClosed><![CDATA[https://example.invalid/6.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 6]]></name>
+      <apiname><![CDATA[achievement6]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+    </achievement>
+    <achievement closed="0">
+      <iconClosed><![CDATA[https://example.invalid/7.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 7]]></name>
+      <apiname><![CDATA[achievement7]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+    </achievement>
+    <achievement closed="0">
+      <iconClosed><![CDATA[https://example.invalid/8.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 8]]></name>
+      <apiname><![CDATA[achievement8]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+    </achievement>
+    <achievement closed="0">
+      <iconClosed><![CDATA[https://example.invalid/9.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 9]]></name>
+      <apiname><![CDATA[achievement9]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+    </achievement>
+    <achievement closed="0">
+      <iconClosed><![CDATA[https://example.invalid/10.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 10]]></name>
+      <apiname><![CDATA[achievement10]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/15.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 15]]></name>
+      <apiname><![CDATA[achievement15]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1701296000</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/22.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 22]]></name>
+      <apiname><![CDATA[achievement22]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1701900800</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/24.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 24]]></name>
+      <apiname><![CDATA[achievement24]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1702073600</unlockTimestamp>
+    </achievement>
+    <achievement closed="0">
+      <iconClosed><![CDATA[https://example.invalid/25.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 25]]></name>
+      <apiname><![CDATA[achievement25]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/34.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 34]]></name>
+      <apiname><![CDATA[achievement34]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1702937600</unlockTimestamp>
+    </achievement>
+    <achievement closed="1">
+      <iconClosed><![CDATA[https://example.invalid/40.jpg]]></iconClosed>
+      <name><![CDATA[Made-up name 40]]></name>
+      <apiname><![CDATA[achievement40]]></apiname>
+      <description><![CDATA[Made-up description]]></description>
+      <unlockTimestamp>1703456000</unlockTimestamp>
+    </achievement>
+  </achievements>
+</playerstats>

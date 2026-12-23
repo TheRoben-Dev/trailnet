@@ -15,8 +15,8 @@ from pathlib import Path
 from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
-# The module with each game's saved data. The made-up showcase is next to it.
-SAVED = {"hsr": "saved", "zzz": "zzz_saved"}
+# The module with each game's saved data. The made-up showcase or Steam profile is next to it.
+SAVED = {"hsr": "saved", "zzz": "zzz_saved", "rdr2": "rdr2_saved"}
 VENV = ROOT / ".venv/bin/python"
 if VENV.exists() and Path(sys.prefix) != ROOT / ".venv":
     os.execv(VENV, [str(VENV), *sys.argv])
@@ -35,6 +35,18 @@ def stub_lookup(account: ModuleType, showcase: dict[str, object]) -> None:
         return empty if uid == "700000002" else showcase
 
     account.get = get
+
+
+def stub_steam(steam: ModuleType, profile: str) -> None:
+    """`nobody` doesn't exist, `hermit` is private, and any other name gets the made-up profile."""
+    failures = {"nobody": ("not_found", 404, 60), "hermit": ("private", 403, 60)}
+
+    async def get(client: object, who: str) -> str:
+        if who in failures:
+            raise steam.AccountError(*failures[who])
+        return profile
+
+    steam.get = get
 
 
 def main() -> None:
@@ -71,7 +83,11 @@ def main() -> None:
                 write_json(root / f"{name}.json", value)
             stamp = {"ok": True, "error": None, "syncedAt": now_iso(), "checkedAt": now_iso()}
             write_json(root / "status.json", {s.name: stamp for s in game.server.sources})
-        stub_lookup(sys.modules[game.server.account.__module__], json.loads((tests / "fixtures/showcase-made-up.json").read_text()))
+        account = sys.modules[game.server.account.__module__]
+        if game.id == "rdr2":
+            stub_steam(account, (tests / "fixtures/steam-made-up.xml").read_text())
+        else:
+            stub_lookup(account, json.loads((tests / "fixtures/showcase-made-up.json").read_text()))
     if not publish(config, games):
         raise SystemExit("the fixtures could not be published")
 

@@ -38,4 +38,4 @@ files = ["trailnet"]
 mypy_path = "../server"
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "../games/hsr/server/tests", "../games/zzz/server/tests"]
+testpaths = ["tests", "../games/hsr/server/tests", "../games/zzz/server/tests", "../games/rdr2/server/tests"]

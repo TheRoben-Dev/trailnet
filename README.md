@@ -1,6 +1,6 @@
 # TrailNet
 
-A self-hosted game companion you install as an app. It covers Honkai: Star Rail and Zenless Zone Zero,
+A self-hosted game companion you install as an app. It covers Honkai: Star Rail, Zenless Zone Zero and Red Dead Redemption 2,
 and is built so other games can be added without changing the core.
 
 - **Build check:** import your public showcase by UID and see what holds each character back, with the math shown.
@@ -11,12 +11,14 @@ and is built so other games can be added without changing the core.
   choose.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
 - **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
+- **Map, checklist and wildlife:** for Red Dead Redemption 2, everything to find and everything that counts for 100%, with progress read from
+  Steam or a PC save.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
 It runs on your own server, is reachable only inside your tailnet, and keeps its data and itself up to date.
 
-> TrailNet is not affiliated with HoYoverse. It never asks for a game login, cookies or a warp history link, and it
+> TrailNet is not affiliated with HoYoverse or Rockstar Games. It never asks for a game login, cookies or a warp history link, and it
 > never suggests spending money.
 
 ## Install on a server

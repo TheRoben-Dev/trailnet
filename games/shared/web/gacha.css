@@ -91,7 +91,6 @@
   .stop-sets { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } .reason { display: flex; gap: .8rem; align-items: center; }
 
   /* Home */
-  .today { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); .card { margin: 0; display: flex; gap: 1.1rem; align-items: flex-start; color: var(--text); text-decoration: none; strong { display: block; font: 650 1.3rem/1.2 var(--head); text-wrap: balance; } > span:last-child > span { color: var(--muted); margin-top: .5rem; } &:hover { border-color: var(--accent); } } }
   .faces { display: flex; align-items: center; .picture { border: 2px solid var(--raise); + .picture { margin-left: -.7rem; } } > span { margin-left: .6rem; } }
 
   /* Pull calculator */
@@ -112,7 +111,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .tile { transition: translate .4s var(--spring), border-color .2s; .picture { transition: scale .6s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 25%; } &:hover { translate: 0 -5px; .picture { scale: 1.06; } } }
     .lineup a .ring { transition: --p 1.1s cubic-bezier(.2, .8, .2, 1), scale .4s var(--spring); } .lineup a:hover .ring { scale: 1.06; }
-    .flag { transition: background-color .18s, scale .35s var(--spring); } .peaks button:hover .flag { scale: 1.1; } .today .card { transition: translate .35s var(--spring), border-color .18s; &:hover { translate: 0 -3px; } }
+    .flag { transition: background-color .18s, scale .35s var(--spring); } .peaks button:hover .flag { scale: 1.1; }
     .bar i { animation: fill .9s cubic-bezier(.2, .8, .2, 1) both; }
   }
   @keyframes fill { from { width: 0; } }
