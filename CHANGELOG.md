@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.11.0 (2026-12-23)
 
 - No Man's Sky, with a planner for anything you can craft, refine or cook. Say what you want to make, and it works back to what you have to gather, minus
   what you already have. Each part can be made another way if you'd rather, from 2,957 recipes.
