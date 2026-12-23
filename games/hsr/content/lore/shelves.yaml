@@ -1,6 +1,7 @@
 # The shelves of the Lore page, in reading order. A shelf's name is a spoiler too: it names a world.
-# What stands on them comes from the game itself (see entries.yaml).
+# What stands on them comes from the game itself (see entries.yaml). Only the short films have texts written for TrailNet.
 - { id: aeons, title: Aeons, about: "The gods of the cosmos, from the game's archive and Herta's own notes.", spoilerFree: true }
+- { id: shorts, title: Short films, about: "The developers' own videos in the order of the story, each with a text on what it means for it.", spoilerFree: true }
 - { id: factions, title: Factions, about: "Those who follow the Aeons, fight them or sell them things.", spoilerFree: true }
 - { id: archive, title: Terms and places, about: "What the archive says about the worlds, their history and their inventions.", spoilerFree: true }
 - { id: chronicle, title: Your trail so far, about: "The game's own log of every mission you've finished, chapter by chapter.", spoilerFree: true }

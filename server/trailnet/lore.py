@@ -1,7 +1,8 @@
 """Compiles a game's stories, `content/lore/*.md`, and the shelves they stand on, `content/lore/shelves.yaml`.
 
 A story is written like a guide (see guides.py), with two differences: its topic is a shelf, with `order` as its place there,
-and every story has to say what it gives away. One without `requires` or `spoilerFree: true` stays hidden.
+and every story has to say what it gives away. One without `requires` or `spoilerFree: true` stays hidden. A story can also be about
+an official video, `video: {id: <the id in its YouTube address>, seconds: <its length>}`, which its page then plays.
 
 A game's own texts stand on the same shelves. A module reads them from its sources and returns them as `entries`, made with
 `entry` below. They are published for this server's players only, so none of them is ever in the repository.
@@ -19,9 +20,11 @@ import yaml
 
 from .guides import UNKNOWN, Compiler, Node, collect, read_entry
 
+VIDEO = re.compile(r"[A-Za-z0-9_-]{11}")
+
 
 def compile_story(source: str, points: set[str], shelves: set[str]) -> tuple[Node | None, list[str]]:
-    read = read_entry(source, points, "lore", frozenset({"order"}))
+    read = read_entry(source, points, "lore", frozenset({"order"}), frozenset({"video"}))
     if isinstance(read, list):
         return None, read
     meta, story, compiler = read
@@ -30,6 +33,11 @@ def compile_story(source: str, points: set[str], shelves: set[str]) -> tuple[Nod
     if type(meta["order"]) is not int:
         return None, ["order must be a whole number"]
     story["order"] = meta["order"]
+    if "video" in meta:
+        video = meta["video"]
+        if not isinstance(video, dict) or set(video) != {"id", "seconds"} or not VIDEO.fullmatch(str(video["id"])) or type(video["seconds"]) is not int:
+            return None, ["video must be {id: the 11 characters in its YouTube address, seconds: a whole number}"]
+        story["video"] = {"id": str(video["id"]), "seconds": video["seconds"]}
     if "req" not in story and not meta.get("spoilerFree"):
         compiler.problems.append("a story needs `requires` or `spoilerFree: true`; it is hidden until then")
         story["req"] = {"all": [UNKNOWN]}

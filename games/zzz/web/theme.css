@@ -27,7 +27,7 @@
     main > section > h2 { display: flex; align-items: center; gap: .7rem; text-transform: uppercase; font-weight: 900; font-stretch: 125%; font-size: 1.6rem;
       &::before { content: ""; flex: none; width: 1.5rem; height: 1.05rem; background: linear-gradient(105deg, var(--accent) 0 38%, transparent 39% 52%, var(--accent) 53% 90%, transparent 91%); }
       &::after { content: ""; flex: 1; min-width: 1rem; height: .8rem; background: var(--tape); border-radius: 2px; } }
-    .eyebrow { display: table; rotate: -2deg; padding: .3rem .8rem; margin-bottom: .1rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1rem; box-shadow: 3px 3px 0 var(--edge); }
+    .eyebrow { display: table; rotate: -2deg; padding: .3rem .8rem; margin-bottom: .1rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1rem; box-shadow: 3px 3px 0 var(--edge); a { color: inherit; } }
     .foot { border: 0; &::before { content: ""; display: block; height: 1rem; margin-bottom: 1.4rem; background: var(--tape); } }
 
     /* A panel is a cassette, with a printed strip on top. */
