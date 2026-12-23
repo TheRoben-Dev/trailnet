@@ -12,6 +12,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Lore from the game's monoliths, plaques, abandoned buildings and archives, and 27 achievements that fill in from Steam. Names that give the story away
   stay hidden until you've got there.
 - No Man's Sky's pages look like a science fiction paperback from the seventies: a sky in flat bands, wide thin letters and hexagon badges.
+- Star Rail's pages are redrawn after the game's own line art: gold orbits with small planets and moons on them, and a ring seal around every build score.
 - Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off
   what you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
 - GTA VI's 55 trophies and 168 missions, and three guides. The game shares nothing about a player without a login, so progress is entered by hand.
