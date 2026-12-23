@@ -1,0 +1,9 @@
+# How fast a server is, for the calculators. 1 is the game's own pace. `cuddle` is the wait between two cuddles: lower is sooner.
+# The official ones are read from Studio Wildcard's own files at every sync (server/rates.py). A server without numbers here
+# isn't offered until its file has been read.
+- { id: official, name: Official servers, tame: 1, hatch: 1, grow: 1, cuddle: 1 }
+- { id: small, name: Official Small Tribes }
+- { id: arkpocalypse, name: Official Arkpocalypse }
+- { id: conquest, name: Official Conquest }
+# From ARK Smart Breeding's serverMultipliers.json: what the game's single player settings do.
+- { id: single, name: Single player settings, tame: 2.5, hatch: 10, grow: 36.8, cuddle: 0.167 }

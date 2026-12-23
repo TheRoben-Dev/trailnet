@@ -1,0 +1,8 @@
+# The shelves of the Lore page, one for each map of the story. Everything on them is the game's own text (see ../entries.yaml), which is never in this repository.
+- { id: island, title: The Island, about: "Four strangers from four centuries wake up on one beach, and write.", spoilerFree: true }
+- { id: scorched, title: Scorched Earth, about: "A desert, a village under an obelisk, and somebody with a gun.", requires: b4 }
+- { id: aberration, title: Aberration, about: "A place that broke, and the people who live underneath.", requires: b5 }
+- { id: extinction, title: Extinction, about: "Where every road was leading.", requires: b6 }
+- { id: genesis, title: Genesis Part 1, about: "Somebody small and talkative flies beside you.", requires: b8 }
+- { id: colony, title: Lost Colony, about: "The notes of a king.", requires: b9 }
+- { id: bob, title: Bob's Tall Tales, about: "Bob was there too, or so Bob says.", spoilerFree: true }
