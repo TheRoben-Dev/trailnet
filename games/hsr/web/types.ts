@@ -1,3 +1,4 @@
+import type { RawUpgrades, Upgrades } from "../../shared/web/upgrade-types";
 import type { Req } from "@core/types";
 import type { RawNews } from "../../shared/web/news";
 import type { PullView, Rates, RawBanner, Seen } from "../../shared/web/types";
@@ -50,22 +51,6 @@ export interface Activity {
   /** For each stage, the elements to bring to each side. */
   stages: { stage: number; sides: string[][] }[];
 }
-export type Materials = [item: string, count: number][];
-type Indexed = [index: number, count: number][];
-interface Tree<M> { kind: "level" | "ability" | "stat"; name?: string; /** What each level takes, starting with the first. */ steps: [ascension: number, materials: M][] }
-export type CostNode = Tree<Materials>;
-export interface Cost { ascend: Materials[]; nodes: Record<string, CostNode> }
-export interface Material { name: string; rarity: number; kind: "trace" | "enemy" | "exp" | "coneExp" | "credits" | "shadow" | "echo" | "reward" }
-interface Levels {
-  exp: number[]; books: Record<string, number>; expPerCredit: number; coneExp: Record<string, number[]>; coneBooks: Record<string, number>;
-  coneExpPerCredit: number; power: { calyx: number; shadow: number; echo: number }; echoWeekly: number; secondsPerPower: number;
-  compose: Record<string, [from: string, count: number]>;
-}
-/** Costs are shared: a table counts materials by their place in the list that comes with each character or light cone. */
-interface RawUpgrades extends Levels {
-  items: Record<string, Raw<Material> & { places: RawPlace[] }>; characters: Record<string, [table: number, items: string[]]>; cones: Record<string, [table: number, items: string[]]>;
-  tables: { ascend: Indexed[]; nodes: Record<string, Tree<Indexed>> }[]; coneTables: { ascend: Indexed[] }[];
-}
 export interface Files {
   roster: {
     gameVersion: string | null; characters: Record<string, Raw<Character>>; cones: Record<string, Raw<Cone>>;
@@ -102,10 +87,6 @@ export interface SafeCharacter extends Character {
   build: Build | null; enhanced: Build | null; job: Job;
 }
 export interface SafeSet extends GearSet { places: Seen<string>[] }
-export interface SafeMaterial extends Omit<Material, "name"> { id: string; name: Seen<string>; places: Seen<string>[] }
-export interface Upgrades extends Levels {
-  items: Map<string, SafeMaterial>; character(id: string): Cost | null; cone(id: string): { rarity: number; ascend: Materials[] } | null;
-}
 export interface View extends PullView {
   characters: Map<string, SafeCharacter>; hiddenCharacters: number;
   cones: Map<string, Cone>; sets: Map<string, SafeSet>; gear: Gear;

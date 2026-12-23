@@ -6,7 +6,7 @@ import { Marks, NewsPage, PlannerPage, WarpPage } from "./pulls";
 import { OwnedPicker, Roster } from "./roster";
 import { Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
-import { UpgradePage } from "./upgrade-page";
+import { UpgradePage } from "./upgrades";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
 import "../../shared/web/gacha.css";

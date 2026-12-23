@@ -1,21 +1,18 @@
-import type { Entity, Facts, Hidden, Req, See } from "@core/types";
+import { hidden, tag, upgradesView } from "../../shared/web/upgrades-view";
+import type { Entity, Facts, Req, See } from "@core/types";
 import { image, type ImageKind } from "./images";
 import { newsView } from "../../shared/web/news";
 import { base, unpack } from "./showcase";
 import type {
-  Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, Materials, SetChoice, Shown, Team, Upgrades, Variant, View,
+  Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
 } from "./types";
 
 export const speedKey = (id: string): string => `spd/${id}`;
 export const ownKey = (id: string, detail?: "level" | "eidolon" | "cone" | "rank"): string => `own/${id}${detail ? `/${detail}` : ""}`;
-const hidden = (kind: string, id: string): Hidden => ({ t: "hidden", key: `${kind}:${id}` });
 
 /** Someone in this many times more teams of others than teams of their own is a supporter. */
 const HELPER = 5;
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0);
-
-/** A tag that says who or what may be shown. Data without one is open, and null means the same. */
-function tag(req: Req | null | undefined): Req | undefined { return req ?? undefined; }
 
 function equipped(facts: Facts, gear: Gear): Map<string, Shown> {
   const out = new Map<string, Shown>();
@@ -131,7 +128,7 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     gameVersion: roster.gameVersion, characters, hiddenCharacters, cones, sets, gear, rates: files.rates, banners,
     news: files.news ? newsView(files.news, { see, revealed, maySee }) : null,
     activities, hiddenActivities: (files.activities ?? []).length - activities.length,
-    upgrades: files.upgrades ? upgradesView(files.upgrades, roster, see, revealed) : null,
+    upgrades: files.upgrades ? upgradesView(files.upgrades, (id) => roster.cones[id]?.rarity, see, revealed) : null,
     missing: {
       names: roster.missing.filter((id) => characters.has(id)).map((id) => characters.get(id)!.name),
       hidden: roster.missing.filter((id) => !characters.has(id)).length,
@@ -141,32 +138,6 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     byFullName: (name) => {
       const wanted = clean(name);
       return wanted ? Object.entries(roster.characters).find(([, c]) => !c.twin && clean(c.name) === wanted)?.[0] ?? null : null;
-    },
-  };
-}
-
-/** Material names wait for the place or the world they come from. How many are needed is no secret. */
-function upgradesView(raw: NonNullable<Files["upgrades"]>, roster: Files["roster"], see: See, revealed: ReadonlySet<string>): Upgrades {
-  const { items, characters, cones, tables, coneTables, ...levels } = raw;
-  const fill = (ids: string[], step: [number, number][]): Materials => step.map(([i, n]) => [ids[i]!, n]);
-  return {
-    ...levels,
-    items: new Map(Object.entries(items).map(([id, i]) => [id, {
-      id, rarity: i.rarity, kind: i.kind, name: see(tag(i.req)) || revealed.has(`item:${id}`) ? i.name : hidden("item", id),
-      places: i.places.map((p, n) => (see(tag(p.req)) || revealed.has(`place:item-${id}-${n}`) ? p.name : hidden("place", `item-${id}-${n}`))),
-    }])),
-    character: (id) => {
-      const [table, ids] = characters[id] ?? [-1, []];
-      const cost = tables[table];
-      return cost ? {
-        ascend: cost.ascend.map((s) => fill(ids, s)),
-        nodes: Object.fromEntries(Object.entries(cost.nodes).map(([k, n]) => [k, { ...n, steps: n.steps.map(([a, s]) => [a, fill(ids, s)]) }])),
-      } : null;
-    },
-    cone: (id) => {
-      const [table, ids] = cones[id] ?? [-1, []];
-      const cost = coneTables[table], cone = roster.cones[id];
-      return cost && cone ? { rarity: cone.rarity, ascend: cost.ascend.map((s) => fill(ids, s)) } : null;
     },
   };
 }
