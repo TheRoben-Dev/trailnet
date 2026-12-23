@@ -21,6 +21,12 @@ phone and computer, and it keeps working when you're offline.
 - **Shows its work.** Every score can be opened to see how it adds up, and every recommendation names its source.
 - **Looks after itself.** Game data and the app update on their own, and a release that fails is rolled back.
 
+## All your games on one page
+
+What to do next in each game, what ends soon, and what the latest updates added. You pick which games are in the feed.
+
+<img src="docs/images/start.jpg" alt="The start page: a card with a picture for each game, and a feed beside them with what was added in the latest updates.">
+
 ## See what holds a character back
 
 Import your showcase by UID. The build check scores every relic, shows why, and puts the fix that helps most at the top.
@@ -75,8 +81,8 @@ up as you play.
 - **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
-> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games or Digital Extremes. The HoYoverse game names and the
-> artwork in the screenshots belong to COGNOSPHERE. TrailNet never suggests spending money.
+> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games or Digital Extremes. The game names and the
+> artwork in the screenshots belong to their owners. TrailNet never suggests spending money.
 
 ## Install on a server
 

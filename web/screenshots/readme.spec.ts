@@ -13,7 +13,7 @@ type Facts = Record<string, Value>;
 
 /** Everything done, so a page shows all it can. The showcases are the saved ones: no real name or UID. */
 async function demo(request: APIRequestContext): Promise<Record<string, Facts>> {
-  const [hsr, zzz] = [await live(request, "hsr"), await live(request, "zzz")];
+  const [hsr, zzz, rdr2, warframe] = [await live(request, "hsr"), await live(request, "zzz"), await live(request, "rdr2"), await live(request, "warframe")];
   const starRail = published("games/hsr").realShowcase as HsrAccount, zenless = published("games/zzz").showcase as Parameters<typeof packZzz>[0];
   const own = (ids: string[]): Facts => Object.fromEntries(ids.map((id) => [`own/${id}`, true]));
   return {
@@ -24,14 +24,18 @@ async function demo(request: APIRequestContext): Promise<Record<string, Facts>> 
       ...Object.fromEntries(hsr.banners.filter((b) => b.type === "character").slice(0, 2).map((b, i) => [`plan/goal/${b.id}`, i + 1])),
     },
     zzz: { ...all(zzz.progress), ...packZzz(zenless), ...own(zenless.characters.map((c) => c.id)) },
+    rdr2: all(rdr2.progress), warframe: all(warframe.progress),
   };
 }
 
 interface Live { progress: ProgressData; banners: { id: string; type: string }[] }
 async function live(request: APIRequestContext, game: string): Promise<Live> {
   const index = await (await request.get("/data/index.json")).json() as { games: Record<string, { version: string }> };
-  const file = async (name: string): Promise<unknown> => (await request.get(`/data/${game}/${index.games[game]!.version}/${name}.json`)).json();
-  return { progress: await file("progress") as ProgressData, banners: await file("banners") as Live["banners"] };
+  const file = async (name: string, none?: unknown): Promise<unknown> => {
+    const answer = await request.get(`/data/${game}/${index.games[game]!.version}/${name}.json`);
+    return answer.ok() || none === undefined ? answer.json() : none;
+  };
+  return { progress: await file("progress") as ProgressData, banners: await file("banners", []) as Live["banners"] };
 }
 const all = (data: ProgressData): Facts => Object.fromEntries(data.points.map((p) => [`q/${p.id}`, true]));
 
@@ -60,6 +64,7 @@ async function shoot(page: Page, from?: string, height = 800, path?: string): Pr
 }
 
 for (const [name, path, from, height] of [
+  ["start", "/", ".games", 1144],
   ["build-check", "/hsr/check/1308", ".report", 1000], ["farm-next", "/hsr/farm"], ["teams", "/hsr/teams", ".team-title"],
   ["pull-calculator", "/hsr/warps", ".warp"], ["zenless", "/zzz/check/1191", ".report"],
 ] as const) {
@@ -76,7 +81,7 @@ test("spoilers", async ({ browser, request }) => {
 
 test("header and phones", async ({ browser, request }) => {
   const games = await demo(request);
-  const desk = await open(browser, request, games, "/hsr/check/1308"), phone = await open(browser, request, games, "/hsr", PHONE);
+  const desk = await open(browser, request, games, "/hsr/check/1308"), phone = await open(browser, request, games, "/", PHONE);
   const src = (shot: Buffer): string => `data:image/jpeg;base64,${shot.toString("base64")}`;
   const take = async (page: Page): Promise<string> => src(await page.screenshot({ type: "jpeg", quality: 92 }));
   const wide = src(await shoot(desk, ".report")), shots = [await take(phone)];
