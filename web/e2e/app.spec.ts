@@ -505,9 +505,10 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
   await page.setViewportSize({ width: 360, height: 760 });
   await visit(page, "/settings");
   expect(await page.locator(".tabs").evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);
-  // A game with few pages needs no More.
+  // A game with one page more than fits keeps four and puts the rest under More.
   await visit(page, "/lanternfall");
-  await expect(page.locator(".tabs .more")).toHaveCount(0);
-  await expect(page.locator(".tabs a")).toHaveText(["Home", "Keepers", "Guides", "Lore", "Achievements", "Progress"]);
+  await expect(page.locator(".tabs a:visible")).toHaveText(["Home", "Keepers", "Guides", "Lore"]);
+  await page.locator(".tabs .more").click();
+  await expect(page.getByRole("dialog").getByRole("link")).toHaveText(["Achievements", "Progress"]);
   await context.close();
 });
