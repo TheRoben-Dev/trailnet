@@ -10,6 +10,7 @@ from typing import Any
 import httpx
 import pytest
 
+from trailnet import sync
 from trailnet.config import Config
 from trailnet.files import read_json
 from trailnet.games import Game, Source, load_games
@@ -50,6 +51,14 @@ def test_bad_data_never_replaces_good_data(config: Config) -> None:
         assert read_json(saved) == {"ok": 1}
         assert sync_game(config, game, client)
         assert read_json(saved) == {"ok": 2}
+
+
+def test_the_data_does_not_wait_for_the_images(config: Config, monkeypatch: pytest.MonkeyPatch) -> None:
+    ready: list[bool] = []
+    monkeypatch.setattr(sync, "load_games", lambda _: [with_source(config, [{"ok": 1}])])
+    monkeypatch.setattr(sync, "sync_assets", lambda *_: ready.append(bool(published(config, "progress"))))
+    assert sync.run(config)
+    assert ready == [True]
 
 
 def test_a_source_that_was_never_tried_has_not_failed(config: Config) -> None:

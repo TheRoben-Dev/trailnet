@@ -8,6 +8,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
 - Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.
 - Zenless: the link back to Lore above a story can be seen again.
+- A new server shows its games within about two minutes. It used to wait until every picture had been downloaded, which took over five.
 
 ## 0.12.0 (2026-12-23)
 
