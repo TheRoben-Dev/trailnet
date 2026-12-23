@@ -265,7 +265,10 @@
       &::before { border-radius: 1.1rem; }
     }
   }
+  /* Ten or more pages don't fit next to their icons, however wide the window is. */
+  @media (width > 48rem) { .tabs:has(> :nth-child(10)) a .icon { display: none; } }
   @media (48rem < width < 88rem) { .tabs a .icon { display: none; } }
+  @media (48rem < width < 72rem) { .tabs a { padding-inline: .5rem; font-size: .95rem; } }
   @media (max-width: 26rem) { .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
 }
 
