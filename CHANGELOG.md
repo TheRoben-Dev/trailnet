@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.4.0 (2026-12-23)
 
 - Zenless Zone Zero, with the same pages as Star Rail: build check from your public showcase, Farm next, Upgrades, Teams, Agents,
   pull calculator and planner, news, reminders, progress and three draft guides.
