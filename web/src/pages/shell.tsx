@@ -7,6 +7,7 @@ import { Scene } from "../core/scene";
 import { Notice } from "../core/ui";
 import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
+import { AccountsPage, SignInPage } from "./accounts";
 import { AchievementsPage } from "./achievements";
 import { GuidePage, GuidesPage } from "./guides";
 import { LorePage, StoryPage } from "./lore";
@@ -40,7 +41,8 @@ export function Shell(): JSX.Element {
   }, []);
 
   const [, id, section, ...params] = path.split("/").map(decodeURIComponent);
-  const game = app.games.find((g) => g.manifest.id === id);
+  const out = app.store.access === "out";
+  const game = out ? undefined : app.games.find((g) => g.manifest.id === id);
   const theme = game?.manifest;
   // On the root, so that the page behind the shell and everything above it follow the game too.
   useLayoutEffect(() => {
@@ -57,14 +59,14 @@ export function Shell(): JSX.Element {
       <Scene />
       <header class="top">
         <A to="/" class="brand"><img src="/logo.svg" alt="" width="32" height="40" />TrailNet</A>
-        <button type="button" class="search-open" onClick={() => setSearching(true)}>
+        {!out && <><button type="button" class="search-open" onClick={() => setSearching(true)}>
           <Icon name="search" /><span>Search</span><kbd>/</kbd>
         </button>
         <SyncState />
         <A to="/settings" class="profile" aria-label={`Profile and settings: ${app.store.profile?.name ?? "no profile"}`}>
           <span class="initial" data-initial={[...(app.store.profile?.name ?? "?")][0]!.toUpperCase()} />
           <span>{app.store.profile?.name ?? "Set up"}</span>
-        </A>
+        </A></>}
       </header>
       {game && <GameNav game={game} path={path} />}
       <main id="main" ref={main} tabIndex={-1}>
@@ -88,13 +90,14 @@ export function Shell(): JSX.Element {
           </Notice>
         )}
         {game?.error && <Notice kind="bad">{game.error}</Notice>}
-        <Route path={path} game={game} id={id} section={section} params={params} />
+        {out ? <SignInPage /> : !app.store.profile && !app.store.asked ? <p class="muted" role="status">Loading…</p>
+          : <Route path={path} game={game} id={id} section={section} params={params} />}
       </main>
       <footer class="foot">
         <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games, Epic Games, Digital Extremes or any other maker of the games it covers."}</p>
         <p><A to="/settings/about">Credits and licenses</A></p>
       </footer>
-      {searching && <Search onClose={() => setSearching(false)} />}
+      {searching && !out && <Search onClose={() => setSearching(false)} />}
     </div>
   );
 }
@@ -103,7 +106,7 @@ function Route({ path, game, id, section, params }: {
   path: string; game: LoadedGame | undefined; id: string | undefined; section: string | undefined; params: string[];
 }): JSX.Element {
   if (path === "/") return <Home />;
-  if (id === "settings") return section === "updates" ? <UpdatesPage /> : section === "reminders" ? <RemindersPage /> : <SettingsPage section={section} />;
+  if (id === "settings") return section === "updates" ? <UpdatesPage /> : section === "reminders" ? <RemindersPage /> : section === "accounts" ? <AccountsPage /> : <SettingsPage section={section} />;
   if (!game) return <Missing />;
   if (!section) return <GameHome game={game} />;
   if (section === "guides" && game.manifest.capabilities.includes("guides")) {

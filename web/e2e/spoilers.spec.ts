@@ -182,7 +182,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(warframe
     await visit(page, "/");
     seen += await everything(page);
     // A name in the address was typed by the test itself.
-    seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, TENNO, ["ark"]);
+    seen = seen.replace(/https?:\/\/\S+/g, "") + await search(page, TENNO, ["ark", "stardew"]);
     const text = seen.replaceAll("&amp;", "&");
     expect([...TENNO.filter((n) => !open.includes(n)), ...quests].filter((n) => text.includes(n))).toEqual([]);
     expect(open.filter((n) => !text.includes(n))).toEqual([]);

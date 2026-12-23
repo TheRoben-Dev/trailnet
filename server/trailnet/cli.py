@@ -1,4 +1,4 @@
-"""Command line entry point: `trailnet serve|migrate|sync|publish|check`."""
+"""Command line entry point: `trailnet serve|migrate|sync|publish|check|reset-pin`."""
 
 from __future__ import annotations
 
@@ -39,6 +39,24 @@ def check(config: Config) -> int:
     return 1 if failed else 0
 
 
+def reset_pin(config: Config, name: str) -> int:
+    from .db import Store
+    from .signin import SignIn, SignInError
+
+    signin = SignIn(Store(config.db))
+    try:
+        found, pin = signin.reset_pin(name)
+    except SignInError as error:
+        print({
+            "accounts_off": "This server has no accounts yet, so nothing needs a PIN.",
+            "name_taken": f"Several accounts are called {name}.",
+            "no_profile": f"No account is called {name}. There are: {', '.join(a['name'] for a in signin.accounts())}.",
+        }.get(error.code, error.code), file=sys.stderr)
+        return 1
+    print(f"The new PIN for {found} is {pin}. Change it in the app, under Settings.")
+    return 0
+
+
 class _Problems(logging.Handler):
     def __init__(self) -> None:
         super().__init__(logging.ERROR)
@@ -58,6 +76,8 @@ def main() -> int:
     commands.add_parser("sync", help="fetch every source, then publish")
     commands.add_parser("publish", help="rebuild the published data without a network")
     commands.add_parser("check", help="validate game modules and content")
+    reset = commands.add_parser("reset-pin", help="give an account a new PIN, when the admin can't")
+    reset.add_argument("name")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -76,6 +96,8 @@ def main() -> int:
         before, after = migrate(config.db)
         print(json.dumps({"from": before, "to": after}))
         return 0
+    if args.command == "reset-pin":
+        return reset_pin(config, args.name)
     if args.command == "check":
         return check(config)
     from .sync import publish, run

@@ -12,6 +12,7 @@ from __future__ import annotations
 import http.server
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -335,6 +336,15 @@ def main() -> None:
     intact()
     assert "daily-" in box("ls", "/var/lib/trailnet/backups") or box("date", "+%H").strip() < "04"
     ok("manual backup and restore")
+
+    assert api("POST", "/api/accounts/start", {"id": P, "pin": "2580"})[0] == 200
+    assert edit("signed-out") == 401
+    lost = ctl("reset-pin", "tester")
+    found = re.search(r"PIN for Tester is (\d{6})\.", lost)
+    assert found, lost
+    assert api("POST", "/api/session", {"name": "Tester", "pin": "2580"})[0] == 403
+    assert api("POST", "/api/session", {"name": "Tester", "pin": found[1]})[0] == 200
+    ok("accounts close the profiles, and a lost admin PIN is replaced on the server")
 
     ids = set(box("sh", "-c", "docker image ls -q --no-trunc | sort -u").split())
     assert len(ids) <= 2, f"old images were left behind: {ids}"
