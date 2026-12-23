@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
-from . import news, warps
+from . import news, upgrades, warps
 
 log = logging.getLogger("trailnet.sync")
 CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown by default.
@@ -16,9 +16,9 @@ CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown b
 def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict[str, Any]:
     quests = inputs.get("quests") or load("quests")
     resources, builds = inputs.get("resources"), inputs.get("builds")
-    spoilers, farming, rules = load("spoilers"), load("farming"), load("news")
+    spoilers, farming, rules, materials = load("spoilers"), load("farming"), load("news"), load("upgrades")
     points = {p["id"] for p in quests["points"]}
-    check_tags(spoilers, farming, rules, points)
+    check_tags(spoilers, farming, rules, materials, points)
     files: dict[str, Any] = {
         "progress": {"points": quests["points"], "chapters": quests["chapters"], "kinds": quests["kinds"]},
         "rates": load("rates"),
@@ -29,14 +29,14 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
         roster: dict[str, Any] = {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []}
         return files | {"roster": roster, "news": notices(inputs, rules, roster, quests),
                         "banners": warps.banners(manual, inputs.get("news"), roster, news.newest(quests)),
-                        "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}, "activities": []}
+                        "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}, "activities": [], "upgrades": None}
 
     released = (builds or {}).get("released", {})
     overrides = load("builds") or {}
     recommended = recommendations(builds or {"characters": {}}, resources, overrides)
     characters = {}
     for cid, c in resources["characters"].items():
-        characters[cid] = {**c, "req": character_tag(cid, spoilers)}
+        characters[cid] = {**{k: v for k, v in c.items() if k != "costs"}, "req": character_tag(cid, spoilers)}
     announced = [a for a in load("announced") if moment(a["from"]) <= datetime.now(UTC)]
     missing = []
     basic = {k: v for k, v in released.items() if not k.endswith("b1")}
@@ -55,7 +55,7 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     for cid, cone in resources["lightCones"].items():
         owners = signature.get(cid, [])
         gated = cone["rarity"] == 5 and owners and all(owners)
-        cones[cid] = {**cone, **({"req": {"any": owners}} if gated else {})}
+        cones[cid] = {**{k: v for k, v in cone.items() if k != "ascend"}, **({"req": {"any": owners}} if gated else {})}
     sets = {}
     for sid, s in resources["sets"].items():
         places = [{"name": p, "req": place_tag(p, farming)} for p in s["places"]]
@@ -70,6 +70,7 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
         "gear": {k: resources[k] for k in ("relics", "main", "sub", "properties")},
         "builds": recommended,
         "activities": activities(inputs.get("activities"), resources, farming),
+        "upgrades": upgrades.build(inputs.get("upgrades"), resources, materials, lambda p: place_tag(p, farming), CLOSED),
     }
 
 
@@ -127,8 +128,10 @@ def leaves(req: Any) -> list[str]:
     return [f"(malformed: {req!r})"]
 
 
-def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], rules: dict[str, Any], points: set[str]) -> None:
+def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], rules: dict[str, Any], materials: dict[str, Any],
+               points: set[str]) -> None:
     tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"], rules["terms"],
+              materials["items"],
               {k: v["req"] for k, v in farming["endgame"].items()})
     for table in tables:
         for name, req in table.items():

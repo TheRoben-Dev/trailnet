@@ -1,0 +1,11 @@
+# Which upgrade materials may be named, by the start of their id. The first match counts. Any other material opens
+# with the first place that drops it (farming.yaml), and stays hidden if there is no such place.
+items:
+  "2": open       # Credits, EXP items and Tracks of Destiny
+  "110400": open  # The Trailblazer's own
+  "111": open     # Enemies of the first worlds
+  "112": m1011001
+  "113": m1021501
+  "114": m1033101
+  "115": m1040310
+  "116": m1054007

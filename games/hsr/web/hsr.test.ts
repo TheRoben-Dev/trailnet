@@ -28,13 +28,14 @@ describe("what a profile may see", () => {
     return [
       ...Object.values(raw.roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
       ...Object.values(raw.roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
+      ...Object.values(raw.upgrades!.items).flatMap((i) => [...(i.req && !see(i.req) ? [i.name] : []), ...i.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
       ...Object.values(raw.roster.sets).flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
     ];
   };
   const text = (facts: Facts): string => {
-    const { characters, cones, sets, ...rest } = view(facts);
+    const { characters, cones, sets, upgrades, ...rest } = view(facts);
     const see = seeFor(files.progress, facts);
-    return JSON.stringify([[...characters], [...cones], [...sets], { ...rest, gear: null }, entities(files, facts).filter((e) => see(e.req, e.scope))]);
+    return JSON.stringify([[...characters], [...cones], [...sets], [...upgrades!.items], { ...rest, gear: null }, entities(files, facts).filter((e) => see(e.req, e.scope))]);
   };
   it.each([["new", NEW], ["midway", MIDWAY], ["finished", DONE]] as const)("a %s profile gets no hidden name", (name, facts) => {
     const hidden = secrets(facts), seen = text(facts);

@@ -10,15 +10,18 @@ const LANTERN = ["", "/keepers", "/guides", "/guides/guide-001", "/guides/guide-
 
 interface Roster { characters: Record<string, { name: string; req?: Req; twin?: string }>; cones: Record<string, { name: string; req?: Req }>; sets: Record<string, { name: string; req?: Req; places: { name: string; req?: Req }[] }> }
 const roster = hsr.roster as Roster;
+const materials = (hsr.upgrades as { items: Roster["sets"] }).items;
 /** Every name a profile must not see. Mission titles count once the mission can't be started yet. */
 function secrets(facts: Facts): string[] {
   const see = seeFor(hsr.progress, facts), done = new Set(Object.keys(facts).map((k) => k.slice(2)));
   const closed = hsr.progress.points.filter((p) => !done.has(p.id) && (p.any ? !p.requires.some((r) => done.has(r)) : !p.requires.every((r) => done.has(r))));
-  const open = new Set(hsr.progress.points.filter((p) => !closed.includes(p)).map((p) => p.title));
+  const gear = [...Object.values(materials), ...Object.values(roster.sets)];
+  // Some missions are named after a kind of place. That word is fine once the player may see such a place.
+  const open = new Set([...hsr.progress.points.filter((p) => !closed.includes(p)).map((p) => p.title), ...gear.flatMap((s) => s.places.filter((p) => !p.req || see(p.req)).map((p) => p.name))]);
   return [
     ...Object.values(roster.characters).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
     ...Object.values(roster.cones).filter((c) => c.req && !see(c.req, "roster")).map((c) => c.name),
-    ...Object.values(roster.sets).flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
+    ...gear.flatMap((s) => [...(s.req && !see(s.req) ? [s.name] : []), ...s.places.filter((p) => p.req && !see(p.req)).map((p) => p.name)]),
     ...(hsr.banners as { name?: string; req?: Req }[]).filter((b) => b.name && b.req && !see(b.req, "roster")).map((b) => b.name!),
     ...closed.map((p) => p.title).filter((t) => t.length > 5 && ![...open].some((o) => o.includes(t))),
     ...hsr.guides.guides.filter((g) => g.req && !see(g.req)).flatMap((g) => [g.title, g.summary]),
@@ -75,7 +78,7 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     const hidden = secrets(hsrFacts);
     let seen = "";
     const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
-      "/check", "/farm", "/teams", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
+      "/check", "/farm", "/teams", "/upgrades/1001", "/upgrades/1003", "/upgrades/1308", "/warps", "/pulls", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
     for (const path of paths) {
       await visit(page, `/hsr${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });

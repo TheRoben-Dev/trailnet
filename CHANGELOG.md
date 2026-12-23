@@ -4,6 +4,9 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Upgrades: pick a character and a goal, and see the materials, EXP and Credits it still takes, less what you already have.
+  Trailblaze Power is estimated from runs you count yourself, because no official source says how much they drop.
+- Imports now keep the level of every trace. Refresh yours once to fill them in.
 - Speed targets: the build check shows how many turns a character gets, the next speed worth having, and what's missing to a
   target you pick. A few characters come with one from the source. A missed target costs points and shows up in Fix first.
 - Build history: each refresh that changes something keeps the version before it. The build check shows how the score moved

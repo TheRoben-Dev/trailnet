@@ -27,6 +27,26 @@ places:
   "Ruins of Time": m1043710
   "Desolate Maw's Demonhold": m1054705
   "Starfroster": m1054705
+  "Base Zone": open
+  "Outlying Snow Plains": m1011001
+  "Backwater Pass": m1011001
+  "Rivet Town": m1011503
+  "Great Mine": m1011503
+  "Robot Settlement": m1011503
+  "Divination Commission": m1021501
+  "Artisanship Commission": m1021501
+  "A Child's Dream": m1033101
+  "Dewlight Pavilion": m1033101
+  "Clock Studios Theme Park": m1033101
+  "Scorchsand Audition Venue": m1033101
+  "Dream's Edge": m1033101
+  "Janusopolis": m1040213
+  "Styxia": m1040310
+  "Grove of Epiphany": m1040310
+  "World's End Tavern": m1054007
+  "Dovebrook District": m1054007
+  "Seafeld TV Tower": m1054506
+  "Inkford Hermitage": m1054604
 # Endgame modes that change every few weeks. Their enemies and dates are synced.
 endgame:
   moc: { name: Memory of Chaos, req: m1011503 }

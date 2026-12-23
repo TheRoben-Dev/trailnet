@@ -9,6 +9,9 @@ announced for 2026-12-23.
 | Build weights, sets, main stats, teams | fribbels/hsr-optimizer | `builds` | Works |
 | Missions, order, prerequisites | Dimbreath/turnbasedgamedata (GitLab) | `quests` | Works |
 | Enemy weaknesses, endgame cycles | Dimbreath/turnbasedgamedata (GitLab) | `activities` | Works |
+| Upgrade materials and Credits | Mar-7th/StarRailRes | `resources` | Works |
+| Levels, synthesis, Trailblaze Power per run | Dimbreath/turnbasedgamedata (GitLab) | `upgrades` | Works |
+| How much a run drops | none found | the player | No permitted source |
 | Player showcase | Enka.Network, then Mihomo | on request | Enka works, Mihomo see "Not tested live" |
 | Warp rates and rules | Client data and in-game warp details | repo file | Works |
 | News and events | HoYoverse's in-game notice board | `news` | Works, no stated terms |
@@ -80,6 +83,14 @@ configuration tables is the project StarRailRes itself is built from.
 - **Limits:** GitLab answers 429 when files are read too fast, with an hour's wait. The adapter pauses between files, and
   fetches only after the tables changed. `StageConfig` is 26 MB.
 - **Left out:** Anomaly Arbitration, calyxes and stagnant shadows. Choosing the weaknesses by hand works for those.
+
+**Upgrades.** A third adapter reads the numbers behind the Upgrades page, checked on 2026-12-23.
+
+- **Content used:** `ExpType`, `AvatarExpItemConfig`, `EquipmentExpType`, `EquipmentExpItemConfig` for levels, `ItemComposeConfig` for
+  synthesis, `CocoonConfig` and `FarmElementConfig` for what a run costs, and two values from `ConstValueCommon`: EXP per Credit and
+  how fast Trailblaze Power refills. Numbers and ids only. Names and drop places of materials come from StarRailRes.
+- **Drop amounts:** the tables list what a place drops, but not how much. HoYoWiki doesn't say either, the wiki pages that might
+  couldn't be read, and the other numbers found were on guide sites or without a source. So the player counts their own runs.
 
 ## Player data
 

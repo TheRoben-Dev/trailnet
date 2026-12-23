@@ -8,6 +8,7 @@ import { PlannerPage } from "./planner-page";
 import { OwnedPicker, Roster } from "./roster";
 import { Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
+import { UpgradePage } from "./upgrade-page";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
 import { WarpPage } from "./warps";
@@ -22,6 +23,7 @@ export default defineGame<View>({
   pages: [
     { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage, about: "See what holds each character back" },
     { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage, about: "Where your Trailblaze Power does the most" },
+    { path: "upgrades", title: "Upgrades", capability: "upgrade-planner", nav: true, component: UpgradePage, about: "What a character still needs, and where to get it" },
     { path: "teams", title: "Teams", capability: "team-builder", nav: true, component: TeamsPage, about: "Who to bring, from the characters you own" },
     { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },

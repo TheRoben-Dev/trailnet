@@ -6,6 +6,7 @@ added without changing the core.
 - **Build check:** import your public showcase by UID and see what holds each character back, with the math shown.
   Set speed targets, and see how your relics improve.
 - **Farm next:** where farming would help your characters most.
+- **Upgrades:** what a character still needs for the level and traces you want, and the Trailblaze Power it takes.
 - **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
 - **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
@@ -60,6 +61,7 @@ GitHub runs all of it on every push.
 
 - [DEPLOY.md](docs/DEPLOY.md): install, backup, restore, rollback, Tailscale, private repositories, releases
 - [SCORING.md](docs/SCORING.md): how the build check and Farm next count
+- [UPGRADES.md](docs/UPGRADES.md): what the upgrade planner counts, and what it estimates
 - [SYNC.md](docs/SYNC.md): devices, conflicts, offline use, and what hiding spoilers does and doesn't promise
 - [DESIGN.md](docs/DESIGN.md): how the interface looks, and how to build new parts that fit
 - [ADDING_A_GAME.md](docs/ADDING_A_GAME.md): game modules, guides and spoiler tags

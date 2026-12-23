@@ -30,7 +30,8 @@ function Sheet({ game, c }: { game: Game; c: SafeCharacter }): JSX.Element {
           <h1>{c.name}</h1>
           <p class="sheet-tags"><Stars n={c.rarity} /> <span class="element">{c.element}</span> <span>{c.path}</span></p>
           <Mine game={game} c={c} />
-          {c.shown && <p><A to={`/hsr/check/${c.id}`} class="button primary">Open the build check</A></p>}
+          <p class="row">{c.shown && <A to={`/hsr/check/${c.id}`} class="button primary">Open the build check</A>}
+            {game.view.upgrades?.character(c.id) && <A to={`/hsr/upgrades/${c.id}`} class="button">Plan upgrades</A>}</p>
         </div>
       </header>
       {c.partial && <Notice kind="warn">This character is newer than the data source. Stats and images appear after a later sync.</Notice>}
