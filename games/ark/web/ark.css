@@ -2,10 +2,12 @@
   .ark-specimen { display: grid; place-items: center; flex: none; width: 3.6rem; aspect-ratio: 1; overflow: hidden; border-radius: var(--round-s); background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--accent) 26%, var(--lift)), color-mix(in oklab, var(--bg) 60%, var(--raise)));
     :is(img, canvas) { width: 92%; height: 92%; object-fit: contain; } > span { font: 600 1.4rem var(--head); color: var(--muted); } }
 
-  .ark-all { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  .ark-all { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.6rem), 1fr));
+    /* A long name gets smaller instead of breaking in the middle of a word. */
+    li { container-type: inline-size; }
     a { display: grid; align-content: start; gap: .6rem; height: 100%; padding: .7rem .7rem .9rem; color: var(--text); text-decoration: none; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); &:hover { border-color: var(--accent); strong { color: var(--accent); } } }
-    .ark-specimen { width: 100%; } strong { display: block; font: 600 1.05rem/1.2 var(--head); overflow-wrap: anywhere; }
-    @media (width <= 34rem) { grid-template-columns: 1fr 1fr; strong { font-size: .95rem; } } }
+    .ark-specimen { width: 100%; } strong { --size: 1.05rem; display: block; font: 600 min(var(--size), (100cqi - 1.6rem) / (var(--letters) * .62))/1.2 var(--head); overflow-wrap: anywhere; }
+    @media (width <= 34rem) { grid-template-columns: 1fr 1fr; strong { --size: .95rem; } } }
   .ark-hero { display: grid; gap: 1rem 2.2rem; align-items: center; margin-top: .9rem; .ark-specimen { width: min(15rem, 62vw); } h1 { margin-top: 0; } @media (width > 48rem) { grid-template-columns: 17rem 1fr; .ark-specimen { width: 17rem; } } }
   .ark-rates { background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); padding: 0 1.1rem; margin: 1.2rem 0; > summary { flex-wrap: wrap; gap: .2rem .6rem; > .muted { margin-left: auto; font: 500 .95rem var(--body); } } .ark-rate { margin: 0 0 .3rem; strong { font: 600 1.3rem var(--head); } } }
   .ark-stats dd small { font: 400 .9rem var(--body); }

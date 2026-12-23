@@ -39,7 +39,7 @@ function All({ game }: { game: Game }): JSX.Element {
       <label class="find-guide">Find a creature<input type="search" placeholder="A name or a map" value={query} onInput={(e) => setQuery(e.currentTarget.value)} /></label>
       <div class="chips" role="group" aria-label="Which creatures">{FILTERS.filter(([id]) => id !== "own" || yours.size > 0).map(([id, name]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{name}</button>)}</div>
       <p class="muted" role="status">{found.length} {found.length === 1 ? "creature" : "creatures"}</p>
-      <ul class="ark-all">{shown.map((c) => <li key={c.id}><A to={`/ark/creatures/${c.id}`}><Specimen game={game} of={c} /><span><strong>{c.name}</strong><small>{[c.from, yours.has(c.id) && "Yours"].filter(Boolean).join(" · ")}</small></span></A></li>)}</ul>
+      <ul class="ark-all">{shown.map((c) => <li key={c.id}><A to={`/ark/creatures/${c.id}`}><Specimen game={game} of={c} /><span><strong style={{ "--letters": String(Math.max(...c.name.split(/[\s-]/).map((word) => word.length))) }}>{c.name}</strong><small>{[c.from, yours.has(c.id) && "Yours"].filter(Boolean).join(" · ")}</small></span></A></li>)}</ul>
       {found.length === 0 && <p class="empty">Nothing fits. Try part of a name.</p>}
       {shown.length < found.length && <button type="button" onClick={() => showAll(true)}>Show all {found.length}</button>}
       {source(game, "creatures")}{source(game, "pictures")}

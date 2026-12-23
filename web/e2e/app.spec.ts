@@ -228,7 +228,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
 
 const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
-  "/lanternfall/lore/lore-001", "/zzz/lore/lore-001",
+  "/lanternfall/lore/lore-001", "/zzz/lore/lore-001", "/zzz/lore/lore-006", "/hsr/lore/lore-001",
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
   "/zzz", "/zzz/check", "/zzz/check/1191", "/zzz/check/1011", "/zzz/farm", "/zzz/upgrades/1191", "/zzz/teams", "/zzz/agents", "/zzz/agents/1191", "/zzz/gear/set-32500", "/zzz/gear/cone-14119", "/zzz/warps", "/zzz/pulls", "/zzz/news", "/zzz/news/266", "/zzz/news/1373",
   "/zzz/progress", "/zzz/guides", "/hsr/achievements", "/zzz/achievements", "/rdr2/achievements", "/rdr2", "/rdr2/map", "/rdr2/map/legends/bear", "/rdr2/checklist", "/rdr2/wildlife", "/rdr2/wildlife/bear", "/rdr2/sync", "/rdr2/progress", "/rdr2/guides", "/rdr2/guides/guide-001",
@@ -505,6 +505,31 @@ test("news: the calendar, one hidden part revealed, and offline", async ({ conte
   await expect(page.getByText("The phantom of Finality")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Film Reel");
   await expect(page.locator("main")).not.toContainText("Now, Lay Laughter");
+});
+
+test("lore: an official video asks nothing of YouTube before play, and then says only which site it's on", async ({ context, request, baseURL }) => {
+  const asked: { url: string; referer: string | undefined }[] = [];
+  await context.route(/youtube|ytimg|google/, async (route) => {
+    asked.push({ url: route.request().url(), referer: (await route.request().allHeaders()).referer });
+    await route.fulfill({ contentType: "text/html", body: "<p>The film plays</p>" });
+  });
+  const page = await openAs(context, await profile(request, "Viewer"), "/lanternfall/lore");
+  await expect(page.getByRole("link", { name: /The first lamp/ })).toContainText("Video 2:05");
+  await page.getByRole("link", { name: /The first lamp/ }).click();
+  await expect(page.getByRole("link", { name: "Watch on YouTube" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=lampfilm-01");
+  const play = page.getByRole("button", { name: "Play the video, 2:05" });
+  await context.setOffline(true);
+  await expect(play).toBeDisabled();
+  await expect(page.locator(".film")).toContainText("Needs an internet connection");
+  await context.setOffline(false);
+  await expect(play).toBeEnabled();
+  expect(asked).toEqual([]);
+  await play.click();
+  await expect(page.frameLocator(".film iframe").getByText("The film plays")).toBeVisible();
+  expect(asked).toEqual([{ url: expect.stringMatching(/^https:\/\/www\.youtube-nocookie\.com\/embed\/lampfilm-01\?/) as unknown as string, referer: `${new URL(baseURL!).origin}/` }]);
+  // A story still ahead has no player either.
+  await visit(page, "/lanternfall/lore/lore-003");
+  await expect(page.locator(".film")).toHaveCount(0);
 });
 
 test("lore: a book from the game reads offline, is kept as finished, and leads to the next one", async ({ context, request }) => {

@@ -107,9 +107,9 @@ export function redactLore(lore: RawLore, ctx: RedactContext): Shelf[] {
     id: shelf.id,
     ...(ctx.see(req) ? { title: shelf.title, about: shelf.about } : { title: null, about: "" }),
     stories: [
-      ...lore.stories.filter((s) => s.topic === shelf.id).map((s): Story => {
+      ...lore.stories.filter((s) => s.topic === shelf.id).map(({ video, ...s }): Story => {
         const guide = redactGuide({ ...s, safeTitle: s.safeTitle ?? BEYOND }, ctx);
-        return { id: guide.id, title: guide.title, summary: guide.summary, minutes: guide.hidden ? 0 : minutes(guide), refs: guide.refs, hidden: guide.hidden, guide };
+        return { id: guide.id, title: guide.title, summary: guide.summary, minutes: guide.hidden ? 0 : minutes(guide), refs: guide.refs, hidden: guide.hidden, guide, ...(video && !guide.hidden ? { video } : {}) };
       }),
       ...(lore.entries ?? []).filter((e) => e.topic === shelf.id).map((e): Story => (
         ctx.see(e.req) || ctx.revealed.has(e.id)
