@@ -522,7 +522,7 @@ test("phone: nothing in the header overlaps, also without a connection", async (
 test("start page: every game's card has the same shape, and the feed follows the games you pick", async ({ browser, request }) => {
   const p = await profile(request, "Shelf"), context = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: "reduce" });
   const page = await openAs(context, p), cards = page.locator(".games > li[data-game]");
-  const shapes = await cards.evaluateAll((all) => all.map((e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return [s.borderRadius, s.boxShadow, Math.round(b.width), e.querySelectorAll(".now > li").length, e.querySelectorAll("nav a").length > 1].join(); }));
+  const shapes = await cards.evaluateAll((all) => all.map((e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return [s.borderRadius, s.boxShadow, Math.round(b.width), Math.round(b.height), e.querySelectorAll(".now > li").length, e.querySelectorAll("nav a").length > 1].join(); }));
   expect(shapes.length).toBeGreaterThan(4);
   expect(new Set(shapes).size).toBe(1);
   const feed = page.getByRole("region", { name: "What's new" }), pick = feed.getByRole("button", { name: "Fortnite" });

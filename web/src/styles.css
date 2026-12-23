@@ -247,7 +247,7 @@
     ul { display: grid; gap: .3rem; font-size: .97rem; line-height: 1.45; color: var(--muted); strong { color: var(--text); font-weight: 600; } li { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } } }
   /* One shape for every game. The corners and the shadow are read here, above the cards, so a theme can't change them. */
   .games { --corners: var(--round-l); --under: var(--shade); display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr);
-    @media (min-width: 44rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); .soon { grid-column: span var(--rest); } }
+    @media (min-width: 44rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; .soon { grid-column: span var(--rest); } }
     > li { display: flex; flex-direction: column; overflow: clip; padding: 0 1.3rem 1.3rem; background: linear-gradient(170deg, color-mix(in oklab, var(--accent) 16%, var(--raise)), var(--raise) 70%); border: 1px solid color-mix(in oklab, var(--accent) 34%, var(--line)); border-radius: var(--corners); box-shadow: var(--under); }
     h2 { margin: 0; font-size: 1.6rem; min-height: 1.15em; a { color: var(--text); text-decoration: none; &:hover { color: var(--accent); } } } > li > p { margin: .25rem 0 .9rem; font-size: .95rem; }
     .cover { display: flex; height: clamp(9rem, 7rem + 5vw, 12rem); margin: 0 -1.3rem 1.1rem; overflow: clip; background: radial-gradient(120% 120% at 50% 0%, color-mix(in oklab, var(--accent) 42%, var(--raise)), var(--lift));

@@ -5,7 +5,7 @@ import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
 import type { Dated, Glance } from "../core/types";
-import { ago, useTitle, when } from "../core/ui";
+import { ago, useTitle } from "../core/ui";
 import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
 
@@ -120,7 +120,7 @@ function ComingUp({ cards }: { cards: CardData[] }): JSX.Element {
   const now = Date.now();
   const soonest = <T extends Dated>(list: T[]): T[] => list.filter((d) => Date.parse(d.at) > now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   // A few from each game, so that one with many events leaves room for the others.
-  const dates = soonest(cards.flatMap(({ game, glance }) => soonest(glance.dates).slice(0, 3).map((d) => ({ ...d, game })))).slice(0, 7);
+  const dates = soonest(cards.flatMap(({ game, glance }) => soonest(glance.dates).slice(0, 3).map((d) => ({ ...d, game })))).slice(0, 6);
   return (
     <li class="soon">
       <h2>Coming up</h2>
@@ -128,7 +128,7 @@ function ComingUp({ cards }: { cards: CardData[] }): JSX.Element {
         <ol>
           {dates.map((d) => (
             <li key={`${d.game.manifest.id}/${d.name}/${d.at}`} style={{ "--accent": d.game.manifest.theme.accent }}>
-              <A to={d.to}><span class="left num">{until(d.at, now)}</span><span><strong>{d.name}</strong><small>{d.game.manifest.name} · {d.verb} {when(d.at)}</small></span></A>
+              <A to={d.to}><span class="left num">{until(d.at, now)}</span><span><strong>{d.name}</strong><small>{d.game.manifest.name} · {d.verb} {moment(d.at)}</small></span></A>
             </li>
           ))}
         </ol>
@@ -166,6 +166,8 @@ function Feed({ cards }: { cards: CardData[] }): JSX.Element | null {
     </section>
   );
 }
+/** Without the year: what's coming up is never far off, and the short form fits on one line. */
+const moment = (stamp: string): string => new Date(stamp).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const day = (stamp: string): string => new Date(stamp).toLocaleDateString(undefined, { dateStyle: "medium" });
 
 /** "5 h" or "12 d", where there's room for no more. */

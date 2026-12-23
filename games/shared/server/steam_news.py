@@ -33,7 +33,7 @@ def announcements(raw: dict[str, Any], app: int, only: str = "") -> dict[str, An
     """Titles, dates and headings, of those whose title matches `only`. The texts stay behind: they can give the story away, and they're one
     press from here. A heading can too, so show one only once it has a rule."""
     try:
-        items = [{
+        items: list[dict[str, Any]] = [{
             "id": str(int(n["gid"])), "title": " ".join(n["title"].split()), "at": f"{datetime.fromtimestamp(n['date'], UTC):%Y-%m-%dT%H:%M:%SZ}",
             "url": f"{page(app)}/view/{int(n['gid'])}", "headings": headings(n["contents"]),
         } for n in raw["appnews"]["newsitems"] if re.search(only, n["title"])]

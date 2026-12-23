@@ -52,7 +52,8 @@ It answers "what's going on in my games", in TrailNet's own look. From the top: 
 - **A picture on every card,** from the game: characters the player may see, the current map, or its own artwork, downloaded by the server.
   Never one that's drawn to fill the space.
 - **Two lines that say something now:** what to do next, or what's current. A title or a shortcut isn't enough.
-- **Coming up** takes the room beside or below the last card, so the grid never ends in a hole.
+- **Coming up** takes the room beside or below the last card, so the grid never ends in a hole. It's short enough to fit a card's
+  height: the rows are equally tall, so a longer list would stretch every card.
 - **What's new** says what was added to each game in short lines. The player picks the games. It stands beside the games from `66rem`, and below them
   on smaller windows.
 - What's hidden is only counted, in pictures, names and the feed alike.
