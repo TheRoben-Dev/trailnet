@@ -42,6 +42,7 @@ MIGRATIONS: list[str] = [
       until INTEGER NOT NULL, PRIMARY KEY (endpoint, key)
     ) WITHOUT ROWID;
     """,
+    "CREATE TABLE service_keys (game TEXT PRIMARY KEY, key TEXT NOT NULL) WITHOUT ROWID",
 ]
 SCHEMA = len(MIGRATIONS)
 MAX_NAME = 40
@@ -146,6 +147,16 @@ class Store:
                 if (value := json.loads(r["value"])) is not None:
                     out.setdefault(r["game"], {})[r["key"]] = value
         return out
+
+    def service_key(self, game: str) -> str | None:
+        """The key a game's lookup service wants. It never leaves the server again."""
+        with self.session() as con:
+            row = con.execute("SELECT key FROM service_keys WHERE game = ?", (game,)).fetchone()
+            return str(row["key"]) if row else None
+
+    def save_service_key(self, game: str, key: str) -> None:
+        with self.session() as con, transaction(con):
+            con.execute("INSERT INTO service_keys (game, key) VALUES (?, ?) ON CONFLICT(game) DO UPDATE SET key = excluded.key", (game, key))
 
     def push_key(self, new: Callable[[], str]) -> str:
         """Devices sign up with this key, so it is made once and kept with the profiles, backups included."""

@@ -1,0 +1,7 @@
+{
+  "id": "fortnite",
+  "name": "Fortnite",
+  "capabilities": ["map", "drop-picker", "item-shop", "checklist", "account-import", "achievements", "guides"],
+  "theme": { "accent": "#8fc7ff" },
+  "notice": "It is not affiliated with or endorsed by Epic Games. Fortnite and its names and pictures are property of Epic Games."
+}

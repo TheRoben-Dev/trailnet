@@ -1,7 +1,7 @@
 /** What the map page knows, for any game: ground to draw, places to name and layers of things to find. All of it has to be safe to show. */
 /** `left` and `top` are where the drawing starts, so a map can leave out an empty edge. */
-export interface Ground { left: number; top: number; width: number; height: number; land: string; roads?: string; rails?: string }
-export interface Place { name: string; x: number; y: number; size?: "state" | "town" }
+export interface Ground { left: number; top: number; width: number; height: number; land: string; /** An image the server downloaded, laid over the whole ground. */ picture?: string; roads?: string; rails?: string }
+export interface Place { name: string; x: number; y: number; size?: "state" | "town" | /** Its marker is on the same spot, so the name goes below it. */ "pin" }
 export interface Marker { id: string; layer: string; name: string; x: number; y: number; done: boolean }
 export interface Layer {
   id: string; group: string; name: string; note?: string;
@@ -9,6 +9,7 @@ export interface Layer {
   /** Shown until the player picks layers. */ on: boolean;
   /** The marker is the middle of an area, not an exact spot. */ area: boolean;
   points: Marker[];
+  /** What ticking one off is called. */ tick?: string;
   /** How many more there are that the player may not see yet. */ hidden: number;
 }
 export interface MapData { ground: Ground; places: Place[]; groups: { id: string; name: string }[]; layers: Layer[] }

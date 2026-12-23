@@ -1,0 +1,12 @@
+@layer game {
+  .fn-pick { margin-top: 0; display: grid; gap: .9rem; strong { display: block; font: 700 clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem)/1.1 var(--head); } p { margin: 0; } }
+  .fn-avoid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  .fn-table { overflow-x: auto; .link { margin-top: .6rem; } }
+  .fn-shop { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 13rem), 1fr));
+    li { display: flex; flex-direction: column; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); overflow: clip; box-shadow: var(--shade); } }
+  .fn-art { aspect-ratio: 1; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--accent) 34%, var(--raise)), var(--raise) 78%); img { width: 100%; height: 100%; object-fit: contain; } span { font: 700 3rem var(--head); color: var(--muted); } }
+  .fn-item { flex: 1; display: flex; flex-direction: column; gap: .15rem; padding: .8rem .9rem .9rem; strong { font: 600 1.1rem/1.2 var(--head); overflow-wrap: anywhere; } > .num { font-weight: 600; } s { color: var(--muted); font-weight: 400; }
+    button { margin-top: auto; padding-inline: .5rem; font-size: .95rem; translate: 0 .3rem; } }
+  .fn-wishes { list-style: none; padding: 0; margin: 0; li { display: flex; align-items: center; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); > span { flex: 1; } } }
+  .fn-stats { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr)); div { display: flex; flex-direction: column-reverse; padding: 1rem 1.1rem; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); } dd { font: 700 1.9rem/1.1 var(--head); } }
+}
