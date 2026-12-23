@@ -512,7 +512,7 @@ def auto_enabled() -> bool:
 def sync() -> None:
     release = CURRENT.resolve()
     compose(release, "run", "--rm", "--no-deps", "sync", "sync", check=False)
-    update_state(syncedAt=time.time())
+    update_state(syncedAt=time.time(), syncedBy=installed())
 
 
 def tick() -> None:
@@ -534,7 +534,10 @@ def tick() -> None:
             allowed = auto_enabled() and in_window(c["TRAILNET_UPDATE_WINDOW"], datetime.now()) and not broken
             if wants_update or allowed:  # "Update now" may retry a release that failed before.
                 update(release)
-    if now - read_json(STATE).get("syncedAt", 0) >= float(c["TRAILNET_SYNC_HOURS"]) * 3600:
+    state = read_json(STATE)
+    # A new version can bring new sources, so it syncs at once. The version is compared here and not at the end of an
+    # update, because the update is still run by the old tool.
+    if state.get("syncedBy") != installed() or now - state.get("syncedAt", 0) >= float(c["TRAILNET_SYNC_HOURS"]) * 3600:
         sync()
 
 

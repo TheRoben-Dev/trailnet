@@ -217,8 +217,10 @@ def main() -> None:
     assert "compose-change" in box("docker", "inspect", "trailnet-app-1")
     assert "OnBootSec=20s" in box("cat", "/etc/systemd/system/trailnet.timer")
     assert box("systemctl", "is-enabled", "trailnet-extra.timer").strip() == "enabled"
+    wait("a sync by the new version", lambda: json.loads(ctl("status")).get("syncedBy") == "0.1.1", 180)
+    wait("the end of that run", lambda: "inactive" in box("systemctl", "is-active", "trailnet.service", check=False))
     intact()
-    ok("Update now: new image, Compose file, updater and systemd units, progress kept")
+    ok("Update now: new image, Compose file, updater and systemd units, a sync for new sources, progress kept")
 
     assert edit("after-0.1.1") == 200
     latest["version"] = "0.1.2"

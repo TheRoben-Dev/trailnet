@@ -76,8 +76,8 @@ export function UpdatesPage(): JSX.Element {
         <div key={g.manifest.id}>
           <h3>{g.manifest.name}</h3>
           <ul class="history">{g.index.sources.map((s) => (
-            <li key={s.name} class={s.stale ? "bad" : ""}><strong>{s.label}</strong>
-              <span class="muted">{s.syncedAt ? `Synced ${ago(s.syncedAt)}` : "Never synced"}</span>
+            <li key={s.name} class={s.stale && s.checkedAt ? "bad" : ""}><strong>{s.label}</strong>
+              <span class="muted">{s.syncedAt ? `Synced ${ago(s.syncedAt)}` : s.checkedAt ? "Never synced" : "New, waiting for its first sync"}</span>
               {s.error && <span>Last attempt failed: {s.error}</span>}</li>
           ))}</ul>
         </div>

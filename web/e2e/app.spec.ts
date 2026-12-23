@@ -124,6 +124,24 @@ test("moving a profile: export, then import as a new one", async ({ context, req
   await expect(page.getByLabel("Lamps lit")).toHaveValue("7");
 });
 
+test("a new source is waiting, not failed", async ({ context, request }) => {
+  await context.route("**/data/index.json", async (route) => {
+    const response = await route.fetch(), index = await response.json() as { games: { hsr: { sources: Record<string, unknown>[] } } };
+    const news = index.games.hsr.sources.find((s) => s.name === "news")!;
+    Object.assign(news, { ok: false, stale: true, error: null });
+    delete news.syncedAt;
+    delete news.checkedAt;
+    await route.fulfill({ response, json: index });
+  });
+  const page = await openAs(context, await profile(request, "New source"), "/settings/updates");
+  const source = page.locator("li", { hasText: "HoYoverse in-game notices" });
+  await expect(source).toContainText("waiting for its first sync");
+  await expect(source).not.toContainText("failed");
+  await visit(page, "/hsr");
+  await expect(page.locator("main")).toContainText("hasn't arrived yet: HoYoverse in-game notices");
+  await expect(page.locator("main")).not.toContainText("last good copy");
+});
+
 test("updates: the buttons ask the host and nothing else", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Updates"), "/settings/updates");
   await page.getByRole("button", { name: "Check now" }).click();

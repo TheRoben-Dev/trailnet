@@ -49,6 +49,12 @@ def test_bad_data_never_replaces_good_data(config: Config) -> None:
         assert read_json(saved) == {"ok": 2}
 
 
+def test_a_source_that_was_never_tried_has_not_failed(config: Config) -> None:
+    assert publish(config, [with_source(config, [])])
+    [source] = read_json(published_root(config.data) / "index.json")["games"]["lanternfall"]["sources"]
+    assert source["ok"] is False and source["error"] is None and "checkedAt" not in source
+
+
 def test_publish_keeps_the_last_good_version_when_a_module_breaks(config: Config) -> None:
     assert publish(config)
     index = read_json(published_root(config.data) / "index.json")

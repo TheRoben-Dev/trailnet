@@ -2,6 +2,11 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Game data syncs right after an update, so new sources no longer stay empty for up to 12 hours.
+- A source that hasn't had its first sync says so, instead of claiming that an attempt failed.
+
 ## 0.2.0 (2026-12-23)
 
 - Teams: picks teams from the characters you own for the current Memory of Chaos, Pure Fiction and Apocalyptic Shadow, for

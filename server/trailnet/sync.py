@@ -161,7 +161,7 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
         sources = [
             {
                 "name": s.name, "label": s.label, "url": s.url, "license": s.license,
-                **status.get(s.name, {"ok": False, "error": "never synced"}),
+                **status.get(s.name, {"ok": False, "error": None}),
             }
             for s in game.server.sources
         ]
