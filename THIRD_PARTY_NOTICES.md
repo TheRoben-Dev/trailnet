@@ -15,6 +15,7 @@ belong to COGNOSPHERE. Red Dead Redemption 2 and its names belong to Rockstar Ga
 | Red Dead Redemption 2: markers, animals, plants | [RDOMap](https://github.com/jeanropke/RDOMap) by jeanropke | Unlicense (public domain) | Place names in `games/rdr2/content/map.yaml` and a test fixture |
 | Red Dead Redemption 2: roads, railways and the outline drawn from them | [RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) by jeanropke, and RDOMap | Unlicense (public domain) | `games/rdr2/content/ground.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
+| Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
 Your server downloads everything else directly from these sources.
 
