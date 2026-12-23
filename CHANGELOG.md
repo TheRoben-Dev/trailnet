@@ -2,6 +2,17 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- No Man's Sky, with a planner for anything you can craft, refine or cook. Say what you want to make, and it works back to what you have to gather, minus
+  what you already have. Each part can be made another way if you'd rather, from 2,957 recipes.
+- Portals: coordinates to glyphs and back, the glyphs you've found, and the places you want to return to. Bases is a logbook with addresses and your notes.
+- Bring in a save from a PC or Mac, and your things, blueprints, bases and glyphs fill in. The file is read in your browser and never uploaded. Saves from
+  the Xbox app can't be read yet.
+- Lore from the game's monoliths, plaques, abandoned buildings and archives, and 27 achievements that fill in from Steam. Names that give the story away
+  stay hidden until you've got there.
+- No Man's Sky's pages look like a science fiction paperback from the seventies: a sky in flat bands, wide thin letters and hexagon badges.
+
 ## 0.10.0 (2026-12-23)
 
 - A new start page. Every game's card has the same shape, with a picture from the game and two lines on what matters now, such as where to farm,

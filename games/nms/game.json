@@ -1,0 +1,8 @@
+{
+  "id": "nms",
+  "name": "No Man's Sky",
+  "capabilities": ["recipe-planner", "portals", "bases", "recipes", "account-import", "achievements", "lore", "progress"],
+  "steam": 275850,
+  "theme": { "accent": "#6fe3cf" },
+  "notice": "It is not affiliated with or endorsed by Hello Games. No Man's Sky and its names, texts and pictures are property of Hello Games Ltd."
+}
