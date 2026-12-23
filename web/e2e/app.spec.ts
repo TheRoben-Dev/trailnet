@@ -546,6 +546,14 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     await expect(more).toBeVisible({ visible: width < 1216 });
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
+  // Every theme has its own letters and keys, so each needs its own look.
+  for (const game of ["zzz", "rdr2", "fortnite"]) {
+    await visit(page, `/${game}`);
+    for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
+      await page.setViewportSize({ width, height: 760 });
+      expect(await page.locator(".tabs").evaluate((n) => n.scrollWidth - n.clientWidth), `${game} ${width}`).toBeLessThanOrEqual(0);
+    }
+  }
   await page.setViewportSize({ width: 360, height: 760 });
   await visit(page, "/settings");
   expect(await page.locator(".tabs").evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);

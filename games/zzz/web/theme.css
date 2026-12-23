@@ -62,6 +62,7 @@
       &::before { display: none; }
       :is(a, .more) { font-weight: 700; font-stretch: 104%; background: var(--lift); box-shadow: var(--key); padding-bottom: .65rem; &[aria-current] { background: var(--accent); color: var(--on-accent); box-shadow: var(--pressed); } } }
     @media (width > 48rem) { .tabs { gap: .4rem; border-radius: var(--round); :is(a, .more) { border-radius: var(--round-s); } } }
+    @media (76rem <= width < 82.5rem) { .tabs.many { gap: .15rem; padding-inline: .35rem; a { padding-inline: .34rem; } } } /* All 13 keys in one row. */
     @media (width <= 48rem) {
       --dock: calc(4.7rem + var(--under));
       .tabs:not(.sub) { gap: .3rem; border: 0; border-top: 2px solid var(--edge); border-radius: 0; box-shadow: none; padding: 1.05rem max(.35rem, env(safe-area-inset-right)) var(--under) max(.35rem, env(safe-area-inset-left)); background: var(--tape) 0 0 / 100% .5rem no-repeat, var(--raise);
