@@ -1,0 +1,72 @@
+/* Zenless Zone Zero is the video shop's own machine: black plastic, keys that travel, meters in blocks, and a screen with lines. */
+@import "@fontsource-variable/archivo/wdth.css";
+@layer theme {
+  [data-game=zzz] {
+    --bg: oklch(0.175 0.006 110); --raise: oklch(0.235 0.007 110); --lift: oklch(0.31 0.009 110);
+    --line: oklch(0.38 0.01 110); --line-strong: oklch(0.65 0.015 110);
+    --text: oklch(0.97 0.012 105); --muted: oklch(0.82 0.014 105); --on-accent: oklch(0.2 0.03 115);
+    --sun: oklch(0.8 0.155 58); --edge: oklch(0.1 0.004 110);
+    --head: "Archivo Variable", "Arial Black", system-ui, sans-serif;
+    --round-s: .5rem; --round: .8rem; --round-l: 1.1rem;
+    --shade: 0 0 0 2px var(--edge), 0 5px 0 2px var(--edge), inset 0 2px 0 oklch(1 0 0 / .08);
+    --key: inset 0 2px 0 oklch(1 0 0 / .16), inset 0 -4px 0 oklch(0 0 0 / .32), 0 0 0 2px var(--edge);
+    --pressed: inset 0 3px 5px oklch(0 0 0 / .4), 0 0 0 2px var(--edge);
+    --tape: repeating-linear-gradient(115deg, var(--accent) 0 14px, var(--edge) 14px 28px);
+    font-stretch: 108%;
+  }
+  :root[data-game=zzz] {
+    .scene { --a: oklch(0.33 0.05 125); --b: oklch(0.28 0.03 150); --c: oklch(0.36 0.075 95); --d: oklch(0.26 0.02 110);
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle, var(--accent) 3.4px, transparent 4px) 0 0 / 15px 15px; mask: linear-gradient(205deg, black, transparent 50%); opacity: .5; }
+      &::after { opacity: .3; } }
+    body::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: 45vh; background: radial-gradient(circle, var(--line) 3px, transparent 3.5px) 0 0 / 15px 15px; mask: linear-gradient(25deg, black, transparent 60%); opacity: .8; pointer-events: none; }
+
+    h1, h2, h3, h4, legend { font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; }
+    h1 { font-weight: 900; font-stretch: 125%; line-height: .95; text-transform: uppercase; letter-spacing: -.045em; font-size: clamp(1.7rem, min(7.6vw, 1.6rem + 4vw), 4.6rem); overflow-wrap: break-word; }
+    .hero h1 { font-size: clamp(1.9rem, min(11vw, 1.6rem + 4.6vw), 5rem); }
+    main > section > h1, main > section > header h1 { text-shadow: 4px 4px 0 var(--edge), 6px 6px 0 color-mix(in oklab, var(--accent) 75%, transparent); }
+    main > section > h2 { display: flex; align-items: center; gap: .7rem; text-transform: uppercase; font-weight: 900; font-stretch: 125%; font-size: 1.6rem;
+      &::before { content: ""; flex: none; width: 1.5rem; height: 1.05rem; background: linear-gradient(105deg, var(--accent) 0 38%, transparent 39% 52%, var(--accent) 53% 90%, transparent 91%); }
+      &::after { content: ""; flex: 1; min-width: 1rem; height: .8rem; background: var(--tape); border-radius: 2px; } }
+    .eyebrow { display: table; rotate: -2deg; padding: .3rem .8rem; margin-bottom: .1rem; border-radius: .3rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1rem; box-shadow: 3px 3px 0 var(--edge); }
+    .foot { border: 0; &::before { content: ""; display: block; height: 1rem; margin-bottom: 1.4rem; background: var(--tape); } }
+
+    /* A panel is a cassette, with a printed strip on top. */
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers):not(.stop) { position: relative; padding-top: 2.35rem; overflow: clip; border: 2px solid var(--line); border-top: 0; background: linear-gradient(oklch(1 0 0 / .05), transparent 5rem) var(--raise);
+      &::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.15rem; border-bottom: 2px solid var(--edge); background: repeating-linear-gradient(90deg, var(--edge) 0 5px, transparent 5px 11px) right 1rem center / 60px 7px no-repeat, linear-gradient(90deg, transparent 5.5rem, var(--edge) 0 5.8rem, transparent 0), var(--accent); } }
+    .today .card:nth-child(2) { --accent: var(--sun); }
+    .stop { padding-top: 2.35rem; border: 2px solid var(--line); border-top: 0; border-radius: .5rem .5rem var(--round-l) var(--round-l); background: linear-gradient(var(--strip, var(--accent)), var(--strip, var(--accent))) 0 0 / 100% 1.15rem no-repeat, var(--raise);
+      &::before { height: 2.6rem; width: 2.6rem; border: 0; border-radius: .5rem; background: var(--lift); box-shadow: var(--key); font-weight: 900; }
+      &:first-child { --strip: var(--sun); &::before { background: var(--sun); box-shadow: var(--key); } } }
+    :is(.list, .shortcuts) a, .chapter, .facts > div, .toc { border-width: 2px; }
+
+    /* Keys stand up, and go down when they're pressed or chosen. */
+    :is(button, .button):not(.link, .redacted-inline, .more, .peaks *, .search-open) { border: 0; border-radius: var(--round-s); box-shadow: var(--key); font-weight: 700; padding-bottom: .65rem;
+      &:active:not(:disabled), &[aria-pressed=true] { box-shadow: var(--pressed); padding-block: .6rem .5rem; } }
+    .badge { width: 3.2rem; height: 3.2rem; border-radius: .6rem; background: var(--accent); color: var(--on-accent); box-shadow: var(--key); .icon { stroke-width: 2.5; } }
+    input:not([type=checkbox], [type=radio], [type=range], [type=file]), select { background: var(--edge); border-width: 2px; }
+
+    /* Meters light up in blocks. */
+    .ring { --band: .55rem; &::before { mask: repeating-conic-gradient(black 0 13deg, transparent 0 18deg), radial-gradient(closest-side, transparent calc(100% - var(--band)), black calc(100% - var(--band) + 1px)); mask-composite: intersect; } }
+    .bar { height: 1.1rem; border-radius: 3px; padding: 2px; background: var(--edge); i { border-radius: 1px; mask: repeating-linear-gradient(90deg, black 0 8px, transparent 8px 11px); } }
+    .outcome .chance b { padding: .3rem .8rem; border-radius: .5rem; background: var(--edge); color: var(--accent); font-stretch: 118%; box-shadow: inset 0 0 0 2px var(--line); text-shadow: 0 0 1.2rem color-mix(in oklab, var(--accent) 60%, transparent); }
+
+    /* Agents are on a screen. The lines stay behind the text. */
+    :is(.sheet-head, .report-head) { border: 4px solid var(--edge); outline: 2px solid var(--line); border-radius: 1.6rem; box-shadow: inset 0 0 4rem oklch(0 0 0 / .55), var(--shade);
+      &::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, oklch(0 0 0 / .17) 3px 5px); }
+      > :not(.portrait) { position: relative; z-index: 2; } h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); } }
+    .report-name { text-transform: uppercase; font-weight: 900; font-stretch: 125%; }
+    .tile { border-width: 2px; &::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, oklch(0 0 0 / .2) 2px 4px); }
+      .tile-text { background: linear-gradient(transparent, color-mix(in oklab, var(--el) 9%, oklch(0.17 0.006 110 / .95)) 52%); } :is(.tile-text, .own) { z-index: 2; } }
+
+    .tabs { padding: .5rem; background: var(--raise); backdrop-filter: none; border: 2px solid var(--line);
+      &::before { display: none; }
+      :is(a, .more) { font-weight: 700; font-stretch: 104%; background: var(--lift); box-shadow: var(--key); padding-bottom: .65rem; &[aria-current] { background: var(--accent); color: var(--on-accent); box-shadow: var(--pressed); } } }
+    @media (width > 48rem) { .tabs { gap: .4rem; border-radius: var(--round); :is(a, .more) { border-radius: var(--round-s); } } }
+    @media (width <= 48rem) {
+      --dock: calc(4.7rem + var(--under));
+      .tabs:not(.sub) { gap: .3rem; border: 0; border-top: 2px solid var(--edge); border-radius: 0; box-shadow: none; padding: 1.05rem max(.35rem, env(safe-area-inset-right)) var(--under) max(.35rem, env(safe-area-inset-left)); background: var(--tape) 0 0 / 100% .5rem no-repeat, var(--raise);
+        > :is(a, button) { min-height: 3.35rem; padding-top: .15rem; background: var(--lift); font-stretch: 80%; font-weight: 700; .icon { width: 1.5rem; height: 1.75rem; padding: 0; } &:hover .icon { background: none; }
+          &[aria-current] { background: var(--accent); color: var(--on-accent); .icon { background: none; color: inherit; } } } }
+    }
+  }
+}

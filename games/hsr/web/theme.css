@@ -1,0 +1,58 @@
+/* Star Rail is an astronomer's instrument: a night-blue ground, hairlines, graduated rings and a little brass. */
+@import "@fontsource-variable/jost/wght.css";
+@layer theme {
+  [data-game=hsr] {
+    --bg: oklch(0.185 0.04 268); --raise: oklch(0.235 0.045 266); --lift: oklch(0.3 0.055 266);
+    --line: oklch(0.37 0.05 266); --line-strong: oklch(0.64 0.07 266);
+    --sun: oklch(0.86 0.095 86); --brass: oklch(0.8 0.075 84);
+    --head: "Jost Variable", "Century Gothic", system-ui, sans-serif;
+    --round-s: .45rem; --round: .7rem; --round-l: 1rem;
+    /* Tick marks along a ruler, where every fifth one is longer. */
+    --ruler: repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 40px) 0 100% / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 8px) 0 100% / 100% 5px no-repeat;
+    --corner: linear-gradient(black, black);
+  }
+  :root[data-game=hsr] {
+    .scene { --a: oklch(0.4 0.17 275); --b: oklch(0.42 0.13 245); --c: oklch(0.45 0.19 305); --d: oklch(0.36 0.14 268);
+      &::before { z-index: 1; width: 74rem; right: -23rem; top: -30rem; background: linear-gradient(120deg, var(--accent), var(--brass)); opacity: .85; } }
+    /* A second instrument stays behind the page while it scrolls. */
+    body::before { position: fixed; width: 60rem; left: -30rem; bottom: -34rem; background: linear-gradient(60deg, var(--brass), var(--accent)); opacity: .3; pointer-events: none; }
+    :where(.scene, body, .today .card, .outcome, .welcome, .ach-top, .sheet-head, .report-head)::before { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; mask: url("./orbits.svg") center / contain no-repeat; }
+
+    h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
+    h1 { font-weight: 400; letter-spacing: -.02em; font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem); }
+    main > section > h1, .hero h1 { color: transparent; background: linear-gradient(100deg, var(--text) 35%, var(--sun)) text; width: fit-content; padding-bottom: .12em; }
+    main > section > h2 { font-size: 1.8rem; padding-bottom: .85rem; background: var(--ruler); mask: linear-gradient(black, black) 0 0 / 100% calc(100% - 9px) no-repeat, linear-gradient(90deg, black, transparent 95%) 0 100% / 100% 9px no-repeat; }
+    .eyebrow { color: var(--brass); font-weight: 500; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* Brass corners inside each panel, like the frame around a chart. */
+    :is(.panel, .card, .outcome, .explain, .warp-form fieldset, .trackers) { position: relative;
+      &::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in oklab, var(--brass) 70%, transparent); border-radius: calc(var(--round-l) - 4px); pointer-events: none;
+        mask: var(--corner) 0 0 / 2.6rem 2.6rem no-repeat, var(--corner) 100% 0 / 2.6rem 2.6rem no-repeat, var(--corner) 0 100% / 2.6rem 2.6rem no-repeat, var(--corner) 100% 100% / 2.6rem 2.6rem no-repeat; } }
+    :is(.panel, .card, .outcome, .explain, .stop) { background: linear-gradient(150deg, color-mix(in oklab, var(--accent) 17%, var(--raise)), color-mix(in oklab, var(--raise) 88%, transparent) 60%); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+    :is(.today .card, .outcome, .welcome, .ach-top) { border-color: color-mix(in oklab, var(--brass) 65%, transparent); overflow: clip; isolation: isolate;
+      &::before { width: 24rem; right: -12rem; top: 50%; translate: 0 -50%; background: linear-gradient(90deg, var(--sun), var(--accent)); opacity: .5; } }
+    /* A character stands inside the rings. */
+    :is(.sheet-head, .report-head) { border-color: var(--brass); &::before { width: 44rem; left: 9.5rem; top: 50%; translate: -50% -50%; background: color-mix(in oklab, var(--el) 45%, white); opacity: .6; } }
+
+    /* Whatever is round is a dial. */
+    .badge { position: relative; width: 3.3rem; height: 3.3rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--accent) 34%, transparent), transparent 70%); border: 1px solid var(--accent);
+      &::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1.6deg, transparent 0 15deg); mask: radial-gradient(closest-side, transparent calc(100% - 5px), black calc(100% - 4.5px)); } }
+    :is(.list, .shortcuts) a { gap: .1rem 1.2rem; }
+    .ring { --band: .3rem; &::after { content: ""; position: absolute; inset: calc(var(--band) + 3px); border-radius: 50%; background: repeating-conic-gradient(var(--brass) 0 1deg, transparent 0 10deg); mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3.5px)); opacity: .6; pointer-events: none; } }
+    .total .ring { &::after { inset: -9px; background: repeating-conic-gradient(var(--brass) 0 .9deg, transparent 0 6deg); mask: radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5.5px)); opacity: 1; } }
+    :is(.stop, .fixes li)::before { outline: 1px solid var(--brass); outline-offset: 4px; }
+    .bar { height: .35rem; }
+
+    .tabs { border-color: color-mix(in oklab, var(--brass) 60%, transparent); &:has([aria-current])::before { background: var(--sun); } [aria-current] { --accent: var(--sun); } }
+    @media (width > 48rem) { .tabs { border-radius: var(--round); :is(a, .more), &::before { border-radius: var(--round-s); } } }
+    @media (width <= 48rem) {
+      .scene::before { width: 46rem; right: -21rem; top: -13rem; opacity: .9; }
+      .total .ring { margin: 9px 9px 4px; }
+      .tabs:not(.sub) { border-top: 0; border-radius: 0;
+        &::after { content: ""; position: absolute; inset: 0 0 auto; height: 9px; background: var(--ruler); rotate: x 180deg; opacity: .8; }
+        &::before { border-radius: 50%; }
+        > :is(a, button) { padding-top: .25rem; }
+        > [aria-current] .icon { width: 2.5rem; height: 2.5rem; margin: -.3rem 0 -.1rem; padding: .5rem; border-radius: 50%; outline: 1px solid var(--sun); outline-offset: 3px; } }
+    }
+  }
+}
