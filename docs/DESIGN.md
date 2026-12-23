@@ -30,6 +30,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 | Warframe | An Orokin relic | Ivory plates with a line of gold for what matters now, two round corners and two sharp ones, strands that meet in a point, void light in leaves. El Messiri. |
 | No Man's Sky | A science fiction paperback from the seventies | A sky printed in flat bands, wide thin letters, hexagon badges, a flat orange sun for what matters now, and the spine's four colours as a stripe. Unbounded. |
 | Grand Theft Auto VI | The key of a motel room, beside the pool at night | A pink plastic fob with a brass ring for what matters now, light on the water, pointed badges, painted sign letters, roads in neon pink. Sansita Swashed. |
+| ARK: Survival Ascended | A hide pack with a specimen implant in it | Red leather lashed with rope for what matters now, sewn hide, bone for keys and menus, flint badges, rings of beads, rows of cuts behind. Cyan is only for the implant and for progress. Skranji. |
 
 To make one:
 

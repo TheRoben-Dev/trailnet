@@ -22,7 +22,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
 `farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `drop-picker`, `item-shop`, `live`, `mastery`, `drops`, `recipes`,
-`recipe-planner`, `portals`, `bases`, `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+`recipe-planner`, `portals`, `bases`, `creatures`, `nursery`, `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
 
 ## The theme
 
