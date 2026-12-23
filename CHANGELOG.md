@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- A new server shows its games within about two minutes. It used to wait until every picture had been downloaded, which took over five.
+
 ## 0.12.0 (2026-12-23)
 
 - Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off
