@@ -42,7 +42,7 @@ export function Shell(): JSX.Element {
   const failing = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
 
   return (
-    <div class={`shell ${path === "/" || (game && !section) ? "tall" : ""}`} style={accent ? { "--accent": accent } : undefined}>
+    <div class="shell" style={accent ? { "--accent": accent } : undefined}>
       <a class="skip" href="#main">Skip to content</a>
       <Scene />
       <header class="top">
