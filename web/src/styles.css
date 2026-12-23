@@ -287,7 +287,7 @@
   @media (48rem < width < 88rem) { .tabs :is(a, .more) .icon { display: none; } }
   @media (64rem <= width < 72rem) { .tabs :is(a, .more) { padding-inline: .5rem; font-size: .95rem; } }
   @media (max-width: 24rem) { .tabs:not(.sub) > :is(a, button) { font-size: .74rem; } }
-  @media (max-width: 26rem) { .tabs.sub a { padding-inline: .6rem; font-size: .95rem; } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
+  @media (max-width: 26rem) { .tabs.sub { gap: 0; a { padding-inline: .5rem; font-size: .9rem; } } .sync { font-size: .8rem; } .profile { max-width: 8.5rem; } .top { gap: .5rem; } }
 }
 
 @media (prefers-reduced-motion: no-preference) {
