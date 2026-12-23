@@ -2,7 +2,7 @@
 
 from trailnet.games import ServerModule, Source
 
-from . import account, activities, builds, news, quests, resources
+from . import account, activities, builds, news, quests, resources, warps
 from .dataset import build
 from .reminders import reminders
 
@@ -15,7 +15,7 @@ module = ServerModule(
         Source("quests", "turnbasedgamedata: missions", "https://gitlab.com/Dimbreath/turnbasedgamedata",
                "no license stated; names and order only, content © COGNOSPHERE", quests.fetch, quests.validate),
         Source("news", "HoYoverse in-game notices", "https://hsr.hoyoverse.com/en-us/news",
-               "no terms stated for this address; text © COGNOSPHERE", news.fetch, news.validate),
+               "no terms stated for this address; text © COGNOSPHERE", warps.fetch, news.validate),
         Source("activities", "turnbasedgamedata: enemies and endgame", "https://gitlab.com/Dimbreath/turnbasedgamedata",
                "no license stated; enemy weaknesses and dates only, content © COGNOSPHERE", activities.fetch, activities.validate),
     ],

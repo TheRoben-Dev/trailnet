@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
-from . import news
+from . import news, warps
 
 log = logging.getLogger("trailnet.sync")
 CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown by default.
@@ -22,12 +22,13 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     files: dict[str, Any] = {
         "progress": {"points": quests["points"], "chapters": quests["chapters"], "kinds": quests["kinds"]},
         "rates": load("rates"),
-        "banners": banners(load("banners")),
     }
+    manual = banners(load("banners") or [])
     if resources is None:
         # Without the game's own names there is nothing to show, but progress, guides and the calculator work.
         roster: dict[str, Any] = {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []}
         return files | {"roster": roster, "news": notices(inputs, rules, roster, quests),
+                        "banners": warps.banners(manual, inputs.get("news"), roster, news.newest(quests)),
                         "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}, "activities": []}
 
     released = (builds or {}).get("released", {})
@@ -65,6 +66,7 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     roster = {"gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets, "missing": missing}
     return files | {
         "roster": roster, "news": notices(inputs, rules, roster, quests),
+        "banners": warps.banners(manual, inputs.get("news"), roster, news.newest(quests)),
         "gear": {k: resources[k] for k in ("relics", "main", "sub", "properties")},
         "builds": recommended,
         "activities": activities(inputs.get("activities"), resources, farming),

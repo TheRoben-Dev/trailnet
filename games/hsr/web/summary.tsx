@@ -13,7 +13,7 @@ export function Summary({ game }: { game: Game }): JSX.Element {
   const list = imported(view);
   const stop = plan(view).stops[0];
   const needed = [...new Set((stop?.needs ?? []).map((n) => n.character))].map((id) => view.characters.get(id)!);
-  const running = view.banners.filter((b) => bannerState(b) === "running" && !isHidden(b.name));
+  const running = view.banners.filter((b) => bannerState(b) === "running" && b.kind === "character" && b.to !== null && !isHidden(b.name));
   const next = calendar(view.news).running[0];
   const ending = next?.to && !isHidden(next.name) && Date.parse(next.to) - Date.now() < 7 * 86_400_000 ? { name: next.name, to: next.to } : null;
   return (

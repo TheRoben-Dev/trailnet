@@ -61,6 +61,10 @@ def test_only_marked_warps_and_no_hidden_names(files: dict[str, Any]) -> None:
     hidden = names(changed, marks)["banners"]
     assert len(hidden) == 4 and all(n.startswith("A warp you marked") for n in hidden)
     assert names(changed, {**marks, "own/1308": True})["banners"][0] == f"The warp for {who} starts 2027-01-01T00"
+    # One that is planned counts as marked, unless its own switch is off.
+    assert len(names(changed, {"plan/goal/b1": 1})["banners"]) == 2
+    assert "banners" not in names(changed, {"plan/goal/b1": 1, "remind/banner/b1": False})
+    assert names(changed, marks, {"roster": True})["banners"][-1].startswith("The warp for Somebody New starts")
 
 
 def test_an_event_that_names_someone_hidden_gets_a_neutral_name(files: dict[str, Any]) -> None:

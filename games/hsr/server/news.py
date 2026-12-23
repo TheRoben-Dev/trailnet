@@ -323,10 +323,14 @@ def flat(nodes: list[Node]) -> list[Node]:
     return [x for n in nodes for x in (flat(n["c"]) if "c" in n else [n])]
 
 
+def newest(quests: dict[str, Any]) -> str:
+    """The end of the newest story we know. What's newer than our data waits for it."""
+    last = max((c for c in quests["chapters"] if c["kind"] == "main"), key=lambda c: c["order"])["id"]
+    return str(max((p for p in quests["points"] if p["chapter"] == last), key=lambda p: p["order"])["id"])
+
+
 def build(source: dict[str, Any], rules: dict[str, Any], roster: dict[str, Any], quests: dict[str, Any]) -> dict[str, Any]:
-    main = {c["id"] for c in quests["chapters"] if c["kind"] == "main"}
-    last = max((c for c in quests["chapters"] if c["id"] in main), key=lambda c: c["order"])["id"]
-    story = max((p for p in quests["points"] if p["chapter"] == last), key=lambda p: p["order"])["id"]
+    story = newest(quests)
     tag = tagger(roster, quests, rules["terms"], story)
     safe = re.compile("|".join(f"(?:{p})" for p in rules["safe"]))
     sale = re.compile(rules["sale"], re.I)

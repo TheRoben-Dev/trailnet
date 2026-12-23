@@ -48,16 +48,22 @@ def dated(files: dict[str, Any], player: Player) -> list[Reminder]:
 def warps(files: dict[str, Any], player: Player) -> list[Reminder]:
     out = []
     for b in files.get("banners") or []:
-        if player.facts.get(f"remind/banner/{b['id']}") is not True:
+        # A warp in the pull planner counts as marked, until the player says otherwise.
+        if player.facts.get(f"remind/banner/{b['id']}", f"plan/goal/{b['id']}" in player.facts) is not True:
             continue
-        kind, table = ("char", "characters") if b.get("characters") else ("cone", "cones")
-        ref = next(iter(b.get(table) or []), "")
-        entry = files["roster"][table].get(ref)
-        name = f"The warp for {entry['name']}" if entry and may_see(f"{kind}:{ref}", files["roster"], player) else "A warp you marked"
+        name = f"The warp for {who}" if (who := banner_name(b, files["roster"], player)) else "A warp you marked"
         for verb, at in (("starts", b["from"]), ("ends", b["to"])):
             if at:  # Some collaborations have no end date.
                 out.append(Reminder(f"warp/{b['id']}/{verb}", "banners", name, verb, moment(at), "/hsr/warps", starts=verb == "starts"))
     return out
+
+
+def banner_name(b: dict[str, Any], roster: dict[str, Any], player: Player) -> str | None:
+    """None if it's hidden. What our data doesn't have yet comes with a name and a rule of its own."""
+    for kind, table in (("char", "characters"), ("cone", "cones")):
+        if ids := b.get(table):
+            return str(roster[table][ids[0]]["name"]) if may_see(f"{kind}:{ids[0]}", roster, player) else None
+    return str(b["name"]) if b.get("name") and b.get("req") and player.see(b["req"], "roster") else None
 
 
 def may_see(ref: str, roster: dict[str, Any], player: Player) -> bool:

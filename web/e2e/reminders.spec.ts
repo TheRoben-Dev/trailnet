@@ -58,7 +58,7 @@ test("reminders: choices are kept, and a warp marked in the calculator is marked
   const page = await openAs(context, p);
   await page.clock.setFixedTime("2026-12-24T12:00:00Z");
   await visit(page, "/settings/reminders");
-  await expect(page.locator("main")).toContainText("A warp beyond your trail (3)");
+  await expect(page.locator("main")).toContainText("A character beyond your trail (1)");
   await expect(page.locator("main")).not.toContainText("Robin");
   await page.getByLabel("Time of day").selectOption("9");
   await page.getByLabel("Notice of at least").selectOption("5");
@@ -67,7 +67,7 @@ test("reminders: choices are kept, and a warp marked in the calculator is marked
   await page.getByLabel("Banner").selectOption("b480-robin");
   await page.getByRole("checkbox", { name: /Remind me when this warp/ }).click();
   await visit(page, "/settings/reminders");
-  await expect(page.locator("main").getByRole("checkbox", { name: /warp beyond your trail|Ends|Starts/, checked: true })).toHaveCount(1);
+  await expect(page.locator("main").getByRole("checkbox", { name: /beyond your trail|Ends|Starts/, checked: true })).toHaveCount(1);
   expect(await facts(page, "core")).toEqual({ hour: 9, days: 5 });
   expect(await facts(page, "hsr")).toEqual({ endgame: false, "banner/b480-robin": true });
 });

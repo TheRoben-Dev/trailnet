@@ -7,6 +7,7 @@ added without changing the core.
 - **Farm next:** where farming would help your characters most.
 - **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
+- **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
