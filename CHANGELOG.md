@@ -4,7 +4,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
-- A new icon: a black hole with a trail of light curving into it. If TrailNet is on your home screen, remove it and add it again to see it there.
+- A new icon: a potion. If TrailNet is on your home screen, remove it and add it again to see it there.
 
 ## 0.8.0 (2026-12-23)
 
