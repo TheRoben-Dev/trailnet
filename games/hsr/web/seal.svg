@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-242 -242 484 484" fill="none" stroke="#000">
+  <path d="M85.5 142.3A166 166 0 0 1 -85.5 142.3" stroke-width="9"/>
+  <path d="M-142.3 85.5A166 166 0 0 1 -142.3 -85.5" stroke-width="9"/>
+  <path d="M-85.5 -142.3A166 166 0 0 1 85.5 -142.3" stroke-width="9"/>
+  <path d="M142.3 -85.5A166 166 0 0 1 142.3 85.5" stroke-width="9"/>
+  <circle r="152" stroke-width="2"/>
+  <circle r="144" stroke-width="9" stroke-dasharray="1.6 10.97" stroke-opacity=".8"/>
+  <g transform="rotate(45)"><path d="M162 0l13 -13 13 13 -13 13z" stroke-width="5"/><path d="M188 -3.5L226 -1.5V1.5L188 3.5z" fill="#000" stroke="none"/><circle cx="235" r="4.5" fill="#000" stroke="none"/></g>
+  <path transform="rotate(0)" d="M168 -7L200 0 168 7z" fill="#000" stroke="none"/>
+  <g transform="rotate(135)"><path d="M162 0l13 -13 13 13 -13 13z" stroke-width="5"/><path d="M188 -3.5L226 -1.5V1.5L188 3.5z" fill="#000" stroke="none"/><circle cx="235" r="4.5" fill="#000" stroke="none"/></g>
+  <path transform="rotate(90)" d="M168 -7L200 0 168 7z" fill="#000" stroke="none"/>
+  <g transform="rotate(225)"><path d="M162 0l13 -13 13 13 -13 13z" stroke-width="5"/><path d="M188 -3.5L226 -1.5V1.5L188 3.5z" fill="#000" stroke="none"/><circle cx="235" r="4.5" fill="#000" stroke="none"/></g>
+  <path transform="rotate(180)" d="M168 -7L200 0 168 7z" fill="#000" stroke="none"/>
+  <g transform="rotate(315)"><path d="M162 0l13 -13 13 13 -13 13z" stroke-width="5"/><path d="M188 -3.5L226 -1.5V1.5L188 3.5z" fill="#000" stroke="none"/><circle cx="235" r="4.5" fill="#000" stroke="none"/></g>
+  <path transform="rotate(270)" d="M168 -7L200 0 168 7z" fill="#000" stroke="none"/>
+</svg>

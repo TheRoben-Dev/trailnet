@@ -12,6 +12,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Lore from the game's monoliths, plaques, abandoned buildings and archives, and 27 achievements that fill in from Steam. Names that give the story away
   stay hidden until you've got there.
 - No Man's Sky's pages look like a science fiction paperback from the seventies: a sky in flat bands, wide thin letters and hexagon badges.
+- Star Rail's pages are redrawn after the game's own line art: gold orbits with small planets and moons on them, and a ring seal around every build score.
 - Looking for updates and downloading them no longer runs into GitHub's limit of 60 requests an hour for your whole network.
 - When a check for updates fails, the Updates page says why and when it tries again, instead of saying that an update didn't work. It tries again within
   minutes, or when GitHub says it may, and not hours later.

@@ -2,6 +2,6 @@
   "id": "hsr",
   "name": "Honkai: Star Rail",
   "capabilities": ["roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder", "news", "achievements", "guides", "lore", "progress"],
-  "theme": { "accent": "#a8b9ff" },
+  "theme": { "accent": "#b3c8f7" },
   "notice": "It is not affiliated with or endorsed by HoYoverse. Honkai: Star Rail, its names and its images are property of COGNOSPHERE."
 }

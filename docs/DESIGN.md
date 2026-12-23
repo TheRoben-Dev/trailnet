@@ -23,7 +23,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 
 | Game | The idea | What carries it |
 |---|---|---|
-| Star Rail | An astronomer's instrument | Orbit rings, ruler ticks, brass corners, dials around whatever is round. Jost. |
+| Star Rail | A chart of the heavens, as the game draws it | Gold orbits that cross off centre, planets and moons on the lines, a ring seal around scores, one round corner. Jost. |
 | Zenless Zone Zero | A video shop's own machine | Black plastic, keys that go down, cassette strips, hazard tape, meters in blocks, a screen with lines. Archivo, wide. |
 | Red Dead Redemption 2 | A survey map and a printed notice | Contour lines, wood type, titles on red paint, old paper for what matters now. Rokkitt. |
 | Fortnite | A loading screen just before the drop | Slanted blue bands with comic dots, heavy capitals, a cut corner, thick lower edges, yellow for the one thing to press. Gabarito, as in TrailNet. |
@@ -32,15 +32,16 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 
 To make one:
 
-1. **Pick one idea, a thing from the game's world you could hold**, and write it in a sentence at the top of the file. Take every choice from it.
-2. **Set the variables** in `[data-game=<id>]`: the ground, lines, corners, `--head`, and `--sun` if amber doesn't fit. The accent stays in
+1. **Look at the game's own art first**: its official site, menus and icons. Write down which lines, shapes and colours come back.
+2. **Pick one idea, a thing from the game's world you could hold**, and write it in a sentence at the top of the file. Take every choice from it.
+3. **Set the variables** in `[data-game=<id>]`: the ground, lines, corners, `--head`, and `--sun` if amber doesn't fit. The accent stays in
    `game.json`. This alone should already feel like the game. A game's card on the start page uses the colours
    and `--head`, and nothing else: its shape is the same for every game. See [The start page](#the-start-page).
-3. **Dress the shared parts** in `:root[data-game=<id>]`: the light and lines in `.scene`, titles, panels, buttons and keys, `.badge`, `.ring`,
+4. **Dress the shared parts** in `:root[data-game=<id>]`: the light and lines in `.scene`, titles, panels, buttons and keys, `.badge`, `.ring`,
    `.bar`, and the tabs both as a row and as the bar on a phone. Restyle the shared classes, so pages that come later are themed by themselves.
-4. **Draw it yourself**, in CSS or a small SVG used as a mask. No logos, fonts or pictures taken from the game's own interface.
-5. **Keep it easy to read.** Lines stay behind text and faint, body text stays in Figtree, and nothing in a theme moves by itself.
-6. **Show Roben screenshots** of it on a phone and a desktop before it's merged.
+5. **Draw it yourself**, in CSS or a small SVG used as a mask. No logos, fonts or pictures taken from the game's own interface.
+6. **Keep it easy to read.** Lines stay behind text and faint, body text stays in Figtree, and nothing in a theme moves by itself.
+7. **Show Roben screenshots** of it on a phone and a desktop before it's merged.
 
 `npm test` fails on a game without a theme, on rules that reach outside their game, and on colours that are hard to read.
 
