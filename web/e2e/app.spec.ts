@@ -225,7 +225,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
   await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
 });
 
-const PAGES = ["/", "/settings", "/settings/reminders", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
+const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
   "/lanternfall/lore/lore-001", "/zzz/lore/lore-001",
   ...([["hsr", hsr], ["zzz", zzz]] as const).flatMap(([id, g]) => ["/lore", ...g.lore.entries!.slice(0, 3).map((e) => `/lore/${e.id}`)].map((x) => `/${id}${x}`)),
@@ -418,7 +418,7 @@ test("guides: search, topics and going back to the same list", async ({ context,
 
 // In parts, because there are too many pages for one test's time limit.
 const gameOf = (path: string): string => path.split("/")[1]!;
-const PARTS: [string, string[]][] = [["Star Rail", PAGES.filter((p) => gameOf(p) === "hsr")], ["Zenless", PAGES.filter((p) => gameOf(p) === "zzz")], ["other", PAGES.filter((p) => !["hsr", "zzz"].includes(gameOf(p)))]];
+const PARTS: [string, string[]][] = [...new Set(PAGES.map(gameOf))].map((game) => [game || "core", PAGES.filter((p) => gameOf(p) === game)]);
 for (const [name, width] of [["phone", 380], ["desktop", 1280]] as const) for (const [part, pages] of PARTS) {
   test(`${name}: every ${part} page is accessible and fits`, async ({ browser, request }) => {
     test.setTimeout(90_000);

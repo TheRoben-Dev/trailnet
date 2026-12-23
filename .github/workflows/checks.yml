@@ -71,7 +71,6 @@ jobs:
       - run: pip install -r ../server/requirements.lock
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
-      - run: npm run -s build:e2e && npx playwright test --trace off --workers 4 --repeat-each 12 accounts # TEMPORARY
       - run: npm run e2e
 
   # Installs, updates, breaks, cuts the power and rolls back on a disposable Ubuntu with systemd,

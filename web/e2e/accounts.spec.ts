@@ -31,10 +31,6 @@ test("accounts: from open profiles to an admin, a new user, and back out", async
 
   // Bo's phone has been used before, with everything open.
   const phone = await device(browser);
-  const seen: string[] = [];
-  phone.on("response", (r) => { if (r.url().includes("/api/") || r.status() >= 400) seen.push(`${r.status()} ${r.request().method()} ${r.url()}`); });
-  phone.on("requestfailed", (r) => seen.push(`failed ${r.url()} ${r.failure()?.errorText ?? ""}`));
-  phone.on("console", (m) => seen.push(m.text()));
   await visit(phone, "/settings");
   await phone.getByRole("button", { name: "Bo", exact: true }).click();
   await visit(phone, "/lanternfall/progress");
@@ -74,10 +70,6 @@ test("accounts: from open profiles to an admin, a new user, and back out", async
   await signIn(phone, "Bo", "1111");
   await expect(phone.getByText("don't go together")).toBeVisible();
   await signIn(phone, "bo", "8063");
-  // TEMPORARY: a failure that only happens on GitHub.
-  await phone.getByLabel("Lamps lit").waitFor({ timeout: 5000 }).catch(async () => {
-    console.log("STATE", (await phone.locator("body").innerText()).slice(0, 700), await phone.evaluate(() => ["tn.access", "tn.current", "tn.profiles"].map((k) => localStorage.getItem(k))), seen.slice(-25));
-  });
   await expect(phone.getByLabel("Lamps lit")).toHaveValue("7"); // On the page that was asked for.
   expect(await stored(phone)).not.toContain(annaId);
   await visit(phone, "/settings");
@@ -125,7 +117,21 @@ test("a device with edits the server doesn't have keeps them until their owner s
   }, [eli, device_]);
   await page.goto("/lanternfall/progress");
   await expect(page.getByLabel("Name")).toHaveValue("Eli");
+  // A look at the server that was under way when they signed in, and then fails, mustn't leave the page without a profile.
+  let fail = (): void => undefined, first = true;
+  await page.route("**/api/profiles", async (route) => {
+    if (!first) return route.continue();
+    first = false;
+    await new Promise<void>((done) => { fail = done; });
+    await route.abort();
+  });
+  const asked = page.waitForRequest("**/api/profiles"), entered = page.waitForResponse("**/api/session");
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await asked;
   await signIn(page, "Eli", "7391");
+  await entered;
+  await page.waitForTimeout(200);
+  fail();
   await expect(page.locator("header .sync")).toHaveText("Saved");
   await expect(page.getByLabel("Lamps lit")).toHaveValue("5");
 });
