@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.5.0 (2026-12-23)
 
 - The bar at the bottom on phones no longer scrolls sideways. It has Home, Build check, Farm next, Characters (Agents in Zenless
   Zone Zero) and More, which opens the other pages. Tablets get the same places at the top.
