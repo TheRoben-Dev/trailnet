@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.6.0 (2026-12-23)
 
 - Red Dead Redemption 2, the first game with a map instead of builds. It needs no pictures, and its first sync takes seconds.
 - Map: dinosaur bones, dreamcatchers, rock carvings, legendary animals and fish, orchids, chests and more. Filter them, tick them off
