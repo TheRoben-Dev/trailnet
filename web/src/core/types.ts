@@ -78,14 +78,16 @@ export type SafeBlock =
 export interface SafeGuide extends GuideMeta { blocks: SafeBlock[]; hidden: boolean; missing: boolean; outdated: boolean }
 
 /** A story written for TrailNet: a guide whose topic is the shelf it stands on. */
-export interface RawStory extends RawGuide { order: number }
+/** An official video on YouTube. */
+export interface Video { id: string; seconds: number }
+export interface RawStory extends RawGuide { order: number; video?: Video }
 export interface RawShelf { id: string; title: string; about: string; req?: Req }
 /** One of the game's own texts. Its blocks are in a file of their own, because all of them together are large. */
 export interface RawEntry { id: string; topic: string; title: string; summary: string; minutes: number; refs: string[]; req?: Req }
 export type RawTexts = Record<string, RawBlock[]>;
 export interface RawLore { shelves: RawShelf[]; stories: RawStory[]; entries?: RawEntry[] }
 /** Something to read on a shelf. `guide` is there when it was written for TrailNet, and missing when it's from the game. */
-export interface Story { id: string; title: string; summary: string; minutes: number; refs: string[]; hidden: boolean; guide?: SafeGuide }
+export interface Story { id: string; title: string; summary: string; minutes: number; refs: string[]; hidden: boolean; guide?: SafeGuide; video?: Video }
 export interface Shelf { id: string; /** Null while even its name is a spoiler. */ title: string | null; about: string; stories: Story[] }
 
 /** Something with a name that guides can link to and search can find. */

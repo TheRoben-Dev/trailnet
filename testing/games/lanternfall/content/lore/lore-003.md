@@ -10,5 +10,6 @@ author: Test
 reviewed: 2026-12-23
 status: reviewed
 requires: reef
+video: { id: ZQFILMID901, seconds: 95 }
 ---
 ZQDEEPBODY Nobody rings the bells.
