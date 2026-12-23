@@ -28,6 +28,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 | Red Dead Redemption 2 | A survey map and a printed notice | Contour lines, wood type, titles on red paint, old paper for what matters now. Rokkitt. |
 | Fortnite | A loading screen just before the drop | Slanted blue bands with comic dots, heavy capitals, a cut corner, thick lower edges, yellow for the one thing to press. Gabarito, as in TrailNet. |
 | Warframe | An Orokin relic | Ivory plates with a line of gold for what matters now, two round corners and two sharp ones, strands that meet in a point, void light in leaves. El Messiri. |
+| No Man's Sky | A science fiction paperback from the seventies | A sky printed in flat bands, wide thin letters, hexagon badges, a flat orange sun for what matters now, and the spine's four colours as a stripe. Unbounded. |
 
 To make one:
 
@@ -53,8 +54,8 @@ It answers "what's going on in my games", in TrailNet's own look. From the top: 
 - **A picture on every card,** from the game: characters the player may see, the current map, or its own artwork, downloaded by the server.
   Never one that's drawn to fill the space.
 - **Two lines that say something now:** what to do next, or what's current. A title or a shortcut isn't enough.
-- **Coming up** takes the room beside or below the last card, so the grid never ends in a hole. It's short enough to fit a card's
-  height: the rows are equally tall, so a longer list would stretch every card.
+- **Coming up** takes the room beside the last card, or a low row of its own in two columns when the cards fill theirs, so the grid never ends in a hole.
+  It's short enough to fit a card's height: the cards' rows are equally tall, so a longer list would stretch every card.
 - **What's new** says what was added to each game in short lines. The player picks the games. It stands beside the games from `66rem`, and below them
   on smaller windows.
 - What's hidden is only counted, in pictures, names and the feed alike.

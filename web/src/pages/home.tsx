@@ -23,10 +23,14 @@ export function Home(): JSX.Element {
         <h1>Where to, {store.profile.name}?</h1>
       </header>
       <div class="start">
-        <ul class="games" style={{ "--rest": String(2 - games.length % 2) }}>
-          {cards.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} />)}
-          <ComingUp cards={cards} />
-        </ul>
+        <div>
+          <ul class="games">
+            {cards.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} />)}
+            {games.length % 2 === 1 && <ComingUp cards={cards} />}
+          </ul>
+          {/* On a row of its own it's only as tall as its list. In the cards' grid it would be as tall as they are. */}
+          {games.length % 2 === 0 && <ul class="games"><ComingUp cards={cards} /></ul>}
+        </div>
         <Feed cards={cards} />
       </div>
       <Reading games={games} />
