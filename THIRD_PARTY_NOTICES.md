@@ -13,6 +13,7 @@ belong to COGNOSPHERE.
 | Zenless Zone Zero: agents, W-Engines, drive discs, images | [API-docs](https://github.com/EnkaNetwork/API-docs) by Enka.Network | None stated, game content by COGNOSPHERE | An excerpt without images, as a test fixture |
 | Zenless Zone Zero: recommendations, costs, story chapters | [ZenlessData](https://github.com/malu-no996/ZenlessData) | None stated, asks for credit, game content by COGNOSPHERE | `games/zzz/content/quests.yaml` and a test fixture |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
+| Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
 Your server downloads everything else directly from these sources.
 
