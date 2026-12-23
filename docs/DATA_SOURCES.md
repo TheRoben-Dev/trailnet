@@ -259,7 +259,7 @@ is in HoYoverse's own notice.
 
 ## Lore
 
-What stands on the Lore page is the games' own text, word for word. Your server downloads it during a sync, like the pictures. None of it is
+Apart from the short films below, what stands on the Lore page is the games' own text, word for word. Your server downloads it during a sync, like the pictures. None of it is
 in this repository, and the test fixtures for it are invented.
 
 | Game | What | From |
@@ -275,6 +275,14 @@ in this repository, and the test fixtures for it are invented.
 - Placeholders are filled in without knowing the player: "Trailblazer" for the name, and they or them where the game asks for a gender.
 - Five introductions for Zenless (`games/zzz/content/lore`) are written by AI, because the game has no text of its own to read about those
   basics. They are drafts until a person has reviewed them.
+- **Short films** (the shelf `shorts`) are official videos from the YouTube channels [Honkai: Star Rail](https://www.youtube.com/channel/UC2PeMPA8PAOp-bynLoCeMLA)
+  and [Zenless Zone Zero](https://www.youtube.com/channel/UC2SpC8rL9LaeQriE4YNdyzA), checked on 2026-12-23. Star Rail has the playlists "Animated Shorts" and "Myriad Celestia Trailer", Zenless the
+  "Character Short Animation" and "Character Teaser" lists and one film about Eridu. All of them allowed embedding that day. Left out: an advert for a concert and one
+  for makeup, and Zenless's "The Final Journey", which belongs to version 3.3, a part of the story TrailNet doesn't know yet.
+- Where a film belongs was worked out from its description, the mission log, the character stories and the version it came out with. The texts beside the films are written by AI from
+  the same sources, and not from watching the films. They are drafts until a person has reviewed them.
+- Only the id and the length of a video are stored. Pressing play loads it from `www.youtube-nocookie.com`, the only outside site the pages may show. YouTube then
+  sees your internet address and the address of your TrailNet server, without the page, because its player refuses to work without that.
 - The texts belong to COGNOSPHERE and HoYoverse. The page says so under each one, with the source and the time of the last sync.
 
 # Red Dead Redemption 2

@@ -15,7 +15,7 @@ const story = hsr.progress.points.filter((p) => p.kind === "main").map((p) => p.
 const PROFILES: [string, Facts, Facts, string[]][] = [
   ["new", {}, {}, []],
   ["midway", finished(lantern.progress, "reef"), finished(hsr.progress, "m1021501"),
-    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQCROSSING", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFINALE", "ZQFRIEND", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
+    ["ZQANY", "ZQBARE", "ZQCHAPTER", "ZQCRAFT", "ZQCROSSING", "ZQDEEP", "ZQDEEPBODY", "ZQDEEPSUMMARY", "ZQENTRYABOUT", "ZQENTRYBODY", "ZQENTRYLATER", "ZQENTRYPART", "ZQENTRYTITLE", "ZQFILMID", "ZQFINALE", "ZQFRIEND", "ZQHEADING", "ZQINLINE", "ZQKEEPER",
       "ZQLOREBODY", "ZQLOREINLINE", "ZQLORESUMMARY", "ZQLORETITLE", "ZQMISSION", "ZQSECTION", "ZQSHELF", "ZQSIDE", "ZQTIDE", "ZQABOUT"]],
   ["finished", finished(lantern.progress, "ending", "either"), finished(hsr.progress, ...story), EVERY],
 ];

@@ -206,6 +206,11 @@ entry(key, shelf, title, summary, [(heading, text, gate), ...], req, refs)   # g
 - Entries are listed in `lore.json`. Their text goes to a file of its own, which the app loads when somebody opens one.
 - Use invented texts for the fixtures.
 
+**Official videos** go on a shelf of their own, one story for each, in the order of the story. Add `video: { id: <11 characters>, seconds: 270 }` to the
+metadata, and the page plays it above the text. Only take videos from the developers' own channel that tell a part of the story, and check that the channel
+allows embedding (`https://www.youtube.com/oembed?url=<address>&format=json` answers). Gate it by the last thing the video or the text gives away, and leave out
+a video you can't place. The text says where it belongs and what it means for the story, in 150 to 300 words. Don't describe pictures you haven't seen.
+
 **Write a story only for what the game has no text about**: `content/lore/lore-NNN.md`, like a guide, with the same tags. `topic` is the shelf,
 `order` its place there, and `requires` or `spoilerFree: true` is always needed.
 

@@ -2,6 +2,13 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- The developers' own short films are in the Lore tab, 53 for Star Rail and 35 for Zenless Zone Zero, in the order of the story. Each one has a text on
+  where it belongs and what it means, written by AI and marked as a draft. A film's title stays hidden until you've reached that point.
+- Films play on their page. Nothing is loaded from YouTube until you press play, and they need an internet connection.
+- Zenless: the link back to Lore above a story can be seen again.
+
 ## 0.12.0 (2026-12-23)
 
 - Grand Theft Auto VI, with a map of Leonida: flamingos, trading cards, WAiNK scans, 397 stunts, races, robberies and more, on roads you can follow. Tick off
