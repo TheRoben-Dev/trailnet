@@ -20,3 +20,15 @@ places:
   "Graphia Academy": m1054007
   "Lookout Cloud Station": m1054506
   "Life Sciences Institute": m1054604
+  "Supply Zone": open
+  "Seclusion Zone": m1021501
+  "Scalegorge Waterscape": m1021501
+  "Skysplitter": m2022308
+  "Ruins of Time": m1043710
+  "Desolate Maw's Demonhold": m1054705
+  "Starfroster": m1054705
+# Endgame modes that change every few weeks. Their enemies and dates are synced.
+endgame:
+  moc: { name: Memory of Chaos, req: m1011503 }
+  pf: { name: Pure Fiction, req: m1011503 }
+  as: { name: Apocalyptic Shadow, req: m1011503 }

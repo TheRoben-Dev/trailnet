@@ -91,8 +91,8 @@ export interface GameIndex {
 export interface DataIndex { generatedAt: string | null; appVersion: string; games: Record<string, GameIndex> }
 
 export type Capability =
-  | "roster" | "build-check" | "account-import" | "pull-calculator" | "farming" | "guides" | "news"
-  | "progress";
+  | "roster" | "build-check" | "account-import" | "pull-calculator" | "farming" | "team-builder" | "guides"
+  | "news" | "progress";
 export interface Manifest {
   id: string; name: string; capabilities: Capability[]; theme: { accent: string }; notice: string;
 }

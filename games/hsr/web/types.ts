@@ -32,6 +32,9 @@ interface RawVariant {
 }
 export type Role = "dps" | "support" | "heal" | "shield";
 export const ROLES: Record<Role, string> = { dps: "Damage", support: "Support", heal: "Healing", shield: "Shielding" };
+/** What someone does in a team. Healers and shielders are one job: keeping the others standing. */
+export type Job = "damage" | "support" | "sustain";
+export const JOBS: Record<Job, string> = { damage: "Damage", support: "Support", sustain: "Sustain" };
 interface RawBuild {
   weights: Record<string, number>; mains: Partial<Record<Slot, string[]>>; cone: string | null; variants: RawVariant[];
   overridden?: boolean; local?: boolean; note?: string;
@@ -50,12 +53,20 @@ interface RawBanner {
   id: string; type: string; characters?: string[]; cones?: string[]; from: string; to: string;
   source: { label: string; url?: string }; checked: string; local?: boolean;
 }
+export interface Activity {
+  id: string; kind: "endgame" | "echo" | "cavern"; name: string; from?: string; to?: string;
+  /** Whether the game itself lists these weaknesses. If not, they're what most enemies there share. */
+  listed?: boolean;
+  /** For each stage, the elements to bring to each side. */
+  stages: { stage: number; sides: string[][] }[];
+}
 export interface Files {
   roster: {
     gameVersion: string | null; characters: Record<string, Raw<Character>>; cones: Record<string, Raw<Cone>>;
     sets: Record<string, Raw<GearSet> & { places: RawPlace[] }>; missing: string[];
   };
   gear: Gear; builds: Record<string, RawBuild>; rates: Rates; banners: RawBanner[]; news?: RawNews | null; overrides: Record<string, string>;
+  activities?: Raw<Activity>[];
 }
 
 /** Everything below is what pages get: names and ids the player may see, or a neutral marker. */
@@ -65,7 +76,7 @@ export function isHidden(value: unknown): value is Hidden {
 }
 export interface SetChoice { sets: Seen<string>[]; alternative: boolean; pairStats?: string[]; pairs?: string[] }
 export interface Variant { role: Role; substats: string[]; sets: SetChoice[]; planars: SetChoice[]; teams: Team[] }
-export interface Team { members: Seen<{ id: string; cones: string[] }>[]; owned: number }
+export interface Team { members: Seen<{ id: string; cones: string[] }>[]; owned: number; jobs: Job[] }
 export interface Build {
   weights: Record<string, number>; mains: Partial<Record<Slot, string[]>>; cones: Seen<string>[]; variants: Variant[];
   overridden: boolean; note?: string;
@@ -82,7 +93,7 @@ export interface Shown {
 }
 export interface SafeCharacter extends Character {
   id: string; owned: boolean; level?: number; eidolon?: number; cone?: string; rank?: number; shown: Shown | null;
-  build: Build | null; enhanced: Build | null;
+  build: Build | null; enhanced: Build | null; job: Job;
 }
 export interface SafeSet extends GearSet { places: Seen<string>[] }
 export interface Banner {
@@ -92,6 +103,7 @@ export interface Banner {
 export interface View {
   gameVersion: string | null; characters: Map<string, SafeCharacter>; hiddenCharacters: number;
   cones: Map<string, Cone>; sets: Map<string, SafeSet>; gear: Gear; rates: Rates; banners: Banner[]; news: News | null;
+  activities: Activity[]; hiddenActivities: number;
   missing: { names: string[]; hidden: number }; unreadable: string[]; overrides: Record<string, string>;
   /** Finds a character by its full name, so a player can add one that's still hidden from them. */
   byFullName(name: string): string | null;

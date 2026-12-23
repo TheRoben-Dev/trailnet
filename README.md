@@ -5,6 +5,7 @@ added without changing the core.
 
 - **Build check:** import your public showcase by UID and see what holds each character back, with the math shown.
 - **Farm next:** where farming would help your characters most.
+- **Teams:** who to bring from the characters you own, for the endgame modes, bosses and caverns.
 - **Pull calculator:** exact odds for a character, a light cone, or both.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 

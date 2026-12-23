@@ -16,7 +16,7 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 ## game.json
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`,
-`farming`, `news`, `guides`, `progress`. The app shows only pages whose capability is listed.
+`farming`, `team-builder`, `news`, `guides`, `progress`. The app shows only pages whose capability is listed.
 
 ## The server half
 

@@ -74,7 +74,7 @@ for (const [name, lanternFacts, hsrFacts, allowed] of PROFILES) {
     const hidden = secrets(hsrFacts);
     let seen = "";
     const paths = ["", "/characters", "/characters/1308", "/characters/1001", "/characters/1005", "/gear/set-117", "/gear/set-314", "/gear/cone-23024",
-      "/check", "/farm", "/warps", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
+      "/check", "/farm", "/teams", "/warps", "/news", ...["1498", "1495", "1433", "1441", "1405"].map((n) => `/news/${n}`), "/progress", "/guides", ...hsr.guides.guides.map((g) => `/guides/${g.id}`)];
     for (const path of paths) {
       await visit(page, `/hsr${path}`);
       await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
