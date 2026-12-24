@@ -1,0 +1,121 @@
+# The game's lore books on the Lore page: the shelf, a line of our own, and the campaign each waits for (see `gates` in spoilers.yaml).
+# A book from a season waits for the campaign after it, and one that came with a campaign for its end. Every page also waits for the names in it.
+# Placed by hand with the help of https://www.destinypedia.com/Lore. A book that isn't here is left out.
+guardian:
+  - { id: "3979279426", gate: open, about: "What you are, and who found you." }
+  - { id: "397961704", gate: open, about: "Three ages of the solar system, in three pages." }
+  - { id: "3258557783", gate: open, about: "Life in the Tower, and what it celebrates." }
+  - { id: "2729156485", gate: open, about: "Why anybody would go into a raid." }
+  - { id: "2335220333", gate: open, about: "On showing others the way." }
+  - { id: "99080377", gate: open, about: "A thank you." }
+  - { id: "2489706303", gate: forsaken, about: "Who leads the Guardians, and whose chair is empty." }
+  - { id: "1065625809", gate: throne, about: "Everyone who wants the Traveler gone." }
+  - { id: "2330213378", gate: throne, about: "Old enemies at the same table." }
+  - { id: "1085274707", gate: throne, about: "Gods, more or less." }
+reef:
+  - { id: "3303363217", gate: forsaken, about: "Cayde-6 kept a journal. It's exactly like him." }
+  - { id: "1023088788", gate: forsaken, about: "What happened to the prince of the Reef." }
+  - { id: "1960700009", gate: forsaken, about: "How the Awoken came home." }
+  - { id: "158956081", gate: forsaken, about: "The birth of the Awoken, told by the one who planned it." }
+  - { id: "4206435289", gate: forsaken, about: "How the Dreaming City was made, and who asked for it." }
+  - { id: "181331842", gate: forsaken, about: "Somebody is telling the truth here. Good luck." }
+  - { id: "2897014415", gate: forsaken, about: "Fifteen wishes, for whoever knows the way." }
+  - { id: "1829493959", gate: forsaken, about: "Notes from the Tangled Shore, by a Fallen with an eye for detail." }
+  - { id: "1707995037", gate: forsaken, about: "Variks, and what loyalty costs." }
+  - { id: "2436418635", gate: forsaken, about: "Ghosts about their Guardians, and about not having one." }
+  - { id: "2637550529", gate: forsaken, about: "Someone is watching the Drifter, and taking notes." }
+moon:
+  - { id: "1010799888", gate: moon, about: "The papers of a family that made weapons." }
+  - { id: "2884616012", gate: moon, about: "Letters from a man with a golden gun." }
+  - { id: "1087686644", gate: moon, about: "A Hive book. It would rather not be read." }
+  - { id: "2366686733", gate: moon, about: "Eva Levante loses her city, and walks." }
+  - { id: "1700031918", gate: moon, about: "What to bake, and for whom." }
+  - { id: "1826415049", gate: moon, about: "A Cryptarch studies the Nine. It goes as you'd expect." }
+  - { id: "18514483", gate: moon, about: "Reports to Ikora Rey that weren't meant for you." }
+  - { id: "689443745", gate: moon, about: "Aunor Mahal has questions about the Drifter." }
+  - { id: "2231070379", gate: moon, about: "How a Titan became the voice of the Nine." }
+  - { id: "3747262457", gate: moon, about: "The Drifter's life, from the first death on." }
+  - { id: "3596866167", gate: moon, about: "On a gun called Thorn, and the one who answered it." }
+  - { id: "2426835652", gate: moon, about: "Shin Malphur, on walking a line." }
+  - { id: "382380436", gate: moon, about: "Emperor Calus has written down how it all ends. With him." }
+  - { id: "79401448", gate: moon, about: "A Psion remembers the emperor's exile." }
+  - { id: "3199877339", gate: moon, about: "The Vex, as far as they can be understood." }
+  - { id: "4013031611", gate: moon, about: "An expedition on the Moon finds something." }
+  - { id: "363696145", gate: moon, about: "Last words, from Guardians and Ghosts who stayed on the Moon." }
+  - { id: "1737909884", gate: moon, about: "Eris Morn writes home." }
+  - { id: "4108857026", gate: moon, about: "Hive scrolls about a tower of red." }
+  - { id: "474580045", gate: moon, about: "People on Titan, just before the Collapse." }
+  - { id: "4135906247", gate: moon, about: "A friendly letter about a garden, a gardener and a winnower." }
+  - { id: "1289219645", gate: europa, about: "Saint-14 and Osiris, across time." }
+  - { id: "3105605471", gate: europa, about: "Dreams of the Traveler, and of those who speak for it." }
+  - { id: "2956934961", gate: europa, about: "Felwinter, before he was an Iron Lord." }
+  - { id: "2500489958", gate: europa, about: "How a cult and a lighthouse began." }
+  - { id: "1834253235", gate: europa, about: "Goodbyes to worlds that were about to go." }
+  - { id: "3925368872", gate: europa, about: "Something speaks, and somebody translates." }
+europa:
+  - { id: "2032352737", gate: europa, about: "A war on Europa that nobody was told about." }
+  - { id: "1552617421", gate: europa, about: "Notes from a lab. The word ethics doesn't come up." }
+  - { id: "28665996", gate: europa, about: "A child of the Golden Age writes to the Traveler." }
+  - { id: "3446053496", gate: europa, about: "The first time she lived through it." }
+  - { id: "2100212624", gate: europa, about: "Eramis, before and after." }
+  - { id: "2576543594", gate: europa, about: "What it's like to hold the cold." }
+  - { id: "959742940", gate: throne, about: "A new Lightbearer's first days." }
+  - { id: "3546582017", gate: throne, about: "A salvage crew hears something calling." }
+  - { id: "1406970473", gate: throne, about: "How to become an empress." }
+  - { id: "2574655110", gate: throne, about: "One war, from both sides." }
+  - { id: "1428811610", gate: throne, about: "A captain keeps a log, for as long as he can." }
+  - { id: "1777644015", gate: throne, about: "A weaver tries to be somebody else." }
+  - { id: "2175373739", gate: throne, about: "The Last City under a sky that doesn't get light." }
+  - { id: "2745818827", gate: throne, about: "Ada-1 starts over." }
+  - { id: "1362388863", gate: throne, about: "Everybody waits, and nobody waits well." }
+throne:
+  - { id: "322463768", gate: throne, about: "Messages for you, from the one who took Mars." }
+  - { id: "689949095", gate: throne, about: "A Hidden agent goes into the Throne World with a camera." }
+  - { id: "1074062091", gate: throne, about: "Ghosts who chose the Hive." }
+  - { id: "4284571757", gate: throne, about: "The first Disciple, and the world he came from." }
+  - { id: "3486770461", gate: neptune, about: "Lord Saladin, long ago, on a hard road." }
+  - { id: "1910954518", gate: neptune, about: "Allies, seen up close." }
+  - { id: "3616011551", gate: neptune, about: "Zavala and Safiyah." }
+  - { id: "459849722", gate: neptune, about: "A blockade around the Leviathan, and what it does to those who hold it." }
+  - { id: "2348374202", gate: neptune, about: "Pirates, relics and an old song." }
+  - { id: "725731666", gate: neptune, about: "The life of a Kell, before he was one." }
+  - { id: "4003550471", gate: neptune, about: "Poems by a machine that learned what it was for." }
+neptune:
+  - { id: "974009036", gate: neptune, about: "Cloud Striders live for ten years. These are some of them." }
+  - { id: "384395031", gate: neptune, about: "Ordinary people in Neomuna, before the doors closed." }
+  - { id: "916735071", gate: neptune, about: "Learning Strand, one thread at a time." }
+  - { id: "3269408847", gate: neptune, about: "Pictures of the Darkness, from those who met it." }
+  - { id: "2910802452", gate: heart, about: "Devrim Kay loses his farm, and keeps his tea." }
+  - { id: "1177466224", gate: heart, about: "Amanda Holliday, and the road to the City." }
+  - { id: "2420973244", gate: heart, about: "What keeps each of them going." }
+  - { id: "920784162", gate: heart, about: "A war between sisters, seen from close by." }
+  - { id: "2974529007", gate: heart, about: "An old story about sisters, told in cards." }
+  - { id: "1907007852", gate: heart, about: "A dragon's letters to his children." }
+  - { id: "1100359214", gate: heart, about: "Those who took part in the Great Hunt." }
+heart:
+  - { id: "2334497538", gate: heart, about: "What everybody would like to have said to somebody." }
+  - { id: "1726786241", gate: heart, about: "Light and Dark, from both ends." }
+  - { id: "2336445794", gate: heart, about: "Small talk between Ghosts." }
+  - { id: "486821993", gate: heart, about: "Voices from inside the monolith." }
+  - { id: "426994167", gate: kepler, about: "Something falls out of the sky, and somebody has to deal with it." }
+  - { id: "2336350311", gate: kepler, about: "How the Qugu fought, and lost." }
+  - { id: "1575985352", gate: kepler, about: "A tale from Riis, from before the Whirlwind." }
+  - { id: "844152562", gate: kepler, about: "Friends, after a loss." }
+  - { id: "3437343282", gate: kepler, about: "Where has the Drifter been?" }
+  - { id: "170821859", gate: kepler, about: "Hymns, sung by the Taken." }
+nine:
+  - { id: "3630192525", gate: kepler, about: "A voice in a dust storm, and nine that answer." }
+  - { id: "164404097", gate: kepler, about: "Who the Nine are, one planet at a time." }
+  - { id: "1903799940", gate: kepler, about: "What the people of Kepler hold to be true, and why." }
+  - { id: "1080816370", gate: kepler, about: "Found behind the hardest doors on Kepler." }
+  - { id: "2192299567", gate: frontier, about: "The state of things, from data pads left lying around." }
+frontier:
+  - { id: "1029020778", gate: frontier, about: "Somebody runs tests, and doesn't like the results." }
+  - { id: "3104587086", gate: frontier, about: "Files from a secret project of the 1960s." }
+  - { id: "1075663508", gate: frontier, about: "One life, from a small town in Wisconsin to somewhere else." }
+  - { id: "2174251073", gate: frontier, about: "People you've met, one more time." }
+tales:
+  - { id: "859521420", gate: throne, about: "Glint investigates." }
+  - { id: "2746759135", gate: neptune, about: "Eido collects what others would rather forget." }
+  - { id: "3022477225", gate: heart, about: "Scary stories, for whoever still can be scared." }
+  - { id: "2126759431", gate: kepler, about: "The fourth year, and still not out of stories." }

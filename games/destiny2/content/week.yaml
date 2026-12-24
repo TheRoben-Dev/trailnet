@@ -1,0 +1,26 @@
+# Raids and dungeons, newest first, for the weekly list. `milestone` is the number Bungie's servers use for a raid's weekly challenge.
+# Checked on 2026-12-23 against the game's own tables. Crown of Sorrow, Leviathan, Scourge of the Past and their lairs left the game.
+# The two raids and two dungeons that are featured change every week, and only Bungie's servers know which: they need a key (see live.py).
+raids:
+  - { id: r10, name: The Desert Perpetual, place: Kepler, milestone: "3022338715", seal: "3954661385" }
+  - { id: r9, name: "Salvation's Edge", place: The Pale Heart, milestone: "4196566271", seal: "334829503" }
+  - { id: r8, name: "Crota's End", place: The Moon, milestone: "540415767", seal: "238107129" }
+  - { id: r7, name: Root of Nightmares, place: Neptune, milestone: "3699252268", seal: "1976056830" }
+  - { id: r6, name: "King's Fall", place: The Dreadnaught, milestone: "292102995", seal: "2613142083" }
+  - { id: r5, name: Vow of the Disciple, place: "Savathûn's Throne World", milestone: "2136320298", seal: "2886738008" }
+  - { id: r4, name: Vault of Glass, place: Venus, milestone: "1888320892", seal: "3734352323" }
+  - { id: r3, name: Deep Stone Crypt, place: Europa, milestone: "541780856", seal: "2960810718" }
+  - { id: r2, name: Garden of Salvation, place: The Black Garden, milestone: "2712317338", seal: "1827854727" }
+  - { id: r1, name: Last Wish, place: The Dreaming City, milestone: "3181387331", seal: "1486062207" }
+dungeons:
+  - { id: d11, name: Equilibrium, place: A warship, seal: "1504131436" }
+  - { id: d10, name: Sundered Doctrine, place: The Dreadnaught, seal: "2105055614" }
+  - { id: d9, name: "Vesper's Host", place: Europa's orbit, seal: "2723381343" }
+  - { id: d8, name: "Warlord's Ruin", place: The EDZ, seal: "1021469803" }
+  - { id: d7, name: Ghosts of the Deep, place: Titan, seal: "1705744655" }
+  - { id: d6, name: Spire of the Watcher, place: Mars, seal: "4183969062" }
+  - { id: d5, name: Duality, place: The Leviathan, seal: "854126634" }
+  - { id: d4, name: Grasp of Avarice, place: The Cosmodrome }
+  - { id: d3, name: Prophecy, place: The realm of the Nine }
+  - { id: d2, name: Pit of Heresy, place: The Moon }
+  - { id: d1, name: The Shattered Throne, place: The Dreaming City }

@@ -132,31 +132,36 @@ class Accounts:
         module = self.games[game].server
         if module.account is None or not re.fullmatch(module.account_id, account):
             raise AccountError("invalid_id", 400)
-        ask: Lookup = module.account
-        if module.account_key:
-            key = await asyncio.to_thread(self.key, game)
-            if key is None:
-                raise AccountError("no_key", 409)
-            ask = partial(module.account, key=key)
-        return await self._lookup(game, account, ask, account)
+        return await self._lookup(game, account, await self._keyed(game, module.account), account)
+
+    async def _keyed(self, game: str, ask: Callable[..., Awaitable[AccountResult]]) -> Callable[..., Awaitable[AccountResult]]:
+        """The same question with the server's key, for a service that wants one."""
+        if not self.games[game].server.account_key:
+            return ask
+        key = await asyncio.to_thread(self.key, game)
+        if key is None:
+            raise AccountError("no_key", 409)
+        return partial(ask, key=key)
 
     def forget(self, game: str) -> None:
         """A new key deserves a new try."""
-        self.blocked.pop(game, None)
-        self.failures = {k: v for k, v in self.failures.items() if k[0] != game}
+        for asked in (game, game + LIVE):
+            self.blocked.pop(asked, None)
+        self.failures = {k: v for k, v in self.failures.items() if k[0] not in {game, game + LIVE}}
 
     async def steam(self, game: str, who: str) -> dict[str, Any]:
-        app = self.games[game].steam
-        if app is None or not re.fullmatch(steam.ID, who):
+        apps = self.games[game].steam
+        if not apps or not re.fullmatch(steam.ID, who):
             raise AccountError("invalid_id", 400)
-        return await self._lookup(STEAM, f"{app}/{who.lower()}", partial(steam.lookup, app=app), who)
+        return await self._lookup(STEAM, f"{apps[0]}/{who.lower()}", partial(steam.lookup, apps=apps), who)
 
     async def live(self, game: str) -> dict[str, Any]:
         """The same answer for everybody. It has its own lock and back-off, so a limit on accounts doesn't stop it."""
         ask = self.games[game].server.live
         if ask is None:
             raise AccountError("not_found", 404)
-        return await self._lookup(game + LIVE, "", lambda client, _: ask(client), "")
+        keyed = await self._keyed(game, ask)
+        return await self._lookup(game + LIVE, "", lambda client, _: keyed(client), "")
 
     async def _lookup(self, game: str, name: str, ask: Lookup, account: str) -> dict[str, Any]:
         key = (game, name)

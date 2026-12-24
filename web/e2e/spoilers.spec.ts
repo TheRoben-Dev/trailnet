@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets, 
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), stardew = published("games/stardew");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -279,6 +279,29 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(gtavi.pr
   });
 }
 
+const ANDREAS = ["Letter scraps", "Spaceship parts", "Nuclear waste", "Submarine pieces", "Epsilon tracts", "A Mystery, Solved", "From Beyond the Stars", "Waste Management"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(gtav.progress, "c3m07"), ["Letter scraps", "Spaceship parts", "Nuclear waste", "A Mystery, Solved", "From Beyond the Stars", "Waste Management"]],
+  ["finished", finished(gtav.progress, "c6m02", "m08"), ANDREAS]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Grand Theft Auto V names`, async ({ context, request }) => {
+    // The texts here are invented and all alike, so every fifth is enough to see that a page keeps quiet.
+    const some = gtav.lore.entries!.filter((_, n) => n % 5 === 0).map((e) => `/lore/${e.id}`);
+    const page = await openAs(context, await profile(request, name, { gtav: { ...facts, "map/on": "scraps,spaceship,waste,submarine,tracts" } }));
+    const missions = gtav.progress.points.filter((m) => facts[`q/${m.id}`] !== true && !m.requires.every((r) => facts[`q/${r}`] === true)).map((m) => m.title);
+    let seen = "";
+    for (const path of ["", "/map", "/map/scraps", "/map/waste", "/map/tracts", "/checklist", "/garage", "/sync", "/progress", "/achievements", "/guides", ...gtav.guides.guides.map((g) => `/guides/${g.id}`), "/lore", ...some]) {
+      await visit(page, `/gtav${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50); // Some lists are drawn once they're opened.
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, ANDREAS);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...ANDREAS.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
+  });
+}
+
 const ARK = ["Overseer", "King Titan", "HLN-A", "The rulers of the Lost City"];
 for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.progress, "b5"), ARK.slice(0, 1)], ["finished", finished(ark.progress, "b10"), ARK]] as [string, Facts, string[]][]) {
   test(`${name} profile: no hidden ARK names`, async ({ context, request }) => {
@@ -299,6 +322,30 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(ark.prog
   });
 }
 
+const DESTINY = ["The Forsaken Prince", "Luna's Lost", "Regarding Stasis", "Lucent Tales", "Witness", "Cloud Strider Legacies", "The Rubicon", "The Garden-Way", "Meetings with friends and foes"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(destiny2.progress, "sk5", "bl10", "wq8"), DESTINY.slice(0, 5)], ["finished", finished(destiny2.progress, ...destiny2.progress.points.map((q) => q.id)), DESTINY]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Destiny 2 names`, async ({ context, request }) => {
+    test.setTimeout(90_000); // Every seal and Exotic is opened, which takes a slow machine a while.
+    const some = destiny2.lore.entries!.filter((e, n) => n % 20 === 0 || DESTINY.includes(e.title)).map((e) => `/lore/${e.id}`), { seals } = destiny2.titles as { seals: { id: string }[] }, { items } = destiny2.exotics as { items: { id: string }[] };
+    const page = await openAs(context, await profile(request, name, { destiny2: { ...facts } }));
+    const missions = destiny2.progress.points.filter((q) => facts[`q/${q.id}`] !== true && !q.requires.every((r) => facts[`q/${r}`] === true)).map((q) => q.title)
+      // These are also part of an expansion's name, a Triumph's and a perk's.
+      .filter((t) => !["Beyond", "Charge", "Desperate Measures"].includes(t));
+    let seen = "";
+    for (const path of ["", "/titles", ...seals.map((s) => `/titles/${s.id}`), "/exotics", ...items.map((i) => `/exotics/${i.id}`), "/weapons", "/week", "/sync", "/progress", "/achievements", "/lore", ...some]) {
+      await visit(page, `/destiny2${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50);
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, [...DESTINY, ...missions.slice(0, 20)], ["hsr", "zzz"]);
+    const text = seen.replaceAll("&amp;", "&");
+    expect([...DESTINY.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
+  });
+}
+
 const STARDEW = ["Sandy", "Krobus", "Ginger Island", "Leo", "Mini-Forge", "Hopper"], EVERYTHING = finished(stardew.progress, ...stardew.progress.points.map((p) => p.id));
 for (const [name, facts, open] of [["new", {}, []], ["midway", finished(stardew.progress, "s03"), STARDEW.slice(0, 1)], ["finished", EVERYTHING, STARDEW]] as [string, Facts, string[]][]) {
   test(`${name} profile: no hidden Stardew Valley names`, async ({ context, request }) => {
@@ -315,7 +362,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(stardew.
     await visit(page, "/stardew/collection");
     for (const group of await page.locator("main [role=group] button, main .segmented button").all()) { await group.click(); seen += await everything(page); }
     await visit(page, "/");
-    seen += await everything(page) + await search(page, STARDEW);
+    seen += await everything(page) + await search(page, STARDEW, ["gtav"]);
     const has = (word: string): boolean => new RegExp(`\\b${word}\\b`).test(seen);
     expect(STARDEW.filter((n) => !open.includes(n) && has(n))).toEqual([]);
     expect(open.filter((n) => !has(n))).toEqual([]);

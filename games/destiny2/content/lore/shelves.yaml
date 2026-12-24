@@ -1,0 +1,13 @@
+# The shelves of the Lore page, in reading order. Everything on them is the game's own text (see ../entries.yaml), which is never in this repository.
+- { id: guardian, title: What a Guardian should know, about: "A short introduction, page by page.", spoilerFree: true }
+- { id: reef, title: The Reef and the wild, about: "Queens, outlaws and the people who hunt them.", spoilerFree: true }
+- { id: moon, title: The Moon and before, about: "Old letters, a forge, and something that was buried.", spoilerFree: true }
+- { id: europa, title: Under the ice, about: "Europa keeps what the Golden Age left there.", spoilerFree: true }
+- { id: throne, title: The Throne World, about: "Reports from a place that is made of somebody's thoughts.", spoilerFree: true }
+- { id: neptune, title: The city on Neptune, about: "People who were never supposed to need a Guardian.", spoilerFree: true }
+- { id: heart, title: The Pale Heart, about: "What everyone had to say before the end, and after it.", spoilerFree: true }
+- { id: nine, title: Kepler and the Nine, about: "The letters of those who live between the planets.", spoilerFree: true }
+- { id: frontier, title: The Lawless Frontier, about: "Case files, rumors and settled scores.", spoilerFree: true }
+- { id: tales, title: Tales of the Forgotten, about: "Ghost stories, told each year at the Festival of the Lost.", spoilerFree: true }
+- { id: arms, title: Exotic weapons, about: "Every one of them belonged to somebody.", spoilerFree: true }
+- { id: armor, title: Exotic armor, about: "Who wore it first, and what became of them.", spoilerFree: true }

@@ -22,8 +22,8 @@ Only code in this repository runs. Nothing is loaded at run time, and a new modu
 
 `id` has to match the directory. `capabilities` lists what the game has: `roster`, `build-check`, `account-import`, `pull-calculator`, `pull-planner`,
 `farming`, `upgrade-planner`, `team-builder`, `news`, `map`, `checklist`, `finder`, `drop-picker`, `item-shop`, `live`, `mastery`, `drops`, `recipes`,
-`recipe-planner`, `portals`, `bases`, `creatures`, `nursery`, `calendar`, `collection`, `bundles`, `villagers`,
-`crops`, `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
+`recipe-planner`, `portals`, `bases`, `creatures`, `nursery`, `garage`, `calendar`, `collection`, `bundles`,
+`villagers`, `crops`, `achievements`, `guides`, `lore`, `progress`. The app shows only pages whose capability is listed.
 
 ## The theme
 
@@ -53,7 +53,7 @@ manual: Why it can't be automatic, shown to the player     # only for a game wit
 version: "4.7"                                             # or list: { label, url, checked } for a list kept by hand
 ```
 
-3. If the game's Steam version has achievements, put its app id in `game.json` as `"steam": 1174180`, and use Steam's own names for them as ids, in lower
+3. If the game's Steam version has achievements, put its app id in `game.json` as `"steam": 1174180` (or a list, when it's sold as several editions with the same achievements), and use Steam's own names for them as ids, in lower
    case. Then they fill in by themselves for whoever connects a profile. A Steam profile is connected once for all games.
 
 An item can have `req` (what has to be finished), `refs` (entries that have to be known, such as `char:1308`) and `secret: true` (the game itself hides
@@ -90,7 +90,7 @@ group, a double id or an unknown progress point.
   for the web half. Has to work with no synced data at all.
 - `account(client, id)`: looks up a public account. The core adds caching, one request at a time, and back-off. Raise `AccountError`
   for answers the player should see. If the service wants a key, set `account_key=True`: the player enters it once in the app, the server keeps it, and
-  `account(client, id, key)` gets it. Raise `bad_key` when it's refused. A key never goes in the repository.
+  `account(client, id, key)` gets it, and so does `live(client, key)`. Raise `bad_key` when it's refused. A key never goes in the repository.
 - `live(client)`: what changes within minutes, such as missions that end. The app asks `/api/games/<id>/live` when somebody looks, and the core keeps
   the answer for its `ttl`, at least a minute. Return ids and times, and let `view` add the names, because a name can be a spoiler.
 - `assets(sources)`: image names and where to download them. Use neutral ids as names, never titles. With `prune=True`, pictures that

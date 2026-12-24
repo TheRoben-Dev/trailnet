@@ -66,6 +66,22 @@ def read(text: str) -> dict[str, dict[str, str | None]]:
     return {"achievements": done}
 
 
-async def lookup(client: httpx.AsyncClient, who: str, app: int) -> AccountResult:
-    data = read(await get(client, app, who))
-    return AccountResult({**data, "source": {"label": "Steam", "url": address(app, who)}}, 300)
+async def lookup(client: httpx.AsyncClient, who: str, apps: tuple[int, ...]) -> AccountResult:
+    """All editions of a game together. A player has often only one of them, so it's enough if one has something to show."""
+    done: dict[str, str | None] = {}
+    shown, refusal = None, None
+    for app in apps:
+        try:
+            found = read(await get(client, app, who))["achievements"]
+        except AccountError as error:
+            if error.code != "private" or len(apps) == 1:
+                raise
+            refusal = error
+            continue
+        shown = shown or app
+        for name, at in found.items():
+            before = done.get(name)
+            done[name] = min(at, before) if at and before else at or before
+    if shown is None:
+        raise refusal or AccountError("private", 403, 60)
+    return AccountResult({"achievements": done, "source": {"label": "Steam", "url": address(shown, who)}}, 300)

@@ -1,0 +1,5 @@
+# The shelves of the Lore page, in reading order. Everything on them is the game's own text (see ../entries.yaml), which is never in this repository.
+- { id: radio, title: Weazel News on the radio, about: "What the anchors made of the things you did.", spoilerFree: true }
+- { id: web, title: Weazel News on the web, about: "Longer stories from the game's own internet, in the order they appear.", spoilerFree: true }
+- { id: wall, title: Lifeinvader, about: "What people write when they think only friends can read it.", spoilerFree: true }
+- { id: mystery, title: Found papers, about: "A letter, and a holy book.", spoilerFree: true }

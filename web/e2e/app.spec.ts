@@ -5,7 +5,7 @@ import { madeUpSave } from "../tests/nms-save";
 import { madeUpFarm } from "../tests/stardew-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), stardew = published("games/stardew"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -226,6 +226,7 @@ test("updates: the buttons ask the host and nothing else", async ({ context, req
   await expect.poll(async () => ((await (await request.get("/api/updates")).json()) as { pending: string[] }).pending).toContain("check");
 });
 
+const thing = (file: "exotics" | "weapons", name: string): string => (destiny2[file] as { items: { id: string; name: string }[] }).items.find((i) => i.name === name)!.id;
 const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/settings/updates", "/settings/about", "/hsr", "/hsr/check/1308", "/hsr/farm", "/hsr/upgrades", "/hsr/upgrades/1308", "/hsr/teams", "/hsr/characters", "/hsr/characters/1308",
   "/hsr/gear/set-117", "/hsr/warps", "/hsr/pulls", "/hsr/news", "/hsr/news/1498", "/hsr/news/1433", "/hsr/progress", "/hsr/guides", "/hsr/guides/guide-001", "/hsr/guides/guide-004", "/lanternfall/guides/guide-001",
   "/lanternfall/lore/lore-001", "/zzz/lore/lore-001", "/zzz/lore/lore-006", "/hsr/lore/lore-001",
@@ -237,7 +238,10 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/
   "/warframe/lore", "/warframe/lore/ee77343ce17", "/warframe/achievements", "/warframe/progress",
   "/nms", "/nms/plan", "/nms/portals", "/nms/bases", "/nms/recipes", "/nms/recipes/d52ff624", "/nms/sync", "/nms/lore", `/nms/lore/${nms.lore.entries![0]!.id}`, "/nms/achievements", "/nms/progress",
   "/gtavi", "/gtavi/map", "/gtavi/map/hoops", "/gtavi/checklist", "/gtavi/achievements", "/gtavi/progress", "/gtavi/guides", "/gtavi/guides/guide-001",
+  "/gtav", "/gtav/map", "/gtav/map/jumps", "/gtav/checklist", "/gtav/garage", "/gtav/garage/adder", "/gtav/sync", "/gtav/lore", `/gtav/lore/${gtav.lore.entries![0]!.id}`, "/gtav/achievements", "/gtav/progress", "/gtav/guides", "/gtav/guides/guide-001",
   "/ark", "/ark/creatures", "/ark/creatures/rex", "/ark/creatures/umbra", "/ark/nursery", "/ark/tames", "/ark/guardians", "/ark/sync", "/ark/lore", `/ark/lore/${ark.lore.entries![0]!.id}`, "/ark/achievements", "/ark/progress",
+  "/destiny2", "/destiny2/titles", "/destiny2/titles/379405979", "/destiny2/exotics", `/destiny2/exotics/${thing("exotics", "Outbreak Perfected")}`, "/destiny2/weapons", `/destiny2/weapons/${thing("weapons", "Fatebringer")}`, "/destiny2/week", "/destiny2/sync",
+  "/destiny2/lore", `/destiny2/lore/${destiny2.lore.entries!.find((e) => !e.req)!.id}`, "/destiny2/achievements", "/destiny2/progress",
   "/stardew", "/stardew/today", "/stardew/collection", "/stardew/collection/9450eb31", "/stardew/collection/5b757f70", "/stardew/bundles", "/stardew/villagers", "/stardew/villagers/34f4371a", "/stardew/crops", "/stardew/perfection",
   "/stardew/sync", "/stardew/lore", `/stardew/lore/${stardew.lore.entries![0]!.id}`, "/stardew/achievements", "/stardew/progress", "/stardew/guides", "/stardew/guides/guide-001"];
 
@@ -538,7 +542,10 @@ test("lore: a book from the game reads offline, is kept as finished, and leads t
   const page = await openAs(context, p, "/hsr/lore");
   await expect(page.getByRole("heading", { name: "Jarilo-VI" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Amphoreus");
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(7);
+  const index = (await (await request.get("/data/index.json")).json()) as { games: Record<string, { texts?: string | null }> };
+  const withTexts = Object.values(index.games).filter((g) => g.texts).length;
+  expect(withTexts).toBeGreaterThan(5);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.endsWith("/texts.json")).length)).toBe(withTexts);
   await context.setOffline(true);
   await page.getByRole("searchbox", { name: "Find" }).fill("umbrella");
   await page.getByRole("link", { name: /Lost umbrella report/ }).first().click();
@@ -643,7 +650,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "stardew"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav", "destiny2", "stardew"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -901,6 +908,67 @@ test("ARK: a tame is written down by hand with only a keyboard", async ({ contex
   await page.keyboard.press("Enter");
   await expect(page.locator(".ark-kind li")).toContainText("Pebble");
   await expect(page.locator(".ark-kind li dl > div")).toHaveCount(1);
+});
+
+test("Destiny 2: progress comes in from Bungie once the server has a key, and the story only moves when asked", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Guardian"), "/destiny2/sync"), field = page.getByLabel("Your Bungie Name"), go = page.getByRole("button", { name: "Bring in my progress" });
+  await field.fill("Guardian");
+  await go.click();
+  await expect(page.locator("main .notice")).toContainText("That isn't a Bungie Name");
+  await field.fill("Made-up Guardian#0042");
+  await go.click();
+  // Both browsers use one server, so the key may be there already.
+  const connected = page.getByText("Connected to Made-up Guardian#0042"), key = page.getByLabel("API key");
+  await expect(connected.or(key)).toBeVisible();
+  if (await key.isVisible()) {
+    await key.fill("another-made-up-key");
+    await page.getByRole("button", { name: "Save the key" }).click();
+    await expect(page.locator("main")).toContainText("Bungie didn't accept the server's key");
+    await key.fill("made-up-key");
+    await page.getByRole("button", { name: "Save the key" }).click();
+  }
+  await expect(connected).toBeVisible();
+  await expect(page.locator("main")).toContainText("2 Exotics");
+  await expect(page.locator("main")).toContainText("Your Triumphs say you've been through The Witch Queen. That marks 8 missions.");
+  await visit(page, "/destiny2/titles/379405979");
+  await expect(page.locator("main")).toContainText("2 Triumphs left before you can call yourself Harbinger");
+  await expect(page.locator("main")).toContainText("50% done");
+  await visit(page, "/destiny2/exotics");
+  await expect(page.getByRole("checkbox", { name: "You have Ace of Spades" })).not.toBeChecked();
+  await page.getByLabel("Find by name").fill("sunshot");
+  await expect(page.getByRole("checkbox", { name: "You have Sunshot" })).toBeChecked();
+  await visit(page, "/destiny2/week");
+  await expect(page.locator("main")).toContainText("Bungie lists these raids this week.");
+  await visit(page, "/destiny2/sync");
+  await page.getByRole("button", { name: "Set my progress" }).click();
+  await expect(page.getByText("Your Triumphs say")).toHaveCount(0);
+  await page.getByRole("button", { name: "Disconnect" }).click();
+  await visit(page, "/destiny2/titles/379405979");
+  await expect(page.locator("main")).toContainText("10 Triumphs between you and the title Harbinger");
+});
+
+test("Destiny 2: Triumphs are ticked, weapons are found by perk and raids are ticked for the week, offline too", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Hunter"), "/destiny2/titles/379405979");
+  await context.setOffline(true);
+  await page.getByRole("checkbox", { name: /^Lunar Rover/ }).check();
+  await expect(page.locator("main")).toContainText("9 Triumphs left");
+  await page.getByRole("link", { name: "Weapons" }).first().click();
+  await page.getByLabel("Perk", { exact: true }).fill("firefly");
+  await expect(page.getByRole("button", { name: "Remove Firefly" })).toBeVisible();
+  await page.getByLabel("Perk", { exact: true }).fill("Explosive Payload");
+  await expect(page.locator(".d2-guns strong")).toHaveText(["Fatebringer"]);
+  await page.getByRole("link", { name: /^Fatebringer/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Fatebringer" })).toBeVisible();
+  // The perks asked for are still there after looking at a weapon.
+  await page.goBack();
+  await expect(page.locator(".d2-guns li")).toHaveCount(1);
+  await page.getByRole("button", { name: "Remove Firefly" }).click();
+  await page.getByRole("button", { name: "Remove Explosive Payload" }).click();
+  await expect(page.locator(".d2-guns li")).toHaveCount(6);
+  await page.getByRole("link", { name: "This week" }).first().click();
+  await page.getByRole("checkbox", { name: /^Vault of Glass/ }).check();
+  await page.reload();
+  await expect(page.getByRole("checkbox", { name: /^Vault of Glass/ })).toBeChecked();
 });
 
 test("Stardew Valley: a save fills the pages in, and never leaves the browser", async ({ context, request }) => {
