@@ -3,7 +3,7 @@ import { finished, hsrSecrets, published, reading, seeFor, zzzSaid, zzzSecrets, 
 import type { Facts } from "../src/core/types";
 import { edit, openAs, profile, visit } from "./util";
 
-const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew");
+const lantern = published("testing/games/lanternfall"), hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), warframe = published("games/warframe"), nms = published("games/nms"), gtavi = published("games/gtavi"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew"), skyrim = published("games/skyrim");
 const markers = (text: string): string[] => [...new Set((text.match(/zq[a-z]+/gi) ?? []).map((m) => m.toUpperCase()))].sort();
 // What the game itself keeps secret stays hidden however far the player is.
 const EVERY = markers(JSON.stringify(lantern)).filter((m) => !["ZQSECRET", "ZQQUIET"].includes(m));
@@ -122,7 +122,7 @@ for (const [name, facts] of [["new", {}], ["midway", finished(zzz.progress, "q40
     }
     await visit(page, "/");
     seen += await everything(page) + await readAll(page, "zzz", zzz);
-    seen += await search(page, hidden.slice(0, 80), ["fortnite", "gtavi", "ark"]);
+    seen += await search(page, hidden.slice(0, 80), ["fortnite", "gtavi", "ark", "skyrim"]);
     const said = zzzSaid(zzz, hsr, facts, seen.replaceAll("&amp;", "&"));
     expect(hidden.filter(said)).toEqual([]);
     expect(said("Yixuan")).toBe(name === "finished");
@@ -339,7 +339,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(destiny2
       seen += await everything(page);
     }
     await visit(page, "/");
-    seen += await everything(page) + await search(page, [...DESTINY, ...missions.slice(0, 20)], ["hsr", "zzz"]);
+    seen += await everything(page) + await search(page, [...DESTINY, ...missions.slice(0, 20)], ["hsr", "zzz", "skyrim"]);
     const text = seen.replaceAll("&amp;", "&");
     expect([...DESTINY.filter((n) => !open.includes(n)), ...missions].filter((n) => text.includes(n))).toEqual([]);
     expect(open.filter((n) => !text.includes(n))).toEqual([]);
@@ -362,9 +362,30 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(stardew.
     await visit(page, "/stardew/collection");
     for (const group of await page.locator("main [role=group] button, main .segmented button").all()) { await group.click(); seen += await everything(page); }
     await visit(page, "/");
-    seen += await everything(page) + await search(page, STARDEW, ["gtav"]);
+    seen += await everything(page) + await search(page, STARDEW, ["gtav", "skyrim"]);
     const has = (word: string): boolean => new RegExp(`\\b${word}\\b`).test(seen);
     expect(STARDEW.filter((n) => !open.includes(n) && has(n))).toEqual([]);
     expect(open.filter((n) => !has(n))).toEqual([]);
+  });
+}
+
+const NORTH = ["Paarthurnax", "Nahkriin", "Kindred Judgment", "Kodlak's Journal", "Mirmulnir"];
+for (const [name, facts, open] of [["new", {}, []], ["midway", finished(skyrim.progress, "mq4", "co5"), ["Kodlak's Journal", "Mirmulnir"]], ["finished", finished(skyrim.progress, "mq14", "mq14b", "dg12", "co5"), NORTH]] as [string, Facts, string[]][]) {
+  test(`${name} profile: no hidden Skyrim names`, async ({ context, request }) => {
+    // The texts here are invented and all alike, so every twelfth is enough, and the one that names a dragon.
+    const some = skyrim.lore.entries!.filter((e, n) => n % 12 === 0 || e.title === "There Be Dragons").map((e) => `/lore/${e.id}`);
+    const page = await openAs(context, await profile(request, name, { skyrim: { ...facts } }));
+    let seen = "";
+    for (const path of ["", "/map", "/collections", "/alchemy", "/sync", "/progress", "/achievements", "/lore", ...some]) {
+      await visit(page, `/skyrim${path}`);
+      await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+      await page.waitForTimeout(50);
+      seen += await everything(page);
+    }
+    await visit(page, "/");
+    seen += await everything(page) + await search(page, NORTH);
+    const text = seen.replaceAll("&amp;", "&");
+    expect(NORTH.filter((n) => !open.includes(n) && text.includes(n))).toEqual([]);
+    expect(open.filter((n) => !text.includes(n))).toEqual([]);
   });
 }

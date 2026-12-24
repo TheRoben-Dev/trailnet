@@ -2,8 +2,8 @@
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
 [Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi),
-[Grand Theft Auto V's](#grand-theft-auto-v), [ARK: Survival Ascended's](#ark-survival-ascended), [Destiny 2's](#destiny-2)
-and [Stardew Valley's](#stardew-valley).
+[Grand Theft Auto V's](#grand-theft-auto-v), [ARK: Survival Ascended's](#ark-survival-ascended), [Destiny 2's](#destiny-2),
+[Stardew Valley's](#stardew-valley) and [The Elder Scrolls V: Skyrim's](#the-elder-scrolls-v-skyrim).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -418,9 +418,9 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, Grand Theft Auto V, ARK, Destiny 2 and Stardew Valley. TrailNet keeps titles, dates, links and headings, never the text,
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, Grand Theft Auto V, ARK, Destiny 2, Stardew Valley and Skyrim. TrailNet keeps titles, dates, links and headings, never the text,
   because it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
-- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all seven games on 2026-12-23.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all eight games on 2026-12-23.
 
 # No Man's Sky
 
@@ -670,3 +670,35 @@ A farm with mixed bundles has its own list of them, in the save. TrailNet shows 
 The official wiki. Its robots.txt refuses AI crawlers, so nothing here was read from it.
 
 By hand after a big update: `game.yaml`, `updates.yaml`, `achievements.yaml`, `spoilers.yaml` and `entries.yaml`.
+
+# The Elder Scrolls V: Skyrim
+
+Checked on 2026-12-23, with the Special Edition at 1.7.99.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Places and where they are | The Elder Scrolls Wiki, elderscrolls.fandom.com, its seven map templates | `places` | Works, 325 places |
+| Ingredients and their effects | The same wiki, a page for each | `alchemy` | Works, 112 ingredients |
+| Lore: the game's books | The same wiki, `Category:Skyrim: Books` | `books` | Works, 631 texts, of which 218 are used |
+| Quests, collections | The same wiki | repo files | Names and order, and hints in our own words |
+| Achievements | Steam's list | repo file | Names, and goals mostly in our own words |
+| Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
+| Player progress | Steam, and a save from a PC | | See below |
+
+## The Elder Scrolls Wiki
+
+- **License:** CC BY-SA 3.0 for what its editors wrote. The books are Bethesda's own texts. Each server downloads them for its own players. They aren't in this repository, whose fixtures are invented.
+- The map templates place each marker on a part of one picture. TrailNet joins the parts, and draws its own ground under them. The game's map picture isn't used.
+- **Gaps:** Solstheim, Blackreach and the other places with a map of their own aren't on it. Books from the Creation Club aren't used.
+- One round of requests asks which book pages changed. Only then are all of them downloaded again.
+- `content/entries.yaml` says which books are shown, in what order, and after which quest some of them open. Names in `content/spoilers.yaml` make a part of a book wait.
+
+## Saves
+
+A save (`.ess`) has a header with the character's name, level and place, a picture, and a body that the Special Edition packs with LZ4 or zlib. The first part of the body has the numbers from the game's own page of
+statistics. TrailNet reads those in the browser, keeps the eight it shows, and skips everything else. The layout was compared with the reader in `@gsrjs/skyrim` (MIT). **It hasn't been tried with a save from the game itself yet.**
+Which quests are finished is in a part of the file that TrailNet doesn't read. Achievements on Steam can set them instead, through `content/steam.yaml`.
+
+Not used: UESP, because it doesn't let programs read its pages.
+
+By hand after an update: `updates.yaml`, and `achievements.yaml` if there are new ones.

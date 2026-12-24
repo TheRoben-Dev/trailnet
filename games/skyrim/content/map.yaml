@@ -1,0 +1,26 @@
+# What the map shows. Places and their positions come from the wiki's own maps when the server syncs. `icons` are the pictures those maps use for a kind of place.
+# Everything here is marked on the game's own map, so nothing waits for the story.
+groups:
+  - { id: delve, name: To explore }
+  - { id: people, name: People and places }
+  - { id: wild, name: In the wild }
+layers:
+  - { id: tombs, group: delve, name: Nordic tombs, one: Nordic tomb, icon: tomb, hue: 230, start: true, icons: [Tomb.svg] }
+  - { id: dwemer, group: delve, name: Dwarven ruins, one: Dwarven ruin, icon: gear, hue: 75, start: true, icons: [DwarvenRuins.svg] }
+  - { id: caves, group: delve, name: Caves and mines, icon: cave, hue: 300, start: true, icons: [CaveIcon.png, Cave.svg, Mine.svg] }
+  - { id: forts, group: delve, name: Forts and towers, icon: tower, hue: 25, start: true, icons: [Fort.svg, Forticon.png, Tower.svg, Watchtowericon.png] }
+  - { id: ruins, group: delve, name: Ruins, icon: arch, hue: 140, icons: [Ruinsicon.png] }
+  - { id: dragons, group: wild, name: Dragon lairs, one: Dragon lair, icon: dragon, hue: 15, start: true, icons: [Dragon.svg, Dragonlairicon.png], note: "Dragons only live here once the main quest has woken them." }
+  - { id: stones, group: wild, name: Standing stones, one: Standing stone, icon: stone, hue: 190, start: true, icons: [Stone.svg], note: "The Serpent and Tower stones aren't on the wiki's maps. Under Collections it says where they stand." }
+  - { id: giants, group: wild, name: Giant camps, one: Giant camp, icon: camp, hue: 50, icons: [GiantCamp.svg] }
+  - { id: groves, group: wild, name: Groves and ponds, icon: leaf, hue: 150, icons: [Grovesicon.png, Pond.svg] }
+  - { id: wrecks, group: wild, name: Shipwrecks and lighthouses, icon: ship, hue: 215, icons: [Shipwreck.svg, Lighthousesicon.png, Docksicon.png] }
+  - { id: sights, group: wild, name: Shrines and landmarks, icon: eye, hue: 330, icons: [PointOfInterest.svg, DaedricShrine.svg, Daedricshrineicon.png, Passesicon.png] }
+  - { id: towns, group: people, name: Cities and villages, icon: house, hue: 90, tick: Been there, icons: [SettlementWhite.svg, Windhelm.svg, JarlsCastle.svg, Morthal.svg, Dawnstar.svg, WinterHold.png, Solitude.svg, Whiterun.svg, Falkreath.svg, Riften.svg, MarkarthSide.svg] }
+  - { id: farms, group: people, name: Farms and mills, icon: mill, hue: 110, icons: [Farm.svg, FarmWithMill.svg, Wood_Mill.png, Stable.svg] }
+  - { id: shacks, group: people, name: Lone houses, icon: hut, hue: 40, icons: [Shacksicon.png, Shack.svg] }
+  - { id: camps, group: people, name: Camps and strongholds, icon: tent, hue: 0, icons: [Camp.svg, ImperialCamp.svg, Stormcloakcampicon.png, StromcloakCamp.svg, OrcCamp.svg] }
+# Rooms of a city that the wiki marks as places of their own.
+skip: [Blue Palace, Mistveil Keep, Understone Keep, Dragonsreach]
+capitals: [Solitude, Morthal, Dawnstar, Winterhold, Windhelm, Whiterun, Markarth, Falkreath, Riften]
+towns: [Riverwood, Ivarstead, Rorikstead, Dragon Bridge, Karthwasten, Kynesgrove, Shor's Stone, High Hrothgar]

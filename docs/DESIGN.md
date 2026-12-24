@@ -34,6 +34,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 | ARK: Survival Ascended | A hide pack with a specimen implant in it | Red leather lashed with rope for what matters now, sewn hide, bone for keys and menus, flint badges, rings of beads, rows of cuts behind. Cyan is only for the implant and for progress. Skranji. |
 | Destiny 2 | The seal a Guardian earns | Heavy brass shields struck with rays for what matters now, a ruled double line after headings, square keys, progress in pips, slate behind with one large rayed ring. Big Shoulders in capitals. |
 | Stardew Valley | The notice board outside Pierre's | Brown planks, notes of torn paper, a pin through what matters now, wooden slots that turn orange once they're filled, frames and pictures in square dots. Jersey 10. |
+| The Elder Scrolls V: Skyrim | The game's own menu, in front of a word wall | Black glass with a thin silver line, linked rhombs where lines end, narrow capitals, cold mist, claw cuts that glow blue behind. Blue is for what matters now. The three bars of health, magicka and stamina show progress. Sofia Sans Extra Condensed. |
 
 To make one:
 

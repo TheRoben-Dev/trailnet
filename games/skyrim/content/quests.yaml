@@ -1,0 +1,103 @@
+# Quests: names and order only. Checked on 2026-12-23 against https://elderscrolls.fandom.com/wiki/Quests_(Skyrim), and the pages of Dawnguard and Dragonborn there.
+# A chapter's quests follow each other. In one with `loose: true` they don't. `after` is what has to be finished before a chapter begins, `any` that one of them is enough.
+# Ids never change once released: a profile's ticks use them. Radiant quests and small favours aren't here, because they have no end.
+kinds: { main: Main quest, guild: Guilds and the war, daedra: Daedric quests, side: Side quests, dawnguard: Dawnguard, dragonborn: Dragonborn }
+chapters:
+  - id: act1
+    kind: main
+    title: "Act I"
+    quests: ["mq1 Unbound", "mq2 Before the Storm", "mq3 Bleak Falls Barrow", "mq4 Dragon Rising", "mq5 The Way of the Voice", "mq6 The Horn of Jurgen Windcaller"]
+  - id: act2
+    kind: main
+    title: "Act II"
+    after: [mq6]
+    quests: ["mq7 A Blade in the Dark", "mq8 Diplomatic Immunity", "mq9 A Cornered Rat", "mq10 Alduin's Wall", "mq11 The Throat of the World", "mq12 Elder Knowledge", "mq13 Alduin's Bane"]
+  - id: act3
+    kind: main
+    title: "Act III"
+    after: [mq13]
+    quests: ["mq14 The Fallen", "mq15 The World-Eater's Eyrie", "mq16 Sovngarde", "mq17 Dragonslayer"]
+  - id: act3x
+    kind: main
+    title: "Act III, if it comes to that"
+    after: [mq13]
+    loose: true
+    quests: ["mq14a Season Unending", "mq14b Paarthurnax"]
+  - id: companions
+    kind: guild
+    title: The Companions
+    quests: ["co1 Take Up Arms", "co2 Proving Honor", "co3 The Silver Hand", "co4 Blood's Honor", "co5 Purity of Revenge", "co6 Glory of the Dead"]
+  - id: college
+    kind: guild
+    title: College of Winterhold
+    quests: ["cw1 First Lessons", "cw2 Under Saarthal", "cw3 Hitting the Books", "cw4 Good Intentions", "cw5 Revealing the Unseen", "cw6 Containment", "cw7 The Staff of Magnus", "cw8 The Eye of Magnus"]
+  - id: thieves
+    kind: guild
+    title: Thieves Guild
+    quests: ["tg1 A Chance Arrangement", "tg2 Taking Care of Business", "tg3 Loud and Clear", "tg4 Dampened Spirits", "tg5 Scoundrel's Folly", "tg6 Speaking With Silence", "tg7 Hard Answers", "tg8 The Pursuit", "tg9 Trinity Restored", "tg10 Blindsighted", "tg11 Darkness Returns", "tg12 Under New Management"]
+  - id: brotherhood
+    kind: guild
+    title: Dark Brotherhood
+    quests: ["db1 Innocence Lost", "db2 With Friends Like These...", "db3 Sanctuary", "db4 Mourning Never Comes", "db5 Whispers in the Dark", "db6 The Silence Has Been Broken", "db7 Bound Until Death", "db8 Breaching Security", "db9 The Cure for Madness", "db10 Recipe for Disaster", "db11 To Kill an Empire", "db12 Death Incarnate", "db13 Hail Sithis!"]
+  - id: legion
+    kind: guild
+    title: "Civil war: Imperial Legion"
+    quests: ["il1 Joining the Legion", "il2 The Jagged Crown", "il3 Message to Whiterun", "il4 Battle for Whiterun", "il5 Reunification of Skyrim", "il6 Battle for Windhelm"]
+  - id: stormcloaks
+    kind: guild
+    title: "Civil war: Stormcloaks"
+    quests: ["sc1 Joining the Stormcloaks", "sc2 The Jagged Crown", "sc3 Message to Whiterun", "sc4 Battle for Whiterun", "sc5 Liberation of Skyrim", "sc6 Battle for Solitude"]
+  - id: bards
+    kind: guild
+    title: Bards College
+    loose: true
+    quests: ["bc1 Tending the Flames", "bc2 Find Rjorn's Drum", "bc3 Find Finn's Lute", "bc4 Find Pantea's Flute"]
+  - id: daedric
+    kind: daedra
+    title: Daedric Princes
+    loose: true
+    quests: ["da1 The Black Star", "da2 Boethiah's Calling", "da3 A Daedra's Best Friend", "da4 Discerning the Transmundane", "da5 Ill Met by Moonlight", "da6 The Cursed Tribe", "da7 Pieces of the Past", "da8 The Whispering Door", "da9 The Break of Dawn", "da10 The House of Horrors", "da11 The Taste of Death", "da12 The Only Cure", "da13 A Night to Remember", "da14 The Mind of Madness", "da15 Waking Nightmare"]
+  - id: cities
+    kind: side
+    title: Towns and cities
+    loose: true
+    quests: ["sq1 The Golden Claw", "sq2 Missing in Action", "sq3 In My Time of Need", "sq4 The Blessings of Nature", "sq5 Blood on the Ice", "sq6 Repairing the Phial", "sq7 The White Phial", "sq8 Rise in the East", "sq9 Lights Out!", "sq10 The Man Who Cried Wolf", "sq11 The Wolf Queen Awakened", "sq12 Laid to Rest", "sq13 Rising at Dawn", "sq14 The Lost Expedition", "sq15 The Heart of Dibella", "sq16 The Forsworn Conspiracy", "sq17 No One Escapes Cidhna Mine", "sq18 Promises to Keep", "sq19 Unfathomable Depths", "sq20 The Book of Love"]
+  - id: wilds
+    kind: side
+    title: Ruins and wilds
+    loose: true
+    quests: ["sq21 Forbidden Legend", "sq22 Kyne's Sacred Trials", "sq23 A Return To Your Roots", "sq24 A Love Beyond Death", "sq25 Repentance", "sq26 Siege on the Dragon Cult", "sq27 Frostflow Abyss", "sq28 The Pale Lady", "sq29 A Scroll For Anska", "sq30 Ancestral Worship", "sq31 Coming of Age", "sq32 The Legend of Red Eagle", "sq33 Lifting the Shroud", "sq34 Infiltration", "sq35 Evil in Waiting", "sq36 Silenced Tongues", "sq37 No Stone Unturned", "sq38 The Ebony Warrior"]
+  - id: dg1
+    kind: dawnguard
+    title: "Dawnguard: the beginning"
+    quests: ["dg1 Dawnguard", "dg2 Awakening", "dg3 Bloodline"]
+  - id: dg2h
+    kind: dawnguard
+    title: "With the Dawnguard"
+    after: [dg3]
+    quests: ["dg4 A New Order", "dg5 Prophet"]
+  - id: dg2v
+    kind: dawnguard
+    title: "With the vampires"
+    after: [dg3]
+    quests: ["dg4v The Bloodstone Chalice", "dg5v Prophet"]
+  - id: dg3
+    kind: dawnguard
+    title: "Dawnguard: the scrolls"
+    after: [dg5, dg5v]
+    any: true
+    quests: ["dg6 Scroll Scouting", "dg7 Seeking Disclosure", "dg8 Chasing Echoes", "dg9 Beyond Death", "dg10 Unseen Visions", "dg11 Touching the Sky", "dg12 Kindred Judgment"]
+  - id: dgx
+    kind: dawnguard
+    title: "Dawnguard: on the way"
+    loose: true
+    quests: ["dgs1 Lost to the Ages", "dgs2 Impatience of a Saint"]
+  - id: dr1
+    kind: dragonborn
+    title: "Dragonborn"
+    quests: ["dr1 Dragonborn", "dr2 The Temple of Miraak", "dr3 The Fate of the Skaal", "dr4 Cleansing the Stones", "dr5 The Path of Knowledge", "dr6 The Gardener of Men", "dr7 At the Summit of Apocrypha"]
+  - id: drx
+    kind: dragonborn
+    title: Around Solstheim
+    loose: true
+    quests: ["drs1 March of the Dead", "drs2 Served Cold", "drs3 The Final Descent", "drs4 A New Source of Stalhrim", "drs5 Filial Bond", "drs6 Lost Legacy", "drs7 Deathbrand", "drs8 Retaking Thirsk", "drs9 The Chief of Thirsk Hall", "drs10 Unearthed", "drs11 Old Friends", "drs12 Reluctant Steward"]

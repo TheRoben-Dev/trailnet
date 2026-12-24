@@ -2,10 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { finished, published } from "../tests/data";
 import { madeUpSave } from "../tests/nms-save";
+import { madeUpSkyrimSave } from "../tests/skyrim-save";
 import { madeUpFarm } from "../tests/stardew-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew"), skyrim = published("games/skyrim"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -243,7 +244,8 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/
   "/destiny2", "/destiny2/titles", "/destiny2/titles/379405979", "/destiny2/exotics", `/destiny2/exotics/${thing("exotics", "Outbreak Perfected")}`, "/destiny2/weapons", `/destiny2/weapons/${thing("weapons", "Fatebringer")}`, "/destiny2/week", "/destiny2/sync",
   "/destiny2/lore", `/destiny2/lore/${destiny2.lore.entries!.find((e) => !e.req)!.id}`, "/destiny2/achievements", "/destiny2/progress",
   "/stardew", "/stardew/today", "/stardew/collection", "/stardew/collection/9450eb31", "/stardew/collection/5b757f70", "/stardew/bundles", "/stardew/villagers", "/stardew/villagers/34f4371a", "/stardew/crops", "/stardew/perfection",
-  "/stardew/sync", "/stardew/lore", `/stardew/lore/${stardew.lore.entries![0]!.id}`, "/stardew/achievements", "/stardew/progress", "/stardew/guides", "/stardew/guides/guide-001"];
+  "/stardew/sync", "/stardew/lore", `/stardew/lore/${stardew.lore.entries![0]!.id}`, "/stardew/achievements", "/stardew/progress", "/stardew/guides", "/stardew/guides/guide-001",
+  "/skyrim", "/skyrim/map", "/skyrim/map/tombs", "/skyrim/collections", "/skyrim/alchemy", "/skyrim/alchemy/blue-mountain-flower", "/skyrim/sync", "/skyrim/lore", `/skyrim/lore/${skyrim.lore.entries![0]!.id}`, "/skyrim/achievements", "/skyrim/progress"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -650,7 +652,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav", "destiny2", "stardew"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav", "destiny2", "stardew", "skyrim"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -1015,4 +1017,38 @@ test("Stardew Valley: the date and ticks work by hand, offline too", async ({ co
   await shipped.focus();
   await page.keyboard.press("Space");
   await expect(shipped).toBeChecked();
+});
+
+test("Skyrim: a bag of ingredients becomes potions, offline and with only a keyboard", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Brewer"), "/skyrim/alchemy");
+  await context.setOffline(true);
+  await expect(page.getByText("A potion takes at least two ingredients")).toBeVisible();
+  for (const name of ["Blue Mountain Flower", "Wheat"]) {
+    await page.getByRole("searchbox", { name: "Search by name or effect" }).fill(name);
+    await page.getByRole("checkbox", { name: `I have ${name}`, exact: true }).focus();
+    await page.keyboard.press("Space");
+  }
+  await expect(page.locator(".sky-potions li")).toHaveCount(1);
+  await expect(page.locator(".sky-potions")).toContainText("Restore Health");
+  await page.reload();
+  await expect(page.locator(".sky-potions li")).toHaveCount(1);
+  await page.getByRole("button", { name: "Empty the bag" }).click();
+  await expect(page.locator(".sky-potions")).toHaveCount(0);
+});
+
+test("Skyrim: a save shows how far each achievement is, and never leaves the browser", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Saver"), "/skyrim/sync");
+  const sent: string[] = [];
+  page.on("request", (r) => { if (r.method() !== "GET") sent.push(r.postData() ?? ""); });
+  const file = page.locator('input[type="file"]');
+  await file.setInputFiles({ name: "notes.ess", mimeType: "application/octet-stream", buffer: Buffer.from("milk") });
+  await expect(page.getByRole("alert")).toContainText("can't read that as a Skyrim save");
+  await file.setInputFiles({ name: "Save3.ess", mimeType: "application/octet-stream", buffer: Buffer.from(madeUpSkyrimSave({ stats: { "Locations Discovered": 74, "Private Number": 1 } })) });
+  await expect(page.getByText("Made-up Maren")).toBeVisible();
+  await expect(page.locator(".sky-counts")).toContainText("74 of 100");
+  await page.reload();
+  await expect(page.locator(".sky-counts")).toContainText("27 of 50");
+  await page.getByRole("button", { name: "Forget it" }).click();
+  await expect(page.locator(".sky-counts")).toHaveCount(0);
+  expect(sent.join()).not.toMatch(/Private Number|TESV/);
 });

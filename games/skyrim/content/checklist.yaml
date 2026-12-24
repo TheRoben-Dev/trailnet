@@ -1,0 +1,154 @@
+# What there is to collect, and where. Checked on 2026-12-23 against the pages of https://elderscrolls.fandom.com for each group. The hints are our own words.
+# `at` names a place on the map. `req` is what has to be finished before a line may be shown.
+# `goal` is how many there are of it, and `quest` the quest that gives it: once that's ticked under Progress, so is the line.
+checked: "2026-12-23"
+source: { label: The Elder Scrolls Wiki, url: "https://elderscrolls.fandom.com/wiki/Portal:Skyrim" }
+groups:
+  - id: barenziah
+    name: Stones of Barenziah
+    items:
+      - { id: b1, name: Ansilvund, note: "On a table at the back of the burial chambers", at: ansilvund }
+      - { id: b2, name: Stony Creek Cave, note: "In the wizard's cavern, on a table by the alchemy lab", at: stony-creek-cave }
+      - { id: b3, name: "Windhelm: House of Clan Shatter-Shield", note: "Upstairs, first bedroom on the left, on the shelf", at: windhelm }
+      - { id: b4, name: "Windhelm: Palace of the Kings", note: "In the court wizard's room upstairs, on a table", at: windhelm }
+      - { id: b5, name: Dark Brotherhood Sanctuary, note: "On the dresser in the leader's room. The door opens only through a quest" }
+      - { id: b6, name: Pinewatch, note: "In the bandits' hideout under the house, behind a locked door", at: pinewatch }
+      - { id: b7, name: Sunderstone Gorge, note: "On the altar in front of the word wall", at: sunderstone-gorge }
+      - { id: b8, name: Dainty Sload, note: "On a table on the lowest deck", at: dainty-sload }
+      - { id: b9, name: Thalmor Embassy, note: "In a bedroom of the second building. Missed it? Then it's in Reeking Cave", at: thalmor-embassy }
+      - { id: b10, name: "Solitude: Blue Palace", note: "On the bedside table in the Jarl's quarters", at: solitude }
+      - { id: b11, name: "Solitude: Proudspire Manor", note: "In the master bedroom upstairs. You have to own the house", at: solitude }
+      - { id: b12, name: Rannveig's Fast, note: "On a table beside the way out of the prison", at: rannveigs-fast }
+      - { id: b13, name: Dead Crone Rock, note: "On the altar in front of the word wall, at the very top", at: dead-crone-rock }
+      - { id: b14, name: "Markarth: Treasury House", note: "Next to the bed in the master bedroom", at: markarth }
+      - { id: b15, name: "Markarth: Dwemer Museum", note: "Behind the locked gate on the left, on a table", at: markarth }
+      - { id: b16, name: Black-Briar Lodge, note: "Upstairs in the master bedroom", at: black-briar-lodge }
+      - { id: b17, name: "Riften: Mistveil Keep", note: "In the Jarl's chambers, beside the bed", at: riften }
+      - { id: b18, name: "Whiterun: Dragonsreach", note: "In the Jarl's quarters, beside the bed", at: whiterun }
+      - { id: b19, name: Fellglow Keep, note: "In the workshop, between the enchanter and the alchemy lab", at: fellglow-keep }
+      - { id: b20, name: "Whiterun: Jorrvaskr", note: "Downstairs, in the Harbinger's room", at: whiterun }
+      - { id: b21, name: "Whiterun: Hall of the Dead", note: "In a crypt of the catacombs, down the stairs", at: whiterun }
+      - { id: b22, name: College of Winterhold, note: "In the Arch-Mage's quarters, on a shelf beside the bed", at: winterhold }
+      - { id: b23, name: Hob's Fall Cave, note: "Past the bridge and down to the left, on a shelf in the room with the alchemy bench", at: hobs-fall-cave }
+      - { id: b24, name: Yngvild, note: "On the desk in the last room, beside a journal", at: yngvild }
+  - id: masks
+    name: Dragon priest masks
+    items:
+      - { id: m1, name: Hevnoraak, note: "Valthume. Immune to disease and poison", at: valthume }
+      - { id: m2, name: Krosis, note: "Shearpoint. Better lockpicking, archery and alchemy", at: shearpoint }
+      - { id: m3, name: Morokei, note: "Labyrinthian. Magicka comes back twice as fast", at: labyrinthian }
+      - { id: m4, name: Nahkriin, note: "On the way to the end of the main quest, and you can't go back for it", req: mq14 }
+      - { id: m5, name: Otar, note: "Ragnvald. Resists fire, frost and shock", at: ragnvald }
+      - { id: m6, name: Rahgot, note: "Forelhost. More stamina", at: forelhost }
+      - { id: m7, name: Vokun, note: "High Gate Ruins. Cheaper alteration, conjuration and illusion", at: high-gate-ruins }
+      - { id: m8, name: Volsung, note: "Volskygge. Carry more, trade better, breathe under water", at: volskygge }
+      - { id: m9, name: Wooden Mask, note: "In the ruins of Labyrinthian. It opens the way into the sanctuary", at: labyrinthian }
+      - { id: m10, name: Konahrik, note: "Bring the other eight to the sanctuary in Labyrinthian", at: labyrinthian }
+      - { id: m11, name: Ahzidal, note: "Solstheim, Kolbjorn Barrow" }
+      - { id: m12, name: Dukaan, note: "Solstheim, White Ridge Barrow" }
+      - { id: m13, name: Zahkriisos, note: "Solstheim, Bloodskal Barrow" }
+      - { id: m14, name: Miraak, note: "At the end of the story on Solstheim", req: dr6 }
+  - id: standing
+    name: Standing stones
+    items:
+      - { id: s1, name: The Warrior Stone, note: "Combat skills grow 20% faster. One of the three by the road to Riverwood", at: the-guardian-stones }
+      - { id: s2, name: The Mage Stone, note: "Magic skills grow 20% faster. One of the same three", at: the-guardian-stones }
+      - { id: s3, name: The Thief Stone, note: "Stealth skills grow 20% faster. One of the same three", at: the-guardian-stones }
+      - { id: s4, name: The Lover Stone, note: "All skills grow 15% faster", at: the-lover-stone }
+      - { id: s5, name: The Lady Stone, note: "Health and stamina come back 25% faster", at: the-lady-stone }
+      - { id: s6, name: The Lord Stone, note: "50 armor and 25% magic resistance", at: the-lord-stone }
+      - { id: s7, name: The Steed Stone, note: "Carry 100 more, and armor weighs nothing", at: the-steed-stone }
+      - { id: s8, name: The Atronach Stone, note: "Absorb half of all spells, but magicka comes back slowly", at: the-atronach-stone }
+      - { id: s9, name: The Apprentice Stone, note: "Magicka comes back twice as fast, and spells hurt twice as much", at: the-apprentice-stone }
+      - { id: s10, name: The Shadow Stone, note: "Invisible for a minute, once a day", at: the-shadow-stone }
+      - { id: s11, name: The Ritual Stone, note: "Raise the dead around you, once a day", at: the-ritual-stone }
+      - { id: s12, name: The Serpent Stone, note: "Paralyses one enemy, once a day. On an icy island east of the College of Winterhold" }
+      - { id: s13, name: The Tower Stone, note: "Opens one lock up to Expert, once a day. On a high cliff between Dawnstar and Winterhold" }
+  - id: walls
+    name: Word walls and their shouts
+    items:
+      - { id: w-animal-allegiance, name: "Animal Allegiance", goal: 3, note: "Ancient's Ascent, Angarvunde, Ysgramor's Tomb" }
+      - { id: w-aura-whisper, name: "Aura Whisper", goal: 3, note: "Northwind Summit, Valthume, Volunruud" }
+      - { id: w-battle-fury, name: "Battle Fury", note: "Solstheim: Vahlok's Tomb. All three words come during one quest" }
+      - { id: w-become-ethereal, name: "Become Ethereal", goal: 3, note: "Ironbind Barrow, Lost Valley Redoubt, Ustengrav" }
+      - { id: w-bend-will, name: "Bend Will", note: "Solstheim: Saering's Watch has the first. The others come with the story there" }
+      - { id: w-cyclone, name: "Cyclone", goal: 3, note: "Solstheim: Benkongerike, White Ridge Barrow, Kolbjorn Barrow" }
+      - { id: w-disarm, name: "Disarm", goal: 3, note: "Eldersblood Peak, Silverdrift Lair, Snow Veil Sanctum" }
+      - { id: w-dismay, name: "Dismay", goal: 3, note: "Dead Crone Rock, Lost Tongue Overlook, Shalidor's Maze" }
+      - { id: w-dragon-aspect, name: "Dragon Aspect", goal: 3, note: "Solstheim. All three come with the story there" }
+      - { id: w-drain-vitality, name: "Drain Vitality", goal: 3, note: "Dawnguard: Dimhollow Crypt, Forgotten Vale, Arcwind Point" }
+      - { id: w-elemental-fury, name: "Elemental Fury", goal: 3, note: "Dragontooth Crater, Shriekwind Bastion, Statue to Meridia" }
+      - { id: w-fire-breath, name: "Fire Breath", goal: 2, note: "Dustman's Cairn and Sunderstone Gorge. The third word is a gift, late in the main quest" }
+      - { id: w-frost-breath, name: "Frost Breath", goal: 3, note: "Bonestrewn Crest, Folgunthur, Skyborn Altar" }
+      - { id: w-ice-form, name: "Ice Form", goal: 3, note: "Frostmere Crypt, Mount Anthor, Saarthal" }
+      - { id: w-kynes-peace, name: "Kyne's Peace", goal: 3, note: "Ragnvald, Rannveig's Fast, Shroud Hearth Barrow" }
+      - { id: w-marked-for-death, name: "Marked for Death", goal: 3, note: "Autumnwatch Tower, Dark Brotherhood Sanctuary, Forsaken Cave" }
+      - { id: w-slow-time, name: "Slow Time", goal: 3, note: "Hag's End, Korvanjund, Labyrinthian" }
+      - { id: w-storm-call, name: "Storm Call", goal: 3, note: "Forelhost, High Gate Ruins, and one on the way to the end of the main quest" }
+      - { id: w-throw-voice, name: "Throw Voice", note: "Shearpoint. One wall gives all three words" }
+      - { id: w-unrelenting-force, name: "Unrelenting Force", note: "Bleak Falls Barrow. High Hrothgar teaches you the rest" }
+      - { id: w-whirlwind-sprint, name: "Whirlwind Sprint", goal: 2, note: "Dead Men's Respite and Volskygge. High Hrothgar teaches you one" }
+  - id: artifacts
+    name: Daedric artifacts
+    items:
+      - { id: a1, name: "Azura's Star or the Black Star", note: "Azura. Holds souls again and again. One quest, and you choose which", quest: da1 }
+      - { id: a2, name: "Ebony Mail", note: "Boethiah. Muffles your steps and poisons whoever comes close", quest: da2 }
+      - { id: a3, name: "Masque of Clavicus Vile", note: "Clavicus Vile. Spare the dog, or you get the Rueful Axe, which doesn't count for the achievement" }
+      - { id: a4, name: "Oghma Infinium", note: "Hermaeus Mora. One read raises six skills by five", quest: da4 }
+      - { id: a5, name: "Savior's Hide or Ring of Hircine", note: "Hircine. Which one depends on who you side with", quest: da5 }
+      - { id: a6, name: "Volendrung", note: "Malacath. A hammer that takes stamina", quest: da6 }
+      - { id: a7, name: "Mehrunes' Razor", note: "Mehrunes Dagon. A small chance to kill at once", quest: da7 }
+      - { id: a8, name: "Ebony Blade", note: "Mephala. Grows stronger on the blood of friends", quest: da8 }
+      - { id: a9, name: "Dawnbreaker", note: "Meridia. Burns, and makes the undead explode", quest: da9 }
+      - { id: a10, name: "Mace of Molag Bal", note: "Molag Bal. Takes stamina, magicka and souls", quest: da10 }
+      - { id: a11, name: "Ring of Namira", note: "Namira. Lets you feed on the dead", quest: da11 }
+      - { id: a12, name: "Spellbreaker", note: "Peryite. A shield with a ward", quest: da12 }
+      - { id: a13, name: "Sanguine Rose", note: "Sanguine. Calls a Dremora to fight for you", quest: da13 }
+      - { id: a14, name: "Wabbajack", note: "Sheogorath. Nobody knows what it does", quest: da14 }
+      - { id: a15, name: "Skull of Corruption", note: "Vaermina. Only yours if you do as she asks" }
+      - { id: a16, name: "Skeleton Key", note: "Nocturnal. Never breaks. The thieves' story takes it back, and it doesn't count for the achievement", req: tg10 }
+  - id: books
+    name: Skill books
+    items:
+      - { id: k-alchemy, name: "Alchemy", goal: 5, note: "A Game at Dinner; De Rerum Dirennis; Herbalist's Guide to Skyrim; Mannimarco, King of Worms; Song of the Alchemists" }
+      - { id: k-alteration, name: "Alteration", goal: 5, note: "Breathing Water; Daughter of the Niben; Reality and Other Falsehoods; Sithis; The Lunar Lorkhan" }
+      - { id: k-archery, name: "Archery", goal: 5, note: "Father of the Niben; The Black Arrow, v2; The Gold Ribbon of Merit; The Marksmanship Lesson; Vernaccus and Bourlor" }
+      - { id: k-block, name: "Block", goal: 5, note: "A Dance in Fire, v2; Battle of Red Mountain; Death Blow of Abernanit; The Mirror; Warrior" }
+      - { id: k-conjuration, name: "Conjuration", goal: 5, note: "2920, Hearth Fire, v9; 2920, Frostfall, v10; Liminal Bridges; The Doors of Oblivion; The Warrior's Charge" }
+      - { id: k-destruction, name: "Destruction", goal: 5, note: "A Hypothetical Treachery; Horror of Castle Xyr; Mystery of Talara, v3; Response to Bero's Speech; The Art of War Magic" }
+      - { id: k-enchanting, name: "Enchanting", goal: 5, note: "A Tragedy in Black; Catalogue of Armor Enchantments; Catalogue of Weapon Enchantments; Enchanter's Primer; Twin Secrets" }
+      - { id: k-heavy-armor, name: "Heavy Armor", goal: 5, note: "2920, MidYear, v6; Chimarvamidium; Hallgerd's Tale; Orsinium and the Orcs; The Knights of the Nine" }
+      - { id: k-illusion, name: "Illusion", goal: 5, note: "2920, Sun's Dawn, v2; Before the Ages of Man; Incident in Necrom; Mystery of Talara, Part 4; The Black Arts on Trial" }
+      - { id: k-light-armor, name: "Light Armor", goal: 5, note: "Ice and Chitin; Jornibret's Last Dance; Rislav the Righteous; The Rear Guard; The Refugees" }
+      - { id: k-lockpicking, name: "Lockpicking", goal: 5, note: "Advances in Lockpicking; Proper Lock Design; Surfeit of Thieves; The Locked Room; The Wolf Queen, v1" }
+      - { id: k-one-handed, name: "One-Handed", goal: 5, note: "2920, Morning Star, v1; Fire and Darkness; Mace Etiquette; Night Falls on Sentinel; The Importance of Where" }
+      - { id: k-pickpocket, name: "Pickpocket", goal: 5, note: "Aevar Stone-Singer; Beggar; Guide to Better Thieving; Purloined Shadows; Thief" }
+      - { id: k-restoration, name: "Restoration", goal: 5, note: "2920, Rain's Hand, v4; Mystery of Talara, v 2; Racial Phylogeny; The Exodus; Withershins" }
+      - { id: k-smithing, name: "Smithing", goal: 5, note: "Cherim's Heart; Heavy Armor Forging; Last Scabbard of Akrash; Light Armor Forging; The Armorer's Challenge" }
+      - { id: k-sneak, name: "Sneak", goal: 5, note: "2920, Last Seed, v8; Legend of Krately House; Sacred Witness; The Red Kitchen Reader; Three Thieves" }
+      - { id: k-speech, name: "Speech", goal: 5, note: "2920, Second Seed, v5; A Dance in Fire, v6; A Dance in Fire, v7; Biography of the Wolf Queen; The Buying Game" }
+      - { id: k-two-handed, name: "Two-Handed", goal: 5, note: "Battle of Sancre Tor; King; Song of Hrormir; The Legendary Sancre Tor; Words and Philosophy" }
+  - id: homes
+    name: Homes
+    items:
+      - { id: h1, name: "Breezehome", note: "5,000 gold, once you've helped the Jarl of Whiterun", at: whiterun }
+      - { id: h2, name: "Honeyside", note: "Up to 8,000 gold, once you've helped Riften with its skooma", at: riften }
+      - { id: h3, name: "Vlindrel Hall", note: "8,000 gold, once you've helped the Jarl of Markarth", at: markarth }
+      - { id: h4, name: "Hjerim", note: "Up to 12,000 gold, after the murders in Windhelm are solved and the war has moved on", at: windhelm }
+      - { id: h5, name: "Proudspire Manor", note: "25,000 gold, once you've helped the Jarl of Solitude", at: solitude }
+      - { id: h6, name: "Lakeview Manor", note: "Hearthfire: a plot in Falkreath for 5,000 gold" }
+      - { id: h7, name: "Windstad Manor", note: "Hearthfire: a plot in Hjaalmarch for 5,000 gold" }
+      - { id: h8, name: "Heljarchen Hall", note: "Hearthfire: a plot in the Pale for 5,000 gold" }
+      - { id: h9, name: "Severin Manor", note: "Solstheim: free, after a quest in Raven Rock" }
+  - id: thane
+    name: Thane of all nine holds
+    items:
+      - { id: t1, name: "Haafingar", at: solitude }
+      - { id: t2, name: "Hjaalmarch", at: morthal }
+      - { id: t3, name: "The Pale", at: dawnstar }
+      - { id: t4, name: "Winterhold", at: winterhold }
+      - { id: t5, name: "Eastmarch", at: windhelm }
+      - { id: t6, name: "The Rift", at: riften }
+      - { id: t7, name: "Whiterun Hold", at: whiterun }
+      - { id: t8, name: "Falkreath Hold", at: falkreath }
+      - { id: t9, name: "The Reach", at: markarth }

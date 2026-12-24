@@ -1,0 +1,217 @@
+# Which books stand on the Lore page, in the order to read them. `pages` are their titles on https://elderscrolls.fandom.com, several for one that came in volumes.
+# The titles are the game's and the lines about them our own. `req` is what has to be finished first, for what a quest hands you.
+north:
+  - { title: The Holds of Skyrim, about: "A visitor's guide to the nine holds and who rules them.", pages: [The Holds of Skyrim] }
+  - { title: Skyrim's Rule, about: "How a High King is chosen, by an outsider.", pages: [Skyrim's Rule] }
+  - { title: Children of the Sky, about: "Why the Nords believe that wind, breath and voice are one.", pages: [Children of the Sky] }
+  - { title: Nords of Skyrim, about: "A Nord who is tired of being called a brute.", pages: [Nords of Skyrim] }
+  - { title: Dunmer of Skyrim, about: "A Dark Elf answers the book about Nords.", pages: [Dunmer of Skyrim] }
+  - { title: Scourge of the Gray Quarter, about: "What some in Windhelm think of their neighbours.", pages: [Scourge of the Gray Quarter] }
+  - { title: Songs of Skyrim, about: "The songs every inn knows by heart.", pages: [Songs of Skyrim] }
+  - title: Songs of the Return
+    about: Ysgramor and the Five Hundred cross the sea to take back their home.
+    pages: ["Songs of the Return, Vol 2", "Songs of the Return, Vol 7", "Songs of the Return, Vol 19", "Songs of the Return, Vol 24", "Songs of the Return, Vol 56"]
+    parts: [Volume 2, Volume 7, Volume 19, Volume 24, Volume 56]
+  - { title: Night of Tears, about: "One night in Saarthal, and what the elves may have been looking for.", pages: [Night of Tears (Book)] }
+  - { title: Song of the Askelde Men, about: "A battle seen by one of those who fell in it.", pages: [Song of the Askelde Men] }
+  - { title: Five Songs of King Wulfharth, about: "A king who died more than once.", pages: [Five Songs of King Wulfharth] }
+  - { title: Of Fjori and Holgeir, about: "Two warlords who should have been enemies.", pages: [Of Fjori and Holgeir] }
+  - { title: Yngol and the Sea-Ghosts, about: "A son of Ysgramor and a storm at sea.", pages: [Yngol and the Sea-Ghosts] }
+  - { title: The Legend of Red Eagle, about: "The king the Reach still waits for.", pages: [The Legend of Red Eagle (Book)] }
+  - { title: The Madmen of the Reach, about: "A scholar speaks up for the Forsworn.", pages: [The Madmen of the Reach] }
+  - { title: The Bear of Markarth, about: "What Ulfric did in Markarth, by somebody who wasn't impressed.", pages: [The Bear of Markarth] }
+  - { title: "Nords Arise!", about: "A pamphlet for the rebellion.", pages: [Nords Arise!] }
+  - { title: Great Harbingers, about: "Those who led the Companions since Ysgramor.", pages: [Great Harbingers] }
+  - { title: On the Great Collapse, about: "How most of Winterhold fell into the sea.", pages: [On the Great Collapse] }
+  - { title: "Sovngarde: a Reexamination", about: "Where Nords go when they've died well.", pages: ["Sovngarde, a Reexamination"] }
+  - { title: A Dream of Sovngarde, about: "A soldier dreams the night before a battle.", pages: [A Dream of Sovngarde] }
+  - { title: Amongst the Draugr, about: "Somebody moves in with the dead, and takes notes.", pages: [Amongst the Draugr] }
+  - { title: Death of a Wanderer, about: "An old Argonian tells how he stayed alive for so long.", pages: [Death of a Wanderer] }
+  - { title: Lycanthropic Legends of Skyrim, about: "Werewolves, and other things that howl.", pages: [Lycanthropic Legends of Skyrim] }
+  - { title: "Herbane's Bestiary", about: "A traveller on hagravens, ice wraiths and the machines of the Dwarves.", pages: ["Herbane's Bestiary: Hagravens", "Herbane's Bestiary: Ice Wraiths", "Herbane's Bestiary: Automatons"], parts: [Hagravens, Ice Wraiths, Automatons] }
+  - { title: The Wispmother, about: "Pale women in the mist.", pages: [The Wispmother] }
+dragons:
+  - { title: The Book of the Dragonborn, about: "What the word means, and a prophecy.", pages: [The Book of the Dragonborn] }
+  - { title: There Be Dragons, about: "Somebody is sure that they never left.", pages: [There Be Dragons] }
+  - { title: The Dragon War, about: "When dragons ruled, and people had enough of it.", pages: [The Dragon War] }
+  - { title: Olaf and the Dragon, about: "Did Olaf One-Eye really beat a dragon with his voice?", pages: [Olaf and the Dragon] }
+  - { title: "Dragon Language: Myth no More", about: "A scholar finds out what the carved walls say.", pages: ["Dragon Language: Myth no More"] }
+  - { title: Alduin is Real, about: "A plain Nord explains the difference between two gods. Spelling isn't what matters.", pages: [Alduin is Real] }
+  - { title: The Alduin/Akatosh Dichotomy, about: "The same question with better spelling.", pages: [The Alduin/Akatosh Dichotomy] }
+  - { title: Atlas of Dragons, about: "Which dragons were slain, and which were only hidden.", pages: [Atlas of Dragons], req: mq7 }
+  - { title: Annals of the Dragonguard, about: "What the guards of Sky Haven Temple wrote down, year by year.", pages: [Annals of the Dragonguard], req: mq10 }
+  - { title: Mysterious Akavir, about: "The land in the east, where the dragons went.", pages: [Mysterious Akavir] }
+empire:
+  - { title: Before the Ages of Man, about: "A timeline of the time before anybody kept time.", pages: [Before the Ages of Man] }
+  - { title: "Frontier, Conquest", about: "How people spread over a continent of elves.", pages: ["Frontier, Conquest"] }
+  - { title: The Adabal-a, about: "The slave queen Alessia, told by the one who loved her.", pages: [The Adabal-a] }
+  - title: The Song of Pelinal
+    about: Alessia's champion comes from nowhere and shouldn't be asked about it.
+    pages: ["The Song of Pelinal, Book I", "The Song of Pelinal, Book II", "The Song of Pelinal, Book III", "The Song of Pelinal, Book IV", "The Song of Pelinal, Book V", "The Song of Pelinal, Book VI", "The Song of Pelinal, Book VII", "The Song of Pelinal, Book VIII"]
+    parts: [On his name, On his coming, On his enemy, On his deeds, On his love of Morihaus, On his madness, On his battle with Umaril and his dismemberment, On his revelation at the death of Alessia]
+  - { title: The Last King of the Ayleids, about: "The end of the elves in the heartland.", pages: [The Last King of the Ayleids] }
+  - { title: Remanada, about: "Where a line of emperors came from. A strange story.", pages: [Remanada] }
+  - { title: The Legendary Sancre Tor, about: "The city where an amulet was given.", pages: [The Legendary Sancre Tor] }
+  - { title: The Arcturian Heresy, about: "Another story about how Tiber Septim won his throne.", pages: [The Arcturian Heresy] }
+  - title: Brief History of the Empire
+    about: "Four hundred years of emperors in four small books."
+    pages: ["Brief History of the Empire, Book I", "Brief History of the Empire, Book II", "Brief History of the Empire, Book III", "Brief History of the Empire, Book IV"]
+    parts: [Book I, Book II, Book III, Book IV]
+  - title: The Wolf Queen
+    about: The life of Potema of Solitude, from a clever child to something worse.
+    pages: ["The Wolf Queen, Book I", "The Wolf Queen, Book II", "The Wolf Queen, Book III", "The Wolf Queen, Book IV", "The Wolf Queen, Book V", "The Wolf Queen, Book VI", "The Wolf Queen, Book VII", "The Wolf Queen, Book VIII"]
+    parts: [Book I, Book II, Book III, Book IV, Book V, Book VI, Book VII, Book VIII]
+  - { title: Biography of the Wolf Queen, about: "The same woman in fewer words.", pages: [Biography of the Wolf Queen] }
+  - { title: The Madness of Pelagius, about: "The emperor who enjoyed himself a little too much.", pages: [The Madness of Pelagius (Skyrim)] }
+  - title: Biography of Barenziah
+    about: The life of a queen, in the version she approved.
+    pages: ["Biography of Barenziah, v1 (Skyrim)", "Biography of Barenziah, v2 (Skyrim)", "Biography of Barenziah, v3 (Skyrim)"]
+    parts: [Volume 1, Volume 2, Volume 3]
+  - title: The Real Barenziah
+    about: The version she didn't approve, and it's the longer one.
+    pages: ["The Real Barenziah, Book I", "The Real Barenziah, Book II", "The Real Barenziah, Book III", "The Real Barenziah, Book IV", "The Real Barenziah, Book V"]
+    parts: [Book I, Book II, Book III, Book IV, Book V]
+  - { title: A Life of Uriel Septim VII, about: "An emperor who dreamed his own end.", pages: [A Life of Uriel Septim VII] }
+  - { title: "Report: Disaster at Ionith", about: "An army that sailed to Akavir and didn't come back.", pages: ["Report: Disaster at Ionith"] }
+  - { title: The Oblivion Crisis, about: "The gates that opened two hundred years ago.", pages: [The Oblivion Crisis] }
+  - { title: The Third Era Timeline, about: "Four hundred years, one line each.", pages: [The Third Era Timeline] }
+  - { title: The Rise and Fall of the Blades, about: "Who they were before somebody hunted them.", pages: [The Rise and Fall of the Blades] }
+  - title: Rising Threat
+    about: A man flees from the Thalmor and warns whoever wants to listen.
+    pages: ["Rising Threat, Vol. I", "Rising Threat, Vol. II", "Rising Threat, Vol. III", "Rising Threat, Vol. IV"]
+    parts: [Volume I, Volume II, Volume III, Volume IV]
+  - { title: The Great War, about: "The war behind the war, thirty years before you came to Skyrim.", pages: [The Great War (Book)] }
+  - { title: Flight from the Thalmor, about: "Somebody is being followed.", pages: [Flight from the Thalmor] }
+  - { title: The Talos Mistake, about: "Why he isn't a god, says a book you shouldn't read aloud in Windhelm.", pages: [The Talos Mistake] }
+gods:
+  - { title: A Children's Anuad, about: "How everything began, short and simple.", pages: [A Children's Anuad (Skyrim)] }
+  - { title: The Monomyth, about: "The same beginning as six peoples tell it, and they don't agree.", pages: [The Monomyth] }
+  - { title: Shezarr and the Divines, about: "How a queen made one faith out of two.", pages: [Shezarr and the Divines] }
+  - { title: An Overview of Gods and Worship, about: "Whether the gods get anything out of it.", pages: [An Overview of Gods and Worship in Tamriel] }
+  - { title: The Lunar Lorkhan, about: "What the two moons may really be.", pages: [The Lunar Lorkhan] }
+  - { title: Trials of St. Alessia, about: "A pact and a red stone.", pages: [Trials of St. Alessia] }
+  - { title: The Amulet of Kings, about: "Why the fires in the temple had to burn.", pages: [The Amulet of Kings] }
+  - { title: The Dragon Break Reexamined, about: "A thousand years that may be missing, or may not.", pages: [The Dragon Break Reexamined] }
+  - { title: The Book of Daedra, about: "All the princes and what each is lord of.", pages: [The Book of Daedra] }
+  - { title: Aedra and Daedra, about: "Which are our ancestors and which aren't.", pages: [Aedra and Daedra] }
+  - { title: Varieties of Daedra, about: "Clans and servants of Oblivion and why they hate each other.", pages: [Varieties of Daedra] }
+  - { title: Spirit of the Daedra, about: "How they see you.", pages: [Spirit of the Daedra] }
+  - { title: On Oblivion, about: "A scholar who asked too much, on those who answered.", pages: [On Oblivion (Skyrim)] }
+  - { title: The Doors of Oblivion, about: "Some people went there and one told of it.", pages: [The Doors of Oblivion] }
+  - { title: Myths of Sheogorath, about: "How the lord of madness wins every bet.", pages: [Myths of Sheogorath] }
+  - title: Sixteen Accords of Madness
+    about: Three more bets with Sheogorath.
+    pages: ["Sixteen Accords of Madness, Book VI", "Sixteen Accords of Madness, Book IX", "Sixteen Accords of Madness, Book XII"]
+    parts: [Book VI, Book IX, Book XII]
+  - { title: Boethiah's Proving, about: "Worshippers who were sure they'd be welcome.", pages: [Boethiah's Proving] }
+  - { title: Azura and the Box, about: "A Dwarf wants to prove that gods don't know everything.", pages: [Azura and the Box] }
+  - { title: The Posting of the Hunt, about: "The rules when Hircine is the host.", pages: [The Posting of the Hunt] }
+  - { title: The Firmament, about: "The thirteen signs and who guards them.", pages: [The Firmament] }
+  - title: Mythic Dawn Commentaries
+    about: The four books that opened the gates of Oblivion.
+    pages: [Mythic Dawn Commentaries 1, Mythic Dawn Commentaries 2, Mythic Dawn Commentaries 3, Mythic Dawn Commentaries 4]
+    parts: [Book One, Book Two, Book Three, Book Four]
+  - { title: Effects of the Elder Scrolls, about: "What reading one does to your eyes.", pages: [Effects of the Elder Scrolls] }
+  - { title: Pension of the Ancestor Moth, about: "Life after the scrolls.", pages: [Pension of the Ancestor Moth] }
+peoples:
+  - title: Dwarves
+    about: A scholar from Markarth on metal nobody can copy.
+    pages: ["Dwarves, v1", "Dwarves, v2", "Dwarves, v3"]
+    parts: ["Architecture and civilization", "Weapons, armor and machines", Culture and history]
+  - title: Dwemer Inquiries
+    about: Why their cities go so deep.
+    pages: [Dwemer Inquiries Vol I, Dwemer Inquiries Vol II, "Dwemer Inquiries Vol III (Skyrim)"]
+    parts: [Volume I, Volume II, Volume III]
+  - { title: Chronicles of Nchuleft, about: "How a lord of the Dwarves died, by a visitor who wrote it down.", pages: [Chronicles of Nchuleft] }
+  - { title: The Ransom of Zarek, about: "A mother gets a letter about her son.", pages: [The Ransom of Zarek] }
+  - { title: Ruins of Kemel-Ze, about: "An expedition underground, by the man who led it.", pages: [Ruins of Kemel-Ze] }
+  - { title: Fall of the Snow Prince, about: "The last great battle between Nords and Snow Elves.", pages: [Fall of the Snow Prince] }
+  - { title: "The Falmer: A Study", about: "What became of the Snow Elves, perhaps.", pages: ["The Falmer: A Study"] }
+  - { title: The Wild Elves, about: "Those who never came out of the forest.", pages: [The Wild Elves] }
+  - { title: Ancestors and the Dunmer, about: "Grandparents who guard the house after they've died.", pages: [Ancestors and the Dunmer] }
+  - { title: A Short History of Morrowind, about: "Dark Elves from their exodus to the empire.", pages: [A Short History of Morrowind] }
+  - { title: War of the First Council, about: "Dark Elves against Dwarves, and a mystery at the end.", pages: [War of the First Council (Book)] }
+  - { title: The Battle of Red Mountain, about: "What a god said happened that day.", pages: [The Battle of Red Mountain] }
+  - { title: Nerevar Moon-and-Star, about: "The hero as the wandering tribes remember him.", pages: [Nerevar Moon-and-Star] }
+  - { title: "Fragment: On Artaeum", about: "An island that comes and goes.", pages: ["Fragment: On Artaeum"] }
+  - { title: The True Nature of Orcs, about: "How they got that way. The book was banned.", pages: [The True Nature of Orcs] }
+  - { title: The Code of Malacath, about: "How to live in a stronghold.", pages: [The Code of Malacath] }
+  - { title: How Orsinium Passed to the Orcs, about: "A duel with much at stake.", pages: [How Orsinium Passed to the Orcs] }
+  - { title: Words of Clan Mother Ahnissi, about: "How the cats came to be, told to a favourite daughter.", pages: [Words of Clan Mother Ahnissi] }
+  - { title: Notes on Racial Phylogeny, about: "Who can have children with whom. Healers wrote it.", pages: [Notes on Racial Phylogeny] }
+tales:
+  - { title: Kolb and the Dragon, about: "A story where you choose the way.", pages: [Kolb and the Dragon] }
+  - title: 2920, the last year of the First Era
+    about: "An emperor, a warlord and a god through twelve months, one book for each."
+    pages: ["2920, vol 01 - Morning Star", "2920, vol 02 - Sun's Dawn", "2920, vol 03 - First Seed", "2920, vol 04 - Rain's Hand", "2920, vol 05 - Second Seed", "2920, vol 06 - Mid Year", "2920, vol 07 - Sun's Height", "2920, vol 08 - Last Seed", "2920, vol 09 - Hearth Fire", "2920, vol 10 - Frostfall", "2920, vol 11 - Sun's Dusk", "2920, vol 12 - Evening Star"]
+    parts: [Morning Star, Sun's Dawn, First Seed, Rain's Hand, Second Seed, Mid Year, Sun's Height, Last Seed, Hearthfire, Frostfall, Sun's Dusk, Evening Star]
+  - title: A Dance in Fire
+    about: A clerk goes to Valenwood to sell bridges and roads.
+    pages: ["A Dance in Fire, Book I", "A Dance in Fire, Book II", "A Dance in Fire, Book III", "A Dance in Fire, Book IV", "A Dance in Fire, Book V", "A Dance in Fire, Book VI", "A Dance in Fire, Book VII"]
+    parts: [Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7]
+  - title: The Argonian Account
+    about: The same clerk is sent to Black Marsh.
+    pages: ["The Argonian Account, Book I", "The Argonian Account, Book II", "The Argonian Account, Book III", "The Argonian Account, Book IV"]
+    parts: [Book I, Book II, Book III, Book IV]
+  - title: Mystery of Talara
+    about: A young woman is told that she looks like a dead princess.
+    pages: ["Mystery of Talara, Book I", "Mystery of Talara, Book II", "Mystery of Talara, Book III", "Mystery of Talara, Book IV", "Mystery of Talara, Book V"]
+    parts: [Part 1, Part 2, Part 3, Part 4, Part 5]
+  - { title: Beggar, about: "Eslaf Erol, the poorest child in a rich house.", pages: [Beggar (Book)] }
+  - { title: Thief, about: "Eslaf learns a trade.", pages: [Thief (Book)] }
+  - { title: Warrior, about: "Eslaf learns another.", pages: [Warrior (Book)] }
+  - { title: King, about: "How far Eslaf got.", pages: [King (Book)] }
+  - title: Feyfolken
+    about: "A pen that writes by itself, and better than you."
+    pages: ["Feyfolken, Book I", "Feyfolken, Book II", "Feyfolken, Book III"]
+    parts: [Book I, Book II, Book III]
+  - title: Palla
+    about: A student of magic falls in love with a statue.
+    pages: ["Palla, volume 1", "Palla, volume 2"]
+    parts: [Volume 1, Volume 2]
+  - title: The Black Arrow
+    about: "A duchess, an archer and a village that was in the way."
+    pages: ["The Black Arrow, Book I", "The Black Arrow, Book II"]
+    parts: [Volume 1, Volume 2]
+  - title: Charwich-Koniinge Letters
+    about: Two friends hunt for Azura's Star and write home about it.
+    pages: ["Charwich-Koniinge Letters, v1", "Charwich-Koniinge Letters, v2", "Charwich-Koniinge Letters, v3", "Charwich-Koniinge Letters, v4"]
+    parts: [Letter 1, Letter 2, Letter 3, Letter 4]
+  - { title: Chance's Folly, about: "A thief who always worked alone takes a partner.", pages: [Chance's Folly] }
+  - { title: The Locked Room, about: "A teacher of thieves has had enough of his best student.", pages: [The Locked Room] }
+  - { title: Immortal Blood, about: "A priest learns how to know a vampire.", pages: [Immortal Blood] }
+  - { title: The Horror of Castle Xyr, about: "A play in one act, for a stormy night.", pages: [The Horror of Castle Xyr] }
+  - { title: A Game at Dinner, about: "One of the guests has been poisoned.", pages: [A Game at Dinner] }
+  - { title: The Third Door, about: "A poem about an axe and a broken heart.", pages: [The Third Door] }
+  - { title: The Cabin in the Woods, about: "Something cries outside in the storm.", pages: [The Cabin in the Woods] }
+  - { title: The Woodcutter's Wife, about: "The other half of the story about the cabin.", pages: [The Woodcutter's Wife] }
+  - { title: The Red Kitchen Reader, about: "A gourmet and the best meal there ever was.", pages: [The Red Kitchen Reader] }
+  - { title: Uncommon Taste, about: "The Gourmet, on a kitchen without rules.", pages: [Uncommon Taste] }
+  - { title: The Importance of Where, about: "Something kills the flock every night, and the wise men disagree.", pages: [The Importance of Where] }
+  - { title: Song of Hrormir, about: "A long song about a hero and a good deal of mead.", pages: [Song of Hrormir] }
+  - { title: The Wraith's Wedding Dowry, about: "Two thieves fall in love, and one job is left.", pages: [The Wraith's Wedding Dowry] }
+  - { title: The Seed, about: "An orphan comes to a village where nothing grows.", pages: [The Seed] }
+  - { title: The Cake and the Diamond, about: "An old woman, a stolen diamond and a plate of cakes, as a thief tells it.", pages: [The Cake and the Diamond] }
+  - { title: The Red Book of Riddles, about: "For the evening. The answers are in it.", pages: [The Red Book of Riddles] }
+  - { title: Yellow Book of Riddles, about: "More of them.", pages: [Yellow Book of Riddles] }
+secrets:
+  - { title: Imperial Report on Saarthal, about: "What the Empire made of the ruins.", pages: [Imperial Report on Saarthal], req: cw2 }
+  - title: Thalmor dossiers
+    about: What the Thalmor knew about three people.
+    pages: ["Thalmor Dossier: Ulfric Stormcloak", "Thalmor Dossier: Delphine", "Thalmor Dossier: Esbern"]
+    parts: [The first file, The second file, The third file]
+    req: mq8
+  - { title: Kodlak's Journal, about: "An old man writes down his dream.", pages: [Kodlak's Journal], req: co5 }
+  - { title: "Nightingales: Fact or Fiction?", about: "A writer looks for proof.", pages: ["Nightingales: Fact or Fiction?"], req: tg8 }
+  - { title: Gallus's Journal, about: "A translation that took a scholar.", pages: [Gallus's Journal], req: tg7 }
+  - title: The Nightingales
+    about: What they swore and to whom.
+    pages: [The Nightingales Vol. 1, The Nightingales Vol. 2]
+    parts: [Volume 1, Volume 2]
+    req: tg9
+  - { title: The Night Mother's Truth, about: "Where she lived, and what she did there.", pages: [The Night Mother's Truth], req: db5 }
+  - title: Cicero's Journals
+    about: A cheerful man who was quieter once.
+    pages: [Cicero's Journal - Volume 1, Cicero's Journal - Volume 2, Cicero's Journal - Volume 3, Cicero's Journal - Volume 4, Cicero's Journal - Final Volume]
+    parts: [Volume 1, Volume 2, Volume 3, Volume 4, The last volume]
+    req: db9

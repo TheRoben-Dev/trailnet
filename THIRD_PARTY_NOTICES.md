@@ -1,11 +1,12 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games, Bungie or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games, Bungie, Bethesda Softworks or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
 belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto V, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
 ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
 Destiny 2, its names, texts and images belong to Bungie, Inc.
 Stardew Valley, its names, texts and images belong to ConcernedApe.
+The Elder Scrolls V: Skyrim, its names, texts and images belong to Bethesda Softworks.
 
 ## Data
 
@@ -48,6 +49,9 @@ Stardew Valley, its names, texts and images belong to ConcernedApe.
 | Stardew Valley: things, people, bundles, books and notes | [stardew-valley-data](https://www.npmjs.com/package/stardew-valley-data), Copyright (c) Christopher Pezza | MIT, below, game content by ConcernedApe | An excerpt as a test fixture, with the books and notes replaced by invented texts |
 | Stardew Valley: pictures | The same project on GitHub | Game content by ConcernedApe | Nothing |
 | Stardew Valley: names of the achievements | Steam's public list | Names by ConcernedApe, descriptions written for TrailNet | `games/stardew/content/achievements.yaml` |
+| The Elder Scrolls V: Skyrim: places, ingredients, quests and collections | [The Elder Scrolls Wiki](https://elderscrolls.fandom.com) and its editors | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), changed: only names, positions, effects and order, names by Bethesda Softworks | Names and order in `games/skyrim/content/`, with hints written for TrailNet, and names, positions and effects as a test fixture |
+| The Elder Scrolls V: Skyrim: books | The Elder Scrolls Wiki, as above | Texts by Bethesda Softworks | Their titles in `games/skyrim/content/entries.yaml`. The texts in the tests are invented |
+| The Elder Scrolls V: Skyrim: names of the achievements | Steam's public list | Names by Bethesda Softworks, descriptions mostly written for TrailNet | `games/skyrim/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -68,6 +72,7 @@ Your server downloads everything else directly from these sources.
 - [Big Shoulders](https://github.com/xotypeco/big_shoulders), Copyright 2019 The Big Shoulders Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Jersey 10](https://github.com/scfried/soft-type-jersey), Copyright 2023 The Soft Type Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Skranji](https://fonts.google.com/specimen/Skranji), Copyright (c) 2012 by Font Diner, Inc DBA Neapolitan, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Sofia Sans Extra Condensed](https://github.com/lettersoup/Sofia-Sans), Copyright 2019 The Sofia Sans Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image
 
