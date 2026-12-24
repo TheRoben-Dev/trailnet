@@ -1,0 +1,20 @@
+# What each post on Steam brought to the game, in a few words of our own, for the feed on the start page. Steam gives the title and date by itself.
+# `match` is a word in the post's title. One that isn't here is shown with its title alone. Discounts and bonuses stay out. Newest first.
+- match: MonstroCiti
+  title: Holidays in GTA Online
+  added: [A free Maibatsu MonstroCiti, "Different missions pay more each week, until 6 January"]
+- match: Halloween
+  title: Halloween in GTA Online
+  added: [Slashers in the streets, Undead at the Ludendorff cemetery, Ghosts to photograph]
+- match: Ignus Pursuit
+  title: Pegassi Ignus Pursuit
+  added: [A police version of the Ignus to buy]
+- match: The Kortz Center Heist Now Available
+  title: The Kortz Center Heist
+  added: [A heist in the art museum, An art studio for forging paintings, Two new contacts]
+- match: Law Enforcement Vehicles
+  title: Police vehicles
+  added: [New police vehicles to buy]
+- match: Stoner Survival
+  title: The 420 event
+  added: [A survival against the stoned]

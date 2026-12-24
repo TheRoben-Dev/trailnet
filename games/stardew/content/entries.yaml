@@ -1,0 +1,38 @@
+# Which of the game's texts stand on the Lore page, in what order, and what each waits for. `of` are the game's own numbers.
+# Notes that are only a picture have no text at the source and are left out: secret notes 11 and 16 to 21, and journal scraps 4, 6 and 10.
+- { id: book/1, shelf: library, title: "Tips on Farming", about: "Fertilizer, sprinklers and patience.", from: book, of: [1] }
+- { id: book/2, shelf: library, title: "Animals", about: "They know when you've been kind.", from: book, of: [2] }
+- { id: book/3, shelf: library, title: "On Foraging", about: "What the woods give away for free.", from: book, of: [3] }
+- { id: book/4, shelf: library, title: "The Fisherman, Act I", about: "Tex and Gordy, on a boat.", from: book, of: [4] }
+- { id: book/15, shelf: library, title: "The Fisherman, Act II", about: "Gordy has a story to tell.", from: book, of: [15] }
+- { id: book/5, shelf: library, title: "How Deep Do The Mines Go?", about: "Nobody agrees, and nobody has been back to say.", from: book, of: [5] }
+- { id: book/6, shelf: library, title: "An Old Farmer's Journal", about: "One year in, and making friends.", from: book, of: [6] }
+- { id: book/7, shelf: library, title: "Scarecrows", about: "What a crow is afraid of, in numbers.", from: book, of: [7] }
+- { id: book/8, shelf: library, title: "The Secret of the Stardrop", about: "A fruit from somewhere far away.", from: book, of: [8] }
+- { id: book/9, shelf: library, title: "Journey of the Prairie King", about: "An advertisement, with a promise.", from: book, of: [9] }
+- { id: book/10, shelf: library, title: "A Study on Diamond Yields", about: "M. Jasper has counted.", from: book, of: [10] }
+- { id: book/11, shelf: library, title: "Brewmaster's Guide", about: "The smell of a cedar cask.", from: book, of: [11] }
+- { id: book/12, shelf: library, title: "Mysteries of the Dwarves", about: "A theory the author's colleagues laughed at.", from: book, of: [12] }
+- { id: book/13, shelf: library, title: "Highlights From The Book of Yoba", about: "In the beginning there was light.", from: book, of: [13] }
+- { id: book/14, shelf: library, title: "Marriage Guide for Farmers", about: "Flowers first, then the sea.", from: book, of: [14] }
+- { id: book/16, shelf: library, title: "Technology Report!", about: "A machine that copies gems.", from: book, of: [16] }
+- { id: book/17, shelf: library, title: "Secrets of the Legendary Fish", about: "Five that are only ever caught once.", from: book, of: [17] }
+- { id: book/18, shelf: library, title: "Gunther's Tunnel Note", about: "A little door in the dark.", from: book, of: [18] }
+- { id: book/20, shelf: library, title: "Goblins", about: "A misunderstood people, by M. Jasper.", from: book, of: [20] }
+- { id: book/21, shelf: library, title: "The Secret Book", about: "Somebody can read this. Perhaps.", from: book, of: [21] }
+- { id: book/19, shelf: library, title: "Note From Gunther", about: "A thank-you.", from: book, of: [19] }
+- { id: note/love, shelf: notes, title: "What they love", about: "Diaries and shopping lists, not meant for you.", from: note, of: [1, 2, 3, 4, 5, 6, 7, 8, 9] }
+- { id: note/bins, shelf: notes, title: "A tip about garbage cans", about: "Somebody eats well.", from: note, of: [12] }
+- { id: note/bush, shelf: notes, title: "Twelve o'clock sharp", about: "An appointment, once a season.", from: note, of: [13] }
+- { id: note/behind, shelf: notes, title: "Behind the community center", about: "Something was left there.", from: note, of: [14] }
+- { id: note/tune, shelf: notes, title: "Five numbers", about: "For a show under water.", from: note, of: [15] }
+- { id: note/bear, shelf: notes, title: "A letter in crayon", about: "The spelling isn't great. The offer is.", from: note, of: [23] }
+- { id: note/necklace, shelf: notes, title: "A lost necklace", about: "Mom can't find out.", from: note, of: [25] }
+- { id: note/spirits, shelf: notes, title: "From M. Jasper's book", about: "Who moves in when people move out.", from: note, of: [24], req: s02 }
+- { id: note/raisins, shelf: notes, title: "Ancient Farming Secrets, line 37", about: "Everybody works better with a snack.", from: note, of: [26], req: s02 }
+- { id: note/grandchild, shelf: notes, title: "A letter from Grandpa", about: "He knew you'd still be here.", from: note, of: [27] }
+- { id: note/invited, shelf: notes, title: "An invitation", about: "Two notes in the same hand.", from: note, of: [10, 22], req: w02 }
+- { id: scrap/ashore, shelf: castaway, title: "Washed ashore", about: "A shipwreck, and the first two weeks.", from: note, of: [1001, 1002, 1003], req: s07 }
+- { id: scrap/maiden, shelf: castaway, title: "The maiden on the rock", about: "An old song about stones.", from: note, of: [1009], req: s07 }
+- { id: scrap/mountain, shelf: castaway, title: "The mountain", about: "Eyes in the dark, and a strange machine.", from: note, of: [1005, 1007, 1008], req: s08 }
+- { id: scrap/rings, shelf: castaway, title: "Two rings", about: "An experiment with an heirloom.", from: note, of: [1011], req: s08 }

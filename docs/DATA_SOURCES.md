@@ -2,7 +2,8 @@
 
 Star Rail's come first, then [Zenless Zone Zero's](#zenless-zone-zero), [Red Dead Redemption 2's](#red-dead-redemption-2), [Fortnite's](#fortnite),
 [Warframe's](#warframe), [No Man's Sky's](#no-mans-sky), [Grand Theft Auto VI's](#grand-theft-auto-vi),
-[ARK: Survival Ascended's](#ark-survival-ascended) and [The Elder Scrolls V: Skyrim's](#the-elder-scrolls-v-skyrim).
+[Grand Theft Auto V's](#grand-theft-auto-v), [ARK: Survival Ascended's](#ark-survival-ascended), [Destiny 2's](#destiny-2),
+[Stardew Valley's](#stardew-valley) and [The Elder Scrolls V: Skyrim's](#the-elder-scrolls-v-skyrim).
 
 Checked on 2026-12-22 by fetching each source and reading real responses. Game version on that day: 4.7, with 4.8
 announced for 2026-12-23.
@@ -417,9 +418,9 @@ new enemies, places or weapons that give something away, add them there.
 
 ## Steam's announcements and pictures
 
-- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, ARK and Skyrim. TrailNet keeps titles, dates, links and headings, never the text,
+- `api.steampowered.com/ISteamNews/GetNewsForApp/v2/`, for Warframe, Red Dead Redemption 2, No Man's Sky, Grand Theft Auto V, ARK, Destiny 2, Stardew Valley and Skyrim. TrailNet keeps titles, dates, links and headings, never the text,
   because it can give the story away. A heading in Warframe's updates that names something without a rule waits for the newest quest.
-- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all five games on 2026-12-23.
+- The picture on a game's card is its library artwork, `shared.fastly.steamstatic.com/store_item_assets/steam/apps/<app>/library_hero.jpg`. Checked for all eight games on 2026-12-23.
 
 # No Man's Sky
 
@@ -505,6 +506,49 @@ No source with the game's own texts allows using them, so there is no Lore tab y
 The game's official picture in the PlayStation Store, downloaded by the server from `image.api.playstation.com`. The address couldn't be reached where this was built, so it's untested.
 If it fails, the card has no picture and everything else works.
 
+# Grand Theft Auto V
+
+Checked on 2026-12-23. The story, GTA Online, and both editions on Steam: Enhanced (3240220) and Legacy (271590).
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Story collectibles, stunt jumps | dudleydehenau/GTAV-Archipelago on GitHub | `story` | Works |
+| Bridges, knife flights | nikankad/GtaVEditor on GitHub | `story` | Works |
+| Collectibles in GTA Online | sruckstar/CollectiblesV on GitHub | `online` | Works. No license stated |
+| Roads, rails, the land drawn from them | DurtyFree/gta-v-data-dumps on GitHub | `ground` | Works. The coast is an estimate |
+| Vehicles | The same dumps | `vehicles` | Works. Names, makers, kinds and seats |
+| Lore | gta.wiki, through its API | `lore` | Works, no key |
+| Announcements | Steam, `ISteamNews` | `news` | Works, no key |
+| Missions and their order | GTA Wiki and iskwipi/gtav-hunder, compared | repo file | Names and order only |
+| What counts for 100% | The same two, compared | repo file | Numbers only |
+| Achievements | Steam's ids, names from GTA Wiki | repo file | Names, and goals in our own words |
+| Player progress | Steam's public profile, or the name of a PC save | the player | See below |
+
+## The map
+
+- One unit is 20 metres. No source with a usable license has the coast, so the land is what lies near a road, without the lanes boats take. The map page says so.
+- The collectibles are coordinates from mods and save tools. TrailNet publishes them with numbers for names, and every server downloads them itself.
+- Radio antennas aren't on the map, because that event in GTA Online ended in December 2020.
+
+## Vehicles
+
+The dumps' top speeds are far from what players measure, so they stay out. Trains and trailers do too.
+
+## Progress
+
+- **Steam:** the server asks for both editions and joins what they answer. Ten achievements belong to a mission, and four prove a whole set on the map.
+- **A PC save** (`SGTA5` and a number): its first bytes hold a version of 1 and the name the game lists it under, with the last mission and the percentage. The rest is
+  encrypted, and TrailNet doesn't open it. The exact form of that name was never checked with a real file.
+- **Rockstar's Social Club** needs a login, so it isn't used, and neither are the consoles. That leaves GTA Online's collections to be ticked by hand.
+
+## Lore
+
+The texts are the game's own, written out by the wiki: radio bulletins, articles, posts, a letter and the Epsilon Tract. Each server downloads them, and none are in this
+repository. An article waits for the mission the wiki says it appears after, and one without a known mission is left out. The profiles don't say when each post appeared, so they
+wait for the end of the story.
+
+By hand after an update: `updates.yaml`, and `checklist.yaml` and `achievements.yaml` if the game gets new collections or achievements.
+
 # ARK: Survival Ascended
 
 Checked on 2026-12-23, with the game's values at 97.0.1.
@@ -552,6 +596,79 @@ has the names of its tamer and tribe, which TrailNet doesn't keep. The layout wa
 Not used: save files (the player's own server only, hundreds of megabytes), and anything about other people's servers. The game has no public page or API with a player's creatures.
 
 By hand after a big update: `updates.yaml`, `checklist.yaml`, `achievements.yaml`, `story.yaml` and `entries.yaml`.
+
+# Destiny 2
+
+Checked on 2026-12-23. The last content update was Monument of Triumph, on 2026-06-09.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Titles, their Triumphs, catalysts | Bungie's manifest, `www.bungie.net/Platform/Destiny2/Manifest/` | `triumphs` | Works without a key, 42 seals |
+| Exotics, weapons and the perks they can roll | Bungie's manifest | `arsenal` | Works, 282 Exotics and 765 weapons |
+| Lore: books, and the texts of Exotics | Bungie's manifest | `lore` | Works, 108 books |
+| Which season an item came with | Destiny Item Manager's `d2-additional-info` on GitHub | `seasons` | Works. Decides when an Exotic's text opens |
+| Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
+| Campaign missions, raids and dungeons, books in order | Compared in public lists | repo file | Names, and places |
+| Achievements | Steam's list | repo file | Names, and goals in our own words |
+| Player progress | Bungie's API, by Bungie Name | | Needs a key. **Not tried with a real key yet** |
+| Xûr's stock, and raids with a weekly challenge | Bungie's API | | Needs a key. **Not tried with a real key yet** |
+
+## Bungie's manifest
+
+- **License:** Bungie's terms for its API. The texts and pictures are Bungie's, so each server downloads its own. The fixture has invented lore.
+- The table of items alone is about 200 MB. Tables are read row by row, and only when the manifest's version changed.
+- **Weapons:** the newest version of each name. Left out: older versions, the Adept and Timelost ones, and those that always have the same perks.
+- **Gaps:** about 230 of the weapons have no source in the tables. Where the game shows a rule instead of a source, TrailNet shows nothing. Triumphs that the game keeps
+  secret are counted, and shown when the player asks.
+
+## A player, and this week
+
+- The key is free, from [bungie.net/en/Application](https://www.bungie.net/en/Application). Only the server has it, and sends it to `www.bungie.net` alone.
+- `SearchDestinyPlayerByBungieName` finds the player, on the platform they chose for Cross Save. `Profile` then gives Triumphs (900) and Collections (800). No sign-in is
+  needed, unless the player made these private at bungie.net.
+- `Vendors` says what Xûr (2190858386) sells, and `Milestones` which raids have a challenge this week. Without a key, the page still counts down to the reset and to Xûr.
+- What a player's Triumphs say about finished campaigns is offered, and never marked without asking. The proof for each campaign is in `content/story.yaml`.
+
+Not used: sign-in with Bungie, which would add the vault and need a public web address, and light.gg or other sites with recommended rolls.
+
+By hand after a big update: `story.yaml` (missions and proof), `titles.yaml`, `week.yaml`, `entries.yaml`, `spoilers.yaml` (seasons and terms), `updates.yaml` and `achievements.yaml`.
+A seal without a place shows under Other. A book without a rule isn't shown. Bungie has said that the campaigns that left the game return in roughly 2027 to 2028.
+
+# Stardew Valley
+
+Checked on 2026-12-23. The game is at 1.6.15.
+
+| Need | Source used | Synced by | Status |
+|---|---|---|---|
+| Things to ship, catch, donate, cook and craft | `stardew-valley-data` on npm | `valley` | Works: 154, 72, 95, 81 and 149 |
+| People, gifts, bundles, crops, festivals, monster hunts | The same package | `valley` | Works |
+| Lore: lost books, secret notes, journal scraps | The same package | `valley` | Works, 36 texts |
+| Pictures | The same project on GitHub | `valley` | Works, every thing has one |
+| Updates | Steam's announcements | `news` | Works. What each one added is in `content/updates.yaml`, by hand |
+| Achievements | Steam's list | repo file | Names, and goals in our own words |
+| Player progress | The player's save, and Steam | | See below |
+
+## stardew-valley-data
+
+- **License:** MIT for the project. The names, texts and pictures are ConcernedApe's, so each server downloads them for its own players. The repository only has a small excerpt as a
+  fixture, whose books and notes are invented.
+- One request asks for the newest version. Only then is the archive downloaded, and its checksum has to be the one npm states.
+- **By hand, in `content/game.yaml`,** because the package doesn't have it: the weights of perfection, where to find the stardrops, how many monsters each hunt asks for and where they
+  live, which people wait for a step of the story, and where a few recipes come from.
+- Notes that are only a picture, and a few that spoil more than they tell, aren't in the Lore tab.
+
+## Saves
+
+The player chooses the file of their farm, and the browser reads it. It's XML, or the same packed with zlib. TrailNet keeps which things are done, hearts, bundles, skills, hunts and the
+date. Nothing else is kept, and the file is never uploaded. **It hasn't been tried with somebody's real farm yet,** only with small public test files and made-up ones.
+
+A farm with mixed bundles has its own list of them, in the save. TrailNet shows that list once a save is loaded, and the usual one until then.
+
+## Not used
+
+The official wiki. Its robots.txt refuses AI crawlers, so nothing here was read from it.
+
+By hand after a big update: `game.yaml`, `updates.yaml`, `achievements.yaml`, `spoilers.yaml` and `entries.yaml`.
 
 # The Elder Scrolls V: Skyrim
 

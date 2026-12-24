@@ -1,9 +1,11 @@
 # Third-party notices
 
-TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games, Bethesda Softworks or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
-belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
+TrailNet is not affiliated with HoYoverse, Rockstar Games, Take-Two Interactive, Epic Games, Digital Extremes, Hello Games, Bungie, Bethesda Softworks or Valve. Honkai: Star Rail and Zenless Zone Zero, their names, texts and images
+belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto V, Grand Theft Auto VI and their names belong to Rockstar Games. Fortnite, its names and its images belong to Epic Games.
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
 ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
+Destiny 2, its names, texts and images belong to Bungie, Inc.
+Stardew Valley, its names, texts and images belong to ConcernedApe.
 The Elder Scrolls V: Skyrim, its names, texts and images belong to Bethesda Softworks.
 
 ## Data
@@ -31,10 +33,22 @@ The Elder Scrolls V: Skyrim, its names, texts and images belong to Bethesda Soft
 | Grand Theft Auto VI: markers, land, roads and rails | [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) by fbritoferreira | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed: only kinds, names and coordinates, reduced to lines | Place names in `games/gtavi/content/map.yaml` and the markers as a test fixture |
 | Grand Theft Auto VI: mission names and order | [Leonida Log](https://github.com/dividedby/leonida-log) by dividedby, Copyright (c) 2026 dividedby | MIT, below, names by Rockstar Games | `games/gtavi/content/quests.yaml` |
 | Grand Theft Auto VI: names of the trophies | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/gtavi/content/achievements.yaml` |
+| Grand Theft Auto V: story collectibles and stunt jumps | [GTAV-Archipelago](https://github.com/dudleydehenau/GTAV-Archipelago) by dudleydehenau | MIT, below | Nothing. The test fixture is invented |
+| Grand Theft Auto V: bridges and knife flights | [GtaVEditor](https://github.com/nikankad/GtaVEditor) by nikankad | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Nothing |
+| Grand Theft Auto V: collectibles in GTA Online | [CollectiblesV](https://github.com/sruckstar/CollectiblesV) by sruckstar | None stated | Nothing |
+| Grand Theft Auto V: roads, rails, vehicles | [gta-v-data-dumps](https://github.com/DurtyFree/gta-v-data-dumps) by DurtyFree | None stated, game content by Rockstar Games | Nothing |
+| Grand Theft Auto V: lore texts | [GTA Wiki](https://gta.wiki) | Game content by Rockstar Games | No lore texts |
+| Grand Theft Auto V: names of missions and achievements | Compared in public lists | Names by Rockstar Games, descriptions written for TrailNet | `games/gtav/content/` |
 | ARK: Survival Ascended: creatures, taming, breeding and food | [ARK Smart Breeding](https://github.com/cadon/ARKStatsExtractor), Copyright (c) 2015 cadon | MIT, below, game content by Studio Wildcard | An excerpt as a test fixture, and its formulas in `games/ark/web/calc.ts` |
 | ARK: Survival Ascended: pictures of creatures | [species-images](https://github.com/arkutils/species-images), Copyright (c) 2025 arkutils contributors | MIT, below, game content by Studio Wildcard | A list of names as a test fixture |
 | ARK: Survival Ascended: explorer notes | [ARK Official Community Wiki](https://ark.wiki.gg/wiki/Explorer_Notes) | CC BY-NC-SA 4.0, texts by Studio Wildcard | Nothing. The test fixtures are invented |
 | ARK: Survival Ascended: names of the achievements | Steam's public list | Names by Studio Wildcard, descriptions written for TrailNet | `games/ark/content/achievements.yaml` |
+| Destiny 2: titles, Triumphs, Exotics, weapons and lore | [Bungie's public API](https://www.bungie.net/en/Application) | Bungie's terms for its API, game content by Bungie | An excerpt as a test fixture. No lore text |
+| Destiny 2: which season an item came with | [d2-additional-info](https://github.com/DestinyItemManager/d2-additional-info), Copyright (c) 2018 Destiny Item Manager | MIT, below | An excerpt as a test fixture |
+| Destiny 2: names of the achievements | Steam's public list | Names by Bungie, descriptions written for TrailNet | `games/destiny2/content/achievements.yaml` |
+| Stardew Valley: things, people, bundles, books and notes | [stardew-valley-data](https://www.npmjs.com/package/stardew-valley-data), Copyright (c) Christopher Pezza | MIT, below, game content by ConcernedApe | An excerpt as a test fixture, with the books and notes replaced by invented texts |
+| Stardew Valley: pictures | The same project on GitHub | Game content by ConcernedApe | Nothing |
+| Stardew Valley: names of the achievements | Steam's public list | Names by ConcernedApe, descriptions written for TrailNet | `games/stardew/content/achievements.yaml` |
 | The Elder Scrolls V: Skyrim: places, ingredients, quests and collections | [The Elder Scrolls Wiki](https://elderscrolls.fandom.com) and its editors | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), changed: only names, positions, effects and order, names by Bethesda Softworks | Names and order in `games/skyrim/content/`, with hints written for TrailNet, and names, positions and effects as a test fixture |
 | The Elder Scrolls V: Skyrim: books | The Elder Scrolls Wiki, as above | Texts by Bethesda Softworks | Their titles in `games/skyrim/content/entries.yaml`. The texts in the tests are invented |
 | The Elder Scrolls V: Skyrim: names of the achievements | Steam's public list | Names by Bethesda Softworks, descriptions mostly written for TrailNet | `games/skyrim/content/achievements.yaml` |
@@ -53,7 +67,10 @@ Your server downloads everything else directly from these sources.
 - [Rokkitt](https://github.com/googlefonts/RokkittFont), Copyright 2016 The Rokkit Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [El Messiri](https://github.com/Gue3bara/El-Messiri), Copyright 2015 The El Messiri Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Unbounded](https://github.com/googlefonts/unbounded), Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Abril Fatface](https://github.com/googlefonts/abril), Copyright 2011 TypeTogether, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Sansita Swashed](https://github.com/Omnibus-Type/Sansita-Swashed), Copyright 2020 The Sansita Swashed Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Big Shoulders](https://github.com/xotypeco/big_shoulders), Copyright 2019 The Big Shoulders Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Jersey 10](https://github.com/scfried/soft-type-jersey), Copyright 2023 The Soft Type Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Skranji](https://fonts.google.com/specimen/Skranji), Copyright (c) 2012 by Font Diner, Inc DBA Neapolitan, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Sofia Sans Extra Condensed](https://github.com/lettersoup/Sofia-Sans), Copyright 2019 The Sofia Sans Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 

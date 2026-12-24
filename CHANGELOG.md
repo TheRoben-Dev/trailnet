@@ -4,6 +4,19 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Stardew Valley, with a calendar of birthdays, festivals and what to do before the season ends, and the fish that bite today.
+- Load your save and everything fills in: shipped, caught, donated, cooked and crafted, hearts, bundles (also mixed ones), monster hunts, stardrops and the
+  date. It's read in your browser and never uploaded. On a console you tick things off by hand.
+- Collection says where each of 551 things comes from and who wants it. Crops says what still ripens in time and what it earns. Perfection adds up all of it.
+- Lore: the library's lost books, secret notes and what washes ashore. People, places and things from later stay hidden until you're there.
+- 49 Stardew Valley achievements that fill in from Steam, ten draft guides, and its updates in What's new.
+- Stardew Valley's pages look like the notice board in town: planks, paper notes and a pin through what matters now.
+- Grand Theft Auto V and GTA Online, with a map of San Andreas: stunt jumps, bridges, spaceship parts, action figures, playing cards and more. Tick off what
+  you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
+- Garage: every vehicle of GTA V and Online by kind or name, and which of them are yours.
+- Steam fills in GTA V's 77 achievements, from Legacy or Enhanced, and suggests how far you are in the story. A PC save does too: TrailNet reads only its name.
+- Lore from Los Santos: the news on the radio and the web, what people post, a letter in fifty pieces and a holy book, opened as you play.
+- GTA V's pages look like the money from a bank job: engraved green banknotes, held together by a gold paper strap.
 - Accounts with a PIN. Make your profile the admin under Settings, Accounts, and add the others there. Everyone then signs in, and the server
   only gives them their own profile. Until you do that, everything works as before.
 - Profiles you already have keep their progress, and stay locked until the admin gives them a PIN.
@@ -22,6 +35,17 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 - Guardians and artifacts for every map, and 32 achievements that fill in from Steam. Guardians that give the story away stay hidden until you're there.
 - What's new also covers ARK's new maps and creatures.
 - ARK's pages look like a hide pack from the first week: red leather lashed with rope, bone, flint and one glowing implant.
+- Destiny 2, with all 42 titles. See which one you're closest to, and every Triumph that's left. Triumphs that give the story away stay hidden until you've
+  been there.
+- 282 Exotics and their catalysts, with where each one comes from, and a weapon finder: name up to three perks, and see which of 765 weapons can roll them
+  together.
+- A page for the week, with the time until the reset and until Xûr comes back, and every raid and dungeon to tick off.
+- Bring in your Destiny 2 progress with your Bungie Name, from any platform. The server needs a free key from Bungie for that, once. With the key, This week
+  also shows what Xûr sells and which raids have a weekly challenge.
+- Destiny 2's lore: 108 books and the stories of its Exotics, word for word from the game. Each opens once you've finished the campaign it belongs to.
+- Destiny 2's 23 achievements, which fill in from Steam.
+- What's new also covers Destiny 2's updates.
+- Destiny 2's pages look like the seal a Guardian earns: a brass shield struck with rays, on dark slate.
 - The Elder Scrolls V: Skyrim, with a map of 325 places in the province. Tick off where you've been, or let it point you to the nearest one left.
 - Collections for Skyrim: Stones of Barenziah, dragon priest masks, standing stones, word walls, Daedric artifacts, skill books, homes and thanes, each with where to look.
 - A brewing table: tick the ingredients in your bag, and see every potion and poison they make.

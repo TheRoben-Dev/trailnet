@@ -1,0 +1,89 @@
+# The 77 achievements of the PC version, the same in Legacy and Enhanced. Ids are Steam's own names for them, in lower case, read from public profiles
+# on 2026-12-23. Names and goals were compared that day with https://gta.wiki/w/Achievements_and_Trophies_in_GTA_V and
+# https://github.com/iskwipi/gtav-hunder. The descriptions are our own words. `secret` marks those the game hides too.
+# `req` is what has to be finished before a name may be seen. An achievement the player has is always shown.
+list: { label: GTA Wiki, url: "https://gta.wiki/w/Achievements_and_Trophies_in_GTA_V", checked: "2026-12-23" }
+groups:
+  - { id: story, name: Story }
+  - { id: state, name: Around the state }
+  - { id: film, name: Rockstar Editor }
+  - { id: online, name: GTA Online }
+  - { id: heists, name: GTA Online heists }
+items:
+  - { id: ach00, group: story, name: "Welcome to Los Santos", about: "Finish the mission “Franklin and Lamar”", req: c1m01, secret: true }
+  - { id: ach05, group: story, name: "Diamond Hard", about: "Finish the mission “The Jewel Store Job”", req: c1m11, secret: true }
+  - { id: ach01, group: story, name: "A Friendship Resurrected", about: "Finish the mission “Fame or Shame”", req: c2m05, secret: true }
+  - { id: ach06, group: story, name: "Subversive", about: "Finish the mission “The Merryweather Heist”", req: c3m06, secret: true }
+  - { id: ach42, group: story, name: "Blitzed", about: "Finish the mission “Blitz Play”", req: c3m15, secret: true }
+  - { id: ach02, group: story, name: "A Fair Day's Pay", about: "Finish the mission “Caida Libre”", req: c4m03, secret: true }
+  - { id: ach07, group: story, name: "Small Town, Big Job", about: "Finish the mission “The Paleto Score”", req: c4m09, secret: true }
+  - { id: ach03, group: story, name: "The Moment of Truth", about: "Finish the mission “Bury the Hatchet”", req: c5m02, secret: true }
+  - { id: ach08, group: story, name: "The Government Gimps", about: "Finish the mission “The Bureau Raid”", req: c5m08, secret: true }
+  - { id: ach09, group: story, name: "The Big One!", about: "Finish the mission “The Big Score”", req: c6m01, secret: true }
+  - { id: ach04, group: story, name: "To Live or Die in Los Santos", about: "Finish the story", req: c6m02, secret: true }
+  - { id: ach11, group: state, name: "Career Criminal", about: "Reach 100%. The checklist has everything that counts" }
+  - { id: ach10, group: state, name: "Solid Gold, Baby!", about: "Earn 70 gold medals on missions and with strangers and freaks" }
+  - { id: ach50, group: state, name: "San Andreas Sightseer", about: "Uncover all of Los Santos and Blaine County on the map" }
+  - { id: ach12, group: state, name: "All's Fare in Love and War", about: "Buy Downtown Cab Co. and drive a private fare" }
+  - { id: ach13, group: state, name: "TP Industries Arms Race", about: "Buy the hangar at McKenzie Field as Trevor and win the arms race", req: c2m03 }
+  - { id: ach14, group: state, name: "Multi-Disciplined", about: "Win a gold medal in every hobby that has one" }
+  - { id: ach15, group: state, name: "From Beyond the Stars", about: "Find and hand over all 50 spaceship parts", req: c3m01 }
+  - { id: ach16, group: state, name: "A Mystery, Solved", about: "Find out what happened to Leonora Johnson", req: c1m03 }
+  - { id: ach17, group: state, name: "Waste Management", about: "Buy the old dock and collect all the nuclear waste", req: c3m07 }
+  - { id: ach18, group: state, name: "Red Mist", about: "Finish all five of Trevor's rampages", req: c2m03 }
+  - { id: ach19, group: state, name: "Show Off", about: "Land all 50 stunt jumps" }
+  - { id: ach29, group: state, name: "Close Shave", about: "Fly under every bridge and through every knife flight" }
+  - { id: ach20, group: state, name: "Kifflom!", about: "Follow the Epsilon Program to the end, one way or another", req: c1m05 }
+  - { id: ach21, group: state, name: "Three Man Army", about: "Survive three stars or more for three minutes with all three characters together, outside a mission", req: c2m01 }
+  - { id: ach22, group: state, name: "Out of Your Depth", about: "Get eaten by a shark" }
+  - { id: ach23, group: state, name: "Altruist Acolyte", about: "Bring somebody who trusted you to the Altruist camp, as Trevor", req: c2m01 }
+  - { id: ach24, group: state, name: "A Lot of Cheddar", about: "Spend 200 million dollars with all three characters together" }
+  - { id: ach25, group: state, name: "Trading Pure Alpha", about: "Come out ahead on the stock market" }
+  - { id: ach26, group: state, name: "Pimp My Sidearm", about: "Put every upgrade on one weapon" }
+  - { id: ach27, group: state, name: "Wanted: Alive Or Alive", about: "Bring in one of Maude's targets alive", req: c2m01 }
+  - { id: ach28, group: state, name: "Los Santos Customs", about: "Put every upgrade on one vehicle" }
+  - { id: ach51, group: state, name: "A New Perspective", about: "Play for 15 hours in first person" }
+  - { id: achh11, group: film, name: "Vinewood Visionary", about: "Export a video from the Rockstar Editor, or enter Director Mode five times" }
+  - { id: achr2, group: film, name: "Majestic", about: "Export ten videos from the Rockstar Editor, or enter Director Mode ten times" }
+  - { id: achr3, group: film, name: "Humans of Los Santos", about: "Unlock every special character for Director Mode, and play as one" }
+  - { id: achr4, group: film, name: "First Time Director", about: "Enter Director Mode as an actor you've unlocked" }
+  - { id: achr5, group: film, name: "Animal Lover", about: "Enter Director Mode as an animal you've unlocked" }
+  - { id: achr6, group: film, name: "Ensemble Piece", about: "Unlock every story character for Director Mode, and play as one" }
+  - { id: achr7, group: film, name: "Cult Movie", about: "Enter Director Mode as Cris Formage", req: m08 }
+  - { id: achr8, group: film, name: "Location Scout", about: "Visit every location in Director Mode" }
+  - { id: achr9, group: film, name: "Method Actor", about: "Enter Director Mode as one of your own characters from GTA Online" }
+  - { id: achr10, group: film, name: "Cryptozoologist", about: "Unlock every animal for Director Mode", secret: true }
+  - { id: ach30, group: online, name: "Off the Plane", about: "Finish the introduction" }
+  - { id: ach31, group: online, name: "Three-Bit Gangster", about: "Reach rank 25" }
+  - { id: ach32, group: online, name: "Making Moves", about: "Reach rank 50" }
+  - { id: ach33, group: online, name: "Above the Law", about: "Reach rank 100" }
+  - { id: ach34, group: online, name: "Numero Uno", about: "Win every kind of competitive job" }
+  - { id: ach35, group: online, name: "The Midnight Club", about: "Win five races in a custom vehicle" }
+  - { id: ach36, group: online, name: "Unnatural Selection", about: "Survive all ten waves of a Survival" }
+  - { id: ach38, group: online, name: "Backseat Driver", about: "Guide your driver to first place in a rally race" }
+  - { id: ach39, group: online, name: "Run Like The Wind", about: "Live through a whole day in the game with a bounty on you" }
+  - { id: ach40, group: online, name: "Clean Sweep", about: "Finish a gang attack without dying, with ten kills or more" }
+  - { id: ach41, group: online, name: "Decorated", about: "Earn 30 platinum awards" }
+  - { id: ach43, group: online, name: "Stick Up Kid", about: "Hold up all 20 stores" }
+  - { id: ach45, group: online, name: "Enjoy Your Stay", about: "Take part in everything Los Santos has to offer" }
+  - { id: ach46, group: online, name: "Crew Cut", about: "Finish a job as a member of a crew" }
+  - { id: ach47, group: online, name: "Full Refund", about: "Kill the thief who mugged you" }
+  - { id: ach48, group: online, name: "Dialling Digits", about: "Call in help for the first time" }
+  - { id: ach49, group: online, name: "American Dream", about: "Own an apartment, a garage and an insured vehicle" }
+  - { id: achh1, group: heists, name: "Be Prepared", about: "Finish a heist setup", secret: true }
+  - { id: achh2, group: heists, name: "In the Name of Science", about: "Finish The Humane Labs Raid and Series A Funding", secret: true }
+  - { id: achh3, group: heists, name: "Dead Presidents", about: "Finish The Fleeca Job and The Pacific Standard Job", secret: true }
+  - { id: achh4, group: heists, name: "Parole Day", about: "Finish The Prison Break", secret: true }
+  - { id: achh5, group: heists, name: "Shot Caller", about: "Pay for the setup of a heist" }
+  - { id: achh6, group: heists, name: "Four Way", about: "Lead a finale and give everybody the same 25%" }
+  - { id: achh7, group: heists, name: "Live a Little", about: "Spend 8 million dollars on vehicles from the Heists update" }
+  - { id: achh8, group: heists, name: "Can't Touch This", about: "Finish a heist finale without taking any damage" }
+  - { id: achh10, group: heists, name: "Mastermind", about: "Earn 25 platinum medals in heist setups and finales" }
+  - { id: achgo1, group: heists, name: "Getting Started", about: "Set up The Doomsday Heist" }
+  - { id: achgo2, group: heists, name: "The Data Breaches", about: "Finish the first act of The Doomsday Heist", secret: true }
+  - { id: achgo3, group: heists, name: "The Bogdan Problem", about: "Finish the second act of The Doomsday Heist", secret: true }
+  - { id: achgo4, group: heists, name: "The Doomsday Scenario", about: "Finish the third act of The Doomsday Heist", secret: true }
+  - { id: achgo5, group: heists, name: "A World Worth Saving", about: "Finish the whole of The Doomsday Heist", secret: true }
+  - { id: achgo6, group: heists, name: "Orbital Obliteration", about: "Kill another player with the Orbital Cannon" }
+  - { id: achgo7, group: heists, name: "Elitist", about: "Win all three elite challenges of The Doomsday Heist" }
+  - { id: achgo8, group: heists, name: "Masterminds", about: "Win all three Criminal Mastermind challenges of The Doomsday Heist" }
