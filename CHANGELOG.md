@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.13.0 (2026-12-24)
 
 - Stardew Valley, with a calendar of birthdays, festivals and what to do before the season ends, and the fish that bite today.
 - Load your save and everything fills in: shipped, caught, donated, cooked and crafted, hearts, bundles (also mixed ones), monster hunts, stardrops and the
