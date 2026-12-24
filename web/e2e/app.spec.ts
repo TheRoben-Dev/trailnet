@@ -1010,6 +1010,8 @@ test("Stardew Valley: the date and ticks work by hand, offline too", async ({ co
   await page.getByRole("searchbox").fill("parsnip");
   await page.getByRole("link", { name: "Parsnip", exact: true }).click();
   const shipped = page.getByRole("checkbox", { name: "Shipped" });
+  // Following a link moves the focus to the new page first.
+  await expect(page.locator("main")).toBeFocused();
   await shipped.focus();
   await page.keyboard.press("Space");
   await expect(shipped).toBeChecked();
