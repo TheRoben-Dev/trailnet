@@ -1,6 +1,6 @@
 import { pointKey } from "@core/progress";
-import type { Entity, Facts, See, Value } from "@core/types";
-import { SEASONS, type Bundle, type Drop, type Farm, type Farmer, type Files, type Gated, type Group, type GroupId, type Hunt, type Now, type Part, type Person, type RawBundle, type Room, type Season, type Slot, type Thing, type View } from "./types";
+import type { Entity, Facts, Req, See, Value } from "@core/types";
+import { SEASONS, type Bundle, type Crop, type Drop, type Farm, type Farmer, type Files, type Gated, type Group, type GroupId, type Hunt, type Now, type Part, type Person, type RawBundle, type Room, type Season, type Slot, type Thing, type View } from "./types";
 
 export const GROUPS: [GroupId, string, string][] = [["ship", "Shipped", "shipped"], ["fish", "Fish", "caught"], ["museum", "Museum", "given"], ["cook", "Cooking", "cooked"], ["craft", "Crafting", "crafted"]];
 export const NOW = { season: "now/season", day: "now/day", year: "now/year", rain: "now/rain" } as const;
@@ -15,6 +15,8 @@ const SAVE = "save/", FARM = "save/farm";
 /** A fact holds at most 2,000 characters. */
 const ROOM_FOR = 1900;
 export const POINTS = 250;
+/** Somebody comes home and Pierre sells more seeds then. */
+const SECOND_YEAR = "s11";
 
 const ROOMS: [string, string, string, string][] = [
   ["crafts-room", "Crafts Room", "The bridge to the quarry gets repaired", "ccCraftsRoom"], ["pantry", "Pantry", "The greenhouse on your farm gets repaired", "ccPantry"],
@@ -31,10 +33,13 @@ const listed = (value: Value | undefined): string[] => (typeof value === "string
 const numbers = (value: Value | undefined): Record<string, number> => Object.fromEntries(listed(value).map((p) => { const [k, n] = p.split(":"); return [k!, Number(n) || 0]; }));
 const whole = (value: Value | undefined, low: number, high: number): number | null => (typeof value === "number" && Number.isFinite(value) ? Math.min(high, Math.max(low, Math.round(value))) : null);
 
-export function makeView(files: Record<string, unknown>, { see, facts, revealed }: { see: See; facts: Facts; revealed: ReadonlySet<string> }): View {
-  const { valley, rules, news } = files as unknown as Files, told = (list: Gated[]): string[] => list.filter(([, req]) => see(req)).map(([t]) => t);
+export function makeView(files: Record<string, unknown>, { see: marked, facts, revealed }: { see: See; facts: Facts; revealed: ReadonlySet<string> }): View {
+  const { valley, rules, news } = files as unknown as Files;
   const season = SEASONS.find((s) => s === facts[NOW.season]) ?? "spring";
   const now: Now = { season, day: whole(facts[NOW.day], 1, 28) ?? 1, year: whole(facts[NOW.year], 1, 999) ?? 1, rain: facts[NOW.rain] === true };
+  // The date says as much as a tick on the Progress page.
+  const see = (req?: Req): boolean => (typeof req === "object" ? ("all" in req ? req.all.every(see) : req.any.some(see)) : (req === SECOND_YEAR && now.year >= 2) || marked(req));
+  const told = (list: Gated[]): string[] => list.filter(([, req]) => see(req)).map(([t]) => t);
 
   const things = new Map<string, Thing>(), byName = new Map<string, Thing>();
   const groups = GROUPS.map(([id]): Group => {
@@ -96,7 +101,7 @@ export function makeView(files: Record<string, unknown>, { see, facts, revealed 
     version: valley.version, ready: valley.things.length > 0, now, farm: farm?.at ? { name: farm.name ?? "", farmer: farm.farmer ?? "", at: farm.at, version: farm.version ?? "" } : null,
     groups, group, thing: (id) => things.get(id) ?? null, named: (name) => byName.get(name) ?? null,
     people, person: (id) => people.find((p) => p.id === id) ?? null, strangers: valley.people.length - met.length, everyone: valley.everyone,
-    rooms, remixed, crops: valley.crops.filter((c) => see(c.req)), unknownCrops: valley.crops.filter((c) => !see(c.req)).length, festivals: valley.festivals,
+    rooms, remixed, crops: valley.crops.filter((c) => see(c.req)).map(({ opens, ...c }) => (opens && !see(opens[1]) ? { ...c, opens } : c)), unknownCrops: valley.crops.filter((c) => !see(c.req)).length, festivals: valley.festivals,
     percent: parts.reduce((sum, { part }) => sum + (part.goal ? part.weight * part.have / part.goal : 0), 0), parts: parts.filter((p) => see(p.req)).map((p) => p.part), hiddenParts: parts.filter((p) => !see(p.req)).length,
     hunts: hunted.filter(({ h }) => see(h.req)).map(({ h, have }): Hunt => ({ id: h.id, name: h.name, have, goal: h.goal, reward: h.reward, where: h.where })), hiddenHunts: valley.slayer.filter((h) => !see(h.req)).length,
     drops: drops.filter(({ d }) => see(d.req)).map(({ d, got, saved }): Drop => ({ id: d.id, name: d.name, about: d.about, got, saved })), hiddenDrops: rules.stardrops.filter((d) => !see(d.req)).length, news,
@@ -156,7 +161,7 @@ function proven(farm: Farm, f: Farmer): string[] {
   const facts: [string, boolean][] = [
     ["s01", true], ["s02", mail.has("canReadJunimoText")], ["s03", mail.has("ccVault") || mail.has("jojaVault")], ["s04", f.deepest >= 120],
     ["s05", mail.has("ccIsComplete") || f.events.includes(191393) || f.events.includes(502261) || all([...rooms, "Bulletin"].map((r) => `cc${r}`)) || all(rooms.map((r) => `joja${r}`))],
-    ["s06", farm.year >= 3], ["s07", mail.has("Visited_Island")], ["s08", mail.has("reachedCaldera")], ["s09", farm.walnuts >= 100], ["s10", farm.perfect],
+    ["s11", farm.year >= 2], ["s06", farm.year >= 3], ["s07", mail.has("Visited_Island")], ["s08", mail.has("reachedCaldera")], ["s09", farm.walnuts >= 100], ["s10", farm.perfect],
     ["w01", mail.has("HasRustyKey")], ["w02", f.deepest >= 220], ["w03", mail.has("HasMagicInk")], ["w04", f.mastery > 0], ["w05", f.friends.Dwarf !== undefined],
   ];
   return facts.filter(([, yes]) => yes).map(([id]) => id);
@@ -176,6 +181,10 @@ export function biting(view: View): Thing[] {
   const { season, rain } = view.now, inSeason = (t: Thing): boolean => !t.seasons?.length || t.seasons.includes(season);
   return view.group("fish").things.filter((t) => !t.got && !t.pot && inSeason(t) && (!t.weather || t.weather === (rain ? "rainy" : "sunny"))).sort((a, b) => (a.seasons?.length || 4) - (b.seasons?.length || 4) || a.name.localeCompare(b.name));
 }
+
+/** Whether the seeds are for sale on that day. A festival has them only on its own, and some are in no shop at all. */
+export const forSale = (view: View, crop: Crop, now: Pick<Now, "season" | "day">): boolean =>
+  crop.seed !== null && !crop.opens && (!crop.shop.includes("Festival") || view.festivals.some((f) => f.name === crop.shop && f.season === now.season && f.from === now.day));
 
 export interface Birthday { person: Person; days: number }
 export function birthdays(view: View, within: number): Birthday[] {

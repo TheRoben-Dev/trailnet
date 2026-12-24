@@ -655,6 +655,7 @@ Checked on 2026-12-23. The game is at 1.6.15.
 - One request asks for the newest version. Only then is the archive downloaded, and its checksum has to be the one npm states.
 - **By hand, in `content/game.yaml`,** because the package doesn't have it: the weights of perfection, where to find the stardrops, how many monsters each hunt asks for and where they
   live, which people wait for a step of the story, and where a few recipes come from.
+- The package gives Pierre's price for the seeds of Broccoli, Summer Squash and Powdermelon, which aren't in its list of Pierre's goods. TrailNet says they're found, not sold.
 - Notes that are only a picture, and a few that spoil more than they tell, aren't in the Lore tab.
 
 ## Saves

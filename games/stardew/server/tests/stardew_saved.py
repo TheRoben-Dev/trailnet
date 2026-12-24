@@ -1,4 +1,4 @@
-"""Part of the real package as it was on 2026-12-23: 107 of the things the game counts, twelve people and the usual bundles. The game's own texts are
+"""Part of the real package as it was on 2026-12-23: 108 of the things the game counts, thirteen people and the usual bundles. The game's own texts are
 invented here, and the pictures aren't here."""
 
 from __future__ import annotations

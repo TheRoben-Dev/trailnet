@@ -7,7 +7,7 @@ import { dayName, daysUntil, harvest, weekday } from "./calc";
 import { readFarm, unpack } from "./save";
 import { hours, todos } from "./todos";
 import type { Crop, Farm, View } from "./types";
-import { biting, birthdays, entities, forget, gotKey, heartsKey, makeView, nextBundle, slotKey } from "./view";
+import { biting, birthdays, entities, forget, forSale, gotKey, heartsKey, makeView, nextBundle, slotKey } from "./view";
 
 const files = published("games/stardew"), NOBODY: ReadonlySet<string> = new Set();
 const view = (facts: Facts = {}, revealed = NOBODY): View => makeView(files, { see: seeFor(files.progress, facts), facts, revealed });
@@ -76,7 +76,7 @@ it("lets a tick by hand win, until a save says something newer", () => {
 
 it("offers the story a save proves, and only what isn't marked yet", () => {
   const f = farm({ year: 3, walnuts: 100, farmers: [{ ...MIRA, deepest: 220, mail: [...MIRA.mail, "HasRustyKey", "Visited_Island"] }] });
-  expect(view().bringIn(f, f.farmers[0]!).story).toEqual(["s01", "s02", "s03", "s04", "s06", "s07", "s09", "w01", "w02", "w04"]);
+  expect(view().bringIn(f, f.farmers[0]!).story).toEqual(["s01", "s02", "s03", "s04", "s11", "s06", "s07", "s09", "w01", "w02", "w04"]);
   expect(view(finished(files.progress, "s03")).bringIn(f, f.farmers[0]!).story).not.toContain("s03");
   const first = farm();
   expect(view().bringIn(first, first.farmers[0]!).story).toEqual(["s01"]);
@@ -120,14 +120,27 @@ it("says what's worth doing before the season ends", () => {
 
 it("hides people, places and things until then", () => {
   const said = (facts: Facts): string => JSON.stringify(view(facts));
-  const secrets = ["Krobus", "Leo", "Ginger Island", "Mr. Qi", "Poi", "Mini-Forge", "Sandy", "Golden walnuts"];
+  const secrets = ["Kent", "Krobus", "Leo", "Ginger Island", "Mr. Qi", "Poi", "Mini-Forge", "Sandy", "Golden walnuts"];
   expect(secrets.filter((s) => said({}).includes(s))).toEqual([]);
   expect(secrets.filter((s) => !said(everything).includes(s))).toEqual([]);
   const first = view(), last = view(everything);
-  expect(first.strangers).toBe(4);
+  expect(first.strangers).toBe(5);
   expect(first.group("ship").total).toBe(last.group("ship").things.length);
   expect(last.hiddenParts + last.hiddenHunts + last.hiddenDrops + last.strangers).toBe(0);
   expect(entities(files).filter((e) => e.name === "Leo")[0]!.req).toBe("s07");
+});
+
+it("waits for the second year with who comes and what's sold then", () => {
+  const at = (facts: Facts): View => view({ "now/season": "spring", "now/day": 1, ...facts }), names = (v: View): string[] => birthdays(v, 5).map((b) => b.person.name);
+  expect([names(at({})), at({}).strangers, todos(at({})).map((t) => t.title).join()]).toEqual([[], 5, expect.not.stringContaining("Kent")]);
+  expect([names(at({ "now/year": 2 })), names(at(finished(files.progress, "s11")))]).toEqual([["Kent"], ["Kent"]]);
+  const sold = (v: View): string[] => v.crops.filter((c) => c.seasons.includes("spring") && forSale(v, c, v.now)).map((c) => c.name);
+  expect(sold(at({}))).toEqual(["Parsnip", "Green Bean", "Cauliflower", "Potato", "Kale"]);
+  expect(sold(at({ "now/year": 2 }))).toContain("Garlic");
+  expect(sold(at(finished(files.progress, "s03")))).toContain("Rhubarb");
+  // A seed that nobody sells is never advice, in any year.
+  const broccoli = at({ "now/year": 9 }).crops.find((c) => c.name === "Broccoli")!;
+  expect([broccoli.seed, forSale(at({}), broccoli, { season: "fall", day: 1 })]).toEqual([null, false]);
 });
 
 it("opens a moment with somebody once the hearts are there, or when asked", () => {
