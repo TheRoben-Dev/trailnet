@@ -24,6 +24,7 @@
     "@fontsource-variable/sansita-swashed": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.3.1",
     "@fontsource/abril-fatface": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
     "@fontsource/skranji": "^5.3.1",
     "preact": "^11.3.0"
   },

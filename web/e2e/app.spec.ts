@@ -2,9 +2,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { finished, published } from "../tests/data";
 import { madeUpSave } from "../tests/nms-save";
+import { madeUpFarm } from "../tests/stardew-save";
 import { openAs, profile, visit } from "./util";
 
-const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), lantern = published("testing/games/lanternfall");
+const hsr = published("games/hsr"), zzz = published("games/zzz"), rdr2 = published("games/rdr2"), nms = published("games/nms"), ark = published("games/ark"), gtav = published("games/gtav"), destiny2 = published("games/destiny2"), stardew = published("games/stardew"), lantern = published("testing/games/lanternfall");
 const MIDWAY = finished(hsr.progress, "m1030701");
 
 test("two devices edit offline, and both end up with the same progress", async ({ browser, request }) => {
@@ -240,7 +241,9 @@ const PAGES = ["/", "/settings", "/settings/reminders", "/settings/accounts", "/
   "/gtav", "/gtav/map", "/gtav/map/jumps", "/gtav/checklist", "/gtav/garage", "/gtav/garage/adder", "/gtav/sync", "/gtav/lore", `/gtav/lore/${gtav.lore.entries![0]!.id}`, "/gtav/achievements", "/gtav/progress", "/gtav/guides", "/gtav/guides/guide-001",
   "/ark", "/ark/creatures", "/ark/creatures/rex", "/ark/creatures/umbra", "/ark/nursery", "/ark/tames", "/ark/guardians", "/ark/sync", "/ark/lore", `/ark/lore/${ark.lore.entries![0]!.id}`, "/ark/achievements", "/ark/progress",
   "/destiny2", "/destiny2/titles", "/destiny2/titles/379405979", "/destiny2/exotics", `/destiny2/exotics/${thing("exotics", "Outbreak Perfected")}`, "/destiny2/weapons", `/destiny2/weapons/${thing("weapons", "Fatebringer")}`, "/destiny2/week", "/destiny2/sync",
-  "/destiny2/lore", `/destiny2/lore/${destiny2.lore.entries!.find((e) => !e.req)!.id}`, "/destiny2/achievements", "/destiny2/progress"];
+  "/destiny2/lore", `/destiny2/lore/${destiny2.lore.entries!.find((e) => !e.req)!.id}`, "/destiny2/achievements", "/destiny2/progress",
+  "/stardew", "/stardew/today", "/stardew/collection", "/stardew/collection/9450eb31", "/stardew/collection/5b757f70", "/stardew/bundles", "/stardew/villagers", "/stardew/villagers/34f4371a", "/stardew/crops", "/stardew/perfection",
+  "/stardew/sync", "/stardew/lore", `/stardew/lore/${stardew.lore.entries![0]!.id}`, "/stardew/achievements", "/stardew/progress", "/stardew/guides", "/stardew/guides/guide-001"];
 
 test("RDR2: what's ticked on the map counts on the checklist, offline and with only a keyboard", async ({ context, request }) => {
   const page = await openAs(context, await profile(request, "Rider"), "/rdr2/map/carvings");
@@ -647,7 +650,7 @@ test("phone: the bar fits every place, and More opens the rest", async ({ browse
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   // Every theme has its own letters and keys, so each needs its own look.
-  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav", "destiny2"]) {
+  for (const game of ["zzz", "rdr2", "fortnite", "warframe", "nms", "gtavi", "ark", "gtav", "destiny2", "stardew"]) {
     await visit(page, `/${game}`);
     for (const width of [390, 768, 1024, 1216, 1280, 1312, 1320, 1440]) {
       await page.setViewportSize({ width, height: 760 });
@@ -966,4 +969,50 @@ test("Destiny 2: Triumphs are ticked, weapons are found by perk and raids are ti
   await page.getByRole("checkbox", { name: /^Vault of Glass/ }).check();
   await page.reload();
   await expect(page.getByRole("checkbox", { name: /^Vault of Glass/ })).toBeChecked();
+});
+
+test("Stardew Valley: a save fills the pages in, and never leaves the browser", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Farmer"), "/stardew/sync");
+  const sent: string[] = [];
+  page.on("request", (r) => { if (r.method() !== "GET") sent.push(r.postData() ?? ""); });
+  const file = page.locator('input[type="file"]'), xml = (name: string, text: string) => ({ name, mimeType: "application/octet-stream", buffer: Buffer.from(text) });
+  await file.setInputFiles(xml("Holiday", "<Notes>milk</Notes>"));
+  await expect(page.getByRole("alert")).toContainText("Nothing was changed");
+  const save = madeUpFarm({ name: "Willow", season: "fall", day: 16, year: 2, farmers: [{ name: "Made-up Moss", shipped: { "24": 9 }, fish: ["143"], friends: { Haley: 1010 }, mail: ["canReadJunimoText"] }, { name: "Private Fern" }], bundles: { 0: [true, true] } });
+  await file.setInputFiles([xml("Willow_1", save), xml("SaveGameInfo", "<Farmer />")]);
+  await page.getByRole("button", { name: "Made-up Moss" }).click();
+  await expect(page.getByText("Done. See")).toBeVisible();
+  await page.getByRole("button", { name: /^Mark/ }).click();
+  await visit(page, "/stardew/today");
+  await expect(page.locator("main .lead")).toContainText("fall 16, year 2");
+  await visit(page, "/stardew/collection/b9a0fa6a");
+  await expect(page.getByRole("checkbox", { name: "Shipped" })).toBeChecked();
+  await visit(page, "/stardew/villagers/34f4371a");
+  await expect(page.getByRole("img", { name: "4 of 8 hearts" })).toBeVisible();
+  expect(sent.join()).not.toContain("Private Fern");
+  await visit(page, "/stardew/sync");
+  await page.getByRole("button", { name: "Clear this farm" }).click();
+  await page.getByRole("button", { name: "Clear it" }).click();
+  await visit(page, "/stardew/collection/b9a0fa6a");
+  await expect(page.getByRole("checkbox", { name: "Shipped" })).not.toBeChecked();
+});
+
+test("Stardew Valley: the date and ticks work by hand, offline too", async ({ context, request }) => {
+  const page = await openAs(context, await profile(request, "Console farmer"), "/stardew/today");
+  await context.setOffline(true);
+  await page.getByRole("combobox", { name: "Season" }).selectOption("winter");
+  await page.getByLabel("Day", { exact: true }).fill("28");
+  await page.getByLabel("Day", { exact: true }).blur();
+  await expect(page.locator("main .lead")).toContainText("winter 28, year 1");
+  await page.getByRole("button", { name: "Next day" }).click();
+  await expect(page.locator("main .lead")).toContainText("spring 1, year 2");
+  await page.getByRole("link", { name: "Collection" }).first().click();
+  await page.getByRole("searchbox").fill("parsnip");
+  await page.getByRole("link", { name: "Parsnip", exact: true }).click();
+  const shipped = page.getByRole("checkbox", { name: "Shipped" });
+  // Following a link moves the focus to the new page first.
+  await expect(page.locator("main")).toBeFocused();
+  await shipped.focus();
+  await page.keyboard.press("Space");
+  await expect(shipped).toBeChecked();
 });

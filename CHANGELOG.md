@@ -4,6 +4,13 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- Stardew Valley, with a calendar of birthdays, festivals and what to do before the season ends, and the fish that bite today.
+- Load your save and everything fills in: shipped, caught, donated, cooked and crafted, hearts, bundles (also mixed ones), monster hunts, stardrops and the
+  date. It's read in your browser and never uploaded. On a console you tick things off by hand.
+- Collection says where each of 551 things comes from and who wants it. Crops says what still ripens in time and what it earns. Perfection adds up all of it.
+- Lore: the library's lost books, secret notes and what washes ashore. People, places and things from later stay hidden until you're there.
+- 49 Stardew Valley achievements that fill in from Steam, ten draft guides, and its updates in What's new.
+- Stardew Valley's pages look like the notice board in town: planks, paper notes and a pin through what matters now.
 - Grand Theft Auto V and GTA Online, with a map of San Andreas: stunt jumps, bridges, spaceship parts, action figures, playing cards and more. Tick off what
   you find, and the 100% checklist counts along. What the story opens stays hidden until you're there.
 - Garage: every vehicle of GTA V and Online by kind or name, and which of them are yours.

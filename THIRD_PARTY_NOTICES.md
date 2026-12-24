@@ -5,6 +5,7 @@ belong to COGNOSPHERE. Red Dead Redemption 2, Grand Theft Auto V, Grand Theft Au
 Warframe, its names, texts and images belong to Digital Extremes. No Man's Sky, its names, texts and images belong to Hello Games.
 ARK: Survival Ascended, its names, texts and images belong to Studio Wildcard.
 Destiny 2, its names, texts and images belong to Bungie, Inc.
+Stardew Valley, its names, texts and images belong to ConcernedApe.
 
 ## Data
 
@@ -44,6 +45,9 @@ Destiny 2, its names, texts and images belong to Bungie, Inc.
 | Destiny 2: titles, Triumphs, Exotics, weapons and lore | [Bungie's public API](https://www.bungie.net/en/Application) | Bungie's terms for its API, game content by Bungie | An excerpt as a test fixture. No lore text |
 | Destiny 2: which season an item came with | [d2-additional-info](https://github.com/DestinyItemManager/d2-additional-info), Copyright (c) 2018 Destiny Item Manager | MIT, below | An excerpt as a test fixture |
 | Destiny 2: names of the achievements | Steam's public list | Names by Bungie, descriptions written for TrailNet | `games/destiny2/content/achievements.yaml` |
+| Stardew Valley: things, people, bundles, books and notes | [stardew-valley-data](https://www.npmjs.com/package/stardew-valley-data), Copyright (c) Christopher Pezza | MIT, below, game content by ConcernedApe | An excerpt as a test fixture, with the books and notes replaced by invented texts |
+| Stardew Valley: pictures | The same project on GitHub | Game content by ConcernedApe | Nothing |
+| Stardew Valley: names of the achievements | Steam's public list | Names by ConcernedApe, descriptions written for TrailNet | `games/stardew/content/achievements.yaml` |
 | Notices | The games' own notice boards, HoYoverse | None stated, texts by COGNOSPHERE | Excerpts without images, as test fixtures |
 | Characters and other artwork in the README's screenshots | StarRailRes and Enka.Network's API-docs, as above | Game content by COGNOSPHERE | `docs/images/` |
 
@@ -62,6 +66,7 @@ Your server downloads everything else directly from these sources.
 - [Abril Fatface](https://github.com/googlefonts/abril), Copyright 2011 TypeTogether, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Sansita Swashed](https://github.com/Omnibus-Type/Sansita-Swashed), Copyright 2020 The Sansita Swashed Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Big Shoulders](https://github.com/xotypeco/big_shoulders), Copyright 2019 The Big Shoulders Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
+- [Jersey 10](https://github.com/scfried/soft-type-jersey), Copyright 2023 The Soft Type Project Authors, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 - [Skranji](https://fonts.google.com/specimen/Skranji), Copyright (c) 2012 by Font Diner, Inc DBA Neapolitan, SIL Open Font License 1.1, packaged by [Fontsource](https://fontsource.org)
 
 ## In the server image

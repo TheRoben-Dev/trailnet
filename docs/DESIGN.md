@@ -33,6 +33,7 @@ in the rest of this guide. A theme changes the feel and never the layout, so a p
 | Grand Theft Auto V | The money from a bank job | Banknotes engraved in green for what matters now, guilloche lines, a gold paper strap for the main button. Abril Fatface, in its one weight. |
 | ARK: Survival Ascended | A hide pack with a specimen implant in it | Red leather lashed with rope for what matters now, sewn hide, bone for keys and menus, flint badges, rings of beads, rows of cuts behind. Cyan is only for the implant and for progress. Skranji. |
 | Destiny 2 | The seal a Guardian earns | Heavy brass shields struck with rays for what matters now, a ruled double line after headings, square keys, progress in pips, slate behind with one large rayed ring. Big Shoulders in capitals. |
+| Stardew Valley | The notice board outside Pierre's | Brown planks, notes of torn paper, a pin through what matters now, wooden slots that turn orange once they're filled, frames and pictures in square dots. Jersey 10. |
 
 To make one:
 

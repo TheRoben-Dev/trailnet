@@ -1,0 +1,31 @@
+# The story of the valley, as points. The game has no missions in a fixed order, so a point is something that opens a new place or person.
+# Ids never change once released: a profile's ticks use them. Titles don't say what waits there.
+kinds: { main: The valley, side: Off the road }
+chapters:
+  - id: valley
+    title: The valley
+    kind: main
+    quests:
+      - { id: s01, title: Move to the valley }
+      - { id: s02, title: "Visit the wizard in the forest", after: [s01] }
+      - { id: s03, title: Get the bus running again, after: [s02] }
+      - { id: s04, title: Reach the bottom of the mines, after: [s01] }
+      - { id: s05, title: "Finish the community center, or Joja's list", after: [s03] }
+      - { id: s06, title: See the third year begin, after: [s01] }
+  - id: sea
+    title: Across the sea
+    kind: main
+    quests:
+      - { id: s07, title: "Repair the boat behind Willy's shop, and set sail", after: [s05] }
+      - { id: s08, title: Reach the highest place there, after: [s07] }
+      - { id: s09, title: Open the locked room there, after: [s07] }
+      - { id: s10, title: Reach perfection, after: [s09] }
+  - id: off
+    title: Off the road
+    kind: side
+    quests:
+      - { id: w01, title: "Get a rusty key from Gunther", after: [s01] }
+      - { id: w02, title: Go 100 levels down in the desert, after: [s03] }
+      - { id: w03, title: "Bring the wizard what was lost", after: [s05, w01] }
+      - { id: w04, title: Open the cave for masters, after: [s01] }
+      - { id: w05, title: Clear the rocks on the first floor of the mines, after: [s01] }

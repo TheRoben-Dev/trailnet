@@ -40,4 +40,4 @@ mypy_path = "../server"
 [tool.pytest.ini_options]
 testpaths = ["tests", "../games/hsr/server/tests", "../games/zzz/server/tests", "../games/rdr2/server/tests", "../games/fortnite/server/tests",
   "../games/warframe/server/tests", "../games/nms/server/tests", "../games/gtavi/server/tests", "../games/ark/server/tests", "../games/gtav/server/tests",
-  "../games/destiny2/server/tests"]
+  "../games/destiny2/server/tests", "../games/stardew/server/tests"]

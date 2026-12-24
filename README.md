@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Know what to fix, what to farm and what your odds are.</b><br>
-  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky, maps and checklists for Grand Theft Auto V and VI, taming, breeding and a nursery for ARK: Survival Ascended, and titles, Exotics and a weapon finder for Destiny 2.<br><br>
+  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky, maps and checklists for Grand Theft Auto V and VI, taming, breeding and a nursery for ARK: Survival Ascended, titles, Exotics and a weapon finder for Destiny 2, and a calendar, collection and bundle tracker for Stardew Valley.<br><br>
   <a href="#install-on-a-server">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#run-it-from-a-clone">Run it from a clone</a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
@@ -84,15 +84,17 @@ up as you play.
   side by side with stats read from the game, and every guardian and artifact.
 - **Destiny 2:** what's left for every title, where each Exotic and catalyst comes from, which weapons can roll the perks you want, and the week's raids and
   dungeons, filled in from your Bungie Name with a free key.
+- **Stardew Valley:** what's worth doing today, where everything you still miss comes from, bundles, birthdays and gifts, and which crops still ripen in time.
+  Your save fills it all in.
 - **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2, Grand Theft Auto V,
-  Warframe, No Man's Sky, ARK: Survival Ascended and Destiny 2. Tick the others by hand. The ones you haven't reached stay hidden.
+  Warframe, No Man's Sky, ARK: Survival Ascended, Destiny 2 and Stardew Valley. Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
 - **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play. For Star Rail and Zenless also the developers' short
   films, which load from YouTube only when you press play.
 - **Accounts:** an admin adds the others, and everyone opens only their own profile.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
-> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games, Digital Extremes, Hello Games, Studio Wildcard or Bungie. The game names and the
+> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games, Digital Extremes, Hello Games, Studio Wildcard, Bungie or ConcernedApe. The game names and the
 > artwork in the screenshots belong to their owners. TrailNet never suggests spending money.
 
 ## Install on a server
