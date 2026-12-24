@@ -7,6 +7,7 @@ import { dayName, harvest, type Yield } from "./calc";
 import { count, Empty, Pixels, source, title } from "./parts";
 import { thingTo } from "./todos";
 import { SEASONS, type Game, type Season, type View } from "./types";
+import { forSale } from "./view";
 
 const SOIL = "now/soil", TILLER = "now/tiller", AGRI = "now/agri";
 const SOILS: [string, number][] = [["Nothing for speed", 0], ["Speed-Gro", 0.1], ["Deluxe Speed-Gro", 0.25]];
@@ -18,9 +19,8 @@ export function CropsPage({ game }: PageProps<View>): JSX.Element {
   const soil = Number(facts[SOIL]) || 0, speed = (SOILS[soil]?.[1] ?? 0) + (facts[AGRI] === true ? 0.1 : 0), more = facts[TILLER] === true ? 1.1 : 1;
   const inSeason = view.crops.filter((c) => c.seasons.includes(now.season)), found = inSeason.map((c) => harvest(c, now, speed, more)).filter((y): y is Yield => y !== null).sort((a, b) => b.gold - a.gold);
   const late = inSeason.filter((c) => !found.some((y) => y.crop.id === c.id));
-  // Seeds from a festival are only there on its day, and some are in no shop at all. Those stand apart, so the advice is one the player can follow.
-  const inShop = (y: Yield): boolean => y.crop.seed !== null && (!y.crop.shop.includes("Festival") || view.festivals.some((f) => f.name === y.crop.shop && f.season === now.season && f.from === now.day));
-  const shops = found.filter(inShop), rare = found.filter((y) => !inShop(y)), best = shops[0];
+  // Seeds the player can't buy today stand apart, so the advice is one they can follow.
+  const shops = found.filter((y) => forSale(view, y.crop, now)), rare = found.filter((y) => !shops.includes(y)), best = shops[0];
   if (!view.ready) return <Empty name="Crops" />;
   return (
     <section>
@@ -48,6 +48,6 @@ function Table({ game, season, label, yields }: { game: Game; season: Season; la
   return (
     <div class="scroll-x" tabIndex={0} role="region" aria-label={label}><table class="sdv-crops">
       <thead><tr><th scope="col">Crop</th><th scope="col">Earns</th><th scope="col">Ripe on</th><th scope="col">Harvests</th><th scope="col">Seed</th></tr></thead>
-      <tbody>{yields.map(({ crop: c, gold, ripe, harvests }) => { const thing = game.view.named(c.name); return <tr key={c.id}><th scope="row"><Pixels game={game} image={c.image} name={c.name} />{thing ? <A to={thingTo(thing)}>{c.name}</A> : c.name}</th><td class="num"><strong>{count(gold)} g</strong></td><td>{dayName(season, ripe)}</td><td class="num">{harvests}</td><td>{c.seed === null ? "Found, not sold" : `${count(c.seed)} g, ${c.shop}`}</td></tr>; })}</tbody></table></div>
+      <tbody>{yields.map(({ crop: c, gold, ripe, harvests }) => { const thing = game.view.named(c.name); return <tr key={c.id}><th scope="row"><Pixels game={game} image={c.image} name={c.name} />{thing ? <A to={thingTo(thing)}>{c.name}</A> : c.name}</th><td class="num"><strong>{count(gold)} g</strong></td><td>{dayName(season, ripe)}</td><td class="num">{harvests}</td><td>{c.seed === null ? "Found, not sold" : `${count(c.seed)} g, ${c.shop}${c.opens ? ` ${c.opens[0]}` : ""}`}</td></tr>; })}</tbody></table></div>
   );
 }

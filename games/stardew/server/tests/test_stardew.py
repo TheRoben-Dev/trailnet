@@ -80,7 +80,7 @@ def test_what_gives_the_island_away_waits(files: dict[str, Any]) -> None:
     # A fish of the sea is open from the start, and only its second home isn't.
     assert "req" not in things["Pufferfish"] and things["Pufferfish"]["where"] == [["Ocean"], ["Ginger Island", "s07"]]
     waiting = {p["name"]: p.get("req") for p in files["valley"]["people"]}
-    assert (waiting["Leo"], waiting["Krobus"], waiting["Haley"]) == ("s07", "w01", None)
+    assert (waiting["Leo"], waiting["Krobus"], waiting["Kent"], waiting["Haley"]) == ("s07", "w01", "s11", None)
 
 
 def test_every_rule_names_a_point_that_exists(files: dict[str, Any]) -> None:
@@ -98,6 +98,10 @@ def test_perfection_adds_up() -> None:
 def test_crops_count_only_what_grows_outdoors_by_the_day(files: dict[str, Any]) -> None:
     crops = {c["name"]: c for c in files["valley"]["crops"]}
     assert (crops["Parsnip"]["days"], crops["Parsnip"]["seed"], crops["Parsnip"]["shop"], crops["Parsnip"]["again"]) == (4, 20, "Pierre's", 0)
+    assert (crops["Garlic"]["opens"], crops["Rhubarb"]["opens"], "opens" in crops["Parsnip"]) == (["from year 2", "s11"], ["once the bus runs", "s03"], False)
+    # The package has a price for it, but Pierre doesn't have it.
+    assert (crops["Broccoli"]["seed"], named(files)["Broccoli"]["where"]) == (None, [["Grown from Broccoli Seeds"]])
+    assert named(files)["Garlic"]["where"] == [["Grown from Garlic Seeds, sold at Pierre's (40 g) or JojaMart (50 g) from year 2"]]
     assert "Tea Leaves" not in crops and all(c["seasons"] for c in crops.values())
 
 

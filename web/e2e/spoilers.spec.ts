@@ -346,7 +346,7 @@ for (const [name, facts, open] of [["new", {}, []], ["midway", finished(destiny2
   });
 }
 
-const STARDEW = ["Sandy", "Krobus", "Ginger Island", "Leo", "Mini-Forge", "Hopper"], EVERYTHING = finished(stardew.progress, ...stardew.progress.points.map((p) => p.id));
+const STARDEW = ["Sandy", "Kent", "Krobus", "Ginger Island", "Leo", "Mini-Forge", "Hopper"], EVERYTHING = finished(stardew.progress, ...stardew.progress.points.map((p) => p.id));
 for (const [name, facts, open] of [["new", {}, []], ["midway", finished(stardew.progress, "s03"), STARDEW.slice(0, 1)], ["finished", EVERYTHING, STARDEW]] as [string, Facts, string[]][]) {
   test(`${name} profile: no hidden Stardew Valley names`, async ({ context, request }) => {
     test.setTimeout(90_000);

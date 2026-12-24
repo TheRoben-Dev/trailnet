@@ -37,7 +37,7 @@ stardrops:
   CF_Fish: { name: From Willy, about: In the mail after you've caught every fish }
   museumComplete: { name: From Gunther, about: For a complete museum }
 # People the player may not have met yet.
-people: { Sandy: s03, Dwarf: w05, Krobus: w01, Leo: s07 }
+people: { Sandy: s03, Dwarf: w05, Krobus: w01, Leo: s07, Kent: s11 }
 # Where recipes come from that the package only calls "Special" and doesn't list in a shop or an order either.
 recipes:
   Ancient Seeds: From Gunther for an Ancient Seed

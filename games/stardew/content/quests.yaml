@@ -11,7 +11,8 @@ chapters:
       - { id: s03, title: Get the bus running again, after: [s02] }
       - { id: s04, title: Reach the bottom of the mines, after: [s01] }
       - { id: s05, title: "Finish the community center, or Joja's list", after: [s03] }
-      - { id: s06, title: See the third year begin, after: [s01] }
+      - { id: s11, title: See the second year begin, after: [s01] }
+      - { id: s06, title: See the third year begin, after: [s11] }
   - id: sea
     title: Across the sea
     kind: main

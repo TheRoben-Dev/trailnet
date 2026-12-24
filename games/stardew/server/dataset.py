@@ -87,6 +87,16 @@ def places(where: str) -> list[str]:
     return [p for p in re.split(r"[,;] (?![^()]*\))", where.strip()) if p]
 
 
+def seed_shops(files: Data, crop: Data) -> list[Data]:
+    """Who sells a crop's seeds. The package also gives Pierre's price for a few seeds that aren't among his goods, and those are only found."""
+    stock = {str(i["id"]) for i in files["pierre-shop"]}
+    return [b for b in crop.get("seedBuyPrices") or [] if b["place"] not in ("Pierre's", "JojaMart") or str(crop["seedId"]) in stock]
+
+
+def second_year(files: Data, crop: Data) -> bool:
+    return any(str(i["id"]) == str(crop["seedId"]) and i.get("availability") == "Year 2+" for i in files["pierre-shop"])
+
+
 def everything(files: Data) -> dict[str, Data]:
     """What the collections count, by the game's own number. Shops come nowhere in here: they reuse numbers for other things."""
     out: dict[str, Data] = {}
@@ -98,8 +108,9 @@ def everything(files: Data) -> dict[str, Data]:
             **{k: v for k, v in more.items() if v}})
 
     for c in files["crops"]:
-        shops = [f"{b['place']} ({b['price']:,} g)" for b in c.get("seedBuyPrices") or []]
-        add({**c, "sellPrice": c.get("cropSellPrice")}, c["category"], [f"Grown from {c['seedName']}{', sold at ' + listed(shops) if shops else ''}"],
+        shops = [f"{b['place']} ({b['price']:,} g)" for b in seed_shops(files, c)]
+        later = " from year 2" if shops and second_year(files, c) else ""
+        add({**c, "sellPrice": c.get("cropSellPrice")}, c["category"], [f"Grown from {c['seedName']}{', sold at ' + listed(shops) + later if shops else ''}"],
             seasons=seasons(c["seasons"]))
     for f in files["forageables"]:
         add(f, "forage", places(f.get("locations") or ""), seasons=seasons(f.get("seasons")))
@@ -233,16 +244,19 @@ def remixed(files: Data) -> Data:
 def crops(files: Data, terms: Terms) -> list[Data]:
     out = []
     for c in files["crops"]:
-        prices = sorted((b["price"], b["place"]) for b in c.get("seedBuyPrices") or [] if b["place"] != "Traveling Cart")
+        prices = sorted((b["price"], b["place"]) for b in seed_shops(files, c) if b["place"] != "Traveling Cart")
         req = terms.req(c["name"], c["seedName"])
         # Tea grows on a bush that only bears in the last week of a season, so counting days doesn't work for it.
         if not seasons(c["seasons"]) or not c.get("cropSellPrice") or c["name"] == "Tea Leaves":
             continue
+        # What has to happen before the shop sells it, for advice the player can follow.
+        opens = ["from year 2", "s11"] if second_year(files, c) else ["once the bus runs", "s03"] if prices and prices[0][1] == "Oasis" else None
         out.append({
             "id": short("crop", c["id"]), "code": c["id"], "name": c["name"], "image": picture(c["image"]),
             "seasons": seasons(c["seasons"]), "days": c["growDays"],
             "again": c["regrowDays"] or 0, "price": c["cropSellPrice"], "harvest": (c.get("harvestQuantity") or {}).get("min") or 1,
             "seed": prices[0][0] if prices else None, "shop": prices[0][1] if prices else "", "trellis": bool(c.get("trellis")),
+            **({} if opens is None else {"opens": opens}),
             **({} if req is None else {"req": req}),
         })
     return out

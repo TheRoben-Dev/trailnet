@@ -18,7 +18,7 @@ export interface RawPerson {
 export interface RawBundle { id: string; name: string; room: string; gold: number; items: [string, number, string][]; need: number; reward: string; req?: Req }
 export interface Crop {
   id: string; code: string; name: string; image: string; seasons: Season[]; /** From seed to harvest. */ days: number; /** Days until it bears again, or 0. */ again: number;
-  price: number; harvest: number; seed: number | null; shop: string; trellis: boolean; req?: Req;
+  price: number; harvest: number; seed: number | null; shop: string; trellis: boolean; /** What has to happen before the shop sells the seeds. The view leaves it out once it has. */ opens?: Gated; req?: Req;
 }
 interface RawHunt { id: string; name: string; goal: number; reward: string; kills: string[]; where: string; req?: Req }
 interface RawPart { id: string; name: string; about: string; weight: number; goal?: number; req?: Req }

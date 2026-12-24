@@ -1,6 +1,6 @@
 import { dayName, harvest, nextSeason } from "./calc";
 import type { Season, Thing, View } from "./types";
-import { birthdays } from "./view";
+import { birthdays, forSale } from "./view";
 
 export const thingTo = (t: Thing): string => `/stardew/collection/${t.id}`;
 /** "6:00 AM – 7:00 PM" as people say it. */
@@ -21,7 +21,7 @@ export function todos(view: View): Todo[] {
   }
   for (const b of view.rooms.flatMap((r) => r.bundles).filter((x) => !x.done)) {
     for (const s of b.slots.filter((x) => !x.got && x.thing && x.thing.kind !== "fruit" || view.crops.some((c) => !x.got && c.name === x.name))) {
-      const t = s.thing!, crop = view.crops.find((c) => c.name === s.name), grown = crop && !crop.seasons.includes(next) ? harvest(crop, now, 0, 1) : null, many = s.count > 1 ? `${s.count} ` : "";
+      const t = s.thing!, crop = view.crops.find((c) => c.name === s.name), grown = crop && forSale(view, crop, now) && !crop.seasons.includes(next) ? harvest(crop, now, 0, 1) : null, many = s.count > 1 ? `${s.count} ` : "";
       if (grown) add({ key: t.id, image: t.image, title: `Plant ${s.name.toLowerCase()} by ${dayName(now.season, grown.lastDay)}`, text: `Ripe on ${dayName(now.season, grown.ripe)} if you plant it today. The ${b.name} bundle needs ${many || "one"}`.trim(), to: thingTo(t) });
       else if (!crop && leaving(t.seasons)) add({ key: t.id, image: t.image, title: `${t.group === "fish" ? "Catch" : "Find"}: ${many}${s.name}`, text: `${[t.where.slice(0, 3).join(", "), ...bite(t)].join(" · ")}. For the ${b.name} bundle`, to: thingTo(t) });
     }
