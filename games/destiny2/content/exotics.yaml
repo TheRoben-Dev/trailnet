@@ -1,0 +1,11 @@
+# The Exotics page: its groups, and catalysts that the game names differently from their weapon.
+groups:
+  - { id: kinetic, name: Kinetic }
+  - { id: energy, name: Energy }
+  - { id: power, name: Power }
+  - { id: titan, name: Titan }
+  - { id: hunter, name: Hunter }
+  - { id: warlock, name: Warlock }
+catalysts: { "3787307395": Vexcalibur }
+# The game puts a rule where a weapon's source should be.
+unknown: ["Random Perks: This item cannot be reacquired from Collections."]

@@ -1,0 +1,14 @@
+# What each release brought, in a few words of our own, for the feed on the start page. Steam gives the title and date by itself, and `match` is a word in the
+# post's title. A post that isn't here is shown with its title alone. Newest first.
+- match: Community Update – October 2026
+  title: Old campaigns are coming back
+  added: ["Bungie is bringing back what left the game, from the Red War to Forsaken", "It takes about a year of work, so nothing changes in the game yet"]
+- match: Monument of Triumph is Live
+  title: Monument of Triumph
+  added: [The Director is back, "Sparrow Racing League, Distortions and Heavy Metal", "25 new Exotic catalysts, and more room in the vault", "The last big update for now"]
+- match: Equilibrium Dungeon
+  title: Equilibrium
+  added: ["A new dungeon, aboard a warship"]
+- match: "Destiny 2: Renegades"
+  title: Renegades
+  added: [A new campaign, "The Lawless Frontier, with jobs for its crime syndicates", New abilities for those jobs]

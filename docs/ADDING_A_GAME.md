@@ -89,7 +89,7 @@ group, a double id or an unknown progress point.
   for the web half. Has to work with no synced data at all.
 - `account(client, id)`: looks up a public account. The core adds caching, one request at a time, and back-off. Raise `AccountError`
   for answers the player should see. If the service wants a key, set `account_key=True`: the player enters it once in the app, the server keeps it, and
-  `account(client, id, key)` gets it. Raise `bad_key` when it's refused. A key never goes in the repository.
+  `account(client, id, key)` gets it, and so does `live(client, key)`. Raise `bad_key` when it's refused. A key never goes in the repository.
 - `live(client)`: what changes within minutes, such as missions that end. The app asks `/api/games/<id>/live` when somebody looks, and the core keeps
   the answer for its `ttl`, at least a minute. Return ids and times, and let `view` add the names, because a name can be a spoiler.
 - `assets(sources)`: image names and where to download them. Use neutral ids as names, never titles. With `prune=True`, pictures that

@@ -92,7 +92,8 @@ class Reminder:
 class ServerModule:
     """`build` turns synced sources and repo content into the JSON files the web module reads.
 
-    With `account_key`, the lookup service wants a key of its own. The player enters it once in the app, and `account` gets it as `key`.
+    With `account_key`, the lookup service wants a key of its own. The player enters it once in the app, and `account` and
+    `live` get it as `key`.
     `live` is for what changes within minutes, such as missions that end. It's asked when somebody looks, and the core keeps the answer for its `ttl`.
     `prune` is for images that keep changing, such as a shop's: those no longer named are deleted after two weeks."""
 
@@ -101,7 +102,7 @@ class ServerModule:
     account: Callable[..., Awaitable[AccountResult]] | None = None
     account_id: str = r"[0-9]{1,20}"
     account_key: bool = False
-    live: Callable[[httpx.AsyncClient], Awaitable[AccountResult]] | None = None
+    live: Callable[..., Awaitable[AccountResult]] | None = None
     assets: Callable[[dict[str, Any]], dict[str, str]] | None = None
     prune: bool = False
     reminders: Callable[[dict[str, Any], Player], list[Reminder]] | None = None
