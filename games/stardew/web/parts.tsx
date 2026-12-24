@@ -12,7 +12,7 @@ export const title = (text: string): string => (text[0]?.toUpperCase() ?? "") + 
 /** A picture in the game's own square dots. */
 export function Pixels({ game, image, name = "", large = false }: { game: Game; image: string; name?: string; large?: boolean }): JSX.Element {
   const [missing, miss] = useState(false);
-  return missing || !image ? <span class={`sdv-pic none ${large ? "hero-art" : ""}`} data-letter={name[0] ?? "?"} />
+  return missing || !image ? <span class={`sdv-pic none ${large ? "hero-art" : ""}`} aria-hidden="true" data-letter={name[0] ?? "?"} />
     : <img class={`sdv-pic ${large ? "hero-art" : ""}`} {...(large ? {} : { "data-morph": "" })} src={game.asset(image)} alt="" loading="lazy" width="48" height="48" onError={() => miss(true)} />;
 }
 
