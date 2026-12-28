@@ -516,8 +516,11 @@ test("news: the calendar, one hidden part revealed, and offline", async ({ conte
 
 test("lore: an official video asks nothing of YouTube before play, and then says only which site it's on", async ({ context, request, baseURL }) => {
   const asked: { url: string; referer: string | undefined }[] = [];
+  let reply = (): void => {};
+  const answer = new Promise<void>((done) => { reply = done; });
   await context.route(/youtube|ytimg|google/, async (route) => {
     asked.push({ url: route.request().url(), referer: (await route.request().allHeaders()).referer });
+    await answer;
     await route.fulfill({ contentType: "text/html", body: "<p>The film plays</p>" });
   });
   const page = await openAs(context, await profile(request, "Viewer"), "/lanternfall/lore");
@@ -532,7 +535,12 @@ test("lore: an official video asks nothing of YouTube before play, and then says
   await expect(play).toBeEnabled();
   expect(asked).toEqual([]);
   await play.click();
+  // Until YouTube answers, its frame is see-through and the sign behind it can be seen. A white box would say nothing.
+  await expect(page.getByRole("status").filter({ hasText: "Loading the video…" })).toBeVisible();
+  expect(await page.locator(".film iframe").evaluate((frame) => getComputedStyle(frame).colorScheme)).toBe("light");
+  reply();
   await expect(page.frameLocator(".film iframe").getByText("The film plays")).toBeVisible();
+  await expect(page.locator(".film-loading")).toHaveCount(0);
   expect(asked).toEqual([{ url: expect.stringMatching(/^https:\/\/www\.youtube-nocookie\.com\/embed\/lampfilm-01\?/) as unknown as string, referer: `${new URL(baseURL!).origin}/` }]);
   // A story still ahead has no player either.
   await visit(page, "/lanternfall/lore/lore-003");

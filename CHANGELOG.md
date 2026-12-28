@@ -6,6 +6,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 - Star Rail's pages have a moving background: planets and moons travel slowly along the gold orbits. It rests when you scroll past it, and stands still if your
   device is set to reduce motion.
+- A video shows that it's loading, on a dark screen, instead of a white box while YouTube takes its time.
 
 ## 0.13.0 (2026-12-24)
 

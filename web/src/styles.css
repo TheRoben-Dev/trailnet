@@ -309,10 +309,14 @@
     .redacted { font-size: 1.0625rem; line-height: 1.55; }
   }
   .film { margin: 1rem 0 1.6rem; figcaption { font-size: 1rem; margin-top: .7rem; } }
-  .film-screen { aspect-ratio: 16 / 9; overflow: clip; border: 1px solid var(--line-strong); border-radius: var(--round); background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--accent) 26%, var(--bg)), var(--bg) 75%);
+  .film-screen { position: relative; aspect-ratio: 16 / 9; overflow: clip; border: 1px solid var(--line-strong); border-radius: var(--round); background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--accent) 26%, var(--bg)), var(--bg) 75%);
     > :is(iframe, button) { display: block; width: 100%; height: 100%; border: 0; border-radius: 0; }
     > button { display: grid; place-content: center; justify-items: center; gap: .8rem; padding: 0; background: none; box-shadow: none; font-weight: 600; &:hover:not(:disabled) .film-play { scale: 1.06; } }
   }
+  /* A page in another colour scheme than its frame gets a white ground. In the same one it's see-through until it has drawn something. */
+  .film-screen > iframe { position: relative; color-scheme: light; }
+  .film-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; margin: 0; font: 600 1rem var(--head); }
+  .film-spin { width: 3.4rem; height: 3.4rem; border-radius: 50%; border: .3rem solid color-mix(in oklab, var(--accent) 28%, transparent); border-top-color: var(--accent); }
   .film-play { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: scale .2s; svg { width: 2.6rem; fill: currentColor; } :disabled > & { filter: grayscale(1); } }
   .to-center { text-align: center; }
   .to-right { text-align: right; }
@@ -376,6 +380,7 @@
   .notice { transition: opacity .3s, translate .4s var(--spring); }
   .ring { transition: --p 1.1s cubic-bezier(.2, .8, .2, 1); }
 
+  .film-spin { animation: spin 1.1s linear infinite; }
   .scene i { animation: drift 38s ease-in-out infinite alternate; &:nth-child(2) { --x: -9%; --y: 5%; animation-duration: 47s; } &:nth-child(3) { --x: -11%; --y: 7%; animation-duration: 56s; } &:nth-child(4) { --x: 8%; --y: -6%; animation-duration: 64s; } }
   .scene[data-away] * { animation-play-state: paused; }
   @view-transition { navigation: none; }
@@ -386,6 +391,7 @@
   .tabs:not(.sub) { view-transition-name: tabs; } .top { view-transition-name: top; } .scene { view-transition-name: scene; }
 }
 .hero-art { view-transition-name: art; }
+@keyframes spin { to { rotate: 1turn; } }
 @keyframes drift { to { translate: var(--x, 10%) var(--y, 6%); scale: 1.12; } }
 @keyframes orbit { to { rotate: calc(var(--at) + 360deg); } }
 @keyframes leave { to { opacity: 0; } }
