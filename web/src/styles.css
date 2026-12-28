@@ -183,6 +183,12 @@
 
 @layer pages {
   body { overflow-x: clip; }
+  .waves { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none;
+    /* The picture is light on black, so it only ever adds light to what's behind. */
+    mix-blend-mode: screen;
+    /* Words that stand on the page itself keep a dark edge, so no particle touches a letter. */
+    ~ .top .brand, ~ .top .sync, ~ main :is(.hero, .shelf-top > p, .games-more > summary), ~ main > section > h2, ~ .foot { text-shadow: 0 0 .2em var(--bg), 0 0 .45em var(--bg), 0 0 .9em var(--bg); }
+    ~ main .shelf-top button { background: color-mix(in oklab, var(--bg) 82%, transparent); } }
   .shell { position: relative; max-width: 78rem; margin: 0 auto; padding: 0 max(1rem, env(safe-area-inset-right)) calc(var(--dock) + 2.5rem) max(1rem, env(safe-area-inset-left)); }
 
   /* Colour without shapes behind the top of every page: wide fields that melt into each other. Their hues follow the time of day. */

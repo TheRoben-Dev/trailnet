@@ -4,6 +4,7 @@ import { useApp, type Hit, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A, navigate, usePath } from "../core/router";
 import { Scene } from "../core/scene";
+import { Waves } from "../core/waves";
 import { Notice } from "../core/ui";
 import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
@@ -57,6 +58,7 @@ export function Shell(): JSX.Element {
     <div class="shell">
       <a class="skip" href="#main">Skip to content</a>
       <Scene />
+      {path === "/" && !out && <Waves />}
       <header class="top">
         <A to="/" class="brand"><img src="/logo.svg" alt="" width="32" height="40" />TrailNet</A>
         {!out && <><button type="button" class="search-open" onClick={() => setSearching(true)}>

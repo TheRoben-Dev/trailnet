@@ -685,6 +685,25 @@ test("start page: a daily is ticked off on every device until it starts over", a
   for (const x of [page, other, tomorrow]) await x.context().close();
 });
 
+test("start page: the waves move, stand still with reduced motion, and stay off the other pages", async ({ browser, request }) => {
+  const p = await profile(request, "Waves");
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 500 }, reducedMotion }), page = await openAs(context, p);
+    // Only the canvas, since the light behind it moves too.
+    await page.addStyleTag({ content: ".shell > :not(.waves) { visibility: hidden }" });
+    await expect(page.locator(".waves")).toHaveCount(1);
+    await page.waitForTimeout(500);
+    const before = await page.screenshot();
+    await page.waitForTimeout(700);
+    const after = await page.screenshot();
+    expect(before.length, "something is drawn").toBeGreaterThan(20_000);
+    expect(after.equals(before)).toBe(reducedMotion === "reduce");
+    await visit(page, "/lanternfall");
+    await expect(page.locator(".waves")).toHaveCount(0);
+    await context.close();
+  }
+});
+
 test("start page: a hidden game leaves the page, and waits under More games", async ({ browser, request }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), page = await openAs(context, await profile(request, "Hides"));
   const main = page.locator("main"), more = page.locator(".games-more");

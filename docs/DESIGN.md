@@ -55,6 +55,8 @@ To make one:
 
 It answers "what's going on in my games", in TrailNet's own look. From the top: what to do today, the games, what's coming up, the feed, something to read, achievements.
 
+- **Veils of fine particles** drift behind it like cloth in a slow current (`web/src/core/waves.tsx`), in the colours of the light and so of the time of day. They're abundant on purpose, and only here:
+  no other page has them. Roben turned down a first version whose particles ran along visible lines: nothing may follow a path, twinkle or hurry. Words that stand on the page itself get a dark edge, everything else stands on a panel. With reduced motion they stand still.
 - **Today** is what to do now across the games. Dailies and weeklies can be ticked off, and clear themselves when they start over. They come from the
   pinned games, or without pins from those with progress. What's the player's own, such as an egg or a wish, comes from every game that's shown. What was
   ticked goes last on the next visit, never while somebody is ticking.
