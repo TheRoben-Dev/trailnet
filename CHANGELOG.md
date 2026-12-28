@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Game data: when a source is briefly overloaded or broken, the sync tries again before it reports a problem.
+
 ## 0.13.0 (2026-12-24)
 
 - Stardew Valley, with a calendar of birthdays, festivals and what to do before the season ends, and the fish that bite today.

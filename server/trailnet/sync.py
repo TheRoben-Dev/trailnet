@@ -16,6 +16,7 @@ import logging
 import shutil
 import time
 from collections.abc import Callable
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -35,10 +36,52 @@ TEXTS = "texts"  # The game's own lore texts. They are large and rarely change, 
 KEEP_VERSIONS = 3
 MAX_ASSET = 8_000_000
 KEEP_ASSETS = 14 * 86400
+PASSING = {429, 500, 502, 503, 504}  # Often gone a moment later.
+WAITS = (2.0, 8.0, 20.0)  # Seconds before each new try, unless the service names its own.
+PATIENCE = 90.0  # Seconds spent waiting for one host in a whole sync. The host tool stops a sync after 15 minutes.
 
 
 def published_root(data: Path) -> Path:
     return data / "published" / f"v{FORMAT}"
+
+
+class Patient(httpx.BaseTransport):
+    """Asks again when a service is briefly overloaded or broken. When it wants a longer wait than there is patience
+    for, its answer stands, and the next sync tries again."""
+
+    def __init__(self, inner: httpx.BaseTransport, sleep: Callable[[float], None] = time.sleep):
+        self.inner, self.sleep = inner, sleep
+        self.left: dict[str, float] = {}
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        for usual in WAITS:
+            response = self.inner.handle_request(request)
+            if response.status_code not in PASSING or request.method not in {"GET", "HEAD"}:
+                return response
+            wait, left = max(usual, asked_wait(response)), self.left.get(host, PATIENCE)
+            if wait > left:
+                log.warning("%s answered %s and needs %.0f s, not waiting", host, response.status_code, wait)
+                return response
+            response.close()
+            self.left[host] = left - wait
+            log.info("%s answered %s, trying again in %.0f s", host, response.status_code, wait)
+            self.sleep(wait)
+        return self.inner.handle_request(request)
+
+    def close(self) -> None:
+        self.inner.close()
+
+
+def asked_wait(response: httpx.Response) -> float:
+    """Seconds from Retry-After, which holds a number or a date. 0 without a usable one."""
+    value = response.headers.get("retry-after", "").strip()
+    if value.isdecimal():
+        return float(value)
+    try:
+        return max(0.0, parsedate_to_datetime(value).timestamp() - time.time())
+    except ValueError:
+        return 0.0
 
 
 def http_client(config: Config) -> httpx.Client:
@@ -46,7 +89,7 @@ def http_client(config: Config) -> httpx.Client:
         headers={"User-Agent": config.user_agent},
         timeout=httpx.Timeout(60, connect=15),
         follow_redirects=True,
-        transport=httpx.HTTPTransport(retries=2),
+        transport=Patient(httpx.HTTPTransport(retries=2)),
     )
 
 
