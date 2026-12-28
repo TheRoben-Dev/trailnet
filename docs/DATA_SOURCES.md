@@ -92,8 +92,9 @@ configuration tables is the project StarRailRes itself is built from.
   TrailNet shows the elements at least half of the enemies there share, and says so.
 - **Dates:** each region changes at 04:00 on its own server, so TrailNet shows days and no times. A cycle that hasn't started
   isn't published, even if the tables have it.
-- **Limits:** GitLab answers 429 when files are read too fast, with an hour's wait. The adapter pauses between files, and
-  fetches only after the tables changed. `StageConfig` is 26 MB.
+- **Limits:** GitLab answers 429 when files are read too fast, with an hour's wait. That is longer than a sync waits, so it
+  stays an error until the next one. The adapter pauses between files, and fetches only after the tables changed.
+  `StageConfig` is 26 MB.
 - **Left out:** Anomaly Arbitration, calyxes and stagnant shadows. Choosing the weaknesses by hand works for those.
 
 **Upgrades.** A third adapter reads the numbers behind the Upgrades page, checked on 2026-12-23.

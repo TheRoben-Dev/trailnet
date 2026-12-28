@@ -4,6 +4,8 @@ import gzip
 import os
 import time
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +16,7 @@ from trailnet import sync
 from trailnet.config import Config
 from trailnet.files import read_json
 from trailnet.games import Game, Source, load_games
-from trailnet.sync import _prune_assets, publish, published_root, sync_game
+from trailnet.sync import PATIENCE, WAITS, Patient, _prune_assets, publish, published_root, sync_game
 
 
 def published(config: Config, name: str) -> Any:
@@ -51,6 +53,35 @@ def test_bad_data_never_replaces_good_data(config: Config) -> None:
         assert read_json(saved) == {"ok": 1}
         assert sync_game(config, game, client)
         assert read_json(saved) == {"ok": 2}
+
+
+def ask(answers: list[httpx.Response], method: str = "GET", times: int = 1) -> tuple[list[int], list[float]]:
+    waits: list[float] = []
+    with httpx.Client(transport=Patient(httpx.MockTransport(lambda _: answers.pop(0)), waits.append)) as client:
+        return [client.request(method, "https://s.example/x").status_code for _ in range(times)], waits
+
+
+def test_a_passing_error_is_tried_again() -> None:
+    assert ask([httpx.Response(500), httpx.Response(429), httpx.Response(200)]) == ([200], [*WAITS[:2]])
+    assert ask([httpx.Response(503) for _ in range(4)]) == ([503], [*WAITS])
+
+
+def test_a_lasting_error_is_not_tried_again() -> None:
+    assert ask([httpx.Response(404)]) == ([404], [])
+    assert ask([httpx.Response(500)], "POST") == ([500], [])
+
+
+def test_the_wait_a_service_asks_for_is_respected() -> None:
+    assert ask([httpx.Response(429, headers={"Retry-After": "30"}), httpx.Response(200)]) == ([200], [30.0])
+    assert ask([httpx.Response(429, headers={"Retry-After": "3600"})]) == ([429], [])
+    later = format_datetime(datetime.now(UTC) + timedelta(hours=1), usegmt=True)
+    assert ask([httpx.Response(503, headers={"Retry-After": later})]) == ([503], [])
+    assert ask([httpx.Response(429, headers={"Retry-After": "soon"}), httpx.Response(200)]) == ([200], [WAITS[0]])
+
+
+def test_a_service_that_stays_down_does_not_hold_up_the_sync() -> None:
+    codes, waits = ask([httpx.Response(500) for _ in range(80)], times=20)
+    assert codes == [500] * 20 and sum(waits) <= PATIENCE
 
 
 def test_the_data_does_not_wait_for_the_images(config: Config, monkeypatch: pytest.MonkeyPatch) -> None:
