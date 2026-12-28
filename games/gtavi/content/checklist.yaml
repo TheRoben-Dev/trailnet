@@ -1,0 +1,56 @@
+# What the game counts under Pause > Progress > Stats > 100% Completion, which opens after the story. Numbers only, compared on 2026-12-23 in three
+# lists that agree: https://www.powerpyx.com/gta-6-100-completion-checklist/, games.gg and Leonida Log (https://github.com/dividedby/leonida-log).
+# `layers` counts what is ticked on the map, `point` a finished mission. A layer whose markers aren't one to one with the game's count is only linked, as `map`.
+checked: "2026-12-23"
+source: { label: PowerPyx, url: "https://www.powerpyx.com/gta-6-100-completion-checklist/" }
+groups:
+  - id: story
+    name: Missions
+    items:
+      - { id: story, name: Finish the story, goal: 1, point: c5m07, to: progress, note: "Half of the 100%." }
+      - { id: optional, name: Optional tasks, goal: 100, note: "Side missions and errands. Take the number from the game, which counts more of them than TrailNet lists." }
+  - id: crime
+    name: Crime
+    items:
+      - { id: gangs, name: Gang operations, goal: 39, layers: [gangs] }
+      - { id: banks, name: Bank jobs, goal: 22, layers: [banks] }
+      - { id: vaults, name: Bank vaults, goal: 8 }
+      - { id: payday, name: Payday loan stores, goal: 7, layers: [payday] }
+      - { id: smash, name: "Smash ’n’ grabs", goal: 34, layers: [smash] }
+      - { id: stores, name: Stick ups, goal: 50, layers: [stores] }
+      - { id: narcotics, name: "$100,000 of narcotics fenced", goal: 1 }
+      - { id: jewelry, name: "$100,000 of jewelry fenced", goal: 1 }
+      - { id: bills, name: "$250,000 of marked bills laundered", goal: 1 }
+      - { id: hot-cars, name: "$200,000 of vehicles fenced", goal: 1 }
+  - id: collect
+    name: Collectibles
+    items:
+      - { id: flamingos, name: Cocaine flamingos, goal: 100, layers: [flamingos] }
+      - { id: waink, name: WAiNK scans, goal: 100, map: waink }
+      - { id: cards, name: Trading card sets, goal: 15, map: cards }
+      - { id: magazines, name: "Magazines, books and comics", goal: 30, map: magazines }
+      - { id: dives, name: Underwater discoveries, goal: 33, layers: [dives], req: c1m09 }
+      - { id: treasures, name: Sets of sunken treasure, goal: 5, map: treasures, req: c1m10 }
+      - { id: meditation, name: Meditations, goal: 15, map: meditation, req: c1m14 }
+      - { id: playlists, name: Playlists, goal: 2, map: playlists }
+      - { id: styles, name: Styles, goal: 70, note: "Clothes, hair, make-up and tattoos found in the world." }
+  - id: play
+    name: Races and games
+    items:
+      - { id: races, name: Races, goal: 30, map: races }
+      - { id: race-golds, name: Gold in race challenges, goal: 10, map: races }
+      - { id: ranges, name: Gold at shooting ranges, goal: 42, map: ranges }
+      - { id: drones, name: Drone trials, goal: 42, layers: [drones] }
+      - { id: arcade, name: Video games finished, goal: 4, map: arcade }
+      - { id: pool, name: Pool opponents beaten, goal: 5, map: pool }
+      - { id: golf, name: Mini golf courses, goal: 2, map: golf }
+      - { id: hoops, name: Basketball hoops, goal: 90, layers: [hoops] }
+      - { id: stunts, name: Stunts, goal: 300, layers: [jumps, bridges, flights, base], note: "Stunt jumps, bridges, knife flights and BASE jumps together. There are 397." }
+      - { id: challenges, name: Challenges, goal: 70 }
+      - { id: bret, name: Target decks, goal: 15, layers: [bret], req: c2m10 }
+  - id: log
+    name: Seen and used
+    items:
+      - { id: vehicles, name: Vehicles, goal: 200 }
+      - { id: weapons, name: Weapons, goal: 50 }
+      - { id: animals, name: Animals, goal: 100 }

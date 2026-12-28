@@ -7,14 +7,26 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc && tsc -p tsconfig.sw.json",
-    "lint": "cd .. && web/node_modules/.bin/eslint -c web/eslint.config.js --max-warnings 0 web/src web/tests web/e2e games/*/web testing/games/*/web",
+    "lint": "cd .. && web/node_modules/.bin/eslint -c web/eslint.config.js --max-warnings 0 web/src web/tests web/e2e web/screenshots games/*/web testing/games/*/web",
     "test": "vitest run",
     "build:e2e": "TRAILNET_DIST=dist-e2e TRAILNET_GAME_ROOTS=../games,../testing/games vite build",
-    "e2e": "npm run -s build:e2e && playwright test --trace off"
+    "e2e": "npm run -s build:e2e && playwright test --trace off",
+    "screenshots": "npm run -s build && playwright test -c screenshots.config.ts"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.1",
-    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/big-shoulders": "^5.3.1",
+    "@fontsource-variable/el-messiri": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/rokkitt": "^5.3.1",
+    "@fontsource-variable/sansita-swashed": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/abril-fatface": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "@fontsource/skranji": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {

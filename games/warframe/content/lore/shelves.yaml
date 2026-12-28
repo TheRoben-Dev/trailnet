@@ -1,0 +1,8 @@
+# The shelves of the Lore page, in reading order. Everything on them is the game's own text (see ../entries.yaml), which is never in this repository.
+- { id: codex, title: The Origin System, about: "What the Codex knows about its worlds, and who fights over them.", spoilerFree: true }
+- { id: frames, title: Before the Warframes, about: "Four files from the Codex. Nobody signed them.", spoilerFree: true }
+- { id: plains, title: Tales from the Plains, about: "What people tell each other in Cetus once it gets dark.", spoilerFree: true }
+- { id: fortuna, title: The people of Fortuna, about: "Memories that belong to someone, and were sold.", requires: q04 }
+- { id: profit, title: The price of profit, about: "Two men who wanted more, and got it.", spoilerFree: true }
+- { id: king, title: Letters from a small kingdom, about: "Islands that were, and why they went.", requires: q19 }
+- { id: notes, title: The scientist's notes, about: "Pages from somebody who opened a door.", requires: q20 }

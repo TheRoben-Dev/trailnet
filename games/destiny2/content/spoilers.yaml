@@ -1,0 +1,73 @@
+# What gives the story away, and the campaign that has to be finished before TrailNet says it. The points are in story.yaml.
+# The Red War to Forsaken can't be played any more, so whoever finished the next campaign knows them too: it takes all of it for granted.
+# Names of expansions, places, raids, elements and items are open. The game shows them to everyone, in its menus and Collections.
+gates:
+  red: { any: [p1, sk5] }
+  osiris: { any: [p2, sk5] }
+  warmind: { any: [p3, sk5] }
+  forsaken: { any: [p4, sk5] }
+  moon: sk5
+  europa: bl10
+  throne: wq8
+  neptune: lf8
+  heart: fs8
+  kepler: ef14
+  frontier: rn6
+  open: null
+# An item with a text of its own waits for the campaign after its season, because we can't tell how much of the season it gives away.
+seasons: { 1: red, 2: osiris, 3: warmind, 4: forsaken, 5: moon, 6: moon, 7: moon, 8: moon, 9: europa, 10: europa, 11: europa, 12: throne, 13: throne, 14: throne, 15: throne,
+  16: neptune, 17: neptune, 18: neptune, 19: neptune, 20: heart, 21: heart, 22: heart, 23: heart, 24: kepler, 25: kepler, 26: kepler, 27: frontier, 28: frontier }
+# Words in the names and texts of Triumphs, catalysts and lore.
+terms:
+  Uldren: forsaken
+  Fikrul: forsaken
+  Riven: forsaken
+  Dul Incaru: forsaken
+  Black Heart: moon
+  Pyramid: moon
+  Pyramids: moon
+  Clovis Bray: europa
+  Elsie: europa
+  Elsie Bray: europa
+  Elisabeth Bray: europa
+  Exo Stranger: europa
+  Clarity Control: europa
+  Praksis: europa
+  Phylaks: europa
+  Crow: throne
+  Caiatl: throne
+  Lakshmi: throne
+  Lakshmi-2: throne
+  Misraaks: throne
+  Mithrax: throne
+  House Light: throne
+  House of Light: throne
+  Xivu Arath: throne
+  Quria: throne
+  Lucent: throne
+  Lucent Hive: throne
+  Lucent Brood: throne
+  Immaru: throne
+  Fynch: throne
+  Rhulk: throne
+  Lubrae: throne
+  Witness: throne
+  Eido: neptune
+  Nezarec: neptune
+  the Veil: neptune
+  The Veil: neptune
+  Rohan: neptune
+  Osiris's Light: neptune
+  Ahsa: heart
+  Dissenter: heart
+  Dual Destiny: heart
+  Targe: heart
+  Excision: heart
+  Maya Sundaresh: kepler
+  Conductor: kepler
+  Lodi: kepler
+  Kell of Kells: kepler
+  Dredgen Bael: frontier
+  Bael: frontier
+  Barant: frontier
+  Barant Imperium: frontier

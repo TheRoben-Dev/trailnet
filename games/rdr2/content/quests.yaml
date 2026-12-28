@@ -1,0 +1,175 @@
+# Story missions: names and order only. Checked on 2026-12-23 against two lists that were made independently,
+# https://reddead.fandom.com/wiki/Missions_in_Redemption_2 and https://www.gtabase.com/red-dead-redemption-2/missions/.
+# The game lets you do some of these in another order, and sources differ on whether the first ones of Chapter 6 belong to Chapter 5.
+# TrailNet needs one fixed order to know what is still ahead, and this is it. Ids never change once released: a profile's ticks use them.
+kinds: { main: Story, side: Optional }
+chapters:
+  - id: c1
+    title: "Chapter 1: Colter"
+    missions:
+      - "c1m01 Outlaws from the West"
+      - "c1m02 Enter, Pursued by a Memory"
+      - "c1m03 The Aftermath of Genesis"
+      - "c1m04 Old Friends"
+      - "c1m05 Who the Hell is Leviticus Cornwall?"
+      - "c1m06 Eastward Bound"
+  - id: c2
+    title: "Chapter 2: Horseshoe Overlook"
+    missions:
+      - "c2m01 Polite Society, Valentine Style"
+      - "c2m02 Americans at Rest"
+      - "c2m03 Who is Not without Sin"
+      - "c2m04 Exit Pursued by a Bruised Ego"
+      - "c2m05 The First Shall Be Last"
+      - "c2m06 Paying a Social Call"
+      - "c2m07 A Quiet Time"
+      - "c2m08 Blessed are the Meek?"
+      - "c2m09 Good, Honest, Snake Oil"
+      - "c2m10 We Loved Once and True - I"
+      - "c2m11 We Loved Once and True - II"
+      - "c2m12 The Spines of America"
+      - "c2m13 Pouring Forth Oil - I"
+      - "c2m14 Pouring Forth Oil - II"
+      - "c2m15 Pouring Forth Oil - III"
+      - "c2m16 Pouring Forth Oil - IV"
+      - "c2m17 A Fisher of Men"
+      - "c2m18 An American Pastoral Scene"
+      - "c2m19 The Sheep and the Goats"
+      - "c2m20 A Strange Kindness"
+    side:
+      - { id: s01, title: "Money Lending and Other Sins - I", after: [c2m03] }
+      - { id: s02, title: "Money Lending and Other Sins - II", after: [c2m03, s01] }
+      - { id: s03, title: "Money Lending and Other Sins - III", after: [c2m03, s02] }
+      - { id: s04, title: "We Loved Once and True - III", after: [c2m11] }
+  - id: c3
+    title: "Chapter 3: Clemens Point"
+    missions:
+      - "c3m01 The New South"
+      - "c3m02 Further Questions of Female Suffrage"
+      - "c3m03 American Distillation"
+      - "c3m04 The Course of True Love - I"
+      - "c3m05 The Course of True Love - II"
+      - "c3m06 The Course of True Love - III"
+      - "c3m07 Advertising, the New American Art - I"
+      - "c3m08 Advertising, the New American Art - II"
+      - "c3m09 Horse Flesh for Dinner"
+      - "c3m10 The Fine Joys of Tobacco"
+      - "c3m11 Magicians for Sport"
+      - "c3m12 Friends in Very Low Places"
+      - "c3m13 An Honest Mistake"
+      - "c3m14 Preaching Forgiveness as He Went"
+      - "c3m15 Sodom? Back to Gomorrah"
+      - "c3m16 Blessed are the Peacemakers"
+      - "c3m17 A Short Walk in a Pretty Town"
+      - "c3m18 Blood Feuds, Ancient and Modern"
+      - "c3m19 The Battle of Shady Belle"
+    side:
+      - { id: s05, title: "Money Lending and Other Sins - IV", after: [c3m01, s03] }
+  - id: c4
+    title: "Chapter 4: Saint Denis"
+    missions:
+      - "c4m01 The Joys of Civilization"
+      - "c4m02 Angelo Bronte, a Man of Honor"
+      - "c4m03 Fatherhood and Other Dreams - I"
+      - "c4m04 Fatherhood and Other Dreams - II"
+      - "c4m05 No, No and Thrice, No"
+      - "c4m06 The Gilded Cage"
+      - "c4m07 American Fathers - I"
+      - "c4m08 American Fathers - II"
+      - "c4m09 A Fine Night of Debauchery"
+      - "c4m10 Horsemen, Apocalypses"
+      - "c4m11 Urban Pleasures"
+      - "c4m12 Country Pursuits"
+      - "c4m13 Revenge is a Dish Best Eaten"
+      - "c4m14 Banking, the Old American Art"
+    side:
+      - { id: s06, title: "Money Lending and Other Sins - V", after: [c4m01, s05] }
+      - { id: s07, title: "Help a Brother Out", after: [c4m01] }
+      - { id: s08, title: "Brothers and Sisters, One and All", after: [c4m01, s07] }
+  - id: c5
+    title: "Chapter 5: Guarma"
+    missions:
+      - "c5m01 Welcome to the New World"
+      - "c5m02 Savagery Unleashed"
+      - "c5m03 A Kind and Benevolent Despot"
+      - "c5m04 Hell Hath No Fury"
+      - "c5m05 Paradise Mercifully Departed"
+      - "c5m06 Dear Uncle Tacitus"
+      - "c5m07 Fleeting Joy"
+  - id: c6
+    title: "Chapter 6: Beaver Hollow"
+    missions:
+      - "c6m01 That's Murfree Country"
+      - "c6m02 A Fork in the Road"
+      - "c6m03 Icarus and Friends"
+      - "c6m04 Visiting Hours"
+      - "c6m05 Just a Social Call"
+      - "c6m06 The Course of True Love - IV"
+      - "c6m07 The Course of True Love - V"
+      - "c6m08 The Delights of Van Horn"
+      - "c6m09 The Bridge to Nowhere"
+      - "c6m10 A Rage Unleashed"
+      - "c6m11 Archeology for Beginners"
+      - "c6m12 Honor, Amongst Thieves"
+      - "c6m13 The Fine Art of Conversation"
+      - "c6m14 Goodbye, Dear Friend"
+      - "c6m15 Mrs. Sadie Adler, Widow - I"
+      - "c6m16 Mrs. Sadie Adler, Widow - II"
+      - "c6m17 Favored Sons"
+      - "c6m18 The King's Son"
+      - "c6m19 My Last Boy"
+      - "c6m20 Our Best Selves"
+      - "c6m21 Red Dead Redemption"
+    side:
+      - { id: s09, title: "Money Lending and Other Sins - VI", after: [c6m02, s06] }
+      - { id: s10, title: "Money Lending and Other Sins - VII", after: [c6m02, s09] }
+      - { id: s11, title: "Do Not Seek Absolution - I", after: [c6m05] }
+      - { id: s12, title: "Do Not Seek Absolution - II", after: [c6m05, s11] }
+      - { id: s13, title: "Of Men and Angels - I", after: [c6m05] }
+      - { id: s14, title: "Of Men and Angels - II", after: [c6m05, s13] }
+  - id: e1
+    title: "Epilogue 1: Pronghorn Ranch"
+    missions:
+      - "e1m01 The Wheel"
+      - "e1m02 Simple Pleasures"
+      - "e1m03 Farming, for Beginners"
+      - "e1m04 Fatherhood, for Beginners"
+      - "e1m05 Old Habits"
+      - "e1m06 Jim Milton Rides, Again?"
+      - "e1m07 Fatherhood, for Idiots"
+      - "e1m08 Motherhood"
+      - "e1m09 Gainful Employment"
+      - "e1m10 The Landowning Classes"
+      - "e1m11 Home of the Gentry?"
+  - id: e2
+    title: "Epilogue 2: Beecher's Hope"
+    missions:
+      - "e2m01 Bare Knuckle Friendships"
+      - "e2m02 Home Improvement for Beginners"
+      - "e2m03 An Honest Day's Labors"
+      - "e2m04 The Tool Box"
+      - "e2m05 A New Jerusalem"
+      - "e2m06 A Quick Favor for an Old Friend"
+      - "e2m07 Uncle's Bad Day"
+      - "e2m08 Trying Again"
+      - "e2m09 A Really Big Bastard"
+      - "e2m10 A New Future Imagined"
+      - "e2m11 American Venom"
+# What a Steam achievement proves. `story`: this mission and everything before it are done, in some playthrough. `checklist`: the goal is reached.
+steam:
+  story:
+    achievement1: c1m06
+    achievement2: c1m02
+    achievement3: c2m20
+    achievement4: c3m19
+    achievement5: c4m14
+    achievement6: c5m07
+    achievement7: c6m14
+    achievement8: c6m21
+    achievement9: e2m05
+    achievement10: e2m11
+  checklist:
+    achievement15: tables
+    achievement22: strangers
+    achievement25: graves
+    achievement34: bonding

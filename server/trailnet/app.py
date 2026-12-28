@@ -9,8 +9,10 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 from starlette.applications import Starlette
@@ -21,16 +23,26 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Route
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from . import steam
 from .config import Config
 from .db import MAX_NAME, Store
 from .files import read_json, write_bytes
-from .games import AccountError, Game, load_games
+from .games import AccountError, AccountResult, Game, load_games
+from .push import Gone, PushError, Sender, Target, new_key, valid_target
+from .reminders import Reminders
+from .signin import Account, SignIn, SignInError, Visitor
 from .sync import published_root
 
 log = logging.getLogger("trailnet.app")
 MAX_BODY = 2_000_000
 MAX_CACHED_ACCOUNTS = 200
 ID = re.compile(r"[a-f0-9]{32}")
+STEAM = "~steam"  # Not a possible game id.
+LIVE = "~live"
+COOKIE = "trailnet"
+Lookup = Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]]
+Handler = Callable[[Request], Awaitable[Response]]
+ANYONE, MEMBER, ADMIN = "anyone", "member", "admin"
 IMMUTABLE = "public, max-age=31536000, immutable"
 
 
@@ -74,6 +86,7 @@ class Guard:
                     (
                         b"content-security-policy",
                         b"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                        b"frame-src https://www.youtube-nocookie.com; "
                         b"object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                     ),
                 ]
@@ -104,21 +117,54 @@ async def body(request: Request) -> dict[str, Any]:
 
 
 class Accounts:
-    """Account lookups with a cache that honours the upstream TTL, one request at a time per game."""
+    """Account lookups with a cache that honours the upstream TTL, one request at a time per game. Steam counts as one more
+    game, because its limits cover all of them together."""
 
-    def __init__(self, games: dict[str, Game], user_agent: str):
-        self.games = games
+    def __init__(self, games: dict[str, Game], user_agent: str, key: Callable[[str], str | None] = lambda _: None):
+        self.games, self.key = games, key
         self.client = httpx.AsyncClient(headers={"User-Agent": user_agent}, timeout=20)
         self.cache: dict[tuple[str, str], tuple[float, float, dict[str, Any]]] = {}
         self.failures: dict[tuple[str, str], tuple[float, AccountError]] = {}
         self.blocked: dict[str, float] = {}
-        self.locks = {g: asyncio.Lock() for g in games}
+        self.locks = {g: asyncio.Lock() for g in [*games, *(g + LIVE for g in games), STEAM]}
 
     async def get(self, game: str, account: str) -> dict[str, Any]:
         module = self.games[game].server
         if module.account is None or not re.fullmatch(module.account_id, account):
             raise AccountError("invalid_id", 400)
-        key = (game, account)
+        return await self._lookup(game, account, await self._keyed(game, module.account), account)
+
+    async def _keyed(self, game: str, ask: Callable[..., Awaitable[AccountResult]]) -> Callable[..., Awaitable[AccountResult]]:
+        """The same question with the server's key, for a service that wants one."""
+        if not self.games[game].server.account_key:
+            return ask
+        key = await asyncio.to_thread(self.key, game)
+        if key is None:
+            raise AccountError("no_key", 409)
+        return partial(ask, key=key)
+
+    def forget(self, game: str) -> None:
+        """A new key deserves a new try."""
+        for asked in (game, game + LIVE):
+            self.blocked.pop(asked, None)
+        self.failures = {k: v for k, v in self.failures.items() if k[0] not in {game, game + LIVE}}
+
+    async def steam(self, game: str, who: str) -> dict[str, Any]:
+        apps = self.games[game].steam
+        if not apps or not re.fullmatch(steam.ID, who):
+            raise AccountError("invalid_id", 400)
+        return await self._lookup(STEAM, f"{apps[0]}/{who.lower()}", partial(steam.lookup, apps=apps), who)
+
+    async def live(self, game: str) -> dict[str, Any]:
+        """The same answer for everybody. It has its own lock and back-off, so a limit on accounts doesn't stop it."""
+        ask = self.games[game].server.live
+        if ask is None:
+            raise AccountError("not_found", 404)
+        keyed = await self._keyed(game, ask)
+        return await self._lookup(game + LIVE, "", lambda client, _: keyed(client), "")
+
+    async def _lookup(self, game: str, name: str, ask: Lookup, account: str) -> dict[str, Any]:
+        key = (game, name)
         async with self.locks[game]:
             now = time.time()
             hit = self.cache.get(key)
@@ -132,7 +178,7 @@ class Accounts:
                 code, status = (failed[1].code, failed[1].status) if failed else ("rate_limited", 429)
                 raise AccountError(code, status, int(wait) + 1)
             try:
-                result = await module.account(self.client, account)
+                result = await ask(self.client, account)
             except AccountError as error:
                 pause = error.retry_after or 60
                 self.failures[key] = (now + pause, error)
@@ -167,9 +213,12 @@ def age_hours(stamp: str | None) -> float:
 def create_app(config: Config | None = None) -> Starlette:
     config = config or Config.load()
     store = Store(config.db)
+    signin = SignIn(store)
     games = {g.id: g for g in load_games(config.games)}
-    accounts = Accounts(games, config.user_agent)
+    accounts = Accounts(games, config.user_agent, store.service_key)
     published = published_root(config.data)
+    sender = Sender(store.push_key(new_key), accounts.client)
+    reminders = Reminders(config, store, games, sender)
 
     def data_index() -> dict[str, Any]:
         index: dict[str, Any] = read_json(published / "index.json", {"games": {}, "generatedAt": None})
@@ -227,24 +276,95 @@ def create_app(config: Config | None = None) -> Starlette:
             raise HTTPException(503, "maintenance")
 
     async def profiles(request: Request) -> Response:
+        """With accounts, there is one profile here: your own."""
+        visitor: Visitor = request.state.visitor
         if request.method == "GET":
-            return fresh({"profiles": await asyncio.to_thread(store.profiles)})
+            found = await asyncio.to_thread(store.profiles)
+            admin = visitor.me is not None and visitor.me.admin
+            return fresh({"profiles": [p for p in found if visitor.owns(p["id"])], "accounts": visitor.accounts, "admin": admin})
         value = await body(request)
         name, profile = value.get("name"), value.get("id")
         if not isinstance(name, str) or not 0 < len(name.strip()) <= MAX_NAME:
             return problem("invalid_name", 400)
         if not isinstance(profile, str) or not ID.fullmatch(profile):
             return problem("invalid_id", 400)
+        if not visitor.owns(profile):
+            return problem("forbidden", 403)
         writable()
-        await asyncio.to_thread(store.save_profile, profile, name.strip())
+        if visitor.accounts:
+            await asyncio.to_thread(signin.rename, profile, name)
+        else:
+            await asyncio.to_thread(store.save_profile, profile, name.strip())
         return fresh({"id": profile})
 
     async def delete_profile(request: Request) -> Response:
+        visitor: Visitor = request.state.visitor
+        if not visitor.owns(request.path_params["id"]):
+            return problem("forbidden", 403)
         writable()
-        await asyncio.to_thread(store.delete_profile, request.path_params["id"])
+        await asyncio.to_thread(signin.remove if visitor.accounts else store.delete_profile, request.path_params["id"])
+        return fresh({})
+
+    def signed_in(request: Request, token: str) -> Response:
+        reply = fresh({})
+        # Tailscale Serve ends the TLS and says so in a header. Over plain http, a Secure cookie would never come back.
+        secure = "https" in (request.url.scheme, request.headers.get("x-forwarded-proto"))
+        reply.set_cookie(COOKIE, token, max_age=400 * 86400, secure=secure, httponly=True, samesite="strict")
+        return reply
+
+    async def session(request: Request) -> Response:
+        if request.method == "DELETE":
+            await asyncio.to_thread(signin.sign_out, request.cookies.get(COOKIE))
+            reply = fresh({})
+            reply.delete_cookie(COOKIE, httponly=True, samesite="strict")
+            return reply
+        value = await body(request)
+        writable()
+        return signed_in(request, await asyncio.to_thread(signin.sign_in, value.get("name"), value.get("pin")))
+
+    async def start_accounts(request: Request) -> Response:
+        value = await body(request)
+        writable()
+        return signed_in(request, await asyncio.to_thread(signin.start, str(value.get("id")), value.get("pin")))
+
+    def myself(request: Request) -> Account:
+        me: Account | None = request.state.visitor.me
+        if me is None:
+            raise SignInError("accounts_off", 409)
+        return me
+
+    async def own_pin(request: Request) -> Response:
+        me, value = myself(request), await body(request)
+        writable()
+        return signed_in(request, await asyncio.to_thread(signin.change_pin, me, value.get("current"), value.get("pin")))
+
+    async def all_accounts(request: Request) -> Response:
+        myself(request)
+        if request.method == "GET":
+            return fresh({"accounts": await asyncio.to_thread(signin.accounts)})
+        value = await body(request)
+        writable()
+        return fresh({"id": await asyncio.to_thread(signin.create, value.get("name"), value.get("pin"))})
+
+    async def one_account(request: Request) -> Response:
+        me, profile = myself(request), request.path_params["id"]
+        value = {} if request.method == "DELETE" else await body(request)
+        writable()
+        if request.method == "DELETE":
+            await asyncio.to_thread(signin.remove, profile)
+        elif "pin" in value:
+            if profile == me.id:  # That one asks for the current PIN.
+                return problem("forbidden", 403)
+            await asyncio.to_thread(signin.set_pin, profile, value["pin"])
+        elif "name" in value:
+            await asyncio.to_thread(signin.rename, profile, value["name"])
+        else:
+            await asyncio.to_thread(signin.set_admin, profile, value.get("admin"))
         return fresh({})
 
     async def exchange(request: Request) -> Response:
+        if not request.state.visitor.owns(request.path_params["id"]):
+            return problem("forbidden", 403)
         value = await body(request)
         facts, since, sent = value.get("facts"), value.get("since"), value.get("now")
         if not isinstance(facts, list) or len(facts) > 20_000 or not isinstance(since, int) or not isinstance(sent, int):
@@ -270,10 +390,67 @@ def create_app(config: Config | None = None) -> Starlette:
         game = request.path_params["game"]
         if game not in games:
             return problem("not_found", 404)
+        lookup = accounts.steam if "/steam/" in request.url.path else accounts.get
         try:
-            return fresh(await accounts.get(game, request.path_params["account"]))
+            return fresh(await lookup(game, request.path_params["account"]))
         except AccountError as error:
             return problem(error.code, error.status, retryAfter=error.retry_after)
+
+    async def live(request: Request) -> Response:
+        game = request.path_params["game"]
+        if game not in games:
+            return problem("not_found", 404)
+        try:
+            return fresh(await accounts.live(game))
+        except AccountError as error:
+            return problem(error.code, error.status, retryAfter=error.retry_after)
+
+    async def service_key(request: Request) -> Response:
+        """Takes the key and never shows it again."""
+        game, key = request.path_params["game"], (await body(request)).get("key")
+        if game not in games or not games[game].server.account_key:
+            return problem("not_found", 404)
+        if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,200}", key):
+            return problem("invalid_key", 400)
+        writable()
+        await asyncio.to_thread(store.save_service_key, game, key)
+        accounts.forget(game)
+        return fresh({})
+
+    async def push_key(_: Request) -> Response:
+        return fresh({"key": sender.public})
+
+    def target_in(value: dict[str, Any]) -> Target:
+        fields = [value.get(k) for k in ("endpoint", "p256dh", "auth")]
+        if not all(isinstance(f, str) for f in fields) or not valid_target(target := Target(*map(str, fields))):
+            raise HTTPException(400, "invalid_device")
+        return target
+
+    async def push_device(request: Request) -> Response:
+        value = await body(request)
+        if request.path_params["action"] == "remove":
+            writable()
+            await asyncio.to_thread(store.remove_device, str(value.get("endpoint")))
+            return fresh({})
+        target = target_in(value)
+        if request.path_params["action"] == "test":
+            try:
+                await sender.send(target, {"title": "Reminders work", "body": "This is what they look like on this device.", "url": "/settings/reminders"}, 300)
+            except PushError as error:
+                return problem("push_gone" if isinstance(error, Gone) else "push_failed", 502)
+            return fresh({})
+        if request.path_params["action"] != "save":
+            return problem("not_found", 404)
+        zone, profile = value.get("timezone"), value.get("profile")
+        try:
+            ZoneInfo(str(zone))
+        except (ValueError, OSError, KeyError):
+            return problem("invalid_timezone", 400)
+        if not request.state.visitor.owns(str(profile)):
+            return problem("forbidden", 403)
+        writable()
+        saved = await asyncio.to_thread(store.save_device, target.endpoint, str(profile), target.p256dh, target.auth, str(zone), int(time.time()))
+        return fresh({}) if saved else problem("no_profile", 404)
 
     async def updates(_: Request) -> Response:
         auto = await asyncio.to_thread(lambda: read_text(config.control / "auto-update") != "off")
@@ -306,7 +483,11 @@ def create_app(config: Config | None = None) -> Starlette:
         path = published / p["game"] / p["version"] / f"{p['name']}.json"
         if not all(re.fullmatch(r"[a-z0-9-]+", p[k]) for k in ("game", "version", "name")) or not path.is_file():
             return problem("not_found", 404)
-        return FileResponse(path, headers={"Cache-Control": IMMUTABLE}, media_type="application/json")
+        headers = {"Cache-Control": IMMUTABLE, "Vary": "Accept-Encoding"}
+        packed = path.with_name(f"{path.name}.gz")
+        if "gzip" in request.headers.get("accept-encoding", "") and packed.is_file():
+            path, headers = packed, {**headers, "Content-Encoding": "gzip"}
+        return FileResponse(path, headers=headers, media_type="application/json")
 
     async def asset(request: Request) -> Response:
         root = (config.data / "assets").resolve()
@@ -332,31 +513,59 @@ def create_app(config: Config | None = None) -> Starlette:
         code = error.detail if re.fullmatch(r"[a-z_]+", error.detail) else "http_error"
         return problem(code, error.status_code, **extra)
 
+    async def on_sign_in_error(_: Request, error: Exception) -> Response:
+        assert isinstance(error, SignInError)
+        return problem(error.code, error.status, **({"retryAfter": error.retry_after} if error.retry_after else {}))
+
+    def gate(handler: Handler, access: str) -> Handler:
+        async def checked(request: Request) -> Response:
+            visitor = await asyncio.to_thread(signin.visitor, request.cookies.get(COOKIE))
+            if visitor.accounts and visitor.me is None:
+                return problem("signed_out", 401)
+            if access == ADMIN and visitor.me is not None and not visitor.me.admin:
+                return problem("forbidden", 403)
+            request.state.visitor = visitor
+            return await handler(request)
+
+        return handler if access == ANYONE else checked
+
     @asynccontextmanager
     async def lifespan(_: Starlette) -> AsyncIterator[None]:
+        loop = asyncio.create_task(reminders.run())
         yield
+        loop.cancel()
         await accounts.client.aclose()
 
-    Handler = Callable[[Request], Awaitable[Response]]
-    routes: list[tuple[str, Handler, list[str]]] = [
-        ("/health", health, ["GET"]),
-        ("/api/profiles", profiles, ["GET", "POST"]),
-        ("/api/profiles/{id}", delete_profile, ["DELETE"]),
-        ("/api/profiles/{id}/exchange", exchange, ["POST"]),
-        ("/api/games/{game}/account/{account}", account, ["GET"]),
-        ("/api/updates", updates, ["GET"]),
-        ("/api/updates/auto", set_auto, ["POST"]),
-        ("/api/updates/{action}", request_update, ["POST"]),
-        ("/api/changelog", changelog, ["GET"]),
-        ("/data/index.json", index, ["GET"]),
-        ("/data/{game}/{version}/{name}.json", data_file, ["GET"]),
-        ("/data/assets/{path:path}", asset, ["GET"]),
-        ("/{path:path}", static, ["GET"]),
+    # Who may ask, once the server has accounts. Before that, everyone may.
+    routes: list[tuple[str, Handler, list[str], str]] = [
+        ("/health", health, ["GET"], ANYONE),
+        ("/api/profiles", profiles, ["GET", "POST"], MEMBER),
+        ("/api/profiles/{id}", delete_profile, ["DELETE"], MEMBER),
+        ("/api/profiles/{id}/exchange", exchange, ["POST"], MEMBER),
+        ("/api/session", session, ["POST", "DELETE"], ANYONE),
+        ("/api/session/pin", own_pin, ["POST"], MEMBER),
+        ("/api/accounts", all_accounts, ["GET", "POST"], ADMIN),
+        ("/api/accounts/start", start_accounts, ["POST"], ANYONE),
+        ("/api/accounts/{id}", one_account, ["POST", "DELETE"], ADMIN),
+        ("/api/games/{game}/account/{account}", account, ["GET"], MEMBER),
+        ("/api/games/{game}/steam/{account}", account, ["GET"], MEMBER),
+        ("/api/games/{game}/live", live, ["GET"], MEMBER),
+        ("/api/games/{game}/key", service_key, ["POST"], ADMIN),
+        ("/api/push", push_key, ["GET"], MEMBER),
+        ("/api/push/{action}", push_device, ["POST"], MEMBER),
+        ("/api/updates", updates, ["GET"], MEMBER),
+        ("/api/updates/auto", set_auto, ["POST"], ADMIN),
+        ("/api/updates/{action}", request_update, ["POST"], ADMIN),
+        ("/api/changelog", changelog, ["GET"], MEMBER),
+        ("/data/index.json", index, ["GET"], ANYONE),
+        ("/data/{game}/{version}/{name}.json", data_file, ["GET"], ANYONE),
+        ("/data/assets/{path:path}", asset, ["GET"], ANYONE),
+        ("/{path:path}", static, ["GET"], ANYONE),
     ]
     return Starlette(
-        routes=[Route(path, handler, methods=methods) for path, handler, methods in routes],
+        routes=[Route(path, gate(handler, access), methods=methods) for path, handler, methods, access in routes],
         middleware=[Middleware(Guard)],
-        exception_handlers={HTTPException: on_http_error},
+        exception_handlers={HTTPException: on_http_error, SignInError: on_sign_in_error},
         lifespan=lifespan,
     )
 

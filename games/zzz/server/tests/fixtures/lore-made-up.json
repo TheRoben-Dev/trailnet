@@ -1,0 +1,56 @@
+{
+ "cards": [
+  {
+   "A": 10000,
+   "B": "OfficialName_Monster_ClaymoreGrey",
+   "C": "CardDesc_10000",
+   "D": "CardQuote_10000"
+  },
+  {
+   "A": 20011,
+   "B": "OfficialName_Monster_Gloomaron",
+   "C": "CardDesc_20011",
+   "D": "CardQuote_20011"
+  },
+  {
+   "A": 30048,
+   "B": "OfficialName_Late",
+   "C": "CardDesc_30048",
+   "D": "CardQuote_30048"
+  },
+  {
+   "A": 99999,
+   "B": "OfficialName_Unplaced",
+   "C": "CardDesc_99999",
+   "D": "CardQuote_99999"
+  }
+ ],
+ "texts": {
+  "OfficialName_Monster_ClaymoreGrey": "Paper Swordsman",
+  "CardDesc_10000": "Folds itself into a new shape whenever it rains. Investigators carry umbrellas for this reason only.",
+  "CardQuote_10000": "—A soaked investigator",
+  "OfficialName_Monster_Gloomaron": "Sleepy Kettle",
+  "CardDesc_20011": "Whistles when it is angry and also when it is not. Nobody has found out what it wants to drink.",
+  "CardQuote_20011": "—A tired cook",
+  "OfficialName_Late": "Cloud Doorman",
+  "CardDesc_30048": "Stands in front of doors that do not exist, and asks for a ticket that was never printed.",
+  "CardQuote_30048": "—A lost guest",
+  "OfficialName_Unplaced": "ZQUNPLACED",
+  "CardDesc_99999": "ZQUNPLACED ZQUNPLACED ZQUNPLACED ZQUNPLACED ZQUNPLACED ZQUNPLACED ZQUNPLACED",
+  "CardQuote_99999": "x",
+  "Partner_ProfileDesc_1011": "Has seen the same film eleven times.",
+  "Partner_ProfileDesc_1011_1": "The twelfth time <color=#FFFFFF>she took notes</color>.",
+  "Partner_OutlookDesc_1011": "License valid.",
+  "Partner_ProfileDesc_1371": "Teaches people to breathe.",
+  "Partner_OutlookDesc_1371": "No license found.",
+  "VHSCollection_Name_1001": "The Long Queue",
+  "VHSCollection_Desc_1001": "Two hours of people waiting for bread.",
+  "EquipmentSuit_31000_story": "A tune made entirely by birds.",
+  "EquipmentSuit_33100_story": "A tune made entirely by monks.",
+  "MessageItem_4000030_title": "Bottle 1",
+  "MessageItem_4000030_detail": "Dear {F#Miss}{M#Mr.} Stranger,\nI have run out of paper.",
+  "MessageItem_4000031_title": "Bottle 2",
+  "MessageItem_4000031_detail": "I found more paper.",
+  "Something_Else": "ZQUNWANTED"
+ }
+}

@@ -1,0 +1,77 @@
+# What the item list doesn't say. Checked on 2026-12-23 against the game's data and https://wiki.warframe.com.
+groups:
+  - { id: frame, name: Warframes }
+  - { id: primary, name: Primary }
+  - { id: secondary, name: Secondary }
+  - { id: melee, name: Melee }
+  - { id: companion, name: Companions }
+  - { id: robotic, name: Companion weapons }
+  - { id: vehicle, name: Archwing and vehicles }
+  - { id: amp, name: Amps }
+# These give mastery too, but the list doesn't mark them.
+extra:
+  - { type: /Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingBarrel, name: Mote Prism, group: amp }
+  - { type: /Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartA, name: Raplak Prism, group: amp }
+  - { type: /Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartB, name: Shwaak Prism, group: amp }
+  - { type: /Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartC, name: Granmu Prism, group: amp }
+  - { type: /Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Barrel/SentAmpSet2BarrelPartA, name: Rahn Prism, group: amp }
+  - { type: /Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartA, name: Cantic Prism, group: amp }
+  - { type: /Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartB, name: Lega Prism, group: amp }
+  - { type: /Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartC, name: Klamora Prism, group: amp }
+  - { type: /Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamPart, name: Vermisplicer, group: secondary }
+  - { type: /Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggPart, name: Sporelacer, group: secondary }
+  - { type: /Lotus/Powersuits/Khora/Kavat/KhoraKavatPowerSuit, name: Venari, group: companion }
+  - { type: /Lotus/Powersuits/Khora/Kavat/KhoraPrimeKavatPowerSuit, name: Venari Prime, group: companion }
+  - { type: /Lotus/Types/Game/CrewShip/RailJack/DefaultHarness, name: Plexus, group: vehicle, each: 200 }
+# Nobody can get these any more, so nobody is missing them.
+gone: [Excalibur Prime, Lato Prime, Skana Prime]
+# Where things come from that don't drop. `req` hides the line, not the item.
+from:
+  market: The blueprint is in the Market for {credits} credits.
+  dojo: Research it in your clan's dojo, under Energy, Bio, Chem or Tenno research. The blueprint costs credits.
+  tags:
+    lich: { text: A Kuva Lich carries it. Vanquish the Lich and the weapon is yours. }
+    tenet: { text: Sisters of Parvos carry most Tenet weapons. Tenet melee weapons are with Ergo Glast in a relay instead. }
+    coda: { text: Eleanor in Höllvania sells it for Live Heartcells., req: q22 }
+    baro: { text: Baro Ki'Teer sells it for ducats and credits. He brings something else every two weeks. }
+    invasion: { text: A reward for helping in Invasions. }
+  vendors:
+    AcrithisKullervoShopManifest: { text: Acrithis sells it for Kullervo's Bane., req: q19 }
+    ArchimedeanVoidEclipseManifest: { text: Archimedean Yonta sells it., req: s18 }
+    ChipperVendorManifest: { text: Chipper sells it for Stock., req: s19 }
+    OtakLastWishManifest: { text: Otak in the Necralisk sells it. }
+    NightcapVendorManifest: { text: Nightcap sells it. }
+    EntratiLabsDisruptionVendorManifest: { text: The Cavia sell it., req: q20 }
+  items:
+    - { text: Given only to the game's founders in 2013., names: [Excalibur Prime, Lato Prime, Skana Prime] }
+    - { text: In the Market for credits., names: [Mk1-Braton, Mk1-Paris, Mk1-Strun, Mk1-Furis, Mk1-Kunai, Mk1-Bo, Mk1-Furax, Braton, Strun, Lato, Lex] }
+    - { text: "A free gift during the game's anniversary, each spring.", names: [Dex Sybaris, Dex Furis, Dex Dakra, Dex Nikana] }
+    - { text: The reward for a quest., names: [Excalibur Umbra, Skiajati], req: q14 }
+    - { text: The reward for a quest., names: [Paracesis], req: q15 }
+    - { text: "Nora Night offers the blueprint now and then, for Nightwave Creds.", names: [Ceramic Dagger, Dark Dagger, Heat Dagger, Heat Sword, Jaw Sword, Pangolin Sword, Plasma Sword, Glaive, Dark Sword] }
+    - { text: "Loid in the Necralisk sells the parts, for standing with him.", names: [Voidrig, Mausolon] }
+    - { text: "The Quills in Cetus make it, for standing with them.", names: [Raplak Prism, Shwaak Prism, Granmu Prism, Rahn Prism], req: q10 }
+    - { text: "Little Duck in Fortuna makes it, for standing with Vox Solaris.", names: [Cantic Prism, Lega Prism, Klamora Prism], req: q10 }
+    - { text: "Your first amp. Onkko in Cetus hands it out.", names: [Mote Prism], req: q10 }
+    - { text: "Father in the Necralisk makes it.", names: [Vermisplicer, Sporelacer] }
+    - { text: Incubate a Kubrow egg on your Orbiter., names: [Chesa Kubrow, Huras Kubrow, Raksa Kubrow, Sahasa Kubrow, Sunika Kubrow] }
+    - { text: Incubate it on your Orbiter with genetic codes from Feral Kavats on Deimos., names: [Adarza Kavat, Smeeta Kavat, Vasca Kavat] }
+    - { text: "Incubate a Kubrow egg together with a cyst, from an infested Warframe.", names: [Helminth Charger] }
+    - { text: "Son in the Necralisk trades it for animals you tag on the Cambion Drift.", names: [Crescent Vulpaphyla, Panzer Vulpaphyla, Sly Vulpaphyla, Medjay Predasite, Pharaoh Predasite, Vizier Predasite] }
+    - { text: "Sisters of Parvos bring one along. Defeat the Sister to claim it.", names: [Bhaira Hound, Dorma Hound, Hec Hound] }
+    - text: Comes with the companion that carries it.
+      names: [Akaten, Artax, Batoten, Burst Laser, Burst Laser Prime, Deconstructor, Deconstructor Prime, Deth Machine Rifle, Deth Machine Rifle Prime, Lacerten, Laser Rifle, Prime Laser Rifle, Stinger, Sweeper, Sweeper Prime, Verglas, Verglas Prime, Vulklok]
+    - { text: Comes with Khora., names: [Venari] }
+    - { text: Comes with Khora Prime., names: [Venari Prime] }
+    - { text: "Every Railjack has it. Install mods in it and fly.", names: [Plexus] }
+# Ranks in these give 1,500 mastery each. The keys are the game's own.
+skills:
+  - { id: LPS_PILOTING, name: Piloting, group: Railjack }
+  - { id: LPS_GUNNERY, name: Gunnery, group: Railjack }
+  - { id: LPS_TACTICAL, name: Tactical, group: Railjack }
+  - { id: LPS_ENGINEERING, name: Engineering, group: Railjack }
+  - { id: LPS_COMMAND, name: Command, group: Railjack }
+  - { id: LPS_DRIFT_COMBAT, name: Combat, group: Drifter, req: q19 }
+  - { id: LPS_DRIFT_RIDING, name: Riding, group: Drifter, req: q19 }
+  - { id: LPS_DRIFT_OPPORTUNITY, name: Opportunity, group: Drifter, req: q19 }
+  - { id: LPS_DRIFT_ENDURANCE, name: Endurance, group: Drifter, req: q19 }

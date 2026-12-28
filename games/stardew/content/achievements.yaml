@@ -1,0 +1,59 @@
+# Steam's achievements for Stardew Valley: names from Steam, descriptions in our own words. Ids are Steam's own, in lower case.
+list: { label: Steam's list, url: "https://steamcommunity.com/stats/413150/achievements/", checked: "2026-12-23" }
+groups:
+  - { id: farm, name: On the farm }
+  - { id: people, name: People }
+  - { id: make, name: Kitchen and workshop }
+  - { id: water, name: By the water }
+  - { id: valley, name: Around the valley }
+  - { id: beyond, name: The long run }
+items:
+  - { id: a0, group: farm, name: "Greenhorn", about: "Earn 15,000 g in all" }
+  - { id: "1", group: farm, name: "Cowpoke", about: "Earn 50,000 g in all" }
+  - { id: "2", group: farm, name: "Homesteader", about: "Earn 250,000 g in all" }
+  - { id: "3", group: farm, name: "Millionaire", about: "Earn 1,000,000 g in all" }
+  - { id: "4", group: farm, name: "Legend", about: "Earn 10,000,000 g in all", secret: true }
+  - { id: "31", group: farm, name: "Polyculture", about: "Ship 15 of every crop" }
+  - { id: "32", group: farm, name: "Monoculture", about: "Ship 300 of a single crop" }
+  - { id: "34", group: farm, name: "Full Shipment", about: "Ship one of everything" }
+  - { id: "18", group: farm, name: "Moving Up", about: "Have your house made larger" }
+  - { id: "19", group: farm, name: "Living Large", about: "Have your house made as large as it gets" }
+  - { id: "6", group: people, name: "A New Friend", about: "Reach 5 hearts with somebody" }
+  - { id: "11", group: people, name: "Cliques", about: "Reach 5 hearts with 4 people" }
+  - { id: "12", group: people, name: "Networking", about: "Reach 5 hearts with 10 people" }
+  - { id: "13", group: people, name: "Popular", about: "Reach 5 hearts with 20 people" }
+  - { id: "7", group: people, name: "Best Friends", about: "Reach 10 hearts with somebody" }
+  - { id: "9", group: people, name: "The Beloved Farmer", about: "Reach 10 hearts with 8 people" }
+  - { id: achievement_fullhouse, group: people, name: "Full House", about: "Be married, with two children" }
+  - { id: "29", group: people, name: "Gofer", about: "Do 10 favours from the board by Pierre's" }
+  - { id: "30", group: people, name: "A Big Help", about: "Do 40 favours from the board by Pierre's" }
+  - { id: "15", group: make, name: "Cook", about: "Cook 10 different dishes" }
+  - { id: "16", group: make, name: "Sous Chef", about: "Cook 25 different dishes" }
+  - { id: "17", group: make, name: "Gourmet Chef", about: "Cook every dish" }
+  - { id: "20", group: make, name: "D.I.Y.", about: "Craft 15 different things" }
+  - { id: "21", group: make, name: "Artisan", about: "Craft 30 different things" }
+  - { id: "22", group: make, name: "Craft Master", about: "Craft everything" }
+  - { id: "24", group: water, name: "Fisherman", about: "Catch 10 different fish" }
+  - { id: "25", group: water, name: "Ol' Mariner", about: "Catch 24 different fish" }
+  - { id: "26", group: water, name: "Master Angler", about: "Catch every fish" }
+  - { id: "27", group: water, name: "Mother Catch", about: "Catch 100 fish" }
+  - { id: "28", group: valley, name: "Treasure Trove", about: "Give 40 things to the museum" }
+  - { id: "5", group: valley, name: "A Complete Collection", about: "Fill the museum" }
+  - { id: "35", group: valley, name: "Well-Read", about: "Read every book of power" }
+  - { id: "37", group: valley, name: "Blue Ribbon", about: "Win the grange display at the fair" }
+  - { id: "38", group: valley, name: "An Unforgettable Soup", about: "Put something wonderful in the soup at the luau" }
+  - { id: "39", group: valley, name: "Good Neighbors", about: "Help your neighbours in the forest until their family has grown" }
+  - { id: "36", group: valley, name: "Two Thumbs Up", about: "Watch a film at the cinema", req: s05 }
+  - { id: achievement_locallegend, group: valley, name: "Local Legend", about: "Restore the community center" }
+  - { id: achievement_joja, group: valley, name: "Joja Co. Member Of The Year", about: "Buy every project on Joja's list instead" }
+  - { id: achievement_thebottom, group: valley, name: "The Bottom", about: "Reach floor 120 of the mines" }
+  - { id: achievement_keeperofthemysticrings, group: valley, name: "Protector Of The Valley", about: "Finish every monster hunt of the guild" }
+  - { id: achievement_prairieking, group: beyond, name: "Prairie King", about: "Beat Journey of the Prairie King at the saloon" }
+  - { id: achievement_fectorschallenge, group: beyond, name: "Fector's Challenge", about: "Beat Journey of the Prairie King without losing a life", secret: true }
+  - { id: achievement_singulartalent, group: beyond, name: "Singular Talent", about: "Reach level 10 in one skill" }
+  - { id: achievement_masterofthefiveways, group: beyond, name: "Master Of The Five Ways", about: "Reach level 10 in all five skills" }
+  - { id: achievement_stardrop, group: beyond, name: "Mystery Of The Stardrops", about: "Find all seven stardrops" }
+  - { id: "40", group: beyond, name: "A Distant Shore", about: "Step ashore on Ginger Island", req: s07 }
+  - { id: "42", group: beyond, name: "Infinite Power", about: "Forge the strongest weapon there is", req: s08 }
+  - { id: "41", group: beyond, name: "Danger In The Deep", about: "Reach the bottom of the mines while they're dangerous", req: s09 }
+  - { id: "44", group: beyond, name: "Perfection", about: "Reach the summit", req: s10 }

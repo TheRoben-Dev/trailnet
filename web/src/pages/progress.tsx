@@ -1,9 +1,10 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { useApp, type LoadedGame } from "../core/app";
+import { Icon } from "../core/icons";
 import { pointKey } from "../core/progress";
 import type { Chapter, Point } from "../core/types";
-import { Dialog, Notice, useTitle } from "../core/ui";
+import { Dialog, Notice, NumberField, useTitle } from "../core/ui";
 import { FirstRun } from "./home";
 import { Waiting } from "./shell";
 
@@ -34,6 +35,7 @@ export function ProgressPage({ game }: { game: LoadedGame }): JSX.Element {
   return (
     <section>
       <h1>Progress</h1>
+      <p class="lead">What you tick here decides what TrailNet shows you everywhere else.</p>
       <CatchUp game={game} mark={mark} />
       {Setup && <Setup game={context} />}
       <Trackers game={game} />
@@ -73,7 +75,7 @@ function ChapterList({ chapter, game, toggle, open }: { chapter: Chapter; game: 
   const done = all.filter((p) => game.progress.done.has(p.id)).length;
   return (
     <details class="chapter" open={start}>
-      <summary><span>{chapter.title}</span><span class="muted">{done === all.length ? "Finished" : `${done} done`}</span></summary>
+      <summary><span>{chapter.title}</span>{done === all.length ? <span class="muted finished"><Icon name="check" />Finished</span> : <span class="muted">{done} done</span>}</summary>
       <ul class="checks">{visible.map((p) => <Row key={p.id} point={p} game={game} toggle={toggle} />)}</ul>
     </details>
   );
@@ -96,16 +98,16 @@ function CatchUp({ game, mark }: { game: LoadedGame; mark(ids: string[], done: b
   const [missed, setMissed] = useState(false);
   const chapter = progress.data.chapters.filter((c) => c.kind === "main").sort((a, b) => a.order - b.order)
     .find((c) => progress.chapterPoints(c.id).some((p) => !progress.done.has(p.id)));
-  if (!chapter) return progress.data.chapters.length > 0 ? <Notice>You've finished every story mission TrailNet knows about.</Notice> : null;
+  if (!chapter) return progress.data.chapters.length > 0 ? <Notice>You're all caught up. That's every story mission TrailNet knows about.</Notice> : null;
   const left = progress.chapterPoints(chapter.id).filter((p) => !progress.done.has(p.id));
   const visible = progress.chapterVisible(chapter);
   return (
     <div class="panel catchup">
-      <h2>I'm up to…</h2>
+      <h2>Where are you in the story?</h2>
       {visible && (
         <div class="row">
           <p class="grow">Have you finished all of <strong>{chapter.title}</strong>?</p>
-          <button type="button" onClick={() => mark([...new Set(left.flatMap((p) => [...progress.missingBefore(p.id), p.id]))], true)}>Yes, all of it</button>
+          <button type="button" class="primary" onClick={() => mark([...new Set(left.flatMap((p) => [...progress.missingBefore(p.id), p.id]))], true)}>Yes, all of it</button>
         </div>
       )}
       <form class="row" onSubmit={(e) => {
@@ -144,7 +146,7 @@ function Trackers({ game }: { game: LoadedGame }): JSX.Element | null {
             </label>
           ) : (
             <label key={t.key}>{t.label}
-              <input type="number" inputMode="numeric" min={0} max={t.max} value={typeof facts[t.key] === "number" ? String(facts[t.key]) : ""}
+              <NumberField min={0} max={t.max} value={typeof facts[t.key] === "number" ? String(facts[t.key]) : ""}
                 onChange={(e) => {
                   const v = e.currentTarget.value === "" ? null : Math.min(Math.max(0, Math.round(Number(e.currentTarget.value))), t.max ?? 9999);
                   set({ [t.key]: v });

@@ -1,0 +1,70 @@
+# What the game counts under Progress > Total Completion. Numbers only, checked on 2026-12-23 against three lists that agree on them:
+# https://reddead.fandom.com/wiki/Completion, https://www.powerpyx.com/red-dead-redemption-2-100-guide-checklist/
+# and https://www.gamesradar.com/red-dead-redemption-2-100-completion-guide
+# `layer` counts what is ticked on the map, `seen` what is ticked under Wildlife, `point` a finished mission.
+checked: "2026-12-23"
+source: { label: Red Dead Wiki, url: "https://reddead.fandom.com/wiki/Completion" }
+groups:
+  - id: missions
+    name: Missions and events
+    items:
+      - { id: story, name: Finish the story, goal: 1, point: e2m11, to: progress }
+      - { id: strangers, name: Stranger mission strands, goal: 10 }
+      - { id: bounties, name: Bounties, goal: 5 }
+      - { id: encounters, name: Chance encounters, goal: 25 }
+      - { id: ambush, name: Gang ambush, goal: 1 }
+      - { id: hideouts, name: Gang hideouts, goal: 6 }
+  - id: collect
+    name: Collectibles
+    items:
+      - { id: sights, name: Point of interest, goal: 1, layer: sights }
+      - { id: graves, name: Graves, goal: 9, layer: graves, req: c6m21 }
+      - { id: cards, name: A set of 12 cigarette cards, goal: 1 }
+      - { id: bones, name: Dinosaur bones, goal: 30, layer: bones }
+      - { id: legend-fish, name: Legendary fish, goal: 13, layer: legend-fish }
+      - { id: exotics, name: Exotics requests, goal: 1, note: "Algernon Wasp in Saint Denis asks for them. The orchids and eggs are on the map." }
+      - { id: carvings, name: Rock carvings, goal: 10, layer: carvings }
+      - { id: requests, name: Hunting requests, goal: 5, note: "Posted at train stations and post offices." }
+      - { id: treasure, name: Treasure hunt, goal: 1, note: "One whole chain of maps." }
+      - { id: dreamcatchers, name: Dreamcatchers, goal: 20, layer: dreamcatchers }
+  - id: compendium
+    name: Compendium
+    items:
+      - { id: animals, name: Animals, goal: 50, seen: [animal, bird] }
+      - { id: equipment, name: Equipment, goal: 10 }
+      - { id: fish, name: Fish, goal: 10, seen: [fish] }
+      - { id: gangs, name: Gangs, goal: 6 }
+      - { id: horses, name: Horses, goal: 10 }
+      - { id: plants, name: Plants, goal: 20, seen: [plant] }
+      - { id: weapons, name: Weapons, goal: 48 }
+  - id: player
+    name: You and your horse
+    items:
+      - { id: health, name: Health level, goal: 10 }
+      - { id: stamina, name: Stamina level, goal: 10 }
+      - { id: deadeye, name: Dead Eye level, goal: 10 }
+      - { id: bonding, name: Horse bonding level, goal: 4 }
+  - id: challenges
+    name: Challenges
+    items:
+      - { id: bandit, name: Bandit, goal: 10 }
+      - { id: explorer, name: Explorer, goal: 10 }
+      - { id: gambler, name: Gambler, goal: 10 }
+      - { id: herbalist, name: Herbalist, goal: 10 }
+      - { id: horseman, name: Horseman, goal: 10 }
+      - { id: hunter, name: Master Hunter, goal: 10 }
+      - { id: sharpshooter, name: Sharpshooter, goal: 10 }
+      - { id: survivalist, name: Survivalist, goal: 10 }
+      - { id: weapon, name: Weapons Expert, goal: 10 }
+  - id: misc
+    name: Miscellaneous
+    items:
+      - { id: shacks, name: Shacks, goal: 5 }
+      - { id: legends, name: Legendary animals, goal: 5, layer: legends }
+      - { id: tables, name: Table games, goal: 4, note: "Poker, blackjack, dominoes and five finger fillet." }
+      - { id: characters, name: Special characters, goal: 5 }
+      - { id: bath, name: A bath, goal: 1 }
+      - { id: show, name: A show, goal: 1 }
+      - { id: theatre, name: A theatre visit, goal: 1 }
+      - { id: recipes, name: Recipes, goal: 6, note: "One from each of six categories." }
+      - { id: robberies, name: Robberies, goal: 4, note: "A coach, a home, a shop and a train." }

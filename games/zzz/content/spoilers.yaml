@@ -1,0 +1,111 @@
+# What has to be finished before a name, portrait or set may be shown. "open" means never a spoiler.
+# An agent or set without an entry is newer than this list and waits for the newest story TrailNet knows. The points
+# are cautious estimates: the end of the chapter that came out with someone, which can be later than their first
+# appearance. An agent the player owns is always shown.
+characters:
+  "1011": open  # Anby
+  "1021": open  # Nekomata
+  "1031": open  # Nicole
+  "1041": open  # Soldier 11
+  "1061": open  # Corin
+  "1081": open  # Billy
+  "1101": open  # Koleda
+  "1111": open  # Anton
+  "1121": open  # Ben
+  "1131": open  # Soukaku
+  "1141": open  # Lycaon
+  "1151": open  # Lucy
+  "1181": open  # Grace
+  "1191": open  # Ellen
+  "1211": open  # Rina
+  "1241": open  # Zhu Yuan
+  "1281": open  # Piper
+  "1651": open  # Kafka
+  "1661": open  # Robin
+  "1251": q100303000  # Qingyi
+  "1261": q100303000  # Jane
+  "1271": q100303000  # Seth
+  "1071": q40401  # Caesar
+  "1171": q40401  # Burnice
+  "1221": q40401  # Yanagi
+  "1161": q40401  # Lighter
+  "1091": q40601  # Miyabi
+  "1201": q40601  # Harumasa
+  "1311": q40601  # Astra Yao
+  "1321": q40601  # Evelyn
+  "1381": q40651  # Soldier 0 - Anby
+  "1351": q40651  # Pulchra
+  "1361": q40651  # Trigger
+  "1331": q40701  # Vivian
+  "1291": q40701  # Hugo
+  "1371": q40821  # Yixuan
+  "1391": q40821  # Ju Fufu
+  "1421": q40821  # Pan Yinhu
+  "1411": q40943  # Yuzuha
+  "1401": q40943  # Alice
+  "1461": q41344  # Seed
+  "1301": q41344  # Orphie & Magus
+  "1451": q41411  # Lucia
+  "1441": q41411  # Manato
+  "1051": q41411  # Yidhari
+  "1481": q41533  # Dialyn
+  "1471": q41533  # Banyue
+  "1431": q41651  # Ye Shunguang
+  "1341": q41651  # Zhao
+  "1491": q41716  # Sunna
+  "1501": q41716  # Aria
+  "1511": q41851  # Nangong Yu
+  "1521": q41851  # Cissia
+  "1531": q41931  # Starlight - Billy
+  "1541": q41931  # Promeia
+  "1551": q42133  # Pyrois
+  "1561": q42133  # Velina
+  "1571": q42133  # Norma
+  "1581": q42214  # Remielle
+  "1591": q42214  # Sigrid
+  "1611": q42306  # Claret
+  "1621": q42306  # Roxy
+
+sets:
+  "31000": open  # Woodpecker Electro
+  "31100": open  # Puffer Electro
+  "31200": open  # Shockstar Disco
+  "31300": open  # Freedom Blues
+  "31400": open  # Hormone Punk
+  "31500": open  # Soul Rock
+  "31600": open  # Swing Jazz
+  "31800": open  # Chaos Jazz
+  "31900": open  # Proto Punk
+  "32200": open  # Inferno Metal
+  "32300": open  # Chaotic Metal
+  "32400": open  # Thunder Metal
+  "32500": open  # Polar Metal
+  "32600": open  # Fanged Metal
+  "32700": open  # Branch & Blade Song
+  "32800": open  # Astral Voice
+  "32900": open  # Shadow Harmony
+  "33000": open  # Phaethon's Melody
+  "33100": q40821  # Yunkui Tales
+  "33200": q40821  # King of the Summit
+  "33300": open  # Dawn's Bloom
+  "33400": open  # Moonlight Lullaby
+  "33500": open  # White Water Ballad
+  "33600": open  # Shining Aria
+  "33700": open  # Bunny in Wonderland
+  "33800": open  # Notes From the Chained
+  "33900": open  # Wuthering Salon
+  "34000": open  # The Sky Ablaze
+  "34100": open  # Feathered Fate
+  "34200": open  # Thorned Rose
+  "34300": open  # Monument of the Star
+  "34400": open  # Bloodwing Nocturne
+
+# Bosses, by what they drop. Without an entry, one opens with the first agent who needs its material, and never before `after`.
+bosses:
+  after: { hunt: q100302000, expert: q100302000 }
+  # Words in a boss's name that give away more than its material does. An agent's name counts by itself.
+  names: { Miasm: q40821, Covenant: q41411, Heretic: q40943, Airspace: q40821 }
+  items:
+    "110004": q40401
+    "110005": q40701
+    "110006": q40701

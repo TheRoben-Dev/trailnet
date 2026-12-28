@@ -7,6 +7,8 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
+from . import achievements, lore, news, upgrades, warps
+
 log = logging.getLogger("trailnet.sync")
 CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown by default.
 
@@ -14,25 +16,28 @@ CLOSED = "!untagged"  # Not a progress point, so nothing with it is ever shown b
 def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict[str, Any]:
     quests = inputs.get("quests") or load("quests")
     resources, builds = inputs.get("resources"), inputs.get("builds")
-    spoilers, farming = load("spoilers"), load("farming")
+    spoilers, farming, rules, materials = load("spoilers"), load("farming"), load("news"), load("upgrades")
     points = {p["id"] for p in quests["points"]}
-    check_tags(spoilers, farming, points)
+    texts = load("entries")
+    check_tags(spoilers, farming, rules, materials, points, lore.tags(texts))
     files: dict[str, Any] = {
         "progress": {"points": quests["points"], "chapters": quests["chapters"], "kinds": quests["kinds"]},
         "rates": load("rates"),
-        "banners": banners(load("banners")),
     }
+    manual = banners(load("banners") or [])
     if resources is None:
         # Without the game's own names there is nothing to show, but progress, guides and the calculator work.
-        return files | {"roster": {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []},
-                        "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}}
+        roster: dict[str, Any] = {"gameVersion": None, "characters": {}, "cones": {}, "sets": {}, "missing": []}
+        return files | {"roster": roster, "news": notices(inputs, rules, roster, quests),
+                        "banners": warps.banners(manual, inputs.get("news"), roster, news.newest(quests)),
+                        "gear": {"relics": {}, "main": {}, "sub": {}, "properties": {}}, "builds": {}, "activities": [], "upgrades": None}
 
     released = (builds or {}).get("released", {})
     overrides = load("builds") or {}
     recommended = recommendations(builds or {"characters": {}}, resources, overrides)
     characters = {}
     for cid, c in resources["characters"].items():
-        characters[cid] = {**c, "req": character_tag(cid, spoilers)}
+        characters[cid] = {**{k: v for k, v in c.items() if k != "costs"}, "req": character_tag(cid, spoilers)}
     announced = [a for a in load("announced") if moment(a["from"]) <= datetime.now(UTC)]
     missing = []
     basic = {k: v for k, v in released.items() if not k.endswith("b1")}
@@ -51,7 +56,7 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
     for cid, cone in resources["lightCones"].items():
         owners = signature.get(cid, [])
         gated = cone["rarity"] == 5 and owners and all(owners)
-        cones[cid] = {**cone, **({"req": {"any": owners}} if gated else {})}
+        cones[cid] = {**{k: v for k, v in cone.items() if k != "ascend"}, **({"req": {"any": owners}} if gated else {})}
     sets = {}
     for sid, s in resources["sets"].items():
         places = [{"name": p, "req": place_tag(p, farming)} for p in s["places"]]
@@ -59,14 +64,47 @@ def build(inputs: dict[str, dict[str, Any]], load: Callable[[str], Any]) -> dict
         if s["kind"] == "planar" and sid not in spoilers["sets"]:
             req = CLOSED
         sets[sid] = {**s, "places": places, "req": None if req == "open" else req}
+    roster = {"gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets, "missing": missing}
+    if "lore" in inputs:
+        files["entries"] = lore.entries(inputs["lore"], texts, quests, characters, sets, rules["terms"], lambda t: None if t == "open" else t)
+    if "achievements" in inputs:
+        files["achievements"] = achievements.build(inputs["achievements"], load("achievements"), roster, quests, rules["terms"])
     return files | {
-        "roster": {
-            "gameVersion": resources["gameVersion"], "characters": characters, "cones": cones, "sets": sets,
-            "missing": missing,
-        },
+        "roster": roster, "news": notices(inputs, rules, roster, quests),
+        "banners": warps.banners(manual, inputs.get("news"), roster, news.newest(quests)),
         "gear": {k: resources[k] for k in ("relics", "main", "sub", "properties")},
         "builds": recommended,
+        "activities": activities(inputs.get("activities"), resources, farming),
+        "upgrades": upgrades.build(inputs.get("upgrades"), resources, materials, lambda p: place_tag(p, farming), CLOSED),
     }
+
+
+def notices(inputs: dict[str, Any], rules: dict[str, Any], roster: dict[str, Any], quests: dict[str, Any]) -> dict[str, Any] | None:
+    return news.build(inputs["news"], rules, roster, quests) if "news" in inputs else None
+
+
+def activities(data: dict[str, Any] | None, resources: dict[str, Any], farming: dict[str, Any]) -> list[dict[str, Any]]:
+    """What a team can be picked for. A cycle that hasn't started, or a place without a known name, is left out."""
+    if data is None:
+        return []
+    now = datetime.now(UTC)
+    out: list[dict[str, Any]] = []
+    for mode, about in farming["endgame"].items():
+        started = [c for c in data["cycles"].get(mode, []) if moment(c["from"]) <= now]
+        if started:
+            c = started[-1]
+            out.append({"id": mode, "kind": "endgame", "name": about["name"], "req": about["req"],
+                        "from": c["from"], "to": c["to"], "stages": c["stages"]})
+    for f in data["farmed"]:
+        if f["kind"] == "echo":
+            names = [resources["echoes"][i] for i in f["items"] if i in resources.get("echoes", {})]
+        else:
+            sets = [resources["sets"].get(i[1:-1], {"places": []}) for i in f["items"]]  # 81174 stands for set 117.
+            names = [p for s in sets for p in s["places"] if p.startswith("Cavern of Corrosion")]
+        if names and f["weak"]:
+            out.append({"id": f["id"], "kind": f["kind"], "name": names[0], "req": place_tag(names[0], farming), "listed": f["listed"],
+                        "stages": [{"stage": 0, "sides": [f["weak"]]}]})
+    return out
 
 
 def moment(value: Any) -> datetime:
@@ -95,8 +133,16 @@ def leaves(req: Any) -> list[str]:
     return [f"(malformed: {req!r})"]
 
 
-def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], points: set[str]) -> None:
-    tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"])
+def check_tags(spoilers: dict[str, Any], farming: dict[str, Any], rules: dict[str, Any], materials: dict[str, Any],
+               points: set[str], texts: dict[str, dict[str, Any]]) -> None:
+    for what, table in texts.items():
+        for name, req in table.items():
+            for leaf in leaves(req):
+                if leaf not in points:
+                    log.error("spoiler tag for %s %s points to %s, which is not a mission; it stays hidden", what, name, leaf)
+    tables = (spoilers["characters"]["ids"], spoilers["characters"]["prefixes"], spoilers["sets"], farming["places"], rules["terms"],
+              materials["items"],
+              {k: v["req"] for k, v in farming["endgame"].items()})
     for table in tables:
         for name, req in table.items():
             for leaf in leaves(req):

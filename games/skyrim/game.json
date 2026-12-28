@@ -1,0 +1,8 @@
+{
+  "id": "skyrim",
+  "name": "The Elder Scrolls V: Skyrim",
+  "capabilities": ["map", "checklist", "recipes", "account-import", "achievements", "lore", "progress"],
+  "steam": 489830,
+  "theme": { "accent": "#cdd9df" },
+  "notice": "It is not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media. The Elder Scrolls V: Skyrim and its names, texts and pictures are property of Bethesda Softworks."
+}

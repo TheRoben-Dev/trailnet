@@ -1,0 +1,53 @@
+# Goals that stay open for longer than a week, for the season in season.yaml. Weekly quests run out every Thursday, so they aren't here.
+# Counts compared on 2026-12-23 in Beebom's and Unplayed's lists. Ids start with the season, so ticks don't carry over to the next one.
+# Where the two lists disagreed (searching chests in different matches: 5 or 3), the higher number is used and the note says so.
+checked: "2026-12-23"
+source: { label: Beebom's quest list, url: "https://beebom.com/fortnite-infinite-season-1-quests-rewards/" }
+groups:
+  - id: winterfest
+    name: Winterfest, until January 8
+    until: "2027-01-08"
+    items:
+      - { id: inf1-presents, name: Presents opened in Crackshot's Cabin, goal: 14, note: "One each day you log in. 4 give the Snaffle outfit, 8 give Tanker." }
+  - id: wardens
+    name: Story quests, Wall Wardens
+    items:
+      - { id: inf1-ww-ammo, name: Matches with full ammo of any type, goal: 2 }
+      - { id: inf1-ww-visit, name: Named locations visited in one match, goal: 3 }
+      - { id: inf1-ww-common, name: Damage with Common or Uncommon weapons, goal: 250 }
+      - { id: inf1-ww-types, name: Weapon types you hit someone with in one match, goal: 3 }
+      - { id: inf1-ww-loot, name: Weapons picked up from eliminated opponents, goal: 5 }
+      - { id: inf1-ww-drive, name: Distance in a vehicle, goal: 250 }
+  - id: breachers
+    name: Story quests, Wall Breachers
+    items:
+      - { id: inf1-wb-chests, name: Matches in which you searched a chest, goal: 5, note: "One list says 3. Go by the number in the game." }
+      - { id: inf1-wb-scanners, name: Scanners placed around the Wall, goal: 3 }
+      - { id: inf1-wb-slide, name: Hits after sliding, goal: 10 }
+      - { id: inf1-wb-hired, name: Eliminations with a hired specialist, goal: 5 }
+      - { id: inf1-wb-peely, name: Damage to Wall Warden Peely, goal: 125 }
+      - { id: inf1-wb-land, name: Landings outside named locations, goal: 5 }
+  - id: aria
+    name: Aria's quests
+    items:
+      - { id: inf1-a-top40, name: Reach the top 40, goal: 1 }
+      - { id: inf1-a-top20, name: Reach the top 20, goal: 1 }
+      - { id: inf1-a-top10, name: Reach the top 10, goal: 1 }
+      - { id: inf1-a-elims, name: Players eliminated, goal: 5 }
+      - { id: inf1-a-visit, name: Named locations visited, goal: 3 }
+      - { id: inf1-a-far, name: Damage from more than 50 meters away, goal: 2000 }
+      - { id: inf1-a-hire, name: Matches in which you hired a character or rebooted a teammate, goal: 3 }
+      - { id: inf1-a-heads, name: Headshots, goal: 30 }
+      - { id: inf1-a-late, name: Eliminations in the top 20, goal: 5 }
+      - { id: inf1-a-win, name: Win a match, goal: 1 }
+  - id: vexx
+    name: Vexx's quests
+    items:
+      - { id: inf1-v-walls, name: Objects destroyed, goal: 30 }
+      - { id: inf1-v-emote, name: Emote near Wall Wardens, goal: 1 }
+      - { id: inf1-v-infinite, name: Damage to Infinite players, goal: 600 }
+      - { id: inf1-v-weapons, name: Different weapons used in one match, goal: 4 }
+  - id: tour
+    name: See the island
+    items:
+      - { id: inf1-tour, name: Named locations you've visited, places: true, note: A goal of our own. It counts your ticks on the map. }

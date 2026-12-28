@@ -1,0 +1,2 @@
+- { id: harbor, title: The harbor, about: Where every voyage starts., spoilerFree: true }
+- { id: deep, title: ZQSHELF The drowned town, about: ZQABOUT What lies under the reef., requires: reef }

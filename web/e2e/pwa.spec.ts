@@ -41,7 +41,8 @@ test("an installed app moves to a new version by itself, but never while somethi
   await page.getByRole("button", { name: "Create profile" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Where to, Offline?");
   await controlled(page);
-  await page.goto(`${ORIGIN}/settings`);
+  // Without a reload first, as on the very first visit.
+  await page.getByRole("link", { name: "Offline" }).click();
   await page.getByLabel("Add a profile").fill("Half a na");
   release();
   await checkForUpdate(page);
@@ -68,6 +69,7 @@ test("the app starts and keeps edits without a server", async ({ page }) => {
   await expect.poll(async () => fetch(`${ORIGIN}/health`).then(() => true, () => false)).toBe(false);
   await page.goto(`${ORIGIN}/lanternfall/progress`); // A cold start, straight into a page that wasn't opened before.
   await page.getByRole("checkbox", { name: "Light the first lamp" }).click();
+  await expect(page.getByRole("checkbox", { name: "Light the first lamp" })).toBeChecked();
   await page.reload();
   await expect(page.getByRole("checkbox", { name: "Light the first lamp" })).toBeChecked();
   await expect(page.locator("header .sync")).toHaveText("Saved on this device");

@@ -1,0 +1,8 @@
+{
+  "id": "gtav",
+  "name": "Grand Theft Auto V",
+  "capabilities": ["map", "checklist", "garage", "account-import", "lore", "achievements", "guides", "progress"],
+  "steam": [3240220, 271590],
+  "theme": { "accent": "#a9d98c" },
+  "notice": "It is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Valve. Grand Theft Auto V, Grand Theft Auto Online and their names are property of Rockstar Games."
+}

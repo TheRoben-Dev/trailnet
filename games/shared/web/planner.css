@@ -1,0 +1,11 @@
+/* Pull planner: goals from the first deadline to the last. */
+@layer game {
+  .plan-choose { margin: 1.4rem 0; h2 { font-size: 1.15rem; margin: 1.1rem 0 0; } .chips { margin: .5rem 0 .9rem; } }
+  .plan { > :first-child { margin-top: 0; } }
+  .goals { list-style: none; margin: 1.1rem 0; padding: 0; display: grid; gap: 1.1rem; }
+  .goal { margin: 0; > p { margin: .6rem 0; } .fields { margin-top: 1rem; } .row { margin: .6rem 0 0; } }
+  .goal-head { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0 1.1rem; align-items: center;
+    h2 { margin: 0; font-size: 1.35rem; } p { margin: .15rem 0 0; } .picture { width: 4rem; height: 4rem; object-fit: cover; } }
+  .goal-chance { text-align: right; line-height: 1.1; b { display: block; font: 700 2.1rem/1.05 var(--head); color: var(--accent); } small { color: var(--muted); } }
+  @media (max-width: 48rem) { .goal-head { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 0 .8rem; .picture { width: 3rem; height: 3rem; } h2 { font-size: 1.15rem; } } .goal-chance b { font-size: 1.6rem; } }
+}

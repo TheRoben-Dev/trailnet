@@ -1,17 +1,21 @@
 import { A } from "@core/router";
 import type { PageProps } from "@core/types";
-import { ago, Notice, useTitle } from "@core/ui";
+import { ago, Notice, Ring, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import { Choice, ConeLink, Credit, Empty, Picture, statName, statValue, type Game } from "./parts";
-import { Profile } from "./profile";
-import { check, MAX_LEVEL, pickBuild, POINTS, TARGET, type Check, type Fix, type SlotScore } from "./score";
+import { Changed, Growth } from "./growth";
+import { remember } from "../../shared/web/history";
+import { Choice, ConeLink, Credit, Empty, Face, Picture, statName, statValue, tone, type Game } from "./parts";
+import { Profile } from "../../shared/web/profile";
+import { check, MAX_LEVEL, pickBuild, POINTS, rate, SPEED, TARGET, type Check, type Fix, type SlotScore } from "./score";
 import { base, ERRORS, pack, type Account } from "./showcase";
+import { need, reaches } from "./speed";
+import { Speed } from "./speed-panel";
 import { show, statSheet } from "./stats";
 import { ROLES, SLOT_NAMES, type Build, type SafeCharacter, type Shown, type Slot, type View } from "./types";
 import { ownKey } from "./view";
 
-export const word = (score: number): string => (score >= 80 ? "Excellent" : score >= TARGET ? "Solid" : score >= 45 ? "On the way" : "Needs work");
+export const word = (score: number): string => (score >= 80 ? "Excellent" : score >= TARGET ? "Solid" : score >= 45 ? "On the way" : "Just starting");
 
 export function CheckPage({ game, params }: PageProps<View>): JSX.Element {
   const list = imported(game.view);
@@ -23,11 +27,7 @@ export function CheckPage({ game, params }: PageProps<View>): JSX.Element {
       <h1>Build check</h1>
       <Import game={game} />
       {list.length > 0 && (
-        <nav class="lineup" aria-label="Imported characters">{list.map((x) => (
-          <A key={x.id} to={`/hsr/check/${x.id}`} aria-current={x.id === id ? "page" : undefined}>
-            <Picture kind="character" id={x.id} name={x.name} size={56} /><span>{x.name}</span><Score c={x} game={game} />
-          </A>
-        ))}</nav>
+        <Lineup game={game} list={list} label="Imported characters" current={id} />
       )}
       {c?.shown ? <Report key={c.id} game={game} c={c} shown={c.shown} /> : list.length > 0 && <Empty>That character isn't among your imported ones.</Empty>}
     </section>
@@ -38,21 +38,30 @@ export function imported(view: View): SafeCharacter[] {
   return [...view.characters.values()].filter((c) => c.shown).sort((a, b) => b.shown!.level - a.shown!.level || a.name.localeCompare(b.name));
 }
 
-function Score({ c, game }: { c: SafeCharacter; game: Game }): JSX.Element {
-  const build = pickBuild(c);
-  return <b class="num">{build ? Math.round(check(game.view.gear, game.view.cones, c, build, c.shown!).total) : "–"}</b>;
+export function Lineup({ game, list, label, current }: { game: Game; list: SafeCharacter[]; label: string; current?: string | undefined }): JSX.Element {
+  return (
+    <nav class="lineup" aria-label={label}>{list.map((c) => {
+      const total = rate(game.view, c)?.total;
+      const score = total === undefined ? null : Math.round(total);
+      return <A key={c.id} to={`/hsr/check/${c.id}`} aria-current={c.id === current ? "page" : undefined}><Face c={c} score={score} /><b class="num">{score ?? "–"}</b><span>{c.name}</span></A>;
+    })}</nav>
+  );
 }
 
 export function Import({ game }: { game: Game }): JSX.Element {
   const saved = typeof game.facts.uid === "string" ? game.facts.uid : "";
-  const [uid, setUid] = useState(saved);
+  // On a new device the saved UID arrives after the page is drawn, so it only gives way to what's typed.
+  const [typed, setUid] = useState<string | null>(null);
+  const uid = typed ?? saved;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Account | null>(null);
+  const [changed, setChanged] = useState<string[]>([]);
   const load = async (): Promise<void> => {
     const id = uid.replace(/\s/g, "");
     setError("");
     setResult(null);
+    setChanged([]);
     if (!/^[1-9]\d{8,9}$/.test(id)) { setError(ERRORS.invalid_id!); return; }
     setBusy(true);
     try {
@@ -60,10 +69,12 @@ export function Import({ game }: { game: Game }): JSX.Element {
       const body = (await response.json()) as Account & { error?: string; retryAfter?: number };
       if (!response.ok) {
         const wait = body.retryAfter ? ` Try again in ${Math.max(1, Math.ceil(body.retryAfter / 60))} min.` : "";
-        setError((ERRORS[body.error ?? ""] ?? "The lookup didn't work.") + wait);
+        setError((ERRORS[body.error ?? ""] ?? "That didn't work this time.") + wait);
         return;
       }
-      game.set({ uid: id, ...pack(body) });
+      const shown = pack(body), before = remember(game.facts, shown);
+      game.set({ uid: id, ...shown, ...before });
+      if (id === saved) setChanged([...new Set(Object.entries(before).filter(([, v]) => v !== null).map(([k]) => k.split("/")[2]!))]);
       setResult(body);
     } catch {
       setError(navigator.onLine ? "TrailNet's server can't be reached." : "You're offline. Characters you imported earlier still work.");
@@ -72,13 +83,15 @@ export function Import({ game }: { game: Game }): JSX.Element {
     }
   };
   return (
-    <div class="panel import">
+    <div class={`panel import ${saved ? "saved" : ""}`}>
+      {!saved && <><h2>Bring in your characters</h2><p>Type your UID and TrailNet reads the characters in your public showcase. You'll find the number on your in-game profile.</p></>}
       <form class="row" onSubmit={(e) => { e.preventDefault(); void load(); }}>
         <label class="grow">Your UID<input inputMode="numeric" autocomplete="off" value={uid} onInput={(e) => setUid(e.currentTarget.value)} /></label>
         <button class="primary" disabled={busy || !uid.trim()}>{busy ? "Loading…" : saved ? "Refresh" : "Import"}</button>
       </form>
-      <p class="muted">Reads only the characters in your public in-game showcase. Change who's in it and refresh to add more: earlier ones stay saved.</p>
+      <p class="muted">{saved ? "Want more characters here? Swap who's in your in-game showcase, then refresh. Earlier ones stay saved." : "No login needed. Only what your showcase already makes public is read."}</p>
       {error && <Notice kind="bad">{error}</Notice>}
+      {changed.length > 0 && <Changed game={game} ids={changed} />}
       {result && <Suggest key={result.fetchedAt} game={game} account={result} />}
     </div>
   );
@@ -147,29 +160,41 @@ function Report({ game, c, shown }: { game: Game; c: SafeCharacter; shown: Shown
       </div>
     );
   }
-  const result = check(view.gear, view.cones, c, build, shown);
+  const result = check(view, c, build, shown);
   const open = result.slots.find((s) => s.slot === slot) ?? null;
   return (
     <div class="report">
-      <header class="report-head">
-        <div><h2 class="report-name">{c.name}</h2>
+      <header class={`report-head e-${c.element.toLowerCase()}`}>
+        <Picture kind="preview" id={c.id} name={c.name} size={240} class="portrait" />
+        <div class="report-text"><h2 class="report-name">{c.name}</h2>
+          <p class="verdict">{verdict(result)}</p>
           <p class="muted">Level {shown.level} · Eidolon {shown.eidolon} · imported {ago(shown.at)}{result.variant && ` · checked as a ${ROLES[result.variant.role].toLowerCase()} build`}</p>
           {shown.cone && <ConeLink id={shown.cone.id} game={game} note={`Level ${shown.cone.level}, S${shown.cone.rank}`} />}</div>
-        <p class="total"><b class="num">{Math.round(result.total)}</b><span>of 100<br /><strong>{word(result.total)}</strong></span></p>
+        <p class="total"><Ring score={result.total} tone={tone(result.total)} size="var(--total, 8.5rem)"><b class="num">{Math.round(result.total)}</b></Ring><span>of 100 <strong>{word(result.total)}</strong></span></p>
       </header>
       {shown.unknown > 0 && <Notice kind="warn">{shown.unknown} equipped {shown.unknown === 1 ? "relic is" : "relics are"} newer than the data, so {shown.unknown === 1 ? "it counts" : "they count"} as empty here.</Notice>}
       {build.overridden && <Notice>Part of this recommendation is set by hand in TrailNet instead of synced.</Notice>}
-      <Profile slots={result.slots} selected={slot} select={(s) => setSlot(s === slot ? null : s)} />
-      {open ? <Explain score={open} game={game} /> : <p class="muted">Choose a slot to see how its score adds up.</p>}
+      <Profile slots={result.slots.map((s) => ({ key: s.slot, name: SLOT_NAMES[s.slot].replace("Planar ", "").replace("Link ", ""), score: s.relic ? s.score : null }))} target={TARGET} label="Relic slots" selected={slot} select={(s) => setSlot(s === slot ? null : s)} />
+      {open ? <Explain score={open} game={game} /> : <p class="muted">Pick a hill to see how its score adds up.</p>}
       <div class="columns">
-        <div class="part"><h2>Fix first</h2><Fixes result={result} game={game} c={c} build={build} select={setSlot} /></div>
-        <div class="part">{sheet}</div>
+        <div class="part panel"><h2>Fix first</h2><Fixes result={result} game={game} c={c} build={build} select={setSlot} /></div>
+        <div class="part panel">{sheet}</div>
+        <div class="part panel"><Speed game={game} c={c} shown={shown} result={result} /></div>
       </div>
+      <div class="part panel"><Growth game={game} c={c} /></div>
       <details class="sums"><summary>How the total adds up</summary><Sum result={result} /></details>
       <p><A to={`/hsr/characters/${c.id}`}>See the full recommendation for {c.name}</A></p>
       <Credit game={game} name="builds" />
     </div>
   );
+}
+
+/** The report in one sentence. */
+function verdict({ slots, fixes }: Check): string {
+  const done = slots.filter((s) => s.score >= TARGET).length;
+  const start = done === slots.length ? "Every relic is where it should be." : done === 0 ? "Plenty of room to grow." : `${done} of ${slots.length} relics are finished.`;
+  const best = fixes[0]?.gain ?? 0;
+  return best >= 0.3 ? `${start} The best next step is worth up to ${best.toFixed(1)} points.` : `${start} Nothing big left to fix.`;
 }
 
 function Explain({ score, game }: { score: SlotScore; game: Game }): JSX.Element {
@@ -199,7 +224,7 @@ function Explain({ score, game }: { score: SlotScore; game: Game }): JSX.Element
 function Fixes({ result, game, c, build, select }: { result: Check; game: Game; c: SafeCharacter; build: Build; select(s: Slot): void }): JSX.Element {
   const { gear } = game.view;
   const fixes = result.fixes.filter((f) => f.gain >= 0.3).slice(0, 5);
-  if (fixes.length === 0) return <p>Nothing stands out. Better substats are all that's left.</p>;
+  if (fixes.length === 0) return <p>Lovely work. Better substats are all that's left.</p>;
   const say = (f: Fix): JSX.Element => {
     const s = result.slots.find((x) => x.slot === f.slot);
     const place = f.slot ? SLOT_NAMES[f.slot] : "";
@@ -207,9 +232,14 @@ function Fixes({ result, game, c, build, select }: { result: Check; game: Game; 
       case "missing": return <>Equip something in <strong>{place}</strong>.</>;
       case "main": return <>Swap <strong>{place}</strong> for one with {build.mains[f.slot!]?.map((p) => statName(gear, p)).join(" or ")}. Yours has {statName(gear, s!.relic!.main.property)}.</>;
       case "upgrade": return s!.relic!.level < s!.relic!.max ? <>Level <strong>{place}</strong> from +{s!.relic!.level} to +{s!.relic!.max}.</> : <>Replace <strong>{place}</strong> with a 5★ relic.</>;
-      case "subs": return <>Look for a <strong>{place}</strong> with better substats. Yours has {s!.useful.toFixed(1)} useful rolls of {s!.ideal.toFixed(1)}.</>;
+      case "subs": return <>Look for better substats on the <strong>{place}</strong>. Yours has {s!.useful.toFixed(1)} useful rolls of {s!.ideal.toFixed(1)}.</>;
       case "relicSet": return <>Complete a recommended relic set:<Choice choice={first(result.variant!.sets)} game={game} pieces={4} /></>;
       case "planarSet": return <>Complete a recommended planar set:<Choice choice={first(result.variant!.planars)} game={game} pieces={2} /></>;
+      case "speed": {
+        const { now, want } = result.speed!, feet = result.slots.find((x) => x.slot === "feet")?.relic;
+        const boots = feet?.main.property !== "SpeedDelta" && build.mains.feet?.includes("SpeedDelta");
+        return <>Get <strong>{need(want - now)} more speed</strong> to reach {need(want)}. {boots ? "Feet with SPD add the most." : "Look for SPD in your substats."}</>;
+      }
       case "level": return <>Raise {c.name} from level {c.shown!.level} to {MAX_LEVEL}.</>;
       case "cone": return !c.shown!.cone ? <>Equip a light cone.</> : result.conePath ? <>Raise the light cone from level {c.shown!.cone.level} to {MAX_LEVEL}.</> : <>Use a light cone of the {c.path} path. This one's effect doesn't work for {c.name}.</>;
     }
@@ -224,7 +254,7 @@ function Fixes({ result, game, c, build, select }: { result: Check; game: Game; 
 function first<T extends { alternative: boolean }>(list: T[]): T { return list.find((x) => !x.alternative) ?? list[0]!; }
 
 function Sum({ result }: { result: Check }): JSX.Element {
-  const relics = result.variant ? POINTS.relics : POINTS.relics + POINTS.relicSet + POINTS.planarSet;
+  const relics = result.per * 100 * result.slots.length;
   const average = result.slots.reduce((a, s) => a + s.score, 0) / result.slots.length;
   const rows: [string, number, number, string][] = [
     ["Six relics", (average / 100) * relics, relics, `average of the slot scores, ${average.toFixed(1)}`],
@@ -232,6 +262,7 @@ function Sum({ result }: { result: Check }): JSX.Element {
       ["Relic set", result.relicSet ? POINTS.relicSet : 0, POINTS.relicSet, result.relicSet ? "wears a recommended set" : "no recommended set is complete"],
       ["Planar set", result.planarSet ? POINTS.planarSet : 0, POINTS.planarSet, result.planarSet ? "wears a recommended set" : "no recommended set is complete"],
     ] as [string, number, number, string][] : []),
+    ...(result.speed ? [["Speed", result.speed.points, SPEED, reaches(result.speed.now, result.speed.want) ? `reaches ${need(result.speed.want)}` : `${need(result.speed.want - result.speed.now)} short of ${need(result.speed.want)}`] as [string, number, number, string]] : []),
     ["Character level", result.level, POINTS.level, `out of level ${MAX_LEVEL}`],
     ["Light cone level", result.cone, POINTS.cone, result.conePath ? `out of level ${MAX_LEVEL}` : "needs a cone of the right path"],
   ];
@@ -241,6 +272,7 @@ function Sum({ result }: { result: Check }): JSX.Element {
         {rows.map(([name, got, of, why]) => <tr key={name}><th scope="row">{name}</th><td class="num">{got.toFixed(1)} of {of}</td><td>{why}</td></tr>)}
       </tbody></table></div>
       {!result.variant && <p class="muted">The source has no set recommendation for this character, so the set points went to the relics.</p>}
+      {result.speed && <p class="muted">With a speed target, {SPEED} of the relics' points are for reaching it.</p>}
       <p class="muted">Stat weights come from the source below. How points are divided is TrailNet's own choice, not an official rating.</p>
     </>
   );

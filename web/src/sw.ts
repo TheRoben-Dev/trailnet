@@ -62,3 +62,24 @@ sw.addEventListener("fetch", (event) => {
     event.respondWith(caches.open(APP).then(async (c) => (await c.match(key)) ?? fetch(event.request)));
   }
 });
+
+// Safari takes the permission away if a message shows nothing, so even an unreadable one shows something.
+sw.addEventListener("push", (event) => {
+  let message: { title?: string; body?: string; url?: string } = {};
+  try { message = event.data?.json() as typeof message; } catch { /* Shown without its text. */ }
+  event.waitUntil(sw.registration.showNotification(message.title ?? "TrailNet", {
+    body: message.body ?? "You have a reminder.", icon: "/icon-192.png", data: { url: message.url ?? "/" },
+  }));
+});
+
+sw.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const { url } = event.notification.data as { url: string };
+  event.waitUntil((async () => {
+    const [open] = await sw.clients.matchAll({ type: "window" });
+    if (!open) return void await sw.clients.openWindow(url);
+    // The page moves by itself, so nothing that isn't saved yet is lost to a reload.
+    open.postMessage({ open: url });
+    await open.focus();
+  })());
+});

@@ -1,0 +1,17 @@
+# What each update brought, in a few words of our own, for the feed on the start page. Steam gives the title and date by itself. `match` is found in the post's title.
+# One that isn't here is shown with its title alone. Newest first.
+- match: '1\.7\.99'
+  title: Update 1.7.99
+  added: [Room for 15 GB of mods on PS5 and Xbox, Bundles and sorting in the Creations menu, Fixes for crashes and translations]
+- match: '1\.6\.640'
+  title: Update 1.6.640
+  added: [Fixes for mods that didn't load, "Nix-Hound and horse armor in more languages"]
+- match: '1\.6\.629'
+  title: Update 1.6.629
+  added: ["A menu with everything you've installed", Mods for Japanese and Chinese players]
+- match: '1\.6\.353'
+  title: Update 1.6.353
+  added: [Fixes for crashes at Kolbjorn Barrow and the Dawnstar Museum]
+- match: '1\.6\.342'
+  title: Update 1.6.342
+  added: [Smaller fixes]

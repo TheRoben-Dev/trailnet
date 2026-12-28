@@ -1,6 +1,7 @@
-import { baseStats } from "./stats";
+import { reaches } from "./speed";
+import { baseStats, speedOf } from "./stats";
 import {
-  FIXED, isHidden, SLOTS, type Build, type Cone, type Gear, type Relic, type SafeCharacter, type SetChoice, type Shown, type Slot, type Variant,
+  FIXED, isHidden, SLOTS, type Build, type Gear, type Relic, type SafeCharacter, type SetChoice, type Shown, type Slot, type Variant, type View,
 } from "./types";
 
 /**
@@ -8,6 +9,8 @@ import {
  * returned here. Weights come from the synced source. The points below are TrailNet's own choices.
  */
 export const POINTS = { relics: 75, relicSet: 10, planarSet: 5, level: 5, cone: 5 };
+/** Only with a speed target. These points come off the relics' share. */
+export const SPEED = 10;
 export const MAIN = 40;
 export const SUBS = 60;
 /** A finished main stat plus substats at half of perfect. Past this, better relics are rare. */
@@ -27,11 +30,14 @@ export interface SlotScore {
   slot: Slot; relic: Relic | null; score: number;
   main: { points: number; right: boolean; wanted: string[] }; subs: SubScore[]; useful: number; ideal: number;
 }
-export type FixKind = "missing" | "main" | "upgrade" | "relicSet" | "planarSet" | "subs" | "level" | "cone";
+export type FixKind = "missing" | "main" | "upgrade" | "relicSet" | "planarSet" | "subs" | "level" | "cone" | "speed";
 export interface Fix { kind: FixKind; slot?: Slot; gain: number }
 export interface Check {
   total: number; slots: SlotScore[]; relicSet: boolean; planarSet: boolean; variant: Variant | null;
   level: number; cone: number; conePath: boolean; fixes: Fix[];
+  /** What a relic slot at 100 adds to the total, divided by 100. */
+  per: number;
+  speed: { now: number; want: number; points: number } | null;
 }
 
 /** The biggest value one roll of a substat can have on a 5★ relic. */
@@ -82,7 +88,20 @@ export function wears(choice: SetChoice, count: ReadonlyMap<string, number>, pie
   return named.length === 1 ? (count.get(named[0]!) ?? 0) >= pieces : named.every((s) => (count.get(s) ?? 0) >= 2);
 }
 
-export function check(gear: Gear, cones: ReadonlyMap<string, Cone>, character: SafeCharacter, build: Build, shown: Shown): Check {
+/** Half for getting closer, half for arriving, because being just short of a breakpoint gives no extra turn. */
+export function scoreSpeed(base: number, now: number, want: number): number {
+  if (reaches(now, want)) return SPEED;
+  return (SPEED / 2) * Math.min(1, Math.max(0, (now - base) / (want - base)));
+}
+
+/** The check for a character as they are, or as they were in an earlier import. Null if there's nothing to compare with. */
+export function rate(view: Scales, c: SafeCharacter, shown: Shown | null = c.shown): Check | null {
+  const build = pickBuild({ ...c, shown });
+  return build && shown ? check(view, c, build, shown) : null;
+}
+
+type Scales = Pick<View, "gear" | "cones" | "sets">;
+export function check({ gear, cones, sets }: Scales, character: SafeCharacter, build: Build, shown: Shown): Check {
   const cone = shown.cone ? cones.get(shown.cone.id) : undefined;
   const base = baseStats(character, shown, cone);
   const slots = SLOTS.map((slot) => scoreSlot(gear, build, base, slot, shown.relics.find((r) => r.slot === slot) ?? null));
@@ -96,7 +115,10 @@ export function check(gear: Gear, cones: ReadonlyMap<string, Cone>, character: S
   const variant = ranked[0]?.v ?? null;
   const [relicSet, planarSet] = ranked[0]?.fit ?? [false, false];
   // Without a set recommendation there's nothing to hold against the build, so those points move to the relics.
-  const relicPoints = variant ? POINTS.relics : POINTS.relics + POINTS.relicSet + POINTS.planarSet;
+  const want = character.speedGoal ?? variant?.speed ?? 0;
+  const pace = want > 0 ? speedOf(character, shown, cone, sets) : null;
+  const speed = pace && { now: pace.now, want, points: scoreSpeed(pace.base, pace.now, want) };
+  const relicPoints = POINTS.relics + (variant ? 0 : POINTS.relicSet + POINTS.planarSet) - (speed ? SPEED : 0);
   const per = relicPoints / SLOTS.length / 100;
   const conePath = cone !== undefined && cone.path === character.path;
   const level = POINTS.level * Math.min(1, shown.level / MAX_LEVEL);
@@ -114,11 +136,12 @@ export function check(gear: Gear, cones: ReadonlyMap<string, Cone>, character: S
   if (variant && !planarSet && variant.planars.length > 0) fixes.push({ kind: "planarSet", gain: POINTS.planarSet });
   if (level < POINTS.level) fixes.push({ kind: "level", gain: POINTS.level - level });
   if (coneScore < POINTS.cone) fixes.push({ kind: "cone", gain: POINTS.cone - coneScore });
+  if (speed && speed.points < SPEED) fixes.push({ kind: "speed", gain: SPEED - speed.points });
   fixes.sort((a, b) => b.gain - a.gain);
 
-  const total = slots.reduce((sum, s) => sum + s.score * per, 0) + level + coneScore
+  const total = slots.reduce((sum, s) => sum + s.score * per, 0) + level + coneScore + (speed?.points ?? 0)
     + (relicSet ? POINTS.relicSet : 0) + (planarSet ? POINTS.planarSet : 0);
-  return { total, slots, relicSet, planarSet, variant, level, cone: coneScore, conePath, fixes };
+  return { total, slots, relicSet, planarSet, variant, level, cone: coneScore, conePath, fixes, per, speed };
 }
 
 export function pickBuild(c: SafeCharacter): Build | null {

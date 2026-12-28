@@ -1,0 +1,31 @@
+# Steam's achievements for Destiny 2: names from Steam, descriptions in our own words. Ids are Steam's own, in lower case.
+list: { label: Steam's list, url: "https://steamcommunity.com/stats/1085660/achievements/", checked: "2026-12-23" }
+groups:
+  - { id: start, name: Becoming a Guardian }
+  - { id: play, name: Out in the system }
+  - { id: hard, name: The hard way }
+  - { id: collect, name: Collections and Triumphs }
+items:
+  - { id: ach_1, group: start, name: Long and Winding Road, about: "Get a character to level 20" }
+  - { id: ach_2, group: start, name: "Zavala's Lieutenant", about: "Have every subclass on a Titan" }
+  - { id: ach_3, group: start, name: "Cayde's Pathfinder", about: "Have every subclass on a Hunter" }
+  - { id: ach_4, group: start, name: "Ikora's Protégé", about: "Have every subclass on a Warlock" }
+  - { id: ach_5, group: start, name: Show Me What You Got, about: "Finish the quest “Light Reforged”" }
+  - { id: ach_7, group: play, name: "The People's Hero", about: "Turn a public event heroic, and finish it" }
+  - { id: ach_6, group: play, name: In A Flash, about: "Finish five heroic public events" }
+  - { id: ach_13, group: play, name: Lest Ye Be Judged, about: "Find Xûr, wherever he is this weekend" }
+  - { id: ach_20, group: play, name: High-Stakes Play, about: "Win a match of Gambit" }
+  - { id: ach_10, group: play, name: Challenge Accepted, about: "Reach rank 20 of the weekly rewards" }
+  - { id: ach_18, group: play, name: Heart of the Awoken, about: "Set foot in the Dreaming City", secret: true }
+  - { id: ach_8, group: hard, name: Heart of Darkness, about: "Finish a Vanguard Ops activity on Master or above" }
+  - { id: ach_11, group: hard, name: Belly Of The Beast, about: "Finish any Ops activity on Master or above" }
+  - { id: ach_12, group: hard, name: The Prestige, about: "Finish any Ops activity on Grandmaster" }
+  - { id: ach_21, group: hard, name: Darkness Falls, about: "Finish “The Corrupted” or “Warden of Nothing” on Master or above" }
+  - { id: ach_22, group: hard, name: Nothing Left to Say, about: "Finish the dungeon “Shattered Throne”", secret: true }
+  - { id: ach_23, group: hard, name: Wishing for the Best, about: "Finish the raid “Last Wish”" }
+  - { id: ach_9, group: collect, name: The Life Exotic, about: "Collect 15 Exotics from the Red War's year" }
+  - { id: ach_15, group: collect, name: Exotique, about: "Collect 10 Exotics from Forsaken's year" }
+  - { id: ach_19, group: collect, name: An Exotic Journey, about: "Collect 15 Exotics from Forsaken's year", secret: true }
+  - { id: ach_17, group: collect, name: Fashion Statement, about: "Complete a badge in your Collections" }
+  - { id: ach_14, group: collect, name: Legends Grow, about: "Earn 5,000 Triumph points" }
+  - { id: ach_16, group: collect, name: Seal the Deal, about: "Complete a seal, and wear its title" }

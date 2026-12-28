@@ -1,0 +1,11 @@
+# The season the checklist and guides were written for. Checked on 2026-12-23.
+# The map and the shop follow the game by themselves. This file has to be updated by hand when a season starts.
+id: inf1
+name: "Infinite: Season 1"
+version: "44.10"
+island: Barrier Bay
+ends: "2027-03-03"
+# Where the picture of the map lies in the game's coordinates: its middle, and how wide it is. Worked out on 2026-12-23 from the names
+# Epic prints on its own version of the picture (9 of them, all within one pixel of 2048). A new island may need new numbers.
+map: { x: 7030, y: 1136, size: 310184 }
+source: { label: Fortnite Wiki, url: "https://fortnite.weirdgloop.org/w/Infinite:_Season_1" }

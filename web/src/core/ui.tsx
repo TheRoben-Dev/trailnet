@@ -86,10 +86,28 @@ export function Provenance({ source, version }: { source: SourceStatus | undefin
   );
 }
 
+/** A score from 0 to 100 as a ring around whatever is inside it. */
+export function Ring({ score, tone, size, children }: { score: number; tone?: "good" | "low" | undefined; size: string; children: ComponentChildren }): JSX.Element {
+  return <span class={`ring ${tone ?? ""}`} style={{ "--p": String(Math.round(score)), "--size": size }}>{children}</span>;
+}
+
 export function Blazes({ value, of = 5, label }: { value: number; of?: number; label: string }): JSX.Element {
   return (
     <span class="blazes" role="img" aria-label={label}>
       {Array.from({ length: of }, (_, i) => <i key={i} class={i < value ? "on" : ""} />)}
     </span>
   );
+}
+
+/**
+ * A number that's saved once it's finished. The page may redraw at any time, such as when the field before it has been saved, so what's
+ * being typed is kept here until then.
+ */
+export function NumberField({ value, onChange, ...rest }: {
+  value: string; onChange(e: { currentTarget: HTMLInputElement }): void;
+  min?: number; max?: number | undefined; step?: string; inputMode?: "numeric" | "decimal"; placeholder?: string; "aria-label"?: string;
+}): JSX.Element {
+  const [typed, type] = useState<string | null>(null);
+  return <input type="number" inputMode="numeric" {...rest} value={typed ?? value}
+    onInput={(e) => type(e.currentTarget.value)} onChange={(e) => { onChange(e); type(null); }} />;
 }

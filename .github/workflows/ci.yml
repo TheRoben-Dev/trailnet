@@ -1,10 +1,10 @@
 name: CI
 on:
-  push: { branches: ["**"] }
+  push: { branches-ignore: ["dependabot/**"] } # Those run as pull requests.
   pull_request:
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions: { contents: read }
 
 jobs:

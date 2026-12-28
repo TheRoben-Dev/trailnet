@@ -1,0 +1,31 @@
+@import "../../shared/web/checklist.css";
+@layer game {
+  .wf-pic { display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; img { width: 100%; height: 100%; object-fit: contain; } > span { font: 700 2.4rem var(--head); color: var(--line-strong); } }
+
+  .wf-fissures { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .6rem 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    li { display: grid; grid-template-columns: 5rem 1fr auto; gap: .2rem 1rem; align-items: center; min-height: 4.2rem; padding: .6rem 1.1rem .6rem .7rem; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); }
+    strong { font: 600 1.12rem/1.25 var(--head); } .num { text-align: right; font: 600 1.05rem/1.25 var(--head); small { font: 400 .85rem/1.2 var(--body); } } }
+  /* On a phone the ring stands next to the rank, and the text has the whole width below. */
+  @media (width <= 30rem) { .wf-standing { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; align-items: center; > div:not(.ring) { display: contents; } p { grid-column: 1 / -1; margin: 0; } } }
+  .wf-tier { font: 600 1rem var(--head); color: var(--accent); text-align: center; }
+  .wf-fissures { [data-tier=lith] { --accent: oklch(0.76 0.09 55); } [data-tier=meso] { --accent: oklch(0.82 0.03 90); } [data-tier=neo] { --accent: oklch(0.88 0.03 220); } [data-tier=requiem] { --accent: oklch(0.76 0.13 28); } [data-tier=omnia] { --accent: var(--sun); } }
+  .wf-day { display: grid; gap: 1.1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; .panel { margin: 0; } h2 + p { margin-top: 0; } }
+  .wf-hunt ol { list-style: none; margin: 0; padding: 0; li { padding: .6rem 0; border-top: 1px solid var(--line); strong { font: 600 1.08rem var(--head); } > span { font-size: .95rem; color: var(--accent); } } }
+  .wf-trader { h3 { margin-top: 1rem; } ul { list-style: none; padding: 0; margin: 0; } li { padding: .5rem 0; border-top: 1px solid var(--line); } }
+
+  .wf-items { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 9.5rem), 1fr));
+    li { position: relative; display: grid; content-visibility: auto; contain-intrinsic-size: auto 13rem; background: var(--raise); border: 1px solid var(--line); border-radius: var(--round); &:hover { border-color: var(--accent); } }
+    a { display: grid; align-content: start; padding: .7rem .8rem .8rem; color: var(--text); text-decoration: none; strong { font: 600 1.02rem/1.2 var(--head); margin-top: .5rem; overflow-wrap: anywhere; } }
+    input[type=checkbox] { position: absolute; top: .6rem; right: .6rem; &::after { content: ""; position: absolute; inset: -.6rem; } }
+    .done { strong { color: var(--muted); } small { color: var(--good); } .wf-pic { opacity: .55; } } }
+  .wf-bar { position: absolute; inset: auto .8rem .35rem; height: 3px; background: linear-gradient(90deg, var(--accent) calc(var(--share) * 100%), color-mix(in oklab, var(--line-strong) 40%, transparent) 0); }
+  .wf-hero { display: grid; gap: .5rem 2rem; align-items: center; .wf-pic { width: min(15rem, 60vw); margin-inline: auto; } @media (width > 48rem) { grid-template-columns: 15rem 1fr; } }
+  .wf-parts { list-style: none; padding: 0; margin: 1rem 0; max-width: 44rem; li { display: flex; align-items: center; gap: 1rem; min-height: 3.2rem; padding: .4rem 0; border-bottom: 1px solid var(--line); > span { flex: 1; } strong { font: 600 1.08rem var(--head); } } }
+  .wf-chart { margin-bottom: 1rem; max-width: 40rem; td, th { padding-block: .45rem; vertical-align: middle; } :is(td, th):nth-child(n + 2) { width: 5.5rem; } }
+
+  .wf-drops { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; min-height: 3.4rem; padding: .5rem 0; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 3.6rem; }
+    a { font: 600 1.05rem/1.3 var(--head); overflow-wrap: anywhere; } small { grid-column: 1; } .num { grid-area: 1 / 2 / span 2; text-align: right; } small:empty { display: none; + .num { grid-row: 1; } } .vaulted { a, .num { color: var(--muted); } } }
+  .wf-sync { display: grid; gap: 1.1rem; align-items: start; @media (width >= 60rem) { grid-template-columns: 1fr 1fr; } > .panel { margin: 0; } }
+  .wf-steps li { margin: .4rem 0; }
+}

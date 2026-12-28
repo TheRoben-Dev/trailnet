@@ -1,0 +1,485 @@
+{
+ "tables": {
+  "BookSeriesConfig": [
+   {
+    "BookSeriesID": 38,
+    "BookSeriesWorld": 1,
+    "IsShowInBookshelf": true,
+    "BookSeries": {
+     "Hash": 1
+    },
+    "BookSeriesComments": {
+     "Hash": 2
+    }
+   },
+   {
+    "BookSeriesID": 1,
+    "BookSeriesWorld": 2,
+    "IsShowInBookshelf": true,
+    "BookSeries": {
+     "Hash": 3
+    },
+    "BookSeriesComments": {
+     "Hash": 4
+    }
+   },
+   {
+    "BookSeriesID": 112,
+    "BookSeriesWorld": 3,
+    "IsShowInBookshelf": true,
+    "BookSeries": {
+     "Hash": 5
+    },
+    "BookSeriesComments": {
+     "Hash": 6
+    }
+   },
+   {
+    "BookSeriesID": 290,
+    "BookSeriesWorld": 4,
+    "IsShowInBookshelf": true,
+    "BookSeries": {
+     "Hash": 7
+    },
+    "BookSeriesComments": {
+     "Hash": 8
+    }
+   },
+   {
+    "BookSeriesID": 431,
+    "BookSeriesWorld": 5,
+    "IsShowInBookshelf": true,
+    "BookSeries": {
+     "Hash": 9
+    },
+    "BookSeriesComments": {
+     "Hash": 10
+    }
+   },
+   {
+    "BookSeriesID": 999,
+    "BookSeriesWorld": 1,
+    "IsShowInBookshelf": true,
+    "BookSeries": {
+     "Hash": 11
+    },
+    "BookSeriesComments": {
+     "Hash": 12
+    }
+   },
+   {
+    "BookSeriesID": 998,
+    "BookSeriesWorld": 1,
+    "IsShowInBookshelf": false,
+    "BookSeries": {
+     "Hash": 13
+    },
+    "BookSeriesComments": {
+     "Hash": 14
+    }
+   }
+  ],
+  "LocalbookConfig": [
+   {
+    "BookID": 190147,
+    "BookSeriesID": 38,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 15
+    },
+    "BookContent": {
+     "Hash": 16
+    }
+   },
+   {
+    "BookID": 190148,
+    "BookSeriesID": 38,
+    "BookSeriesInsideID": 2,
+    "BookInsideName": {
+     "Hash": 17
+    },
+    "BookContent": {
+     "Hash": 18
+    }
+   },
+   {
+    "BookID": 190311,
+    "BookSeriesID": 38,
+    "BookSeriesInsideID": 3,
+    "BookInsideName": {
+     "Hash": 19
+    },
+    "BookContent": {
+     "Hash": 20
+    }
+   },
+   {
+    "BookID": 190101,
+    "BookSeriesID": 1,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 21
+    },
+    "BookContent": {
+     "Hash": 22
+    }
+   },
+   {
+    "BookID": 190254,
+    "BookSeriesID": 112,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 23
+    },
+    "BookContent": {
+     "Hash": 24
+    }
+   },
+   {
+    "BookID": 190543,
+    "BookSeriesID": 290,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 25
+    },
+    "BookContent": {
+     "Hash": 26
+    }
+   },
+   {
+    "BookID": 190732,
+    "BookSeriesID": 431,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 27
+    },
+    "BookContent": {
+     "Hash": 28
+    }
+   },
+   {
+    "BookID": 199999,
+    "BookSeriesID": 999,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 29
+    },
+    "BookContent": {
+     "Hash": 30
+    }
+   },
+   {
+    "BookID": 190148000,
+    "BookSeriesID": 998,
+    "BookSeriesInsideID": 1,
+    "BookInsideName": {
+     "Hash": 31
+    },
+    "BookContent": {
+     "Hash": 32
+    }
+   }
+  ],
+  "StoryAtlasTextmap": [
+   {
+    "StoryID": 1,
+    "StoryName": {
+     "Hash": 33
+    }
+   },
+   {
+    "StoryID": 2,
+    "StoryName": {
+     "Hash": 34
+    }
+   }
+  ],
+  "StoryAtlas": [
+   {
+    "AvatarID": 1003,
+    "StoryID": 1,
+    "Story": {
+     "Hash": 35
+    }
+   },
+   {
+    "AvatarID": 1003,
+    "StoryID": 2,
+    "Story": {
+     "Hash": 36
+    },
+    "Unlock": 70011
+   },
+   {
+    "AvatarID": 1308,
+    "StoryID": 1,
+    "Story": {
+     "Hash": 37
+    }
+   },
+   {
+    "AvatarID": 1308,
+    "StoryID": 2,
+    "Story": {
+     "Hash": 38
+    },
+    "Unlock": 70016
+   },
+   {
+    "AvatarID": 9999,
+    "StoryID": 1,
+    "Story": {
+     "Hash": 39
+    }
+   }
+  ],
+  "RelicSetConfig": [
+   {
+    "SetID": 101,
+    "Release": true,
+    "SetName": {
+     "Hash": 40
+    }
+   },
+   {
+    "SetID": 301,
+    "Release": true,
+    "SetName": {
+     "Hash": 41
+    }
+   },
+   {
+    "SetID": 990,
+    "Release": false,
+    "SetName": {
+     "Hash": 42
+    }
+   }
+  ],
+  "RelicDataInfo": [
+   {
+    "SetID": 101,
+    "Type": "HEAD",
+    "RelicName": "RelicName_101HEAD",
+    "BGStoryTitle": "RelicStoryTitle_101HEAD",
+    "BGStoryContent": "RelicStoryContent_101HEAD"
+   },
+   {
+    "SetID": 101,
+    "Type": "HAND",
+    "RelicName": "RelicName_101HAND",
+    "BGStoryTitle": "RelicStoryTitle_101HAND",
+    "BGStoryContent": "RelicStoryContent_101HAND"
+   },
+   {
+    "SetID": 301,
+    "Type": "NECK",
+    "RelicName": "RelicName_301NECK",
+    "BGStoryTitle": "RelicStoryTitle_301NECK",
+    "BGStoryContent": "RelicStoryContent_301NECK"
+   },
+   {
+    "SetID": 990,
+    "Type": "HEAD",
+    "RelicName": "RelicName_990HEAD",
+    "BGStoryTitle": "RelicStoryTitle_990HEAD",
+    "BGStoryContent": "RelicStoryContent_990HEAD"
+   }
+  ],
+  "NounAtlas": [
+   {
+    "ID": 101,
+    "Type": 2,
+    "NounTitle": {
+     "Hash": 43
+    },
+    "NounDesc": {
+     "Hash": 44
+    }
+   },
+   {
+    "ID": 121,
+    "Type": 2,
+    "NounTitle": {
+     "Hash": 45
+    },
+    "NounDesc": {
+     "Hash": 46
+    },
+    "Unlock": 70016
+   },
+   {
+    "ID": 201,
+    "Type": 3,
+    "NounTitle": {
+     "Hash": 47
+    },
+    "NounDesc": {
+     "Hash": 48
+    }
+   },
+   {
+    "ID": 23,
+    "Type": 1,
+    "NounTitle": {
+     "Hash": 49
+    },
+    "NounDesc": {
+     "Hash": 50
+    }
+   },
+   {
+    "ID": 900,
+    "Type": 1,
+    "NounTitle": {
+     "Hash": 51
+    },
+    "NounDesc": {
+     "Hash": 52
+    }
+   },
+   {
+    "IsIntroPage": true,
+    "Type": 1,
+    "NounTitle": {
+     "Hash": 53
+    },
+    "NounDesc": {
+     "Hash": 54
+    }
+   }
+  ],
+  "RogueAeonStoryConfig": [
+   {
+    "RogueAeonID": 2,
+    "AeonStoryID": 1,
+    "AeonStory_Name": {
+     "Hash": 55
+    },
+    "AeonStory": {
+     "Hash": 56
+    }
+   }
+  ],
+  "AtlasUnlockData": [
+   {
+    "UnlockID": 70011,
+    "Conditions": [
+     {
+      "Type": "AvatarLevel",
+      "Param": "20"
+     }
+    ]
+   },
+   {
+    "UnlockID": 70016,
+    "Conditions": [
+     {
+      "Type": "FinishMainMission",
+      "Param": "1033101"
+     }
+    ]
+   }
+  ],
+  "ChronicleConclusion": [
+   {
+    "MissionID": 1000101,
+    "MissionConclusion": {
+     "Hash": 57
+    }
+   },
+   {
+    "MissionID": 1000201,
+    "MissionConclusion": {
+     "Hash": 58
+    }
+   },
+   {
+    "MissionID": 1010101,
+    "MissionConclusion": {
+     "Hash": 59
+    }
+   },
+   {
+    "MissionID": 1030101,
+    "MissionConclusion": {
+     "Hash": 60
+    }
+   }
+  ]
+ },
+ "texts": {
+  "1": "Lost umbrella report",
+  "2": "A complaint in three volumes.",
+  "3": "Snow shovel manual",
+  "4": "For the coldest of mornings.",
+  "5": "A tea seller's diary",
+  "6": "Mostly about tea.",
+  "7": "Pillow catalog",
+  "8": "Dreams sold separately.",
+  "9": "Olive harvest ledger",
+  "10": "Numbers and olives.",
+  "11": "A book nobody placed",
+  "12": "ZQUNPLACED",
+  "13": "A note that isn't on the shelf",
+  "14": "ZQUNSHELVED",
+  "15": "Part 1",
+  "16": "<align=\"center\"><b>Report</b></align>\\n\\nMy umbrella is gone.\\nIt was blue.\\n\\n{NICKNAME} saw {F#her}{M#him} take it.\\n<align=\"right\">— The owner</align>",
+  "17": "Part 2",
+  "18": "It rained again.",
+  "19": "Part 3",
+  "20": "The umbrella came home on its own.",
+  "21": "Snow shovel manual",
+  "22": "Lift with the knees, <i>never</i> with the back.",
+  "23": "A tea seller's diary",
+  "24": "Sold nine cups today.",
+  "25": "Pillow catalog",
+  "26": "Goose, duck and cloud.",
+  "27": "Olive harvest ledger",
+  "28": "Forty baskets before noon.",
+  "29": "x",
+  "30": "ZQUNPLACED",
+  "31": "x",
+  "32": "ZQUNSHELVED",
+  "33": "Character Details",
+  "34": "Character Story: Part I",
+  "35": "Repairs trains and makes terrible coffee.",
+  "36": "One day the coffee was good. Nobody spoke of it again.",
+  "37": "Carries an umbrella on sunny days.",
+  "38": "The umbrella is not the one that went missing.",
+  "39": "ZQNOBODY",
+  "40": "Passerby of Wandering Cloud",
+  "41": "Space Sealing Station",
+  "42": "ZQUNRELEASED",
+  "17623884288276162992": "Piece head",
+  "17445851804427859075": "The head piece",
+  "2534338993450999504": "A hat that has seen every kind of weather.",
+  "7342452342591787297": "Piece hand",
+  "9541395620715025911": "The hand piece",
+  "6738040436477927085": "Gloves with one finger missing.",
+  "7712898215056312800": "Piece neck",
+  "6278213906970136150": "The neck piece",
+  "7794382621433922473": "A sphere that hums at night.",
+  "12804007392174153852": "Piece head",
+  "15787779455679963413": "The head piece",
+  "426032681154957639": "ZQUNRELEASED",
+  "43": "Akivili the Trailblaze",
+  "44": "A god who bought a ticket and never got off.",
+  "45": "Akivili the Trailblaze",
+  "46": "Somebody found the ticket.",
+  "47": "Astral Express — Trailblaze",
+  "48": "A train with a strict conductor.",
+  "49": "Penacony (Location)",
+  "50": "A hotel where nobody is awake.",
+  "51": "Unplaced (Object)",
+  "52": "ZQUNPLACED",
+  "53": "Concepts",
+  "54": "",
+  "55": "Related Entry — The Trailblaze",
+  "56": "...A train? Really?",
+  "57": "The lights went out, and then they came back.",
+  "58": "Somebody left a window open.",
+  "59": "It is very cold here.",
+  "60": "The bed was very soft."
+ }
+}

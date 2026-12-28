@@ -1,0 +1,59 @@
+# Channels that aren't in the game's own notices yet. The sync reads the rest from there (server/warps.py) and replaces
+# an entry here once a notice has it, keeping its id. Leave an entry in place until it's over, since players' choices
+# are stored under its id. Times are UTC. "Server time" is the Europe server (UTC+1).
+- id: b340-sunbringer
+  type: character
+  characters: ["1601"]
+  from: 2026-12-02T03:00:00Z
+  to: 2027-01-12T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-sunbringer-engine
+  type: cone
+  cones: ["14160"]
+  from: 2026-12-02T03:00:00Z
+  to: 2027-01-12T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-robin
+  type: character
+  characters: ["1661"]
+  from: 2026-12-02T03:00:00Z
+  to: 2027-01-12T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-robin-engine
+  type: cone
+  cones: ["14166"]
+  from: 2026-12-02T03:00:00Z
+  to: 2027-01-12T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-alice
+  type: character
+  characters: ["1401"]
+  from: 2027-01-01T11:00:00Z
+  to: 2027-01-12T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-alice-engine
+  type: cone
+  cones: ["14140"]
+  from: 2027-01-01T11:00:00Z
+  to: 2027-01-12T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-kafka
+  type: character
+  characters: ["1651"]
+  from: 2027-01-01T11:00:00Z
+  to: 2027-01-21T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
+- id: b340-kafka-engine
+  type: cone
+  cones: ["14165"]
+  from: 2027-01-01T11:00:00Z
+  to: 2027-01-21T13:59:00Z
+  source: { label: "HoYoverse, Version 3.4 limited-time channels, dates read from secondary reports", url: "https://www.hoyolab.com/article/47607045" }
+  checked: 2026-12-23
