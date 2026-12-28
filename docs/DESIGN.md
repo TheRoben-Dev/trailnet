@@ -46,10 +46,23 @@ To make one:
 4. **Dress the shared parts** in `:root[data-game=<id>]`: the light and lines in `.scene`, titles, panels, buttons and keys, `.badge`, `.ring`,
    `.bar`, and the tabs both as a row and as the bar on a phone. Restyle the shared classes, so pages that come later are themed by themselves.
 5. **Draw it yourself**, in CSS or a small SVG used as a mask. No logos, fonts or pictures taken from the game's own interface.
-6. **Keep it easy to read.** Lines stay behind text and faint, body text stays in Figtree, and nothing in a theme moves by itself.
+6. **Keep it easy to read.** Lines stay behind text and faint, body text stays in Figtree, and nothing in a theme moves by itself, except a
+   [moving background](#moving-backgrounds) that Roben asked for.
 7. **Show Roben screenshots** of it on a phone and a desktop before it's merged.
 
 `npm test` fails on a game without a theme, on rules that reach outside their game, and on colours that are hard to read.
+
+### Moving backgrounds
+
+A few games have line art that moves behind their pages. So far that's Star Rail, where planets and moons travel along the orbits
+(`games/hsr/web/sky.tsx`). A module opts in with `Backdrop` in its `index.ts`, and the shell puts it in the light behind the header.
+
+- **Add it only when Roben asks for that game**, and show a recording before it's merged.
+- **It's finished when it stands still.** That's what people with reduced motion see.
+- **Slow enough to forget.** A large orbit takes about three minutes, a small moon at least ten seconds. No flashes, nothing that starts or stops.
+- **Move small finished pictures** with `translate`, `rotate`, `scale` or `opacity`, and leave the large lines still. Then the page isn't drawn again for
+  each frame, and a phone keeps scrolling smoothly. Never move a mask, a filter, a gradient or a video.
+- It rests by itself when the player scrolls past it (`data-away` on `.scene`), so put nothing that moves outside `.scene`.
 
 ## The start page
 
@@ -147,9 +160,9 @@ and More, which opens a sheet with the rest. So list the pages players open most
 
 ## Motion
 
-- Motion explains a change: what opened, where it went, how much. Nothing loops except the light behind the header.
+- Motion explains a change: what opened, where it went, how much. Nothing loops except the light behind the header and a [moving background](#moving-backgrounds) in it.
 - About .2s for colour, .35s with `--spring` for movement, 1.1s for a score filling up.
-- Animate `translate`, `scale`, `opacity` and registered properties such as `--p`.
+- Animate `translate`, `rotate`, `scale`, `opacity` and registered properties such as `--p`.
 - Put all of it inside `@media (prefers-reduced-motion: no-preference)`. The page has to be complete without it.
 - `navigate()` already animates page changes. Add `data-morph` to a picture in a link and `.hero-art` to the same picture on
   the page it opens, and one grows into the other. Use `.hero-art` once per page.
