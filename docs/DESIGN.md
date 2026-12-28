@@ -128,7 +128,7 @@ Use these before making something new.
 | A score from 0 to 100 | `Ring` |
 | Hidden content | `Redacted`. Never write your own marker. |
 | Something long to read slowly | `.story` and `.story-text`, as on a story page: one centred column, larger text, a first letter in the accent when the text opens with a real paragraph, a thin line showing how far you are |
-| An official video | `Film` on a story page: a plain screen with a play button. Never show the video's own picture, which can give the story away, and load nothing from YouTube before play |
+| An official video | `Film` on a story page: a plain screen with a play button, and a turning ring until YouTube answers. Never show the video's own picture, which can give the story away, and load nothing from YouTube before play |
 | Connecting Steam | `SteamPanel`, with what the game makes of it inside |
 | Where data comes from | `Provenance` |
 | A map with things to find, a list of goals | `MapPage`, `MapView` and `Checklist` in `games/shared/web`. Marker icons are drawn for TrailNet, in the module |
@@ -147,7 +147,7 @@ and More, which opens a sheet with the rest. So list the pages players open most
 
 ## Motion
 
-- Motion explains a change: what opened, where it went, how much. Nothing loops except the light behind the header.
+- Motion explains a change: what opened, where it went, how much. Nothing loops except the light behind the header, and the ring while a video loads.
 - About .2s for colour, .35s with `--spring` for movement, 1.1s for a score filling up.
 - Animate `translate`, `scale`, `opacity` and registered properties such as `--p`.
 - Put all of it inside `@media (prefers-reduced-motion: no-preference)`. The page has to be complete without it.
