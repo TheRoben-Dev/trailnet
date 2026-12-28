@@ -4,7 +4,10 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
-- Pin the games you play most to the top of the start page, with the pin on each card. They stay in the order you pinned them, on all your devices.
+- Pin the games you play most to the top of the start page, with the pin on each card. They stay in the order you pinned them, on all your devices, and the other games become
+  a short list below.
+- Choose games on the start page hides the ones you don't play. They wait under More games, and their progress stays. The same place picks the games in What's
+  new, instead of a row of buttons.
 
 ## 0.13.0 (2026-12-24)
 

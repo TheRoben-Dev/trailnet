@@ -61,10 +61,12 @@ It answers "what's going on in my games", in TrailNet's own look. From the top: 
   Never one that's drawn to fill the space.
 - **Two lines that say something now:** what to do next, or what's current. A title or a shortcut isn't enough.
 - **The pin** in the corner of a picture moves a game to the top, in the order they were pinned, on every device. The rest of the page follows the same
-  order. Cards slide to their new places, except with reduced motion.
+  order. Once something is pinned, the other games become rows: one picture, the name and one line. Without pins every game is a card. The list
+  of rows stays where it is on the screen when something is pinned.
+- **Choose games** says which games are on the page at all, and which of those are in What's new. The hidden ones wait under More games.
 - **Coming up** takes the room beside the last card, or a low row of its own in two columns when the cards fill theirs, so the grid never ends in a hole.
   It's short enough to fit a card's height: the cards' rows are equally tall, so a longer list would stretch every card.
-- **What's new** says what was added to each game in short lines. The player picks the games. It stands beside the games from `66rem`, and below them
+- **What's new** says what was added to each game in short lines. It says how many games it follows. It stands beside the games from `66rem`, and below them
   on smaller windows.
 - What's hidden is only counted, in pictures, names and the feed alike.
 

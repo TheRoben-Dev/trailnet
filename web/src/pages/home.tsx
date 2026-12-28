@@ -4,8 +4,8 @@ import { useApp, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
-import type { Dated, Glance, Value } from "../core/types";
-import { ago, useTitle } from "../core/ui";
+import type { Dated, Facts, Glance } from "../core/types";
+import { ago, Dialog, useTitle } from "../core/ui";
 import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
 
@@ -14,9 +14,12 @@ const HELLO = { dawn: "Good morning", day: "Hello", dusk: "Good evening", night:
 export function Home(): JSX.Element {
   const { games: every, store } = useApp();
   useTitle("TrailNet");
+  const [choosing, choose] = useState(false);
   const all = useMemo(() => every.map((game) => ({ game, glance: glanceOf(game) })), [every]);
-  const facts = store.facts("core"), cards = pinnedFirst(all, facts), games = cards.map((c) => c.game);
-  const shelf = useGlide(games.map((g) => g.manifest.id).join());
+  const facts = store.facts("core"), cards = pinnedFirst(all.filter((c) => !isHidden(facts, c.game)), facts), games = cards.map((c) => c.game);
+  const pinned = cards.filter((c) => pinnedAt(facts, c.game) > 0), big = pinned.length > 0 ? pinned : cards, rows = pinned.length > 0 ? cards.slice(pinned.length) : [];
+  const hidden = every.filter((g) => isHidden(facts, g));
+  const shelf = useGlide(`${ids(big)}|${ids(rows)}`, rows.length > 0);
   if (!store.profile) return <FirstRun />;
   return (
     <section>
@@ -24,52 +27,103 @@ export function Home(): JSX.Element {
         <p class="eyebrow">{HELLO[light()]}</p>
         <h1>Where to, {store.profile.name}?</h1>
       </header>
+      <div class="shelf-top">
+        <p class="muted">{cards.length === 0 ? "Every game is hidden." : pinned.length === 0 ? "Pin the games you play most, and the rest become a short list." : `${pinned.length} pinned`}</p>
+        <button type="button" class="quiet" onClick={() => choose(true)}><Icon name="system" />Choose games</button>
+      </div>
       <div class="start">
-        <div>
-          <ul class="games" ref={shelf}>
-            {cards.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} pinned={pinnedAt(facts, game) > 0} />)}
-            {games.length % 2 === 1 && <ComingUp cards={cards} />}
+        <div ref={shelf}>
+          <ul class="games">
+            {big.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} pinned={pinnedAt(facts, game) > 0} />)}
+            {big.length % 2 === 1 && <ComingUp cards={cards} />}
           </ul>
           {/* On a row of its own it's only as tall as its list. In the cards' grid it would be as tall as they are. */}
-          {games.length % 2 === 0 && <ul class="games"><ComingUp cards={cards} /></ul>}
+          {big.length % 2 === 0 && big.length > 0 && <ul class="games"><ComingUp cards={cards} /></ul>}
+          {rows.length > 0 && <ul class="games-rest" aria-label="Your other games">{rows.map(({ game, glance }) => <Row key={game.manifest.id} game={game} glance={glance} />)}</ul>}
+          {hidden.length > 0 && (
+            <details class="games-more" open={cards.length === 0}>
+              <summary>More games <span class="muted num">{hidden.length}</span></summary>
+              <ul>{hidden.map(({ manifest: { id, name } }) => <li key={id}><A to={`/${id}`}>{name}</A></li>)}</ul>
+            </details>
+          )}
         </div>
-        <Feed cards={cards} />
+        <Feed cards={cards} choose={() => choose(true)} />
       </div>
       <Reading games={games} />
       <Overview games={games} />
+      <Choose cards={all} open={choosing} close={() => choose(false)} />
     </section>
   );
 }
 
+const ids = (cards: CardData[]): string => cards.map((c) => c.game.manifest.id).join();
+const isHidden = (facts: Facts, game: LoadedGame): boolean => facts[`hide/${game.manifest.id}`] === true;
+const inFeed = (facts: Facts, game: LoadedGame): boolean => facts[`feed/${game.manifest.id}`] !== false;
+
+/** Which games are on the start page, and which of those are in the feed. */
+function Choose({ cards, open, close }: { cards: CardData[]; open: boolean; close(): void }): JSX.Element {
+  const { store } = useApp(), facts = store.facts("core");
+  return (
+    <Dialog title="Choose games" open={open} onClose={close}>
+      <p>A game you hide moves to More games at the bottom of the list, and leaves the rest of this page. Its progress and reminders stay as they are.</p>
+      <table class="choose">
+        <thead><tr><th scope="col">Game</th><th scope="col">Start page</th><th scope="col">What's new</th></tr></thead>
+        <tbody>
+          {cards.map(({ game, glance }) => {
+            const { id, name, theme } = game.manifest, shown = !isHidden(facts, game);
+            return (
+              <tr key={id} style={{ "--accent": theme.accent }}>
+                <th scope="row">{name}</th>
+                <td><label><input type="checkbox" aria-label={`${name} on the start page`} checked={shown} onChange={() => store.set("core", { [`hide/${id}`]: shown ? true : null })} /></label></td>
+                <td>{glance.updates.length > 0 && <label><input type="checkbox" aria-label={`${name} in What's new`} disabled={!shown} checked={shown && inFeed(facts, game)} onChange={() => store.set("core", { [`feed/${id}`]: !inFeed(facts, game) })} /></label>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <div class="row end"><button type="button" class="primary" onClick={close}>Done</button></div>
+    </Dialog>
+  );
+}
+
 /** When the player pinned the game, or 0. The time is kept so that several pinned games stay in the order they were pinned. */
-function pinnedAt(facts: Record<string, Value>, game: LoadedGame): number {
+function pinnedAt(facts: Facts, game: LoadedGame): number {
   const at = facts[`pin/${game.manifest.id}`];
   return typeof at === "number" ? at : 0;
 }
-function pinnedFirst(cards: CardData[], facts: Record<string, Value>): CardData[] {
+function pinnedFirst(cards: CardData[], facts: Facts): CardData[] {
   const at = (c: CardData): number => pinnedAt(facts, c.game) || Infinity;
   return cards.toSorted((a, b) => (at(a) === at(b) ? 0 : at(a) - at(b)));
 }
 
-/** Lets the cards slide to their new places when the order changes, so it's clear where a pinned one went. */
-function useGlide(order: string): RefObject<HTMLUListElement | null> {
-  const shelf = useRef<HTMLUListElement>(null), before = useRef({ order, places: new Map<Element, DOMRect>(), focus: null as Element | null, y: 0 });
-  const now = [...shelf.current?.children ?? []];
-  // Read while drawing, which is the last moment the cards are still where they were.
-  if (before.current.order !== order) before.current = { order, places: new Map(now.map((e) => [e, e.getBoundingClientRect()])), focus: document.activeElement, y: scrollY };
+interface Before { order: string; short: boolean; places: Map<string, DOMRect>; focus: string | undefined; list: number | undefined }
+/**
+ * Lets the games slide to their new places when the order changes, so it's clear where a pinned one went. `short` is whether some are
+ * rows. The list of rows stays where it is on the screen, so that several games can be pinned in a row.
+ */
+function useGlide(order: string, short: boolean): RefObject<HTMLDivElement | null> {
+  const shelf = useRef<HTMLDivElement>(null), before = useRef<Before>({ order, short, places: new Map(), focus: undefined, list: undefined });
+  const all = (): HTMLElement[] => [...shelf.current?.querySelectorAll<HTMLElement>("[data-game]") ?? []];
+  const list = (): number | undefined => shelf.current?.querySelector(".games-rest")?.getBoundingClientRect().top;
+  // Read while drawing, which is the last moment the games are still where they were.
+  if (before.current.order !== order) {
+    const pin = document.activeElement?.closest(".pin");
+    before.current = { order, short: before.current.short, places: new Map(all().map((e) => [e.dataset.game!, e.getBoundingClientRect()])), focus: pin?.closest<HTMLElement>("[data-game]")?.dataset.game, list: list() };
+  }
   useLayoutEffect(() => {
-    const { places, focus, y: top } = before.current;
+    const { places, focus, list: was, short: wasShort } = before.current, is = list();
+    before.current.short = short;
     if (places.size === 0) return;
-    // Moving a card in the page takes the focus away from its button, and giving it back can scroll there. Stay here instead, so
-    // that several games can be pinned in a row.
-    if (focus instanceof HTMLElement && focus !== document.activeElement && shelf.current?.contains(focus)) focus.focus({ preventScroll: true });
-    scrollTo({ top, behavior: "instant" });
+    // A game that turns from a row into a card is a new element, and moving one takes the focus away too.
+    if (focus) all().find((e) => e.dataset.game === focus)?.querySelector<HTMLElement>(".pin")?.focus({ preventScroll: true });
+    if (wasShort !== short) scrollTo({ top: 0, behavior: "instant" });
+    else if (was !== undefined && is !== undefined) scrollBy({ top: is - was, behavior: "instant" });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (const [card, was] of places) {
-      const is = card.getBoundingClientRect(), x = was.x - is.x, y = was.y - is.y;
-      if (x || y) card.animate({ translate: [`${x}px ${y}px`, "0 0"] }, { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    for (const e of all()) {
+      const from = places.get(e.dataset.game!), to = e.getBoundingClientRect(), x = (from?.x ?? to.x) - to.x, y = (from?.y ?? to.y) - to.y;
+      if (x || y) e.animate({ translate: [`${x}px ${y}px`, "0 0"] }, { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
     }
-  }, [order]);
+  }, [order, short]);
   return shelf;
 }
 
@@ -96,6 +150,7 @@ function Overview({ games }: { games: LoadedGame[] }): JSX.Element | null {
 const NOTHING: Glance = { pictures: [], lines: [], dates: [], updates: [] };
 interface CardData { game: LoadedGame; glance: Glance }
 
+const START = "Start here";
 /** What the module says, filled up to two lines with what every game has. */
 function glanceOf(game: LoadedGame): Glance {
   const { module, manifest: { id, capabilities: has }, progress, achievements: a, guides } = game;
@@ -108,7 +163,7 @@ function glanceOf(game: LoadedGame): Glance {
   }
   const open = guides.filter((g) => !g.hidden).length;
   const lines = [
-    ...(has.includes("progress") && progress.data.points.length > 0 && progress.done.size === 0 ? [{ label: "Start here", text: "Say how far you are", to: `/${id}/progress` }] : []),
+    ...(has.includes("progress") && progress.data.points.length > 0 && progress.done.size === 0 ? [{ label: START, text: "Say how far you are", to: `/${id}/progress` }] : []),
     ...own.lines,
     ...(a ? [{ label: "Achievements", text: `${a.done} of ${a.total}`, to: `/${id}/achievements` }] : []),
     ...(has.includes("guides") ? [{ label: "Guides", text: `${open} to read`, to: `/${id}/guides` }] : []),
@@ -118,13 +173,12 @@ function glanceOf(game: LoadedGame): Glance {
 
 /** The same shape for every game. Only colours, the title's font and the content are the game's own. */
 function Card({ game, glance, pinned }: CardData & { pinned: boolean }): JSX.Element {
-  const { store } = useApp();
   const { id, name, theme } = game.manifest, all = sections(game);
   return (
     <li data-game={id} style={{ "--accent": theme.accent }}>
       <Cover pictures={glance.pictures} focus={glance.focus} />
       <h2><A to={`/${id}`}>{name}</A></h2>
-      <button type="button" class="pin" aria-pressed={pinned} aria-label={`Pin ${name} to the top`} title={pinned ? "Unpin" : "Pin to the top"} onClick={() => store.set("core", { [`pin/${id}`]: pinned ? null : Date.now() })}><Icon name="pin" /></button>
+      <Pin game={game} pinned={pinned} />
       <Status game={game} />
       <ul class="now">{glance.lines.map((l) => <li key={l.to}><A to={l.to}><small>{l.label}</small><strong>{l.text}</strong></A></li>)}</ul>
       <nav aria-label={name}>
@@ -135,12 +189,30 @@ function Card({ game, glance, pinned }: CardData & { pinned: boolean }): JSX.Ele
   );
 }
 
+/** A game that isn't pinned while others are: the first picture, the name and the most useful line. */
+function Row({ game, glance }: CardData): JSX.Element {
+  // "Say how far you are" would be on most rows, and it's the first thing on the game's own page.
+  const { id, name, theme } = game.manifest, line = glance.lines.find((l) => l.label !== START) ?? glance.lines[0];
+  return (
+    <li data-game={id} style={{ "--accent": theme.accent }}>
+      <Cover pictures={glance.pictures} focus={glance.focus} most={1} />
+      <A to={`/${id}`}><strong>{name}</strong><small>{line ? `${line.label}: ${line.text}` : game.error ?? "Waiting for the first sync"}</small></A>
+      <Pin game={game} pinned={false} />
+    </li>
+  );
+}
+
+function Pin({ game: { manifest: { id, name } }, pinned }: { game: LoadedGame; pinned: boolean }): JSX.Element {
+  const { store } = useApp();
+  return <button type="button" class="pin" aria-pressed={pinned} aria-label={`Pin ${name} to the top`} title={pinned ? "Unpin" : "Pin to the top"} onClick={() => store.set("core", { [`pin/${id}`]: pinned ? null : Date.now() })}><Icon name="pin" /></button>;
+}
+
 /** Not every picture has a source, so the next one takes the place of one that's missing. */
-function Cover({ pictures, focus }: { pictures: string[]; focus?: string | undefined }): JSX.Element {
+function Cover({ pictures, focus, most = 3 }: { pictures: string[]; focus?: string | undefined; most?: number }): JSX.Element {
   const [missing, setMissing] = useState<ReadonlySet<string>>(new Set());
   return (
     <div class="cover" aria-hidden="true">
-      {pictures.filter((p) => !missing.has(p)).slice(0, 3).map((src) => <img key={src} src={src} alt="" style={focus ? { objectPosition: focus } : undefined} onError={() => setMissing((m) => new Set([...m, src]))} />)}
+      {pictures.filter((p) => !missing.has(p)).slice(0, most).map((src) => <img key={src} src={src} alt="" style={focus ? { objectPosition: focus } : undefined} onError={() => setMissing((m) => new Set([...m, src]))} />)}
     </div>
   );
 }
@@ -178,22 +250,16 @@ function ComingUp({ cards }: { cards: CardData[] }): JSX.Element {
 }
 
 /** What was added in each game, the newest first. The player picks the games, and every device follows. */
-function Feed({ cards }: { cards: CardData[] }): JSX.Element | null {
+function Feed({ cards, choose }: { cards: CardData[]; choose(): void }): JSX.Element | null {
   const { store } = useApp();
-  const facts = store.facts("core"), able = cards.filter((c) => c.glance.updates.length > 0);
+  const facts = store.facts("core"), able = cards.filter((c) => c.glance.updates.length > 0), on = able.filter((c) => inFeed(facts, c.game));
   if (able.length === 0) return null;
-  const on = (id: string): boolean => facts[`feed/${id}`] !== false;
-  const items = able.filter((c) => on(c.game.manifest.id)).flatMap(({ game, glance }) => glance.updates.map((u) => ({ ...u, game })))
-    .sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
+  const items = on.flatMap(({ game, glance }) => glance.updates.map((u) => ({ ...u, game }))).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
   return (
     <section class="panel feed" aria-labelledby="feed">
       <h2 id="feed">What's new</h2>
-      <div class="chips" role="group" aria-label="Games in the feed">
-        {able.map(({ game: { manifest: { id, name, theme } } }) => (
-          <button type="button" key={id} style={{ "--accent": theme.accent }} aria-pressed={on(id)} onClick={() => store.set("core", { [`feed/${id}`]: !on(id) })}>{on(id) && <Icon name="check" />}{name}</button>
-        ))}
-      </div>
-      {items.length === 0 && <p class="muted">Pick a game above to see what was added to it.</p>}
+      <p class="muted">{on.length === able.length ? "From all your games" : `From ${on.length} of ${able.length} games`} · <button type="button" class="link" onClick={choose}>Change<span class="visually-hidden"> the games in What's new</span></button></p>
+      {items.length === 0 && <p class="muted">Choose a game to see what was added to it.</p>}
       <ol>
         {items.map((u) => (
           <li key={`${u.game.manifest.id}/${u.id}`} style={{ "--accent": u.game.manifest.theme.accent }}>

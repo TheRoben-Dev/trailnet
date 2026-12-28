@@ -23,7 +23,7 @@ export function Summary({ game }: { game: Game }): JSX.Element {
 export function glance({ view, asset }: Game): Glance {
   const first = todos(view)[0], bundle = nextBundle(view.rooms), missing = bundle?.slots.find((s) => !s.got);
   return {
-    pictures: [asset("cover.jpg")!], focus: "50% 40%",
+    pictures: [asset("cover.jpg")!], focus: "0% 80%",
     lines: [
       { label: `${title(view.now.season)} ${view.now.day}, year ${view.now.year}`, text: first?.title ?? (headline(view) || "Set the day and see what's on"), to: "/stardew/today" },
       bundle && missing ? { label: `${bundle.name} bundle`, text: `${bundle.need - bundle.have} to go, such as ${missing.name.toLowerCase()}`, to: "/stardew/bundles" } : { label: "Your farm", text: view.farm ? `${Math.floor(view.percent)}% of perfection` : "Load your save to fill everything in", to: view.farm ? "/stardew/perfection" : "/stardew/sync" },

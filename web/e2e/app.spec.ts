@@ -605,54 +605,76 @@ test("start page: every game's card has the same shape, and the feed follows the
   const shapes = await cards.evaluateAll((all) => all.map((e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return [s.borderRadius, s.boxShadow, Math.round(b.width), Math.round(b.height), e.querySelectorAll(".now > li").length, e.querySelectorAll("nav a").length > 1].join(); }));
   expect(shapes.length).toBeGreaterThan(4);
   expect(new Set(shapes).size).toBe(1);
-  const feed = page.getByRole("region", { name: "What's new" }), pick = feed.getByRole("button", { name: "Fortnite" });
+  const feed = page.getByRole("region", { name: "What's new" });
   await expect(feed).toContainText("The Hammer Is Down");
   const left = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.x, top = async (l: typeof feed): Promise<number> => (await l.boundingBox())!.y;
   expect(await left(feed)).toBeGreaterThan(await left(cards.nth(1)));
   expect(Math.abs(await top(feed) - await top(cards.first()))).toBeLessThan(2);
-  await pick.click();
-  await expect(pick).toHaveAttribute("aria-pressed", "false");
+  await feed.getByRole("button", { name: "Change the games in What's new" }).click();
+  await page.getByRole("checkbox", { name: "Fortnite in What's new" }).uncheck();
+  await page.getByRole("button", { name: "Done" }).click();
   await expect(feed).not.toContainText("The Hammer Is Down");
   await expect(page.locator("header .sync")).toHaveText("Saved");
   // Another device, a phone, has the same choice, and the feed below the games.
   const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), other = await openAs(phone, p);
-  await expect(other.getByRole("region", { name: "What's new" }).getByRole("button", { name: "Fortnite" })).toHaveAttribute("aria-pressed", "false");
+  await expect(other.getByRole("region", { name: "What's new" })).not.toContainText("The Hammer Is Down");
   expect(await top(other.getByRole("region", { name: "What's new" }))).toBeGreaterThan(await top(other.locator(".games > li[data-game]").last()));
   await phone.close();
   await context.close();
 });
 
-test("start page: pinned games come first, in the order they were pinned, on every device", async ({ browser, request }) => {
+test("start page: pinned games come first as cards, and the others are a short list", async ({ browser, request }) => {
   const p = await profile(request, "Pins"), context = await browser.newContext({ viewport: { width: 1360, height: 900 } });
-  const page = await openAs(context, p), names = page.locator(".games > li[data-game] h2"), pin = (name: string) => page.getByRole("button", { name: `Pin ${name} to the top` });
-  const usual = await names.allTextContents();
+  const page = await openAs(context, p), pin = (name: string, on = page) => on.getByRole("button", { name: `Pin ${name} to the top` });
+  const cards = page.locator(".games > li[data-game] h2"), rows = page.locator(".games-rest strong"), usual = await cards.allTextContents();
+  await expect(rows).toHaveCount(0);
   await pin("Zenless Zone Zero").focus();
   await page.keyboard.press("Enter");
-  await expect(names.first()).toHaveText("Zenless Zone Zero");
+  await expect(cards).toHaveText(["Zenless Zone Zero"]);
   await expect(pin("Zenless Zone Zero")).toBeFocused();
   await pin("Warframe").click();
-  const rest = usual.filter((n) => n !== "Zenless Zone Zero" && n !== "Warframe");
-  await expect(names).toHaveText(["Zenless Zone Zero", "Warframe", ...rest]);
+  await expect(cards).toHaveText(["Zenless Zone Zero", "Warframe"]);
+  await expect(rows).toHaveText(usual.filter((n) => n !== "Zenless Zone Zero" && n !== "Warframe"));
   await expect(page.locator(".earned li a").first()).toHaveText("Zenless Zone Zero");
+  expect(new Set(await page.locator(".games-rest > li").evaluateAll((all) => all.map((e) => { const b = e.getBoundingClientRect(); return [getComputedStyle(e).borderRadius, Math.round(b.width), Math.round(b.height)].join(); }))).size).toBe(1);
   await expect(page.locator("header .sync")).toHaveText("Saved");
-  const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), other = await openAs(phone, p);
-  await expect(other.locator(".games > li[data-game] h2")).toHaveText(["Zenless Zone Zero", "Warframe", ...rest]);
+  const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), other = await openAs(phone, p), list = other.locator(".games-rest");
+  await expect(other.locator(".games > li[data-game] h2")).toHaveText(["Zenless Zone Zero", "Warframe"]);
   const { violations } = await new AxeBuilder({ page: other as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
-  // The page stays where it is, so several can be pinned in a row.
-  const last = other.locator(".games .pin").last();
+  // The list stays where it is on the screen, so several can be pinned in a row.
+  const last = list.locator(".pin").last(), name = (await list.locator("strong").last().textContent())!;
   await last.scrollIntoViewIfNeeded();
-  const y = await other.evaluate(() => scrollY), name = (await other.locator(".games > li[data-game] h2").last().textContent())!;
+  const y = (await list.boundingBox())!.y;
   await last.click();
-  await expect(other.locator(".games > li[data-game] h2").nth(2)).toHaveText(name);
-  expect(Math.abs(await other.evaluate(() => scrollY) - y)).toBeLessThan(2);
-  await other.getByRole("button", { name: `Pin ${name} to the top` }).click();
-  await expect(other.locator(".games > li[data-game] h2").last()).toHaveText(name);
+  await expect(other.locator(".games > li[data-game] h2")).toHaveText(["Zenless Zone Zero", "Warframe", name]);
+  expect(Math.abs((await list.boundingBox())!.y - y)).toBeLessThan(2);
+  await expect(pin(name, other)).toBeFocused();
   await expect(other.locator("header .sync")).toHaveText("Saved");
   await phone.close();
-  await pin("Zenless Zone Zero").click();
-  await pin("Warframe").click();
-  await expect(names).toHaveText(usual);
+  await context.close();
+});
+
+test("start page: a hidden game leaves the page, and waits under More games", async ({ browser, request }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), page = await openAs(context, await profile(request, "Hides"));
+  const main = page.locator("main"), more = page.locator(".games-more");
+  await expect(main).toContainText("The Hammer Is Down");
+  await page.getByRole("button", { name: "Choose games", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Fortnite on the start page" }).uncheck();
+  await expect(page.getByRole("checkbox", { name: "Fortnite in What's new" })).toBeDisabled();
+  const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(main).not.toContainText("The Hammer Is Down");
+  await expect(main.getByRole("link", { name: "Fortnite" })).toHaveCount(0);
+  await more.getByText("More games").click();
+  await more.getByRole("link", { name: "Fortnite" }).click();
+  await expect(page).toHaveURL(/\/fortnite$/);
+  await page.goBack();
+  await page.getByRole("button", { name: "Choose games", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Fortnite on the start page" }).check();
+  await expect(main).toContainText("The Hammer Is Down");
+  await expect(more).toHaveCount(0);
   await context.close();
 });
 
