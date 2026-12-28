@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Know what to fix, what to farm and what your odds are.</b><br>
-  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2.<br><br>
+  For Honkai: Star Rail and Zenless Zone Zero, with a map and checklist for Red Dead Redemption 2, a map, drop picker and item shop for Fortnite, live fissures, a mastery checklist and a drop finder for Warframe, and a recipe planner, portal glyphs and a base logbook for No Man's Sky, maps and checklists for Grand Theft Auto V and VI, taming, breeding and a nursery for ARK: Survival Ascended, titles, Exotics and a weapon finder for Destiny 2, a calendar, collection and bundle tracker for Stardew Valley, and a map, collections and a brewing table for The Elder Scrolls V: Skyrim.<br><br>
   <a href="#install-on-a-server">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#run-it-from-a-clone">Run it from a clone</a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
@@ -17,9 +17,15 @@ TrailNet brings your builds, farming, pulls and progress together in one app tha
 phone and computer, and it keeps working when you're offline.
 
 - **No game login.** Your public UID or Steam profile is enough. TrailNet never asks for a password, cookies or a warp history link.
-- **Yours alone.** Your profiles stay on your server, reachable only inside your tailnet.
+- **Yours alone.** Your profiles stay on your server, reachable only inside your tailnet. Share it, and everyone gets an account with a PIN.
 - **Shows its work.** Every score can be opened to see how it adds up, and every recommendation names its source.
 - **Looks after itself.** Game data and the app update on their own, and a release that fails is rolled back.
+
+## All your games on one page
+
+What to do next in each game, what ends soon, and what the latest updates added. You pick which games are in the feed.
+
+<img src="docs/images/start.jpg" alt="The start page: a card with a picture for each game, and a feed beside them with what was added in the latest updates.">
 
 ## See what holds a character back
 
@@ -65,11 +71,32 @@ up as you play.
 - **Pull planner:** what you can afford across several banners, with dates from the game's own notices.
 - **Map, checklist and wildlife:** for Red Dead Redemption 2, everything to find and everything that counts for 100%, with progress read from
   Steam or a PC save.
+- **Fortnite:** the current island with a drop picker that learns what works for you, today's item shop with a wishlist, a season checklist, and your public stats
+  with a free key.
+- **Warframe:** the fissures, Sortie and Baro Ki'Teer as they are right now, everything that gives mastery with ranks read from the game, and where anything
+  drops, with the relics that hold something you're missing.
+- **No Man's Sky:** what to gather for anything you want to make, coordinates to portal glyphs and back, and a logbook of your bases, filled in from a
+  PC or Mac save if you like.
+- **Grand Theft Auto V and Online:** a map of San Andreas with 700 things to find, the 100% checklist, and a garage for the vehicles you own, with progress
+  read from Steam or a PC save.
+- **Grand Theft Auto VI:** a map of Leonida with collectibles, stunts, races and robberies, and a checklist of everything that counts for 100%.
+- **ARK: Survival Ascended:** what each creature eats and how long taming takes at your server's rates, clocks for eggs and young ones, your own creatures
+  side by side with stats read from the game, and every guardian and artifact.
+- **Destiny 2:** what's left for every title, where each Exotic and catalyst comes from, which weapons can roll the perks you want, and the week's raids and
+  dungeons, filled in from your Bungie Name with a free key.
+- **Stardew Valley:** what's worth doing today, where everything you still miss comes from, bundles, birthdays and gifts, and which crops still ripen in time.
+  Your save fills it all in.
+- **The Elder Scrolls V: Skyrim:** a map of 325 places, everything that's easy to miss, every potion you can brew from what's in your bag, and 139 of the game's books.
+- **Achievements:** connect your Steam profile once and they fill in by themselves where a game shares them, for now Red Dead Redemption 2, Grand Theft Auto V,
+  Warframe, No Man's Sky, ARK: Survival Ascended, Destiny 2, Stardew Valley and Skyrim. Tick the others by hand. The ones you haven't reached stay hidden.
 - **Reminders:** a daily notification about events that end, endgame resets and warps you marked.
+- **Lore:** the games' own books, letters, archives and character stories in one place, opened as you play. For Star Rail and Zenless also the developers' short
+  films, which load from YouTube only when you press play.
+- **Accounts:** an admin adds the others, and everyone opens only their own profile.
 - **Guides and progress:** written guides that hide what you haven't reached yet, on every device and offline.
 
-> TrailNet is a fan project and is not affiliated with HoYoverse or Rockstar Games. The HoYoverse game names and the
-> artwork in the screenshots belong to COGNOSPHERE. TrailNet never suggests spending money.
+> TrailNet is a fan project and is not affiliated with HoYoverse, Rockstar Games, Epic Games, Digital Extremes, Hello Games, Studio Wildcard, Bungie, ConcernedApe or Bethesda Softworks. The game names and the
+> artwork in the screenshots belong to their owners. TrailNet never suggests spending money.
 
 ## Install on a server
 
@@ -105,6 +132,7 @@ State lives in `.state/`. For live reload, keep the server running and start `np
 | Web types, lint, unit tests | `cd web && npm run typecheck && npm run lint && npm test` |
 | Server lint, types, tests | `pip install -e 'server[dev]'`, then `cd server && ruff check . ../games && mypy && pytest` |
 | Modules, content, spoiler tags | `cd server && python -m trailnet.cli check` |
+| Names in guides that give the story away, after a sync | `cd server && python ../testing/guide_names.py ../.state/data` |
 | Browser tests, including spoiler leaks | `cd web && npm run e2e` |
 | Install, update, rollback, power loss (Docker) | `python3 testing/lumen/run.py` |
 

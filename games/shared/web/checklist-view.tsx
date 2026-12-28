@@ -1,5 +1,5 @@
 import { A } from "@core/router";
-import { Ring } from "@core/ui";
+import { NumberField, Ring } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { reached, type Goal, type GoalGroup } from "./checklist";
@@ -7,7 +7,7 @@ import "./checklist.css";
 
 const finished = (g: Goal): boolean => reached(g) === g.goal;
 
-export function Checklist({ groups, set }: { groups: GoalGroup[]; set(id: string, value: number | null): void }): JSX.Element {
+export function Checklist({ groups, set, note = "The game weighs its goals, so its own percentage will differ from this count." }: { groups: GoalGroup[]; note?: string; set(id: string, value: number | null): void }): JSX.Element {
   const all = groups.flatMap((g) => g.goals), done = all.filter(finished).length;
   const first = groups.find((g) => !g.goals.every(finished))?.id;
   return (
@@ -15,7 +15,7 @@ export function Checklist({ groups, set }: { groups: GoalGroup[]; set(id: string
       <div class="panel aims-top">
         <Ring score={all.length ? (done / all.length) * 100 : 0} size="6.5rem"><b class="num">{done}</b></Ring>
         <div><h2>{done === all.length ? "Every goal reached" : `${done} of ${all.length} goals reached`}</h2>
-          <p class="muted">The game weighs its goals, so its own percentage will differ from this count.</p></div>
+          <p class="muted">{note}</p></div>
       </div>
       {groups.map((g) => <Group key={g.id} group={g} set={set} open={g.id === first} />)}
     </>
@@ -50,7 +50,7 @@ function Row({ goal: g, set }: { goal: Goal; set(value: number | null): void }):
       <div class="aim-name"><strong>{g.name}</strong>{about}</div>
       <div class="aim-stepper" role="group" aria-label={g.name}>
         <button type="button" aria-label={`One less: ${g.name}`} disabled={now <= g.counted} onClick={() => change(now - 1)}>−</button>
-        <input type="number" inputMode="numeric" min={g.counted} max={g.goal} value={String(now)} aria-label={`${g.name}, out of ${g.goal}`} onChange={(e) => { change(Number(e.currentTarget.value)); e.currentTarget.value = String(Math.min(g.goal, Math.max(g.counted, Math.round(Number(e.currentTarget.value)) || 0))); }} />
+        <NumberField min={g.counted} max={g.goal} value={String(now)} aria-label={`${g.name}, out of ${g.goal}`} onChange={(e) => { change(Number(e.currentTarget.value)); e.currentTarget.value = String(Math.min(g.goal, Math.max(g.counted, Math.round(Number(e.currentTarget.value)) || 0))); }} />
         <span class="muted num" aria-hidden="true">/ {g.goal}</span>
         <button type="button" aria-label={`One more: ${g.name}`} disabled={full} onClick={() => change(now + 1)}>+</button>
       </div>

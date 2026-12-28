@@ -1,0 +1,8 @@
+{
+  "id": "destiny2",
+  "name": "Destiny 2",
+  "capabilities": ["checklist", "mastery", "finder", "live", "account-import", "achievements", "lore", "progress"],
+  "steam": 1085660,
+  "theme": { "accent": "#e3bf7a" },
+  "notice": "It is not affiliated with or endorsed by Bungie. Destiny 2 and its names, texts and pictures are property of Bungie, Inc."
+}

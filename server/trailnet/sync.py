@@ -10,9 +10,11 @@ The published directory is versioned by format, so a rolled back app never reads
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import logging
 import shutil
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -20,15 +22,19 @@ from typing import Any
 import httpx
 import yaml
 
+from . import achievements
 from .config import Config
 from .files import dumps, now_iso, read_json, write_bytes, write_json
 from .games import Game, load_games
 from .guides import compile_guides
+from .lore import compile_lore
 
 log = logging.getLogger("trailnet.sync")
 FORMAT = 1
+TEXTS = "texts"  # The game's own lore texts. They are large and rarely change, so they have a version of their own.
 KEEP_VERSIONS = 3
-MAX_ASSET = 4_000_000
+MAX_ASSET = 8_000_000
+KEEP_ASSETS = 14 * 86400
 
 
 def published_root(data: Path) -> Path:
@@ -77,8 +83,10 @@ def sync_assets(config: Config, game: Game, client: httpx.Client) -> None:
         return
     root = config.data / "assets" / game.id
     inputs = {s.name: read_json(config.data / "sources" / game.id / f"{s.name}.json", {}) for s in game.server.sources}
-    failed = 0
-    for name, url in game.server.assets(inputs).items():
+    wanted, failed = game.server.assets(inputs), 0
+    if game.server.prune and wanted:
+        _prune_assets(root, set(wanted))
+    for name, url in wanted.items():
         target = root / name
         if target.exists() or ".." in name:
             continue
@@ -95,6 +103,13 @@ def sync_assets(config: Config, game: Game, client: httpx.Client) -> None:
             if failed >= 10:
                 log.error("%s: too many asset failures, trying again at the next sync", game.id)
                 return
+
+
+def _prune_assets(root: Path, wanted: set[str]) -> None:
+    """Deletes images nobody names any more. A device may still show an older copy of the data, so they stay for a while."""
+    for path in root.rglob("*"):
+        if path.is_file() and path.relative_to(root).as_posix() not in wanted and time.time() - path.stat().st_mtime > KEEP_ASSETS:
+            path.unlink()
 
 
 def content_reader(config: Config, game: Game) -> tuple[Callable[[str], Any], dict[str, str]]:
@@ -142,12 +157,21 @@ def build_game(config: Config, game: Game) -> dict[str, Any]:
     files = game.server.build({k: v for k, v in inputs.items() if v is not None}, load)
     progress = files.setdefault("progress", {"points": [], "chapters": []})
     points = {p["id"] for p in progress["points"]}
+    if "achievements" in files:
+        for problem in achievements.problems(files["achievements"], points):
+            log.error("%s achievement %s", game.id, problem)
     local_guides = config.overrides / game.id / "guides"
     guides, problems = compile_guides([game.content / "guides", local_guides], game.id, points, local_guides)
     for problem in problems:
         log.error("%s guide: %s", game.id, problem)
     files["guides"] = {"guides": guides}
+    own = files.pop("entries", ())
+    files["lore"], texts, problems = compile_lore(game.content / "lore", points, config.overrides / game.id / "lore", own)
+    for problem in problems:
+        log.error("%s lore: %s", game.id, problem)
     files["overrides"] = used
+    if texts:
+        files[TEXTS] = texts
     return files
 
 
@@ -168,16 +192,18 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
         entry = index["games"].get(game.id, {})
         try:
             files = {name: dumps(value) for name, value in build_game(config, game).items()}
+            texts = files.pop(TEXTS, None)
             digest = hashlib.sha256()
             for name in sorted(files):
                 digest.update(name.encode() + b"\0" + files[name] + b"\0")
             version = digest.hexdigest()[:16]
-            target = root / game.id / version
-            if not (target / ".complete").exists():
-                for name, body in files.items():
-                    write_bytes(target / f"{name}.json", body)
-                write_bytes(target / ".complete", b"")
-            entry = {"version": version, "files": sorted(files), "publishedAt": now_iso(), "error": None}
+            done: dict[str, Any] = {"version": version, "files": sorted(files), "publishedAt": now_iso(), "error": None}
+            if texts is not None:
+                stand = "t" + hashlib.sha256(texts).hexdigest()[:15]
+                _write(root / game.id / stand, {TEXTS: texts}, packed=True)
+                done[TEXTS] = stand
+            _write(root / game.id / version, files)
+            entry = done
             log.info("%s published %s", game.id, version)
         except Exception as error:
             healthy = False
@@ -188,27 +214,44 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
     index["generatedAt"] = now_iso()
     write_json(root / "index.json", index)
     for game in games:
-        _prune(root / game.id, index["games"][game.id].get("version"))
+        _prune(root / game.id, {index["games"][game.id].get(k) for k in ("version", TEXTS)})
     return healthy
 
 
-def _prune(root: Path, current: str | None) -> None:
+def _write(target: Path, files: dict[str, bytes], packed: bool = False) -> None:
+    if (target / ".complete").exists():
+        return
+    for name, body in files.items():
+        write_bytes(target / f"{name}.json", body)
+        if packed:
+            write_bytes(target / f"{name}.json.gz", gzip.compress(body, mtime=0))
+    write_bytes(target / ".complete", b"")
+
+
+def _prune(root: Path, current: set[str | None]) -> None:
     if not root.is_dir():
         return
     versions = sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime, reverse=True)
-    for old in [p for p in versions if p.name != current][KEEP_VERSIONS - 1 :]:
+    for old in [p for p in versions if p.name not in current][KEEP_VERSIONS - 1 :]:
         shutil.rmtree(old, ignore_errors=True)
 
 
 def run(config: Config) -> bool:
+    """Publishes before it downloads images: on a new server those take minutes, and every page works without them."""
     games = load_games(config.games)
     healthy = True
     with http_client(config) as client:
         for game in games:
             try:
                 healthy &= sync_game(config, game, client)
-                sync_assets(config, game, client)
             except Exception:
                 healthy = False
                 log.exception("%s sync crashed", game.id)
-    return publish(config, games) and healthy
+        healthy &= publish(config, games)
+        for game in games:
+            try:
+                sync_assets(config, game, client)
+            except Exception:
+                healthy = False
+                log.exception("%s images crashed", game.id)
+    return healthy

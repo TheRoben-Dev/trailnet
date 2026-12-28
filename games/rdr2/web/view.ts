@@ -54,8 +54,15 @@ export function makeView(files: Record<string, unknown>, { see, facts }: { see: 
     };
   });
   const upTo = (id: string): string[] => [...progress.missingBefore(id), ...(progress.done.has(id) ? [] : [id])];
+  // An announcement can name a place or a mission that's still ahead. Then only its date is shown.
+  const ahead = [
+    ...(open ? [] : raw.map.late.names),
+    ...raw.map.places.filter((p) => !see(p.req) || closed(p.x, p.y)).map((p) => p.name),
+    ...progress.data.points.filter((p) => !progress.done.has(p.id) && !progress.available(p) && !p.title.startsWith("Red Dead")).map((p) => p.title),
+  ];
+  const news = raw.news.items.map((n) => (ahead.some((name) => n.title.includes(name)) ? { ...n, title: "News for Red Dead Redemption 2" } : n));
   return {
-    map, species, goals, source: raw.checklist.source, checked: raw.checklist.checked, upTo,
+    map, news, species, goals, source: raw.checklist.source, checked: raw.checklist.checked, upTo,
     mission: (title) => { const p = progress.byTitle(title)[0]; return p ? { id: p.id, title: p.title } : null; },
     proof: (achievements) => {
       const last = achievements.flatMap((a) => progress.point(raw.steam.story[a] ?? "") ?? []).sort((a, b) => b.order - a.order)[0];

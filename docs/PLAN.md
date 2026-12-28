@@ -27,6 +27,8 @@ sync, update. One lock covers all of it, so these can't collide.
 - Redaction happens once, in the core, before any component renders. Game pages receive a redacted view and never the
   raw files.
 - Progress is a set of facts such as `q/m1000101 = true`. Each syncs on its own and the latest edit wins.
+- An account is a profile with a PIN. Each address in `server/trailnet/app.py` says who may ask, and the check runs before its
+  handler, so a new one can't be left open by accident. See [DEPLOY.md](DEPLOY.md#accounts).
 - During an update the server refuses writes, and devices keep them queued. That is why a rollback can restore the
   database without losing an edit.
 - Reminders are found and sent by the app's own process, because it runs all the time and the sync can't see profiles. The

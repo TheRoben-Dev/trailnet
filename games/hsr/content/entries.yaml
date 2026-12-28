@@ -1,0 +1,171 @@
+# What has to be finished before the game's own texts may be read. The texts themselves come with the sync.
+# A text that no rule here covers is left out, so what a later version adds stays away until someone places it.
+# On top of these rules, a text also waits for every character, place and system it names (`terms` here and in news.yaml).
+
+worlds: { 1: station, 2: jarilo, 3: luofu, 4: penacony, 5: amphoreus, 6: planarcadia } # The shelf of each bookshelf world.
+
+# The numbers of books follow the order they came out in. A range waits for the end of the story that came out with it,
+# and for a later one where the border isn't clear.
+books:
+  - { world: 1, from: 190147, to: 190310, req: m1000402 }
+  - { world: 1, from: 190311, to: 190500, req: m1011503 }
+  - { world: 1, from: 190530, to: 190542, req: m2001001 }
+  - { world: 1, from: 190719, to: 190719, req: m1036106 }
+  - { world: 1, from: 190857, to: 190857, req: m1043677 }
+  - { world: 2, from: 190101, to: 190371, req: m1011503 }
+  - { world: 2, from: 190499, to: 190510, req: m2010203 }
+  - { world: 2, from: 190901, to: 191929, req: m1043710 }
+  - { world: 3, from: 190254, to: 190513, req: m1021702 }
+  - { world: 3, from: 190514, to: 190529, req: m2021701 }
+  - { world: 3, from: 190675, to: 190693, req: m2022308 }
+  - { world: 4, from: 190543, to: 190596, req: m1031801 }
+  - { world: 4, from: 190597, to: 190648, req: m1033101 }
+  - { world: 4, from: 190649, to: 190672, req: m1034109 }
+  - { world: 4, from: 190694, to: 190712, req: m1034210 }
+  - { world: 4, from: 191952, to: 191957, req: m1036106 }
+  - { world: 5, from: 190732, to: 190783, req: m1040114 }
+  - { world: 5, from: 190784, to: 190823, req: m1040213 }
+  - { world: 5, from: 190824, to: 190856, req: m1040310 }
+  - { world: 5, from: 190858, to: 190887, req: m1040410 }
+  - { world: 5, from: 190888, to: 190900, req: m1040505 }
+  - { world: 5, from: 191901, to: 191928, req: m1040612 }
+  - { world: 5, from: 191930, to: 191951, req: m1043710 }
+  - { world: 6, from: 191961, to: 192019, req: m1054110 }
+  - { world: 6, from: 192020, to: 192061, req: m1054212 }
+  - { world: 6, from: 192062, to: 192108, req: m1054307 }
+  - { world: 6, from: 192109, to: 192115, req: m1054417 }
+  - { world: 6, from: 192125, to: 192145, req: m1054506 }
+  - { world: 6, from: 192154, to: 192177, req: m1054604 }
+  - { world: 6, from: 192178, to: 192216, req: m1054705 }
+  - { world: 6, from: 192217, to: 192230, req: m1054804 }
+
+# Character stories tell more than a name does, so they wait for the end of the story a character belongs to, on top of the
+# rule in spoilers.yaml. By the first two digits of the character's number, or by the whole number.
+groups:
+  "11": m1011503
+  "12": m1021702
+  "13": m1034109
+  "14": m1043677
+  "15": m1054705
+characters:
+  "1001": m1000402 # March 7th
+  "1002": m1021501 # Dan Heng
+  "1003": m1000402 # Himeko
+  "1004": m1000402 # Welt
+  "1005": m1021702 # Kafka
+  "1006": m1021702 # Silver Wolf
+  "1008": m1000402 # Arlan
+  "1009": m1000402 # Asta
+  "1013": m1000402 # Herta
+  "1014": m1040539 # Saber
+  "1015": m1040539 # Archer
+  "1224": m2022308 # March 7th • The Hunt
+  "8001": m1000402 # Trailblazer
+
+# The archive's entries by number. The ones with a rule of the game's own don't need to be here.
+nouns:
+  1: m1000402 # Herta Space Station
+  2: m1011503 # Jarilo-VI
+  3: m1021702 # Xianzhou Luofu
+  4: open
+  5: open
+  6: open
+  7: open
+  8: open
+  9: open
+  10: open
+  11: open
+  12: open
+  13: open
+  14: m1011503 # Fragmentum
+  15: open
+  16: m1021501 # Lord Ravager
+  17: open
+  18: open
+  19: open
+  20: m2001001 # Ruan Mei
+  21: open
+  22: open
+  23: m1030701 # Penacony
+  25: m1033101 # Horizon of Existence
+  26: m1021702 # Xianzhou Yaoqing
+  27: m1021702 # Xianzhou Zhuming
+  28: m1040114 # Scepter System
+  29: m1040114 # Knowledge Singularity
+  30: m1040114 # Scholars' Strife
+  34: m1054007 # Eden of Blessed Insight
+  38: m1054007 # Planarcadia
+  39: m1054007 # Imagenesis
+  42: m1054506 # Astropolis
+  101: open
+  102: open
+  103: open
+  104: open
+  105: open
+  106: open
+  107: open
+  108: open
+  109: open
+  110: open
+  111: open
+  112: open
+  113: open
+  114: open
+  115: open
+  201: open
+  202: open
+  203: open
+  204: m1021702 # Xianzhou Alliance
+  205: open
+  206: open
+  207: open
+  208: open
+  209: open
+  210: m1030701 # The Family
+  211: open
+  212: open
+  213: open
+  214: open
+  215: open
+  216: open
+  217: open
+  218: open
+  219: open
+  220: open
+  221: open
+  222: open
+  223: open
+  224: open
+  225: open
+  226: open
+  227: open
+  228: open
+  230: m1033101 # Beyond-the-Sky Choir
+  233: m1040114 # AtaviSearch Forest
+  235: m1043710 # Pure Child of Anāsrava
+
+# Words that give something away, on top of the characters' names and the terms in news.yaml.
+terms:
+  "Belobog": m1010101
+  "Jarilo-VI": m1010101
+  "Luofu": m1020101
+  "Imbibitor Lunae": m1021501
+  "Phantylia": m1021501
+  "Dreamflux Reef": m1031801
+  "Dreammaster": m1033101
+  "Gopher Wood": m1033101
+  "Okhema": m1040114
+  "Chrysos Heir": m1040114
+  "Chrysos Heirs": m1040114
+  "Lygus": m1040410
+  "Irontomb": m1040505
+  "Zandar": m1040505
+  "Graphia": m1054007
+  "Seafeld": m1054212
+  "Topaz": m1021702
+  "Numby": m1021702
+
+# The game unlocks some texts after a mission that TrailNet lists under another number, or as part of another one.
+missions:
+  m1000503: m1000402
+  m1032101: m1032301

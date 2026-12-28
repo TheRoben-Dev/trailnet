@@ -5,8 +5,9 @@
   /* On a phone, all of the map and its card fit above the bar. */
   @media (width <= 48rem) { .map-frame { height: clamp(18rem, calc(100svh - var(--dock) - 19rem), 40rem); } }
   .map-land { fill: color-mix(in oklab, var(--accent) 9%, var(--lift)); stroke: color-mix(in oklab, var(--accent) 30%, var(--line-strong)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .map-roads, .map-rails { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .map-roads, .map-streets, .map-rails { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   .map-roads { stroke: color-mix(in oklab, var(--line-strong) 65%, transparent); stroke-width: 1; }
+  .map-streets { stroke: color-mix(in oklab, var(--line-strong) 34%, transparent); stroke-width: 1; [data-near="0"] & { display: none; } }
   .map-rails { stroke: var(--text); stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 5 3; }
   .map-heat { pointer-events: none; circle { fill: var(--accent); } .l1 { opacity: .4; } .l2 { opacity: .7; } .l3 { opacity: 1; fill: var(--sun); } }
   /* Things that keep their size however far the map is zoomed in. */

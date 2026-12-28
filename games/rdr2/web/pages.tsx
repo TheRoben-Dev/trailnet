@@ -1,6 +1,7 @@
+import { STEAM } from "@core/achievements";
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
-import type { PageProps } from "@core/types";
+import type { Glance, PageProps } from "@core/types";
 import { Notice, Provenance, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
@@ -116,9 +117,21 @@ export function Summary({ game }: { game: Game }): JSX.Element {
     <div class="today">
       <A to="/rdr2/map" class="card"><span class="badge"><Icon name="map" /></span><span><small>Map</small><strong>{found === 0 ? "Start exploring" : `${found} found`}</strong><span>Collectibles, legendary animals and more</span></span></A>
       <A to="/rdr2/checklist" class="card"><span class="badge"><Icon name="checklist" /></span><span><small>100% checklist</small><strong>{done} of {goals.length} goals</strong><span>{next ? `Furthest along: ${next.name.toLowerCase()}, ${reached(next)} of ${next.goal}` : now !== null ? `Your save is at ${now}%` : "See what counts"}</span></span></A>
-      {game.facts.steam === undefined && now === null && (
+      {!Object.keys(game.facts).some((k) => k.startsWith(STEAM)) && now === null && (
         <A to="/rdr2/sync" class="card"><span class="badge"><Icon name="account-import" /></span><span><small>Already playing?</small><strong>Bring in your progress</strong><span>From Steam or a PC save, without a login</span></span></A>
       )}
     </div>
   );
+}
+
+export function glance({ view }: Game): Glance {
+  const goals = view.goals.flatMap((g) => g.goals), found = view.map.layers.reduce((n, l) => n + l.points.filter((p) => p.done).length, 0);
+  return {
+    pictures: ["/data/assets/rdr2/cover.jpg"], focus: "88% 10%",
+    lines: [
+      { label: "100% checklist", text: `${goals.filter((g) => reached(g) === g.goal).length} of ${goals.length} goals`, to: "/rdr2/checklist" },
+      { label: "Map", text: found === 0 ? "Start exploring" : `${found} found`, to: "/rdr2/map" },
+    ],
+    dates: [], updates: view.news.slice(0, 2).map((n) => ({ id: n.id, title: n.title, at: n.at, to: n.url, added: [] })),
+  };
 }

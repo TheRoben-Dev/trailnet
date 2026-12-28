@@ -1,0 +1,18 @@
+# What each update brought, in a few words of our own, for the feed on the start page. Steam gives the title and date by itself, but the posts are long and
+# have no headings to go by. `match` is a word in the post's title. An update that isn't here is shown with its title alone. Newest first.
+- match: Forsaken
+  added: [Haunted relics to trade for biomechanical corvette parts, Postal missions, Warping to nearby stars without the map]
+- match: Cosmos
+  title: Cosmos (7.0)
+  added: [A star map of every system, "Space hulks, outposts and asteroid belts", Bases anywhere in space, Space stations you can own]
+- match: Swarm
+  title: The Swarm
+  added: [A war effort in three factions, Battles with hundreds of ships, Crashed drones to salvage]
+- match: Xeno Arena
+  added: [Creature battles against people and characters, Creatures to train and breed, Daily challenges]
+- match: Remnant
+  added: [A gravity gun, Trucks and haulers to build, Salvage to bring to waste plants]
+- match: Breach
+  added: [Wrecked corvettes to salvage in deep space, New corvette parts]
+- match: Voyagers
+  added: [Corvettes you design and walk around in, Friends as crew, Spacewalks and skydiving]

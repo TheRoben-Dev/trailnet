@@ -32,7 +32,7 @@ export function Profile<K extends string>({ slots: given, target, label, selecte
         <path class="ridge" d={`M${line}`} />
         <line class="target" x1={LEFT} x2={W - RIGHT} y1={y(target)} y2={y(target)} />
       </svg>
-      <span class="target-label" style={{ top: `${(y(target) / (H - 30)) * 100}%` }}>Finished: {target}</span>
+      <span class="target-label">Finished: {target}</span>
       <div class="peaks" role="group" aria-label={label}>
         {slots.map((s, i) => (
           <button type="button" key={s.key} aria-pressed={selected === s.key} onClick={() => select(s.key)}

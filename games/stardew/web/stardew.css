@@ -1,0 +1,42 @@
+@layer game {
+  .sdv-pic { width: 3rem; height: 3rem; flex: none; object-fit: contain; image-rendering: pixelated; &.none { display: inline-grid; place-items: center; font: 400 1.8rem var(--head); color: var(--muted); &::before { content: attr(data-letter); } } }
+  .badge > .sdv-pic { width: 100%; height: 100%; }
+  .sdv-cols { display: grid; gap: 1.1rem; align-items: start; margin: 1.1rem 0; > .panel { margin: 0; min-width: 0; } @media (width >= 60rem) { grid-template-columns: 1.2fr 1fr; } }
+  :is(.sdv-date, .sdv-tools, .sdv-ticks) { display: flex; flex-wrap: wrap; gap: .8rem 1.1rem; align-items: end; margin: 1.1rem 0; input[type=number] { width: 5.2rem; } select { min-width: 8rem; } .switch { padding: .5rem 0; } }
+  .sdv-ticks { align-items: center; margin: .6rem 0 0; .check { padding: .2rem 0; } }
+
+  .sdv-turn { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; h2 { flex: 1; margin: 0; text-align: center; } }
+  .sdv-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px;
+    .head { text-align: center; font: 400 1.3rem/1.2 var(--head); color: var(--muted); }
+    .sdv-pic { position: absolute; right: 4%; bottom: 0; width: 66%; height: 72%; object-position: bottom; }
+    .sdv-flag { position: absolute; left: 14%; bottom: 10%; width: 12px; height: 18px; background: linear-gradient(oklch(0.57 0.19 30) 0 0) 3px 0 / 9px 9px no-repeat, linear-gradient(oklch(0.4 0.08 45) 0 0) 0 0 / 3px 100% no-repeat; } }
+  .sdv-picked { margin-top: .9rem; min-height: 3.6rem; > strong { font: 400 1.5rem var(--head); } p { margin: .15rem 0 0; } }
+
+  .sdv-rows { list-style: none; padding: 0; margin: .4rem 0;
+    > li { border-bottom: 3px solid var(--line); &:last-child { border: 0; } > :is(a, div) { display: flex; gap: .9rem; align-items: center; padding: .55rem 0; color: var(--text); text-decoration: none; } > div { display: block; } > a:hover strong { color: var(--accent); }
+      strong { display: block; font: 400 1.5rem/1.1 var(--head); } .check { padding: .2rem 0; } .muted { display: block; line-height: 1.35; } } }
+  .sdv-wide { display: grid; gap: 0 2.2rem; @media (width >= 60rem) { grid-template-columns: 1fr 1fr; } > li:last-child { border-bottom: 3px solid var(--line); } }
+
+  .sdv-meter { display: block; height: 21px; margin: .3rem 0; background: oklch(0.14 0.025 42); border: 3px solid var(--line-strong); > i { display: block; height: 100%; background: linear-gradient(oklch(0.84 0.19 130) 50%, oklch(0.7 0.18 138) 0); } }
+  .sdv-count > strong { font: 400 1.7rem var(--head); }
+
+  .sdv-things { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: .4rem;
+    li:not(.got) .sdv-pic { filter: grayscale(.85) brightness(.75); }
+    @media (width <= 34rem) { grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); } }
+
+  .sdv-hero { display: flex; flex-wrap: wrap; gap: 1rem 1.8rem; align-items: center; margin: .9rem 0 1.2rem; > div { flex: 1 1 18rem; } h1 { margin: 0; overflow-wrap: anywhere; } .lead { margin: .4rem 0 0; } .sdv-pic.hero-art { width: 9rem; height: 9rem; padding: .7rem; border: 9px solid transparent; border-image: url("./box.svg") 3 fill / 9px stretch; } }
+  .sdv-names { list-style: none; padding: 0; margin: .4rem 0; display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; }
+  .sdv-named { display: inline-flex; gap: .5rem; align-items: center; .sdv-pic { width: 2rem; height: 2rem; } }
+
+  .sdv-bundles { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    > li { margin: 0; } h3 { margin: 0; display: flex; gap: .5rem; align-items: center; .icon { color: var(--good); } } p { margin: .2rem 0 .4rem; } ul { list-style: none; padding: 0; margin: 0; }
+    ul > li { display: flex; gap: .6rem; align-items: center; justify-content: space-between; border-top: 3px solid var(--line); } .check { flex: 1; padding: .3rem 0; gap: .6rem; } .sdv-pic { width: 2.2rem; height: 2.2rem; } small { color: var(--muted); } }
+
+  .sdv-people { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    a { display: flex; gap: 1rem; align-items: center; height: 100%; padding: .5rem .7rem; color: var(--text); text-decoration: none; background: #26170f padding-box; border: 6px solid transparent; border-image: url("./slot.svg") 2 fill / 6px stretch; &:hover { border-image-source: url("./key.svg"); } } .sdv-pic { width: 4rem; height: 4rem; } strong { display: block; font: 400 1.6rem/1 var(--head); } .muted { display: block; } }
+  .sdv-hearts { display: flex; flex-wrap: wrap; gap: 3px; margin: .25rem 0; i { width: 14px; height: 12px; background: var(--line); clip-path: polygon(0 17%, 14% 17%, 14% 0, 43% 0, 43% 17%, 57% 17%, 57% 0, 86% 0, 86% 17%, 100% 17%, 100% 50%, 86% 50%, 86% 67%, 71% 67%, 71% 84%, 57% 84%, 57% 100%, 43% 100%, 43% 84%, 29% 84%, 29% 67%, 14% 67%, 14% 50%, 0 50%); &.on { background: oklch(0.66 0.21 25); } } }
+  .sdv-moments { list-style: none; padding: 0; display: grid; gap: .8rem; > li { margin: 0; h3 { margin: 0; } } }
+
+  .sdv-crops { th[scope=row] { font: 400 1.35rem var(--head); display: flex; gap: .7rem; align-items: center; min-width: 11rem; .sdv-pic { width: 2.2rem; height: 2.2rem; } } td { white-space: nowrap; } td strong { font: 400 1.4rem var(--head); } }
+  .sdv-parts { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); > li { margin: 0; } h2 { font-size: 1.7rem; margin: 0; } p { margin: .3rem 0; } input { max-width: 7rem; } }
+}

@@ -20,6 +20,20 @@ function busy(): boolean {
 export function applyUpdate(): void { ready?.postMessage("activate"); }
 export function applyIfSafe(): void { if (ready && !busy()) applyUpdate(); }
 
+/**
+ * Switches between two pages: the next one waits for it, and the reload opens it. Once a page is drawn its pictures load, and a
+ * browser can put the switch off for as long as the old version is busy with them. Null when there's nothing to wait for.
+ */
+export function switchFirst(): Promise<void> | null {
+  if (!ready || busy()) return null;
+  const switched = new Promise<void>((done) => {
+    navigator.serviceWorker.addEventListener("controllerchange", () => done(), { once: true });
+    setTimeout(done, 1000);
+  });
+  applyUpdate();
+  return switched;
+}
+
 export function register(): void {
   if (!("serviceWorker" in navigator) || !import.meta.env.PROD) return;
   let hadController = navigator.serviceWorker.controller !== null;

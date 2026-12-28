@@ -1,0 +1,38 @@
+# The story, one map after another. ARK has no quests, so a point is a guardian or the end of a map. Titles don't name anyone the player hasn't met.
+# Ids never change once released: a profile's ticks use them. The Center, Ragnarok, Valguero, Astraeos and Dragontopia aren't part of the story.
+kinds: { main: Story }
+chapters:
+  - id: island
+    title: The Island
+    kind: main
+    points:
+      - { id: b1, title: "Defeat the Broodmother" }
+      - { id: b2, title: "Defeat the Megapithecus" }
+      - { id: b3, title: "Defeat the Dragon" }
+      - { id: b4, title: "Ascend from the Tek Cave", after: [b1, b2, b3] }
+  - id: scorched
+    title: Scorched Earth
+    kind: main
+    points:
+      - { id: b5, title: "Defeat the Manticore", after: [b4] }
+  - id: aberration
+    title: Aberration
+    kind: main
+    points:
+      - { id: b6, title: "Finish what waits below", after: [b5] }
+  - id: extinction
+    title: Extinction
+    kind: main
+    points:
+      - { id: b7, title: "Defeat the three Titans", after: [b6] }
+      - { id: b8, title: "Defeat the last Titan", after: [b7] }
+  - id: genesis
+    title: Genesis Part 1
+    kind: main
+    points:
+      - { id: b9, title: "Finish the simulation", after: [b8] }
+  - id: colony
+    title: Lost Colony
+    kind: main
+    points:
+      - { id: b10, title: "Finish the story of Lost Colony", after: [b9] }

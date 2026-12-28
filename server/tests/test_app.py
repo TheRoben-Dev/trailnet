@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 from collections.abc import Iterator
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -10,11 +11,13 @@ import pytest
 from starlette.testclient import TestClient
 
 from trailnet import app as app_module
+from trailnet import steam
 from trailnet.config import Config
 from trailnet.games import AccountError, AccountResult, load_games
 from trailnet.sync import publish
 
 HEAD = {"X-TrailNet": "1"}
+PROFILE = (Path(__file__).parent / "fixtures/steam-made-up.xml").read_text("utf-8")
 P, D = "c" * 32, "d" * 32
 
 
@@ -85,10 +88,19 @@ def test_no_path_leaves_its_directory(client: TestClient, path: str) -> None:
     assert b"SQLite" not in reply.content
 
 
+@pytest.mark.parametrize(("accept", "encoding"), [("gzip, br", "gzip"), ("identity", None)])
+def test_large_texts_are_sent_packed(client: TestClient, accept: str, encoding: str | None) -> None:
+    version = client.get("/data/index.json").json()["games"]["lanternfall"]["texts"]
+    reply = client.get(f"/data/lanternfall/{version}/texts.json", headers={"Accept-Encoding": accept})
+    assert reply.headers.get("content-encoding") == encoding and reply.headers["vary"] == "Accept-Encoding"
+    assert len(reply.json()) == 3
+
+
 def test_pages_carry_the_security_headers(client: TestClient) -> None:
     reply = client.get("/lanternfall/guides/guide-001")
     assert reply.status_code == 200 and "<title>TrailNet</title>" in reply.text
     assert "default-src 'self'" in reply.headers["content-security-policy"]
+    assert "frame-src https://www.youtube-nocookie.com;" in reply.headers["content-security-policy"]
     assert reply.headers["cache-control"] == "no-cache"
 
 
@@ -145,3 +157,74 @@ def test_not_found_is_remembered(upstream: Upstream, client: TestClient) -> None
         assert client.get("/api/games/lanternfall/account/404").json()["error"] == "not_found"
     assert upstream.calls == 1
     assert client.get("/api/games/nothing/account/1").status_code == 404
+
+
+def test_live_data_is_shared_and_has_its_own_limit(config: Config, upstream: Upstream, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    assert client.get("/api/games/lanternfall/live").status_code == 404 and client.get("/api/games/nothing/live").status_code == 404
+    news = Upstream()
+    games = [replace(g, server=replace(g.server, account=upstream, live=lambda c: news(c, "all"))) for g in load_games(config.games)]
+    monkeypatch.setattr(app_module, "load_games", lambda _: games)
+    with TestClient(app_module.create_app(config)) as client:
+        upstream.error = AccountError("rate_limited", 429, 300)
+        assert client.get("/api/games/lanternfall/account/111").status_code == 429
+        assert [client.get("/api/games/lanternfall/live").json()["n"] for _ in range(2)] == [1, 1]
+        later = time.time() + 301
+        monkeypatch.setattr(app_module.time, "time", lambda: later)
+        news.error = AccountError("unavailable", 502, 60)
+        answer = client.get("/api/games/lanternfall/live").json()
+        assert answer["stale"] is True and answer["n"] == 1
+
+
+def test_the_steam_answer_is_cached_per_game_and_the_limit_covers_all(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[tuple[int, str]] = []
+
+    async def get(_: httpx.AsyncClient, app: int, who: str) -> str:
+        asked.append((app, who))
+        if who == "busy":
+            raise AccountError("rate_limited", 429, 300)
+        return PROFILE
+
+    monkeypatch.setattr(steam, "get", get)
+
+    def ask(who: str) -> httpx.Response:
+        return client.get(f"/api/games/lanternfall/steam/{who}")
+
+    first = ask("Made-Up")
+    assert first.status_code == 200 and first.json()["achievements"]["achievement1"] == "2023-11-15" and first.json()["stale"] is False
+    assert ask("made-up").status_code == 200 and asked == [(480, "Made-Up")]
+    assert ask("busy").status_code == 429 and ask("someone").status_code == 429 and len(asked) == 2
+    assert ask("a%20b").status_code == 400 and client.get("/api/games/nothing/steam/abc").status_code == 404
+
+
+def test_a_service_key_is_kept_and_never_shown(config: Config, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[str] = []
+
+    async def lookup(_: httpx.AsyncClient, account: str, key: str) -> AccountResult:
+        seen.append(key)
+        if key == "wrong-key":
+            raise AccountError("bad_key", 409, 60)
+        return AccountResult({"name": account}, 300)
+
+    async def live(client: httpx.AsyncClient, key: str) -> AccountResult:
+        return await lookup(client, "all", key)
+
+    games = [replace(g, server=replace(g.server, account=lookup, account_id=r".+", account_key=True, live=live)) for g in load_games(config.games)]
+    monkeypatch.setattr(app_module, "load_games", lambda _: games)
+    publish(config, games)
+    with TestClient(app_module.create_app(config), base_url="http://trailnet.test") as client:
+        def save(key: object) -> httpx.Response:
+            return client.post("/api/games/lanternfall/key", json={"key": key}, headers={"X-TrailNet": "1"})
+
+        def get() -> httpx.Response:
+            return client.get("/api/games/lanternfall/account/me")
+
+        def week() -> httpx.Response:
+            return client.get("/api/games/lanternfall/live")
+
+        assert get().json()["error"] == week().json()["error"] == "no_key" and seen == []
+        assert save("no spaces allowed").status_code == save(5).status_code == 400
+        assert save("wrong-key").json() == {} and get().json()["error"] == week().json()["error"] == "bad_key"
+        # A new key is tried at once, although the last try failed a moment ago.
+        assert save("right-key").status_code == 200 and get().json()["name"] == "me" and week().json()["name"] == "all"
+        assert "right-key" not in get().text and client.get("/api/games/lanternfall/key").status_code == 404
+        assert client.post("/api/games/nothing/key", json={"key": "right-key"}, headers={"X-TrailNet": "1"}).status_code == 404

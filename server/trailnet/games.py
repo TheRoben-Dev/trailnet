@@ -19,7 +19,9 @@ from .files import read_json
 log = logging.getLogger("trailnet.games")
 CAPABILITIES = {
     "roster", "build-check", "account-import", "pull-calculator", "pull-planner", "farming", "upgrade-planner", "team-builder",
-    "guides", "news", "progress", "map", "checklist", "finder",
+    "guides", "lore", "news", "progress", "map", "checklist", "finder", "achievements",
+    "drop-picker", "item-shop", "live", "mastery", "drops", "recipes", "recipe-planner", "portals", "bases",
+    "creatures", "nursery", "garage", "calendar", "collection", "bundles", "villagers", "crops",
 }
 
 SHARED = "trailnet_shared"
@@ -88,13 +90,21 @@ class Reminder:
 
 @dataclass(frozen=True)
 class ServerModule:
-    """`build` turns synced sources and repo content into the JSON files the web module reads."""
+    """`build` turns synced sources and repo content into the JSON files the web module reads.
+
+    With `account_key`, the lookup service wants a key of its own. The player enters it once in the app, and `account` and
+    `live` get it as `key`.
+    `live` is for what changes within minutes, such as missions that end. It's asked when somebody looks, and the core keeps the answer for its `ttl`.
+    `prune` is for images that keep changing, such as a shop's: those no longer named are deleted after two weeks."""
 
     build: Callable[[dict[str, dict[str, Any]], Callable[[str], Any]], dict[str, Any]]
     sources: list[Source] = field(default_factory=list)
-    account: Callable[[httpx.AsyncClient, str], Awaitable[AccountResult]] | None = None
+    account: Callable[..., Awaitable[AccountResult]] | None = None
     account_id: str = r"[0-9]{1,20}"
+    account_key: bool = False
+    live: Callable[..., Awaitable[AccountResult]] | None = None
     assets: Callable[[dict[str, Any]], dict[str, str]] | None = None
+    prune: bool = False
     reminders: Callable[[dict[str, Any], Player], list[Reminder]] | None = None
 
 
@@ -105,6 +115,12 @@ class Game:
     path: Path
     manifest: dict[str, Any]
     server: ServerModule
+
+    @property
+    def steam(self) -> tuple[int, ...]:
+        """The game's app on Steam, or its apps when it's sold as several editions. With one, the core reads achievements from a public profile."""
+        apps = self.manifest.get("steam", [])
+        return tuple(apps) if isinstance(apps, list) else (apps,)
 
     @property
     def content(self) -> Path:
@@ -157,6 +173,9 @@ def load_game(path: Path) -> Game:
     unknown = set(manifest.get("capabilities", [])) - CAPABILITIES
     if unknown:
         raise ValueError(f"{path}: unknown capabilities {sorted(unknown)}")
+    apps = manifest.get("steam", [])
+    if any(type(app) is not int for app in (apps if isinstance(apps, list) else [apps])):
+        raise ValueError(f"{path}: steam must be the number of the game's app on Steam, or a list of them")
     return Game(str(game), str(manifest["name"]), path, manifest, _load_server(path, str(game)))
 
 

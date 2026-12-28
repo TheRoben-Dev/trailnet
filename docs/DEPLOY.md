@@ -25,8 +25,8 @@ interrupted update, act on the Updates page, back up, sync data, update. A lock 
 
 ## Tailscale Serve
 
-TrailNet has no passwords. **Your tailnet is the boundary: anyone who can reach the address can read and change every
-profile.** Limit it with Tailscale access rules if you share your tailnet.
+Until you turn on accounts, **your tailnet is the boundary: anyone who can reach the address can read and change every
+profile.** See [Accounts](#accounts). Tailscale access rules can limit who reaches it at all.
 
 ```sh
 sudo tailscale serve status       # see what is already published
@@ -39,6 +39,29 @@ Never use `tailscale funnel`, because that puts it on the public internet. HTTPS
 
 Open `https://<server>.<tailnet>.ts.net` and install it: on Android and desktop Chrome or Edge from the address bar or
 menu, on iPhone with Share, then Add to Home Screen.
+
+## Accounts
+
+Open Settings, Accounts, and choose a PIN to make your profile the admin. Do it soon after installing: until there is an admin,
+anyone on the tailnet could take that place. From then on:
+
+- Everyone signs in with a name and a PIN of 4 to 12 digits, once per device. A device that isn't used for 180 days has to sign in again.
+- The server hands out and changes only the profile that's signed in. The admin's session doesn't open other profiles either.
+- Profiles that already existed keep their progress, and stay locked until the admin gives each one a PIN.
+- Only an admin creates, renames and deletes accounts, sets new PINs, names other admins, installs updates and saves service keys. There is always at least one.
+- Game data, such as character lists and images, can still be read without signing in. Nothing personal is in it.
+
+After five wrong PINs for a name, the next try has to wait 30 seconds, and that doubles up to an hour. Devices that are signed in don't notice.
+
+If the admin's PIN is lost, this gives the account a new one, signs its devices out and ends any wait:
+
+```sh
+sudo /opt/trailnet/current/trailnetctl reset-pin "Name"
+```
+
+What it doesn't promise: whoever runs the server can read the database and its backups, where progress isn't encrypted and a short PIN
+can be worked out from its hash. An admin can also set someone's PIN and sign in as them, but that person notices, because their own
+PIN stops working. Restoring a backup from before accounts opens every profile again until you make an admin.
 
 ## Reminders
 
@@ -67,9 +90,9 @@ and a new `tailscale serve` command.
 | Setting | Default | Meaning |
 |---|---|---|
 | `TRAILNET_PORT` | 8420 | Port on 127.0.0.1 |
-| `TRAILNET_CHECK_HOURS` | 6 | How often to look for a release |
+| `TRAILNET_CHECK_HOURS` | 6 | How often to look for a release. After a failed check it tries again within minutes, or when GitHub says it may |
 | `TRAILNET_UPDATE_WINDOW` | 00:00-24:00 | When automatic updates may start, in server time |
-| `TRAILNET_SYNC_HOURS` | 12 | How often to sync game data. It also syncs within minutes of an update, and an hour after a sync with problems |
+| `TRAILNET_SYNC_HOURS` | 12 | How often to sync game data. It also syncs soon after midnight UTC, when item shops change, within minutes of an update, and an hour after a sync with problems |
 | `TRAILNET_BACKUP_HOUR` | 4 | Hour of the daily backup |
 | `TRAILNET_BACKUP_KEEP` | 14 | How many backups of each kind to keep |
 | `TRAILNET_HEALTH_TIMEOUT` | 120 | Seconds a new version gets to become healthy |
@@ -79,7 +102,8 @@ Automatic updates are switched on and off in the app, under Settings, Updates.
 
 ## Updates
 
-1. Check the latest GitHub Release and verify the checksum of its host files.
+1. Check the latest GitHub Release and verify the checksum of its host files. This uses the release's public download links and not
+   GitHub's API, which allows a whole network only 60 requests an hour without a token. With a token it uses the API.
 2. Pull the image by digest. Until here nothing has changed.
 3. Pause writes. The app keeps edits on the device and sends them later. Back up the database.
 4. Migrate, switch the image, Compose file, updater and systemd units, and start.

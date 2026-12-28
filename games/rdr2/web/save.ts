@@ -11,10 +11,3 @@ export function readSave(bytes: Uint8Array): Save | null {
   const percent = match ? Number(match[2]!.replace(",", ".")) : NaN;
   return match && percent <= 100 ? { title: match[1]!, percent } : null;
 }
-
-/** Accepts a profile's address, its number, or its custom name. */
-export function steamName(typed: string): string | null {
-  const text = typed.trim(), link = /steamcommunity\.com\/(?:id|profiles)\/([^/?#\s]+)/i.exec(text);
-  const name = link ? link[1]! : text;
-  return /^[A-Za-z0-9_-]{2,32}$/.test(name) ? name : null;
-}
