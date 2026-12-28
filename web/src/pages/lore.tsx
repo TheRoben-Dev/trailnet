@@ -112,6 +112,18 @@ function useBlocks(game: LoadedGame, story: Story | undefined): SafeBlock[] | "l
   return texts === "loading" || !texts ? texts : game.show(story, texts);
 }
 
+/** What stands behind YouTube's frame, which is see-through until YouTube has something to show. That can take a while. */
+function FilmLoading(): JSX.Element {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const timer = setTimeout(() => setSlow(true), 8000); return () => clearTimeout(timer); }, []);
+  return (
+    <p class="film-loading" role="status">
+      <span class="film-spin" aria-hidden="true" />
+      <span>{slow ? "Still waiting for YouTube…" : "Loading the video…"}</span>
+    </p>
+  );
+}
+
 /**
  * An official video, in place of its first picture: that comes from YouTube and can give the story away.
  * Nothing is asked of YouTube before the player presses play. YouTube only plays for a page that says where it is, and the
@@ -120,6 +132,7 @@ function useBlocks(game: LoadedGame, story: Story | undefined): SafeBlock[] | "l
 function Film({ video, title }: { video: Video; title: string }): JSX.Element {
   const [offline, setOffline] = useState(!navigator.onLine);
   const [playing, play] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const look = (): void => setOffline(!navigator.onLine);
     look(); // It may have changed since the first drawing.
@@ -131,7 +144,10 @@ function Film({ video, title }: { video: Video; title: string }): JSX.Element {
     <figure class="film">
       <div class="film-screen">
         {playing
-          ? <iframe title={title} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          ? <>
+            {!loaded && <FilmLoading />}
+            <iframe onLoad={() => setLoaded(true)} title={title} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          </>
           : (
             <button type="button" disabled={offline} aria-label={`Play the video, ${length(video)}`} onClick={() => play(true)}>
               <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" /></svg></span>
