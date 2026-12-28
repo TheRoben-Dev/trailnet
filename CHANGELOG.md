@@ -5,6 +5,7 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 ## Unreleased
 
 - Server: Starlette 1.11, which closes the security advisories against the version before it.
+- Game data: when a source is briefly overloaded or broken, the sync tries again before it reports a problem.
 
 ## 0.13.0 (2026-12-24)
 
