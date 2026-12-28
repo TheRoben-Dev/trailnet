@@ -14,3 +14,13 @@ progress:
 keepers:
   - { id: k1, name: Osk, craft: Rope }
   - { id: k2, name: ZQKEEPER Marrow, craft: ZQCRAFT Glass, req: reef }
+achievements:
+  groups:
+    - { id: harbor, name: The harbor }
+    - { id: sea, name: Out at sea }
+  items:
+    - { id: first_light, group: harbor, name: First light, about: Light one lamp }
+    - { id: all_lamps, group: harbor, name: Every lamp, about: Light all 40 lamps }
+    - { id: whisper, group: harbor, name: ZQSECRET Whisper, about: ZQQUIET Say nothing for a day, secret: true }
+    - { id: crossing, group: sea, name: ZQCROSSING Dry feet, about: ZQTIDE Cross without a boat, req: reef }
+    - { id: keeper, group: sea, name: ZQFRIEND Good company, refs: ["keeper:k2"] }

@@ -1,15 +1,18 @@
-import type { Entity, Facts, Hidden, Req, See } from "@core/types";
+import { hidden, tag, upgradesView } from "../../shared/web/upgrades-view";
+import type { Entity, Facts, Req, See } from "@core/types";
 import { image, type ImageKind } from "./images";
+import { newsView } from "../../shared/web/news";
 import { base, unpack } from "./showcase";
 import type {
-  Banner, Build, Files, Gear, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
+  Activity, Banner, Build, Files, Gear, Job, SafeCharacter, SafeSet, Seen, SetChoice, Shown, Team, Variant, View,
 } from "./types";
 
+export const speedKey = (id: string): string => `spd/${id}`;
 export const ownKey = (id: string, detail?: "level" | "eidolon" | "cone" | "rank"): string => `own/${id}${detail ? `/${detail}` : ""}`;
-const hidden = (kind: string, id: string): Hidden => ({ t: "hidden", key: `${kind}:${id}` });
 
-/** A tag that says who or what may be shown. Data without one is open, and null means the same. */
-function tag(req: Req | null | undefined): Req | undefined { return req ?? undefined; }
+/** Someone in this many times more teams of others than teams of their own is a supporter. */
+const HELPER = 5;
+const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0);
 
 function equipped(facts: Facts, gear: Gear): Map<string, Shown> {
   const out = new Map<string, Shown>();
@@ -51,12 +54,23 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     sets: c.sets.map((id) => (sets.has(id) ? id : hidden("set", id))), alternative: c.alternative,
     ...(c.pairStats ? { pairStats: c.pairStats, pairs: (c.pairs ?? []).filter((id) => sets.has(id)) } : {}),
   });
+  const guest = new Map<string, number>();
+  for (const m of Object.values(builds).flatMap((b) => b.variants.flatMap((v) => v.teams.flat()))) guest.set(base(m.id), (guest.get(base(m.id)) ?? 0) + 1);
+  const job = (id: string): Job => {
+    const variants = [id, `${id}b1`].flatMap((k) => builds[k]?.variants ?? []), roles = variants.map((v) => v.role);
+    const path = roster.characters[id]?.path;
+    if (path === "Abundance" || path === "Preservation" || roles.includes("heal") || roles.includes("shield")) return "sustain";
+    if (path === "Harmony" || roles.includes("support") || !roles.includes("dps")) return "support";
+    // The source simulates some characters for their own damage, but nearly always plays them to help another.
+    return (guest.get(id) ?? 0) >= HELPER * sum(variants.map((v) => v.teams.length)) ? "support" : "damage";
+  };
   const team = (members: { id: string; cones: string[] }[]): Team => ({
     members: members.map((m) => {
       const id = base(m.id);
       return charSeen(id) ? { id, cones: m.cones.filter((c) => cones.has(c)) } : hidden("char", id);
     }),
     owned: members.filter((m) => mine.characters.has(base(m.id))).length,
+    jobs: members.map((m) => job(base(m.id))),
   });
   /** Light cones the source pairs with a character: its default, then those used when it's in a team. */
   const conesOf = new Map<string, Set<string>>();
@@ -72,7 +86,7 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
       weights: b.weights, mains: b.mains, overridden: b.overridden === true, ...(b.note ? { note: b.note } : {}),
       cones: [...(conesOf.get(id) ?? [])].map((c): Seen<string> => (cones.has(c) ? c : hidden("cone", c))),
       variants: b.variants.map((v): Variant => ({
-        role: v.role, substats: v.substats, sets: v.sets.map(choice), planars: v.planars.map(choice),
+        role: v.role, substats: v.substats, speed: v.speed ?? null, sets: v.sets.map(choice), planars: v.planars.map(choice),
         teams: v.teams.map(team).sort((x, y) => y.owned - x.owned),
       })),
     };
@@ -85,26 +99,36 @@ export function makeView(raw: Record<string, unknown>, { see, facts, revealed }:
     if (c.twin) continue;
     if (!charSeen(id)) { hiddenCharacters++; continue; }
     const number = (k: "level" | "eidolon" | "rank"): object => (typeof facts[ownKey(id, k)] === "number" ? { [k]: facts[ownKey(id, k)] } : {});
-    const cone = facts[ownKey(id, "cone")];
+    const cone = facts[ownKey(id, "cone")], goal = facts[speedKey(id)];
     characters.set(id, {
       ...c, id, owned: facts[ownKey(id)] === true, ...number("level"), ...number("eidolon"), ...number("rank"),
       ...(typeof cone === "string" && cones.has(cone) ? { cone } : {}),
-      shown: mine.shown.get(id) ?? null, build: build(id), enhanced: build(`${id}b1`),
+      ...(typeof goal === "number" ? { speedGoal: goal } : {}),
+      shown: mine.shown.get(id) ?? null, build: build(id), enhanced: build(`${id}b1`), job: job(id),
     });
   }
 
   const banners = files.banners.map((b): Banner => {
-    const id = b.characters?.[0] ?? b.cones?.[0] ?? null;
-    const character = b.characters ? id !== null && characters.get(id) : undefined;
-    const name = b.characters ? character && character.name : id !== null && cones.get(id)?.name;
+    const kind = b.type.toLowerCase().endsWith("cone") ? "cone" : "character";
+    const id = (kind === "cone" ? b.cones : b.characters)?.[0] ?? null, key = kind === "cone" ? "cone" : "char";
+    const known = id === null ? undefined : kind === "cone" ? cones.get(id)?.name : characters.get(id)?.name;
+    const unlisted = b.name && (see(tag(b.req), "roster") || revealed.has(`${key}:${b.id}`)) ? b.name : undefined;
     return {
-      id: b.id, type: b.type, name: name || hidden(b.characters ? "char" : "cone", id ?? b.id), featured: name ? id : null,
-      from: b.from, to: b.to, source: b.source, checked: b.checked, local: b.local === true,
+      id: b.id, type: b.type, kind, name: known ?? unlisted ?? hidden(key, id ?? b.id), featured: known ? id : null,
+      from: b.from, to: b.to, source: b.source, local: b.local === true, ...(b.news ? { news: b.news } : {}), ...(b.checked ? { checked: b.checked } : {}),
     };
   });
+  const activities = (files.activities ?? []).filter((a) => see(tag(a.req))).map(({ req: _, ...a }): Activity => a);
+  const maySee = (ref: string): boolean => {
+    const [kind, id = ""] = ref.split(":");
+    return kind === "char" ? charSeen(id) : kind === "cone" ? cones.has(id) : kind === "set" && sets.has(id);
+  };
   const clean = (s: string): string => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
   return {
     gameVersion: roster.gameVersion, characters, hiddenCharacters, cones, sets, gear, rates: files.rates, banners,
+    news: files.news ? newsView(files.news, { see, revealed, maySee }) : null,
+    activities, hiddenActivities: (files.activities ?? []).length - activities.length,
+    upgrades: files.upgrades ? upgradesView(files.upgrades, (id) => roster.cones[id]?.rarity, see, revealed) : null,
     missing: {
       names: roster.missing.filter((id) => characters.has(id)).map((id) => characters.get(id)!.name),
       hidden: roster.missing.filter((id) => !characters.has(id)).length,

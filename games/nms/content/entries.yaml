@@ -1,0 +1,25 @@
+# Which of the game's own texts stand on the Lore page, and what each waits for. A text that isn't here is left out.
+# `texts` is the game's name for a row of texts, numbered `from` one `to` another. `skip` leaves out the sentences each of them opens with.
+# `gates` adds something to wait for to single numbers. Names in spoilers.yaml make a text wait too.
+- { id: gek/1, shelf: gek, title: The First Spawn, about: "Who the Gek were, in their own loud words.", texts: "TRADER_PLAQUE_{}", from: 1, to: 10, skip: 1, heading: "Plaque {}" }
+- { id: gek/2, shelf: gek, title: The dominion, about: "An empire at its height, and the first cracks.", texts: "TRADER_PLAQUE_{}", from: 11, to: 20, skip: 1, heading: "Plaque {}" }
+- { id: gek/3, shelf: gek, title: What became of them, about: "The last ten plaques.", texts: "TRADER_PLAQUE_{}", from: 21, to: 30, skip: 1, heading: "Plaque {}" }
+- { id: gek/stones, shelf: gek, title: What Gek monoliths ask, about: "Twenty meetings with stones that want something.", texts: "TRA_MON_{}", from: 1, to: 20, heading: "Monolith {}" }
+- { id: korvax/1, shelf: korvax, title: The Convergence, about: "The first eleven plaques of the Korvax testament.", texts: "EXPLORER_PLAQUE_{}", from: 1, to: 11, skip: 1, heading: "Plaque {}" }
+- { id: korvax/2, shelf: korvax, title: The long silence, about: "The testament goes on.", texts: "EXPLORER_PLAQUE_{}", from: 12, to: 22, skip: 1, heading: "Plaque {}" }
+- { id: korvax/3, shelf: korvax, title: The testament ends, about: "The last eleven plaques.", texts: "EXPLORER_PLAQUE_{}", from: 23, to: 33, skip: 1, heading: "Plaque {}" }
+- { id: korvax/stones, shelf: korvax, title: What Korvax monoliths ask, about: "Nineteen riddles from the Echoes.", texts: "EXP_MON_{}", from: 1, to: 19, heading: "Monolith {}" }
+- { id: vykeen/1, shelf: vykeen, title: The saga begins, about: "The first ten plaques of the Vy'keen saga.", texts: "WARRIOR_PLAQUE_{}", from: 1, to: 10, skip: 1, heading: "Plaque {}" }
+- { id: vykeen/2, shelf: vykeen, title: The war, about: "Ten more, and a war nobody could win.", texts: "WARRIOR_PLAQUE_{}", from: 11, to: 20, skip: 1, heading: "Plaque {}" }
+- { id: vykeen/3, shelf: vykeen, title: The saga concludes, about: "The last ten plaques.", texts: "WARRIOR_PLAQUE_{}", from: 21, to: 30, skip: 1, heading: "Plaque {}" }
+- { id: vykeen/stones, shelf: vykeen, title: What Vy'keen monoliths ask, about: "Twenty tests of honour.", texts: "WAR_MON_{}", from: 1, to: 20, heading: "Monolith {}" }
+- { id: log/1, shelf: logs, title: The wound on the world, about: "Six logs by somebody who should have stayed away.", texts: "ALL_ABANDONED_{}", from: 1, to: 6, skip: 2, heading: "Log {}" }
+- { id: log/2, shelf: logs, title: "What are the Sentinels?", about: "Six logs by somebody who wanted to look inside one.", texts: "ALL_ABANDONED_{}", from: 7, to: 12, skip: 2, heading: "Log {}" }
+- { id: log/3, shelf: logs, title: Razors and glass, about: "Six logs about a world that cuts.", texts: "ALL_ABANDONED_{}", from: 13, to: 18, skip: 2, heading: "Log {}" }
+- { id: log/4, shelf: logs, title: The garbled message, about: "Six logs by somebody who followed a signal for far too long.", texts: "ALL_ABANDONED_{}", from: 19, to: 24, skip: 2, heading: "Log {}" }
+# The last row talks about what the story reveals at its end.
+- { id: log/5, shelf: logs, title: The world that never was, about: "Ten logs by somebody whose home is gone.", texts: "ALL_ABANDONED_{}", from: 25, to: 34, skip: 2, heading: "Log {}", req: q08 }
+- { id: atlas/1, shelf: atlas, title: At the interface, about: "Eleven meetings, in order.", texts: "?ALL_ATLASSTATION_{}", from: 1, to: 11, heading: "Interface {}", req: a01,
+    gates: { 3: a02, 4: a02, 5: a02, 6: a02, 7: a02, 8: a02, 9: a02, 10: a02, 11: a02 } }
+- { id: archive/1, shelf: archive, title: A way out of the glass, about: "Ten recordings from a place nobody comes back from.", texts: "?D_BASECOMP_LORE_MAIN_{}", from: 1, to: 10, heading: "Recording {}", req: s01 }
+- { id: returned/1, shelf: returned, title: Rust and purple light, about: "Ten monoliths of a later kind.", texts: "BUI_MON_{}", from: 1, to: 10, heading: "Monolith {}", req: s06 }

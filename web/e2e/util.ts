@@ -26,15 +26,15 @@ export async function openAs(context: BrowserContext, p: string, path = "/"): Pr
     if (localStorage.getItem("tn.profiles") === null) localStorage.setItem("tn.profiles", JSON.stringify([{ id: current, name: "…" }]));
   }, p);
   const page = await context.newPage();
-  await page.goto(path);
-  await expect(page.locator("header .sync")).toHaveText("Saved");
+  await visit(page, path);
   return page;
 }
 
-/** Waits until the page's data has loaded. */
+/** Waits until the page's data has loaded, and every game's data is saved for offline use. */
 export async function visit(page: Page, path: string): Promise<void> {
   await page.goto(path);
   await expect(page.locator("header .sync")).toHaveText("Saved");
   await expect(page.locator("main h1").first()).toBeVisible();
   await expect(page.getByText("Loading…")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open("trailnet-data-v1")).match("/data/index.json")) !== undefined)).toBe(true);
 }

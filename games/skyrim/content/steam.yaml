@@ -1,0 +1,7 @@
+# The last quest that each achievement on Steam proves. Only those that are earned by finishing a quest are here, checked on 2026-12-23 against
+# https://elderscrolls.fandom.com/wiki/Achievements_(Skyrim). One that can be earned on more than one side, such as Taking Sides, proves neither.
+story:
+  { new_achievement_1_0: mq1, new_achievement_2_0: mq3, new_achievement_3_0: mq5, new_achievement_4_0: mq8, new_achievement_5_0: mq10, new_achievement_6_0: mq12, new_achievement_7_0: mq14,
+    new_achievement_8_0: mq17, new_achievement_9_0: co1, new_achievement_11_0: co6, new_achievement_13_0: cw5, new_achievement_14_0: cw8, new_achievement_16_0: tg11, new_achievement_17_0: tg12,
+    new_achievement_19_0: db7, new_achievement_20_0: db13, new_achievement_51_0: dg2, new_achievement_52_0: dg9, new_achievement_53_0: dg12, new_achievement_54_0: dgs1,
+    new_achievement_67_0: dr2, new_achievement_68_0: dr5, new_achievement_69_0: dr7 }

@@ -6,11 +6,12 @@
 # It doesn't touch Tailscale. docs/DEPLOY.md shows the one command that publishes TrailNet on your tailnet.
 set -euo pipefail
 
-port="" version="" api="https://api.github.com" repo="TheRoben-Dev/trailnet"
+port="" version="" web="https://github.com" api="https://api.github.com" repo="TheRoben-Dev/trailnet"
 while (($#)); do
   case "$1" in
     --port) port="${2:?}"; shift 2 ;;
     --version) version="${2:?}"; shift 2 ;;
+    --web) web="${2:?}"; shift 2 ;;
     --api) api="${2:?}"; shift 2 ;;
     --repo) repo="${2:?}"; shift 2 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
@@ -50,6 +51,7 @@ if [[ ! -f $env_file ]]; then
 # TrailNet settings. All of them are described in docs/DEPLOY.md.
 TRAILNET_PORT=$port
 TRAILNET_REPO=$repo
+TRAILNET_WEB=$web
 TRAILNET_API=$api
 TRAILNET_CHECK_HOURS=6
 TRAILNET_UPDATE_WINDOW=00:00-24:00
@@ -77,13 +79,19 @@ if [[ -s /etc/trailnet/github-token ]]; then
 fi
 get() { curl -fsSL --retry 3 "${auth[@]}" -H "Accept: $2" -o "$3" "$1"; }
 
-where=$([[ -n $version ]] && echo "tags/v$version" || echo latest)
-get "$api/repos/$repo/releases/$where" application/vnd.github+json "$work/api.json" \
-  || fail "could not find a release of $repo (for a private repo, see docs/DEPLOY.md)"
-asset() { python3 -c 'import json,sys; print(next(a["url"] for a in json.load(open(sys.argv[1]))["assets"] if a["name"]==sys.argv[2]))' "$work/api.json" "$1"; }
-get "$(asset release.json)" application/octet-stream "$work/release.json"
-get "$(asset trailnet-host.tar.gz)" application/octet-stream "$work/host.tar.gz"
+missing="could not find a release of $repo (for a private repo, see docs/DEPLOY.md)"
 field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$work/release.json" "$1"; }
+asset() { python3 -c 'import json,sys; print(next(a["url"] for a in json.load(open(sys.argv[1]))["assets"] if a["name"]==sys.argv[2]))' "$work/api.json" "$1"; }
+if ((${#auth[@]})); then
+  where=$([[ -n $version ]] && echo "tags/v$version" || echo latest)
+  get "$api/repos/$repo/releases/$where" application/vnd.github+json "$work/api.json" || fail "$missing"
+  get "$(asset release.json)" application/octet-stream "$work/release.json"
+  get "$(asset trailnet-host.tar.gz)" application/octet-stream "$work/host.tar.gz"
+else # GitHub's API allows few requests without a token, so a public release comes from its download links.
+  where=$([[ -n $version ]] && echo "download/v$version" || echo latest/download)
+  get "$web/$repo/releases/$where/release.json" application/octet-stream "$work/release.json" || fail "$missing"
+  get "$web/$repo/releases/download/v$(field version)/trailnet-host.tar.gz" application/octet-stream "$work/host.tar.gz"
+fi
 echo "$(field hostSha256)  $work/host.tar.gz" | sha256sum --check --quiet || fail "the download doesn't match its checksum"
 
 mkdir "$work/host"

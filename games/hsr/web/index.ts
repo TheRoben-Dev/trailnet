@@ -2,12 +2,14 @@ import { defineGame, type Req, type Tracker } from "@core/types";
 import { CheckPage } from "./check";
 import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
+import { Marks, NewsPage, PlannerPage, WarpPage } from "./pulls";
 import { OwnedPicker, Roster } from "./roster";
-import { Summary } from "./summary";
+import { glance, Summary } from "./summary";
+import { TeamsPage } from "./teams-page";
+import { UpgradePage } from "./upgrades";
 import type { Files, View } from "./types";
 import { entities, makeView } from "./view";
-import { WarpPage } from "./warps";
-import "./hsr.css";
+import "../../shared/web/gacha.css";
 
 /** Shown once the first world is finished, so nobody learns about a system too early. */
 const LATER = "m1011503";
@@ -16,11 +18,15 @@ const open = (key: string, label: string, req?: Req): Tracker => ({ key: `open/$
 
 export default defineGame<View>({
   pages: [
-    { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage },
-    { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage },
-    { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster },
+    { path: "check", title: "Build check", capability: "build-check", nav: true, component: CheckPage, about: "See what holds each character back" },
+    { path: "farm", title: "Farm next", capability: "farming", nav: true, component: FarmPage, about: "Where your Trailblaze Power does the most" },
+    { path: "characters", title: "Characters", capability: "roster", nav: true, component: Roster, about: "Builds, light cones and teams" },
+    { path: "upgrades", title: "Upgrades", capability: "upgrade-planner", nav: true, component: UpgradePage, about: "What a character still needs, and where to get it" },
+    { path: "teams", title: "Teams", capability: "team-builder", nav: true, component: TeamsPage, about: "Who to bring, from the characters you own" },
     { path: "gear", title: "Gear", capability: "roster", component: GearPage },
-    { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage },
+    { path: "warps", title: "Pull calculator", capability: "pull-calculator", nav: true, component: WarpPage, about: "Your real odds before you warp" },
+    { path: "pulls", title: "Pull planner", capability: "pull-planner", nav: true, component: PlannerPage, about: "What you can afford on the banners ahead" },
+    { path: "news", title: "News", capability: "news", nav: true, component: NewsPage, about: "Events, warps and version notes" },
   ],
   view: makeView,
   entities,
@@ -32,6 +38,12 @@ export default defineGame<View>({
     open("caverns", "Cavern of Corrosion", { any: ["m4010125", LATER] }), open("simulated", "Simulated Universe", { any: ["m4030001", LATER] }),
     open("divergent", "Divergent Universe", "m1021501"), open("forgotten", "Forgotten Hall", LATER),
   ],
+  reminders: [
+    { key: "events", label: "Events about to end", about: "Events with a date in the game's notices, from your Trailblaze Level." },
+    { key: "endgame", label: "Endgame resets", about: "Memory of Chaos, Pure Fiction and Apocalyptic Shadow, once you've unlocked them." },
+  ],
+  Marks,
   Summary,
+  glance,
   Setup: OwnedPicker,
 });

@@ -1,0 +1,7 @@
+@layer game {
+  /* Attributes that Star Rail doesn't have. The others share its colours. */
+  .e-electric { --el: oklch(0.78 0.13 250); } .e-ether { --el: oklch(0.74 0.17 345); } .e-lumiflux { --el: oklch(0.89 0.1 105); }
+  .zzz-rank { font: 700 .95rem var(--head); letter-spacing: 0; }
+  .zzz-skills { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: .4rem 0 0; padding: 0; list-style: none; }
+  .zzz-sides { display: grid; gap: .9rem; }
+}

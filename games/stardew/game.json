@@ -1,0 +1,8 @@
+{
+  "id": "stardew",
+  "name": "Stardew Valley",
+  "capabilities": ["calendar", "collection", "bundles", "villagers", "crops", "checklist", "account-import", "achievements", "guides", "lore", "progress"],
+  "steam": 413150,
+  "theme": { "accent": "#ffc55c" },
+  "notice": "It is not affiliated with or endorsed by ConcernedApe. Stardew Valley and its names, texts and pictures are property of ConcernedApe LLC."
+}

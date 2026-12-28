@@ -1,0 +1,4 @@
+# The shelves of the Lore page. Everything on them is the game's own text (see ../entries.yaml), which is never in this repository.
+- { id: library, title: The library, about: "Lost books, brought back to Gunther one by one.", spoilerFree: true }
+- { id: notes, title: Secret notes, about: "Torn pages, found between the weeds.", spoilerFree: true }
+- { id: castaway, title: The castaway, about: "A journal in scraps, from somebody who was here long before you.", requires: s07 }

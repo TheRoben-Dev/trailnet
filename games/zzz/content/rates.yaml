@@ -1,0 +1,30 @@
+# Signal Search rules. The calculator reads everything from here and has no numbers of its own.
+# status: "official" is stated by HoYoverse. "community estimate" is a model players worked out.
+checked: 2026-12-23
+sources:
+  agent: { label: "In-game channel details, as quoted by Icy Veins", url: "https://www.icy-veins.com/zenless-zone-zero/exclusive-channel" }
+  engine: { label: "In-game channel details, as quoted by Icy Veins", url: "https://www.icy-veins.com/zenless-zone-zero/w-engine-channel" }
+  notice: { label: "HoYoverse, Version 2.3 limited-time channel notice", url: "https://www.hoyolab.com/article/41722228" }
+  model: { label: "Community soft pity model, calibrated against the official consolidated rate" }
+jadePerPull: { value: 160, status: official, source: agent }
+types:
+  character:
+    label: Exclusive Channel
+    target: character
+    pityGroup: character
+    base: { value: 0.006, status: official, source: agent }
+    consolidated: { value: 0.016, status: official, source: agent }
+    hardPity: { value: 90, status: official, source: agent }
+    featured: { value: 0.5, status: official, source: agent }
+    guarantee: { value: true, status: official, source: notice }
+    softPity: { start: 74, step: 0.06, status: community estimate, source: model }
+  cone:
+    label: W-Engine Channel
+    target: cone
+    pityGroup: cone
+    base: { value: 0.01, status: official, source: engine }
+    consolidated: { value: 0.02, status: official, source: engine }
+    hardPity: { value: 80, status: official, source: engine }
+    featured: { value: 0.75, status: official, source: engine }
+    guarantee: { value: true, status: official, source: notice }
+    softPity: { start: 65, step: 0.06, status: community estimate, source: model }

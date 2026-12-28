@@ -8,8 +8,10 @@ dependencies = [
   "uvicorn>=0.35,<1",
   "httpx>=0.28,<1",
   "pyyaml>=6,<7",
-  "tree-sitter>=0.25,<0.26",
+  "tree-sitter>=0.25,<0.28",
   "tree-sitter-typescript>=0.23,<0.24",
+  "cryptography>=46,<52",
+  "tzdata",
 ]
 
 [project.optional-dependencies]
@@ -36,4 +38,6 @@ files = ["trailnet"]
 mypy_path = "../server"
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "../games/hsr/server/tests"]
+testpaths = ["tests", "../games/hsr/server/tests", "../games/zzz/server/tests", "../games/rdr2/server/tests", "../games/fortnite/server/tests",
+  "../games/warframe/server/tests", "../games/nms/server/tests", "../games/gtavi/server/tests", "../games/ark/server/tests", "../games/gtav/server/tests",
+  "../games/destiny2/server/tests", "../games/stardew/server/tests", "../games/skyrim/server/tests"]

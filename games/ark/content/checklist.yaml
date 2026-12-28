@@ -1,0 +1,135 @@
+# Guardians and artifacts, map by map. Compared on 2026-12-23 in https://gamesomg.com (cave guides per map), https://arkstatus.com/boss-strategies/ and
+# https://wikily.gg/ark-survival-ascended/bosses. `at` is the cave's entrance, as latitude and longitude in the game. A guardian with a goal of 3 has three
+# difficulties, and `req` hides one that gives the story away. Genesis, Lost Colony and Dragontopia have no artifacts that the lists agree on.
+# Ids never change once released: a profile's ticks use them.
+checked: "2026-12-23"
+source: { label: gamesomg.com, url: "https://gamesomg.com/ark-survival-ascended-cave-locations/" }
+groups:
+  - id: island
+    name: The Island
+    guardians:
+      - { id: broodmother, name: "Broodmother Lysrix", goal: 3, needs: "Clever, Hunter and Massive" }
+      - { id: megapithecus, name: "Megapithecus", goal: 3, needs: "Brute, Devourer and Pack" }
+      - { id: dragon, name: "Dragon", goal: 3, needs: "Cunning, Immune, Skylord and Strong" }
+      - { id: overseer, name: "Overseer", goal: 3, needs: "The trophies of the other three, in the Tek Cave", req: b3 }
+    artifacts:
+      - { id: hunter, name: Hunter, cave: "Lower South Cave", at: "85.3, 54.2" }
+      - { id: pack, name: Pack, cave: "Upper South Cave", at: "71.3, 57.2" }
+      - { id: massive, name: Massive, cave: "Lava Cave", at: "74.1, 92.2" }
+      - { id: clever, name: Clever, cave: "Central Cave", at: "40.2, 46.6" }
+      - { id: devourer, name: Devourer, cave: "North East Cave", at: "8.9, 91.3" }
+      - { id: skylord, name: Skylord, cave: "North West Cave", at: "14.1, 13.9" }
+      - { id: immune, name: Immune, cave: "Swamp Cave", at: "64.8, 35.1" }
+      - { id: strong, name: Strong, cave: "Snow Cave", at: "26.0, 29.0" }
+      - { id: brute, name: Brute, cave: "Caverns of Lost Faith, under water", at: "54.4, 3.9" }
+      - { id: cunning, name: Cunning, cave: "Caverns of Lost Hope, under water", at: "45.4, 95.0" }
+  - id: center
+    name: The Center
+    guardians:
+      - { id: guardians, name: "Broodmother and Megapithecus together", goal: 3, needs: "Brute, Clever, Devourer, Hunter, Massive and Pack" }
+    artifacts:
+      - { id: devourer, name: Devourer, cave: "Ice Cave, right path", at: "22.3, 26.8" }
+      - { id: clever, name: Clever, cave: "Ice Cave, left path", at: "22.3, 26.8" }
+      - { id: massive, name: Massive, cave: "Lava Cave, right path", at: "14.8, 61.9" }
+      - { id: strong, name: Strong, cave: "Lava Cave, left path", at: "14.8, 61.9" }
+      - { id: pack, name: Pack, cave: "Underground World, by the ruins", at: "53.9, 49.3" }
+      - { id: skylord, name: Skylord, cave: "Western snowy cave", at: "59.6, 20.7" }
+      - { id: hunter, name: Hunter, cave: "Lava Island", at: "19.1, 46.3" }
+      - { id: devious, name: Devious, cave: "Under the floating island", at: "41.4, 28.9" }
+      - { id: cunning, name: Cunning, cave: "Cliffside Cave", at: "37.7, 1.4" }
+      - { id: immune, name: Immune, cave: "Jungle Cave", at: "47.8, 58.0" }
+      - { id: brute, name: Brute, cave: "On a ledge under the sea", at: "67.1, 88.8" }
+  - id: scorched
+    name: Scorched Earth
+    guardians:
+      - { id: manticore, name: "Manticore", goal: 3, needs: "Crag, Destroyer and Gatekeeper, and talons of the three wyverns" }
+    artifacts:
+      - { id: crag, name: Crag, cave: "Grave of the Tyrants", at: "28.2, 29.0" }
+      - { id: gatekeeper, name: Gatekeeper, cave: "The Old Tunnels", at: "58.8, 47.7" }
+      - { id: destroyer, name: Destroyer, cave: "Ruins of Nosti", at: "78.9, 76.1" }
+  - id: aberration
+    name: Aberration
+    guardians:
+      - { id: rockwell, name: "Rockwell", goal: 3, needs: "Depths, Shadows and Stalker", req: b5 }
+    artifacts:
+      - { id: depths, name: Depths, cave: "Old Railway Cave", at: "48.3, 27.2" }
+      - { id: shadows, name: Shadows, cave: "Hidden Grotto", at: "55.2, 65.9" }
+      - { id: stalker, name: Stalker, cave: "Elemental Vault", at: "81.0, 47.0" }
+  - id: extinction
+    name: Extinction
+    guardians:
+      - { id: forest, name: "Forest Titan", goal: 1, needs: "Growth" }
+      - { id: desert, name: "Desert Titan", goal: 1, needs: "Chaos" }
+      - { id: ice, name: "Ice Titan", goal: 1, needs: "Void" }
+      - { id: king, name: "King Titan", goal: 3, needs: "The trophies of the other three", req: b7 }
+    artifacts:
+      - { id: growth, name: Growth, cave: "Forest Cave", at: "5.4, 37.5" }
+      - { id: chaos, name: Chaos, cave: "Desert Cave", at: "93.6, 73.8" }
+      - { id: void, name: Void, cave: "Ice Cave", at: "15.4, 64.2" }
+  - id: ragnarok
+    name: Ragnarok
+    guardians:
+      - { id: nunatak, name: "Nunatak", goal: 3, needs: "All ten artifacts of this map" }
+    artifacts:
+      - { id: hunter, name: Hunter, cave: "Jungle Dungeon", at: "18.2, 28.4" }
+      - { id: cunning, name: Cunning, cave: "Carnivorous Caverns", at: "17.7, 42.4" }
+      - { id: immune, name: Immune, cave: "Carnivorous Caverns", at: "17.7, 42.4" }
+      - { id: pack, name: Pack, cave: "Ice Dungeon", at: "31.3, 33.7" }
+      - { id: strong, name: Strong, cave: "Wyvern Trench", at: "69.1, 42.2" }
+      - { id: skylord, name: Skylord, cave: "Life's Labyrinth", at: "51.6, 77.7" }
+      - { id: clever, name: Clever, cave: "Life's Labyrinth", at: "51.6, 77.7" }
+      - { id: massive, name: Massive, cave: "Life's Labyrinth", at: "51.6, 77.7" }
+      - { id: devious, name: Devious, cave: "Life's Labyrinth", at: "51.6, 77.7" }
+      - { id: devourer, name: Devourer, cave: "Sunken Ships, in the deep sea", at: "47.1, 2.5" }
+  - id: valguero
+    name: Valguero
+    guardians:
+      - { id: grendel, name: "Grendel", goal: 3 }
+    artifacts:
+      - { id: skylord, name: Skylord, at: "78.3, 90.4" }
+      - { id: crag, name: Crag, at: "34.2, 51.4" }
+      - { id: destroyer, name: Destroyer, cave: "Ice cave by a small lake", at: "15.5, 27.5" }
+      - { id: cunning, name: Cunning, cave: "Ice cave by a small lake", at: "15.5, 27.5" }
+      - { id: brute, name: Brute, cave: "Behind the carved monkey head", at: "46.8, 87.3" }
+      - { id: devourer, name: Devourer, cave: "Behind the carved monkey head", at: "46.8, 87.3" }
+      - { id: gatekeeper, name: Gatekeeper, cave: "Aberration Zone", at: "38, 58" }
+      - { id: pack, name: Pack, at: "73.6, 41.3" }
+      - { id: immune, name: Immune, at: "73.6, 41.3" }
+      - { id: strong, name: Strong, at: "73.6, 41.3" }
+  - id: astraeos
+    name: Astraeos
+    guardians:
+      - { id: thodes, name: "Thodes the Widowmaker", goal: 3, needs: "Brute, Devourer and Pack" }
+      - { id: natrix, name: "Natrix the Devious", goal: 3, needs: "Clever, Hunter and Massive" }
+      - { id: hydraskos, name: "Hydraskos the Unbroken", goal: 3, needs: "Cunning, Immune, Skylord and Strong" }
+      - { id: manticore, name: "Manticore", goal: 3, needs: "Crag, Destroyer and Gatekeeper" }
+    artifacts:
+      - { id: brute, name: Brute, cave: "Under water, off Therokis", at: "48.6, 49.8" }
+      - { id: devourer, name: Devourer, cave: "East Phokintos", at: "21.8, 43.3" }
+      - { id: pack, name: Pack, cave: "South Therokis", at: "67.4, 62.9" }
+      - { id: massive, name: Massive, cave: "Korinthos", at: "37.4, 22.5" }
+      - { id: clever, name: Clever, cave: "Under water, between Korinthos and Phokintos", at: "24.5, 23.9" }
+      - { id: hunter, name: Hunter, cave: "North-west Korinthos", at: "29.9, 9.5" }
+      - { id: skylord, name: Skylord, cave: "Far north-east", at: "2.5, 97.6" }
+      - { id: immune, name: Immune, cave: "Lemnokis", at: "30.7, 85.6" }
+      - { id: strong, name: Strong, cave: "Dropped by a guardian, not in a cave", at: "91, 74" }
+      - { id: cunning, name: Cunning, cave: "Pyranthos, under water", at: "80.8, 71.9" }
+      - { id: crag, name: Crag, cave: "Pyranthos", at: "93.0, 76.5" }
+      - { id: gatekeeper, name: Gatekeeper, cave: "Pyranthos", at: "92.1, 77.6" }
+      - { id: destroyer, name: Destroyer, cave: "Pyranthos", at: "95.3, 94.3" }
+  - id: genesis
+    name: Genesis Part 1
+    guardians:
+      - { id: moeder, name: "Moeder, Master of the Ocean", goal: 3 }
+      - { id: master, name: "The end of the simulation", goal: 3, req: b8 }
+    artifacts: []
+  - id: colony
+    name: Lost Colony
+    guardians:
+      - { id: throne, name: "The rulers of the Lost City", goal: 3, req: b9 }
+    artifacts: []
+  - id: dragontopia
+    name: Dragontopia
+    guardians:
+      - { id: drathorak, name: "Drathorak", goal: 1 }
+    artifacts: []

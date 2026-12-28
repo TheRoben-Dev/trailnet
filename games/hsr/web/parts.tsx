@@ -1,19 +1,26 @@
 import { A } from "@core/router";
 import type { GameContext, SourceStatus } from "@core/types";
-import { Provenance, Redacted } from "@core/ui";
+import { Provenance, Redacted, Ring } from "@core/ui";
 import type { ComponentChildren, JSX } from "preact";
 import { useState } from "preact/hooks";
 import { image, type ImageKind } from "./images";
+import { TARGET } from "./score";
 import { isHidden, type Gear, type Seen, type SetChoice, type View } from "./types";
 
 export type Game = GameContext<View>;
 
-export function Picture({ kind, id, name = "", size, class: extra = "" }: { kind: ImageKind; id: string; name?: string; size: number; class?: string }): JSX.Element {
+export function Picture({ kind, id, name = "", size, class: extra = "", morph = false }: { kind: ImageKind; id: string; name?: string; size: number; class?: string; morph?: boolean }): JSX.Element {
   const [broken, setBroken] = useState(false);
   const src = image(kind, id);
   if (!src || broken) return <span class={`picture none ${extra}`} style={{ width: size, height: size }} aria-hidden="true">{name.slice(0, 1)}</span>;
-  return <img class={`picture ${extra}`} src={src} alt="" width={size} height={size} loading="lazy" onError={() => setBroken(true)} />;
+  return <img class={`picture ${extra}`} src={src} alt="" width={size} height={size} loading="lazy" data-morph={morph || undefined} onError={() => setBroken(true)} />;
 }
+
+/** A portrait with the build check score around it. */
+export function Face({ c, score, size = 72 }: { c: { id: string; name: string }; score: number | null; size?: number }): JSX.Element {
+  return <Ring score={score ?? 0} tone={score === null ? undefined : tone(score)} size={`${size}px`}><Picture kind="character" id={c.id} name={c.name} size={size - 14} class="round" /></Ring>;
+}
+export const tone = (score: number): "good" | "low" | undefined => (score >= TARGET ? "good" : score < 45 ? "low" : undefined);
 
 export function Stars({ n }: { n: number }): JSX.Element {
   return <span class={`stars r${n}`} aria-label={`${n} stars`}>{"★".repeat(n)}</span>;

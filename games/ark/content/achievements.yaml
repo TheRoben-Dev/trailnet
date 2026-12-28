@@ -1,0 +1,41 @@
+# Steam's achievements for ARK: Survival Ascended: names from Steam, descriptions in our own words. Ids are Steam's own, in lower case.
+list: { label: Steam's list, url: "https://steamcommunity.com/stats/2399830/achievements/", checked: "2026-12-23" }
+groups:
+  - { id: first, name: First steps }
+  - { id: creatures, name: Creatures }
+  - { id: explore, name: Out in the world }
+  - { id: bosses, name: Guardians and ascension }
+  - { id: notes, name: Explorer notes }
+items:
+  - { id: achievement_8, group: first, name: "Your first day...", about: "Survive a full day and night" }
+  - { id: achievement_9, group: first, name: "Your first Dino...", about: "Tame a dinosaur" }
+  - { id: achievement_10, group: first, name: "Your first Ride...", about: "Ride a dinosaur" }
+  - { id: achievement_13, group: creatures, name: "Rex Rider", about: "Ride a Rex" }
+  - { id: achievement_14, group: creatures, name: "Giga Rider", about: "Ride a Giganotosaurus" }
+  - { id: achievement_12, group: creatures, name: "Maximum Dinosaur", about: "Bring one of your dinosaurs to its highest level" }
+  - { id: achievement_1, group: creatures, name: "Veteran Paleontologist", about: "Find the dossiers of the first creatures" }
+  - { id: achievement_32, group: creatures, name: "Master Zoologist", about: "Tame every creature that can be tamed" }
+  - { id: achievement_15, group: explore, name: "Map Maker", about: "Uncover more than 80% of the map" }
+  - { id: achievement_16, group: explore, name: "Highest Peak", about: "Stand on the highest mountain" }
+  - { id: achievement_17, group: explore, name: "Lowest Depth", about: "Reach the bottom of the ocean" }
+  - { id: achievement_18, group: explore, name: "Cure-All", about: "Cure yourself of Swamp Fever" }
+  - { id: achievement_11, group: explore, name: "Maximum Survivor", about: "Reach the highest survivor level" }
+  - { id: achievement_2, group: bosses, name: "Veteran Survivor", about: "Defeat the first guardian" }
+  - { id: achievement_5, group: bosses, name: "Expert Survivor", about: "Defeat the second guardian" }
+  - { id: achievement_6, group: bosses, name: "Master Survivor", about: "Defeat the third guardian" }
+  - { id: achievement_7, group: bosses, name: "Survivor Evolved", about: "Defeat all three guardians" }
+  - { id: new_achievement_4, group: bosses, name: "Artifact Archaeologist", about: "Take every artifact yourself" }
+  - { id: achievement_19, group: bosses, name: "Gamma Ascension", about: "Ascend at Gamma level" }
+  - { id: achievement_20, group: bosses, name: "Beta Ascension", about: "Ascend at Beta level" }
+  - { id: achievement_21, group: bosses, name: "Alpha Ascension", about: "Ascend at Alpha level" }
+  - { id: achievement_33, group: bosses, name: "Survivor of The Center", about: "Defeat the guardians of The Center" }
+  - { id: achievement_22, group: notes, name: "Beginner Explorer", about: "Find 10% of the explorer notes" }
+  - { id: achievement_23, group: notes, name: "Experienced Explorer", about: "Find 20% of the explorer notes" }
+  - { id: achievement_24, group: notes, name: "Adventurous Explorer", about: "Find 30% of the explorer notes" }
+  - { id: achievement_25, group: notes, name: "Studious Explorer", about: "Find 40% of the explorer notes" }
+  - { id: achievement_26, group: notes, name: "Veteran Explorer", about: "Find 50% of the explorer notes" }
+  - { id: achievement_27, group: notes, name: "Adept Explorer", about: "Find 60% of the explorer notes" }
+  - { id: achievement_28, group: notes, name: "Professional Explorer", about: "Find 70% of the explorer notes" }
+  - { id: achievement_29, group: notes, name: "Expert Explorer", about: "Find 80% of the explorer notes" }
+  - { id: achievement_30, group: notes, name: "Master Explorer", about: "Find 90% of the explorer notes" }
+  - { id: achievement_31, group: notes, name: "Perfect Explorer", about: "Find every explorer note" }

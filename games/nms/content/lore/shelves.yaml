@@ -1,0 +1,8 @@
+# The shelves of the Lore page, in reading order. Everything on them is the game's own text (see ../entries.yaml), which is never in this repository.
+- { id: gek, title: The Gek, about: "What the plaques remember, and what the traders would rather forget.", spoilerFree: true }
+- { id: korvax, title: The Korvax, about: "One mind in many shells, and what was done to it.", spoilerFree: true }
+- { id: vykeen, title: The Vy'keen, about: "A saga of honour, told by stones.", spoilerFree: true }
+- { id: logs, title: Abandoned buildings, about: "Someone was here before you and left a terminal running.", spoilerFree: true }
+- { id: atlas, title: The Atlas, about: "What it says when you stand in front of it.", requires: a01 }
+- { id: archive, title: Remote archives, about: "Memories that your base computer digs up.", requires: q01 }
+- { id: returned, title: Older stones, about: "Monoliths that belong to none of the three.", requires: s06 }
