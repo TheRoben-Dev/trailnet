@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Server: Starlette 1.11, which closes the security advisories against the version before it.
+
 ## 0.13.0 (2026-12-24)
 
 - Stardew Valley, with a calendar of birthdays, festivals and what to do before the season ends, and the fish that bite today.
