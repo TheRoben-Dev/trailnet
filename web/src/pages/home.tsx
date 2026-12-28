@@ -1,10 +1,10 @@
-import type { JSX } from "preact";
-import { useMemo, useState } from "preact/hooks";
+import type { JSX, RefObject } from "preact";
+import { useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useApp, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
-import type { Dated, Glance } from "../core/types";
+import type { Dated, Glance, Value } from "../core/types";
 import { ago, useTitle } from "../core/ui";
 import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
@@ -12,9 +12,11 @@ import { sections, Waiting } from "./shell";
 const HELLO = { dawn: "Good morning", day: "Hello", dusk: "Good evening", night: "Good evening" };
 
 export function Home(): JSX.Element {
-  const { games, store } = useApp();
+  const { games: every, store } = useApp();
   useTitle("TrailNet");
-  const cards = useMemo(() => games.map((game) => ({ game, glance: glanceOf(game) })), [games]);
+  const all = useMemo(() => every.map((game) => ({ game, glance: glanceOf(game) })), [every]);
+  const facts = store.facts("core"), cards = pinnedFirst(all, facts), games = cards.map((c) => c.game);
+  const shelf = useGlide(games.map((g) => g.manifest.id).join());
   if (!store.profile) return <FirstRun />;
   return (
     <section>
@@ -24,8 +26,8 @@ export function Home(): JSX.Element {
       </header>
       <div class="start">
         <div>
-          <ul class="games">
-            {cards.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} />)}
+          <ul class="games" ref={shelf}>
+            {cards.map(({ game, glance }) => <Card key={game.manifest.id} game={game} glance={glance} pinned={pinnedAt(facts, game) > 0} />)}
             {games.length % 2 === 1 && <ComingUp cards={cards} />}
           </ul>
           {/* On a row of its own it's only as tall as its list. In the cards' grid it would be as tall as they are. */}
@@ -37,6 +39,38 @@ export function Home(): JSX.Element {
       <Overview games={games} />
     </section>
   );
+}
+
+/** When the player pinned the game, or 0. The time is kept so that several pinned games stay in the order they were pinned. */
+function pinnedAt(facts: Record<string, Value>, game: LoadedGame): number {
+  const at = facts[`pin/${game.manifest.id}`];
+  return typeof at === "number" ? at : 0;
+}
+function pinnedFirst(cards: CardData[], facts: Record<string, Value>): CardData[] {
+  const at = (c: CardData): number => pinnedAt(facts, c.game) || Infinity;
+  return cards.toSorted((a, b) => (at(a) === at(b) ? 0 : at(a) - at(b)));
+}
+
+/** Lets the cards slide to their new places when the order changes, so it's clear where a pinned one went. */
+function useGlide(order: string): RefObject<HTMLUListElement | null> {
+  const shelf = useRef<HTMLUListElement>(null), before = useRef({ order, places: new Map<Element, DOMRect>(), focus: null as Element | null, y: 0 });
+  const now = [...shelf.current?.children ?? []];
+  // Read while drawing, which is the last moment the cards are still where they were.
+  if (before.current.order !== order) before.current = { order, places: new Map(now.map((e) => [e, e.getBoundingClientRect()])), focus: document.activeElement, y: scrollY };
+  useLayoutEffect(() => {
+    const { places, focus, y: top } = before.current;
+    if (places.size === 0) return;
+    // Moving a card in the page takes the focus away from its button, and giving it back can scroll there. Stay here instead, so
+    // that several games can be pinned in a row.
+    if (focus instanceof HTMLElement && focus !== document.activeElement && shelf.current?.contains(focus)) focus.focus({ preventScroll: true });
+    scrollTo({ top, behavior: "instant" });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const [card, was] of places) {
+      const is = card.getBoundingClientRect(), x = was.x - is.x, y = was.y - is.y;
+      if (x || y) card.animate({ translate: [`${x}px ${y}px`, "0 0"] }, { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    }
+  }, [order]);
+  return shelf;
 }
 
 /** How far the player is in each game's achievements. The totals count hidden ones too, which gives nothing away. */
@@ -83,12 +117,14 @@ function glanceOf(game: LoadedGame): Glance {
 }
 
 /** The same shape for every game. Only colours, the title's font and the content are the game's own. */
-function Card({ game, glance }: CardData): JSX.Element {
+function Card({ game, glance, pinned }: CardData & { pinned: boolean }): JSX.Element {
+  const { store } = useApp();
   const { id, name, theme } = game.manifest, all = sections(game);
   return (
     <li data-game={id} style={{ "--accent": theme.accent }}>
       <Cover pictures={glance.pictures} focus={glance.focus} />
       <h2><A to={`/${id}`}>{name}</A></h2>
+      <button type="button" class="pin" aria-pressed={pinned} aria-label={`Pin ${name} to the top`} title={pinned ? "Unpin" : "Pin to the top"} onClick={() => store.set("core", { [`pin/${id}`]: pinned ? null : Date.now() })}><Icon name="pin" /></button>
       <Status game={game} />
       <ul class="now">{glance.lines.map((l) => <li key={l.to}><A to={l.to}><small>{l.label}</small><strong>{l.text}</strong></A></li>)}</ul>
       <nav aria-label={name}>

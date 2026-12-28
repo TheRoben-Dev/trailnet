@@ -60,6 +60,8 @@ It answers "what's going on in my games", in TrailNet's own look. From the top: 
 - **A picture on every card,** from the game: characters the player may see, the current map, or its own artwork, downloaded by the server.
   Never one that's drawn to fill the space.
 - **Two lines that say something now:** what to do next, or what's current. A title or a shortcut isn't enough.
+- **The pin** in the corner of a picture moves a game to the top, in the order they were pinned, on every device. The rest of the page follows the same
+  order. Cards slide to their new places, except with reduced motion.
 - **Coming up** takes the room beside the last card, or a low row of its own in two columns when the cards fill theirs, so the grid never ends in a hole.
   It's short enough to fit a card's height: the cards' rows are equally tall, so a longer list would stretch every card.
 - **What's new** says what was added to each game in short lines. The player picks the games. It stands beside the games from `66rem`, and below them

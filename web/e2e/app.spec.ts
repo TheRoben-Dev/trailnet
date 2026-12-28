@@ -622,6 +622,40 @@ test("start page: every game's card has the same shape, and the feed follows the
   await context.close();
 });
 
+test("start page: pinned games come first, in the order they were pinned, on every device", async ({ browser, request }) => {
+  const p = await profile(request, "Pins"), context = await browser.newContext({ viewport: { width: 1360, height: 900 } });
+  const page = await openAs(context, p), names = page.locator(".games > li[data-game] h2"), pin = (name: string) => page.getByRole("button", { name: `Pin ${name} to the top` });
+  const usual = await names.allTextContents();
+  await pin("Zenless Zone Zero").focus();
+  await page.keyboard.press("Enter");
+  await expect(names.first()).toHaveText("Zenless Zone Zero");
+  await expect(pin("Zenless Zone Zero")).toBeFocused();
+  await pin("Warframe").click();
+  const rest = usual.filter((n) => n !== "Zenless Zone Zero" && n !== "Warframe");
+  await expect(names).toHaveText(["Zenless Zone Zero", "Warframe", ...rest]);
+  await expect(page.locator(".earned li a").first()).toHaveText("Zenless Zone Zero");
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), other = await openAs(phone, p);
+  await expect(other.locator(".games > li[data-game] h2")).toHaveText(["Zenless Zone Zero", "Warframe", ...rest]);
+  const { violations } = await new AxeBuilder({ page: other as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  // The page stays where it is, so several can be pinned in a row.
+  const last = other.locator(".games .pin").last();
+  await last.scrollIntoViewIfNeeded();
+  const y = await other.evaluate(() => scrollY), name = (await other.locator(".games > li[data-game] h2").last().textContent())!;
+  await last.click();
+  await expect(other.locator(".games > li[data-game] h2").nth(2)).toHaveText(name);
+  expect(Math.abs(await other.evaluate(() => scrollY) - y)).toBeLessThan(2);
+  await other.getByRole("button", { name: `Pin ${name} to the top` }).click();
+  await expect(other.locator(".games > li[data-game] h2").last()).toHaveText(name);
+  await expect(other.locator("header .sync")).toHaveText("Saved");
+  await phone.close();
+  await pin("Zenless Zone Zero").click();
+  await pin("Warframe").click();
+  await expect(names).toHaveText(usual);
+  await context.close();
+});
+
 test("phone: the bar fits every place, and More opens the rest", async ({ browser, request }) => {
   const context = await browser.newContext({ viewport: { width: 360, height: 760 }, reducedMotion: "reduce" });
   const page = await openAs(context, await profile(request, "Thumb", { hsr: { ...MIDWAY } }), "/hsr");
