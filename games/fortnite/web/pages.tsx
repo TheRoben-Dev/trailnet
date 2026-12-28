@@ -57,9 +57,9 @@ export function glance({ view }: Game): Glance {
       { label: view.season.name, text: view.over ? "This season has ended" : `${goals.filter((g) => reached(g) === g.goal).length} of ${goals.length} goals reached`, to: "/fortnite/checklist" },
     ],
     dates: [
-      ...here.flatMap((o) => (o.until ? [{ name: o.name, verb: "leaves the shop", at: o.until, to: "/fortnite/shop" }] : [])),
       ...(view.over ? [] : [{ name: view.season.name, verb: "ends", at: `${view.season.ends}T23:59:59Z`, to: "/fortnite/checklist" }]),
     ],
+    today: here.map((o) => ({ id: `wish/${o.name}`, name: `${o.name} is in the shop`, note: "From your wishlist", to: "/fortnite/shop", ...(o.until ? { until: o.until } : {}) })),
     updates: view.news.date && view.news.items.length > 0 ? [{
       id: view.news.date, title: "New on the island", at: view.news.date, to: "https://www.fortnite.com/news",
       added: view.news.items.slice(0, 4).map((n) => ({ label: n.title, text: n.text })),

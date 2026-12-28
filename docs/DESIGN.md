@@ -53,8 +53,11 @@ To make one:
 
 ## The start page
 
-It answers "what's going on in my games", in TrailNet's own look. From the top: the games, what's coming up, the feed, something to read, achievements.
+It answers "what's going on in my games", in TrailNet's own look. From the top: what to do today, the games, what's coming up, the feed, something to read, achievements.
 
+- **Today** is what to do now across the games. Dailies and weeklies can be ticked off, and clear themselves when they start over. They come from the
+  pinned games, or without pins from those with progress. What's the player's own, such as an egg or a wish, comes from every game that's shown. What was
+  ticked goes last on the next visit, never while somebody is ticking.
 - **Every game's card has one shape.** The same corners, shadow, picture height, two lines and four places, so the shelf reads as one. A game
   shows itself through its picture, colours and title font. Never style a card for a single game.
 - **A picture on every card,** from the game: characters the player may see, the current map, or its own artwork, downloaded by the server.

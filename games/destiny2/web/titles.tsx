@@ -6,7 +6,7 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Goals, Picture, Pips, source, useNow } from "./parts";
 import type { Game, Seal, Triumph, View } from "./types";
-import { beyondKey, doneKey, left, secretKey, weekEnd, xurComes } from "./view";
+import { beyondKey, doneKey, left, secretKey, weekEnd, weekKey, weekMark, xurComes } from "./view";
 
 const next = (s: Seal): Triumph | undefined => s.items.filter((t) => !t.done).sort((a, b) => b.share - a.share)[0];
 const triumphs = (n: number): string => `${n} ${n === 1 ? "Triumph" : "Triumphs"}`;
@@ -100,15 +100,20 @@ export function Summary({ game }: { game: Game }): JSX.Element {
   );
 }
 
-export function glance({ view }: Game): Glance {
-  const { near, news } = view, now = Date.now(), here = now >= xurComes(now);
+export function glance({ view, facts }: Game): Glance {
+  const { near, news } = view, now = Date.now(), here = now >= xurComes(now), reset = new Date(weekEnd(now)).toISOString();
+  const raids = view.week.raids, cleared = raids.filter((r) => facts[weekKey(r.id)] === weekMark(now)).length;
   return {
     pictures: ["/data/assets/destiny2/cover.jpg"], focus: "50% 30%",
     lines: [
       near ? { label: "Closest title", text: `${near.title}, ${near.total - near.done} left`, to: `/destiny2/titles/${near.id}` } : { label: "Titles", text: "Pick one to go for", to: "/destiny2/titles" },
       { label: "This week", text: here ? "Xûr is here" : `${left(weekEnd(now), now)} until the reset`, to: "/destiny2/week" },
     ],
-    dates: [{ name: "Xûr", verb: here ? "leaves" : "comes", at: new Date(here ? weekEnd(now) : xurComes(now)).toISOString(), to: "/destiny2/week" }],
+    dates: here ? [] : [{ name: "Xûr", verb: "comes", at: new Date(xurComes(now)).toISOString(), to: "/destiny2/week" }],
+    today: [
+      ...(here ? [{ id: "xur", name: "Xûr is here", to: "/destiny2/week", until: reset, routine: true }] : []),
+      ...(raids.length > 0 ? [{ id: "raids", name: "Raids and dungeons", note: cleared > 0 ? `${cleared} of ${raids.length} raids done` : "Rewards start over each week", to: "/destiny2/week", until: reset, routine: true }] : []),
+    ],
     updates: news.slice(0, 2).map((n) => ({ id: n.id, title: n.title, at: n.at, to: n.url, added: n.added.map((text) => ({ text })) })),
   };
 }

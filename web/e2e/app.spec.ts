@@ -655,6 +655,28 @@ test("start page: pinned games come first as cards, and the others are a short l
   await context.close();
 });
 
+test("start page: a daily is ticked off on every device until it starts over", async ({ browser, request }) => {
+  const p = await profile(request, "Dailies", { core: { "pin/warframe": 1 } }), open = async (later = 0) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" });
+    if (later) await context.clock.setFixedTime(Date.now() + later);
+    return openAs(context, p);
+  };
+  const page = await open(), today = page.getByRole("region", { name: "Today" }), sortie = "Sortie, Warframe";
+  // Only the pinned game has routines here.
+  await expect(today.getByRole("checkbox", { name: "Daily Training" })).toHaveCount(0);
+  await today.getByRole("checkbox", { name: sortie }).check();
+  await expect(today).toContainText("1 of ");
+  await expect(page.locator("header .sync")).toHaveText("Saved");
+  const { violations } = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  const other = await open();
+  await expect(other.getByRole("checkbox", { name: sortie })).toBeChecked();
+  await expect(other.locator(".to-do li").last()).toContainText("Sortie");
+  const tomorrow = await open(25 * 3_600_000);
+  await expect(tomorrow.getByRole("checkbox", { name: sortie })).not.toBeChecked();
+  for (const x of [page, other, tomorrow]) await x.context().close();
+});
+
 test("start page: a hidden game leaves the page, and waits under More games", async ({ browser, request }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" }), page = await openAs(context, await profile(request, "Hides"));
   const main = page.locator("main"), more = page.locator(".games-more");

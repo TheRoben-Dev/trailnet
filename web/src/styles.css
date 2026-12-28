@@ -262,10 +262,15 @@
     .soon { padding-top: 1.3rem; ol { list-style: none; margin: .5rem 0 0; padding: 0; }
       ol li + li { border-top: 1px solid var(--line); } a { display: flex; align-items: center; gap: 1rem; padding: .65rem 0; color: var(--text); text-decoration: none; } a:hover strong { color: var(--accent); }
       strong, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } small::first-letter { text-transform: uppercase; } a > span { min-width: 0; }
-      strong { font: 600 1.1rem/1.25 var(--head); } .left { flex: none; width: 3.9rem; padding: .35rem 0; border-radius: var(--round-s); text-align: center; font: 650 1.1rem var(--head); color: var(--accent); background: color-mix(in oklab, var(--accent) 17%, transparent); } }
+      strong { font: 600 1.1rem/1.25 var(--head); } }
   }
   .pin { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border: 1px solid oklch(1 0 0 / .3); border-radius: 50%; background: oklch(0.2 0.04 280 / .72); color: oklch(1 0 0); font-size: 1.2rem; box-shadow: none;
     &:hover { border-color: var(--accent); } &[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); .icon { fill: currentColor; } } }
+  .to-do { margin-top: 0; p { margin: .2rem 0 .6rem; font-size: .95rem; } ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+    li { display: flex; align-items: center; gap: .7rem; min-width: 0; border-top: 1px solid var(--line); > .icon { flex: none; width: 2.75rem; color: var(--accent); font-size: 1.3rem; } label { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; } }
+    a { flex: 1; min-width: 0; padding: .55rem 0; color: var(--text); text-decoration: none; &:hover strong { color: var(--accent); } } strong, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } strong { font: 600 1.1rem/1.25 var(--head); }
+    .done strong { color: var(--muted); text-decoration: line-through; } button { margin-top: .8rem; } }
+  .left { flex: none; width: 3.9rem; padding: .35rem 0; border-radius: var(--round-s); text-align: center; font: 650 1.1rem var(--head); color: var(--accent); background: color-mix(in oklab, var(--accent) 17%, transparent); }
   .shelf-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; p { margin: 0; } button { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; } }
   .games-rest { --corners: var(--round); --inner: var(--round-s); list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .6rem 1.1rem; grid-template-columns: minmax(0, 1fr); @media (min-width: 44rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     > li { position: relative; display: flex; align-items: center; gap: .9rem; padding: .6rem; background: linear-gradient(100deg, color-mix(in oklab, var(--accent) 15%, var(--raise)), var(--raise) 65%); border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line)); border-radius: var(--corners); &:hover { border-color: var(--accent); } }

@@ -1,10 +1,10 @@
 import type { JSX, RefObject } from "preact";
-import { useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useApp, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A } from "../core/router";
 import { light } from "../core/scene";
-import type { Dated, Facts, Glance } from "../core/types";
+import type { Dated, Facts, Glance, Todo } from "../core/types";
 import { ago, Dialog, useTitle } from "../core/ui";
 import { nextStory, StoryCard } from "./lore";
 import { sections, Waiting } from "./shell";
@@ -15,7 +15,8 @@ export function Home(): JSX.Element {
   const { games: every, store } = useApp();
   useTitle("TrailNet");
   const [choosing, choose] = useState(false);
-  const all = useMemo(() => every.map((game) => ({ game, glance: glanceOf(game) })), [every]);
+  // Resets and dates pass while the app stays open, so the cards are made again now and then.
+  const time = useTime(), all = useMemo(() => every.map((game) => ({ game, glance: glanceOf(game) })), [every, time]);
   const facts = store.facts("core"), cards = pinnedFirst(all.filter((c) => !isHidden(facts, c.game)), facts), games = cards.map((c) => c.game);
   const pinned = cards.filter((c) => pinnedAt(facts, c.game) > 0), big = pinned.length > 0 ? pinned : cards, rows = pinned.length > 0 ? cards.slice(pinned.length) : [];
   const hidden = every.filter((g) => isHidden(facts, g));
@@ -27,6 +28,7 @@ export function Home(): JSX.Element {
         <p class="eyebrow">{HELLO[light()]}</p>
         <h1>Where to, {store.profile.name}?</h1>
       </header>
+      <Today cards={pinned.length > 0 ? pinned : cards.filter((c) => started(c.game))} others={cards} />
       <div class="shelf-top">
         <p class="muted">{cards.length === 0 ? "Every game is hidden." : pinned.length === 0 ? "Pin the games you play most, and the rest become a short list." : `${pinned.length} pinned`}</p>
         <button type="button" class="quiet" onClick={() => choose(true)}><Icon name="system" />Choose games</button>
@@ -52,6 +54,53 @@ export function Home(): JSX.Element {
       <Reading games={games} />
       <Overview games={games} />
       <Choose cards={all} open={choosing} close={() => choose(false)} />
+    </section>
+  );
+}
+
+const started = (game: LoadedGame): boolean => game.progress.done.size > 0;
+
+/** A number that changes every five minutes, and when somebody comes back to the page after that. */
+function useTime(): number {
+  const read = (): number => Math.floor(Date.now() / 300_000), [time, set] = useState(read);
+  useEffect(() => {
+    const look = (): void => { if (!document.hidden) set(read); };
+    const timer = setInterval(look, 60_000);
+    document.addEventListener("visibilitychange", look);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", look); };
+  }, []);
+  return time;
+}
+
+const FIRST = 6;
+/** What to do now across the games. Dailies and the like come from `cards`, and what's the player's own, such as an egg, from all the `others` too. */
+function Today({ cards, others }: { cards: CardData[]; others: CardData[] }): JSX.Element | null {
+  const { store } = useApp(), facts = store.facts("core"), now = Date.now();
+  const [more, showMore] = useState(false), plays = new Set(cards.map((c) => c.game.manifest.id));
+  const list = others.flatMap(({ game, glance }) => (glance.today ?? []).filter((t) => (!t.routine || plays.has(game.manifest.id)) && (!t.until || Date.parse(t.until) > now)).map((t) => ({ ...t, game, key: `today/${game.manifest.id}/${t.id}` })));
+  const done = (t: Todo & { key: string }): boolean => t.until !== undefined && facts[t.key] === t.until;
+  // What was ticked before goes last. What's ticked now stays where it is, so nothing moves under the finger.
+  const [touched] = useState(() => new Map<string, boolean>());
+  const end = (t: Todo): number => (t.until ? Date.parse(t.until) : Infinity), last = (t: Todo & { key: string }): number => Number(touched.get(t.key + t.until) ?? done(t));
+  list.sort((a, b) => last(a) - last(b) || (end(a) === end(b) ? 0 : end(a) - end(b)));
+  if (list.length === 0) return null;
+  // Nobody should have to press a button for one more line.
+  const first = list.length > FIRST + 2 ? FIRST : list.length;
+  const ticks = list.filter((t) => t.routine), finished = ticks.filter(done).length;
+  return (
+    <section class="panel to-do" aria-labelledby="today">
+      <h2 id="today">Today</h2>
+      {ticks.length > 0 && <p class="muted"><span class="num">{finished} of {ticks.length}</span> done. The ticks clear themselves when something starts over.</p>}
+      <ul>
+        {(more ? list : list.slice(0, first)).map((t) => (
+          <li key={t.key} class={done(t) ? "done" : ""} style={{ "--accent": t.game.manifest.theme.accent }}>
+            {t.routine ? <label><input type="checkbox" aria-label={`${t.name}, ${t.game.manifest.name}`} checked={done(t)} onChange={() => { if (!touched.has(t.key + t.until)) touched.set(t.key + t.until, done(t)); store.set("core", { [t.key]: done(t) ? null : t.until! }); }} /></label> : <Icon name={t.until ? "live" : "progress"} />}
+            <A to={t.to}><strong>{t.name}</strong><small>{t.game.manifest.name}{t.note && ` · ${t.note}`}</small></A>
+            {t.until && <span class="left num" title={moment(t.until)}>{until(t.until, now)}</span>}
+          </li>
+        ))}
+      </ul>
+      {list.length > first && !more && <button type="button" class="quiet" onClick={() => showMore(true)}>Show all {list.length}</button>}
     </section>
   );
 }
