@@ -1,0 +1,103 @@
+# Quests: names, order and what has to be finished first. Checked on 2026-12-23 against https://wiki.warframe.com/w/Quest.
+# Where the game lets players choose the order, `after` names only what it really asks for. Ids never change once released: a profile's ticks use them.
+kinds: { main: Story, side: Optional }
+chapters:
+  - id: a1
+    title: "Act 1: Awake"
+    kind: main
+    quests:
+      - { id: q01, title: "Awakening" }
+      - { id: q02, title: "Vor's Prize", after: [q01] }
+      - { id: q03, title: "The Teacher", after: [q02] }
+      - { id: q04, title: "Vox Solaris", after: [q02] }
+      - { id: q05, title: "Once Awake", after: [q02] }
+      - { id: q06, title: "Heart of Deimos", after: [q02] }
+      - { id: q07, title: "The Archwing", after: [q02] }
+  - id: a2
+    title: "Act 2: What sleeps"
+    kind: main
+    quests:
+      - { id: q08, title: "Natah", after: [q07] }
+      - { id: q09, title: "The Second Dream", after: [q08] }
+      - { id: q10, title: "The War Within", after: [q09] }
+      - { id: q11, title: "Rising Tide", after: [q09] }
+      - { id: q12, title: "Chains of Harrow", after: [q10] }
+      - { id: q13, title: "Apostasy Prologue", after: [q12] }
+      - { id: q14, title: "The Sacrifice", after: [q13] }
+  - id: a3
+    title: "Act 3: The war"
+    kind: main
+    quests:
+      - { id: q15, title: "Chimera Prologue", after: [q14] }
+      - { id: q16, title: "Erra", after: [q15] }
+      - { id: q17, title: "The Maker", after: [q16] }
+      - { id: q18, title: "The New War", after: [q17, q11, q06] }
+      - { id: q19, title: "The Duviri Paradox" }
+  - id: a4
+    title: "Act 4: Beyond the wall"
+    kind: main
+    quests:
+      - { id: q20, title: "Whispers in the Walls", after: [q18] }
+      - { id: q21, title: "The Lotus Eaters", after: [q20] }
+      - { id: q22, title: "The Hex", after: [q21, q19] }
+      - { id: q23, title: "The Old Peace", after: [q21] }
+      - { id: q24, title: "Prologue to Tau: Lua", after: [q22, q23] }
+      - { id: q25, title: "Prologue to Tau: Vessel", after: [q24] }
+      - { id: q26, title: "Prologue to Tau: Eris Mortem", after: [q25] }
+  - id: a5
+    title: "Act 5: Another sun"
+    kind: main
+    quests:
+      - { id: q27, title: "Tau", after: [q26] }
+  - id: s1
+    title: "Across the system"
+    kind: side
+    quests:
+      - { id: s01, title: "Saya's Vigil", after: [q02] }
+      - { id: s02, title: "Howl of the Kubrow", after: [q02] }
+      - { id: s03, title: "Stolen Dreams", after: [q07] }
+      - { id: s04, title: "The New Strange", after: [s03] }
+      - { id: s05, title: "Patient Zero", after: [q07] }
+      - { id: s06, title: "A Man of Few Words", after: [q02] }
+  - id: s2
+    title: "A Warframe of their own"
+    kind: side
+    quests:
+      - { id: s07, title: "The Limbo Theorem", after: [q07] }
+      - { id: s08, title: "Sands of Inaros", after: [q02] }
+      - { id: s09, title: "The Jordas Precept", after: [q07] }
+      - { id: s10, title: "Hidden Messages", after: [q02] }
+      - { id: s11, title: "The Waverider", after: [q02] }
+      - { id: s12, title: "Mask of the Revenant", after: [s01] }
+      - { id: s13, title: "The Deadlock Protocol", after: [q04] }
+      - { id: s14, title: "The Silver Grove", after: [q09] }
+      - { id: s15, title: "Octavia's Anthem", after: [q09] }
+      - { id: s16, title: "The Glast Gambit", after: [q10] }
+      - { id: s17, title: "Call of the Tempestarii", after: [q11] }
+  - id: s3
+    title: "After the war"
+    kind: side
+    quests:
+      - { id: s18, title: "Angels of the Zariman", after: [q18] }
+      - { id: s19, title: "Veilbreaker", after: [q18] }
+      - { id: s20, title: "Jade Shadows", after: [q18] }
+      - { id: s21, title: "Jade Shadows: Constellations", after: [s20] }
+      - { id: s22, title: "The Hex: Finale", after: [q22] }
+# What proves that a quest is finished. The game's own names for quests, as places on the star chart ask for them.
+keys:
+  GlassQuestKeyChain: s01
+  InfestedMicroplanetQuestKeyChain: q06
+  SentientQuestKeyChain: q08
+  EntratiQuestKeyChain: q20
+  ProteaQuestKeyChain: s13
+  OrokinMoonQuestKeyChain: q09
+  WarWithinQuestKeyChain: q10
+  ZarimanQuestKeyChain: s18
+  DuviriQuestKeyChain: q19
+  1999QuestKeyChain: q22
+  TauPrequelQuestKeyChain: q23
+  DragonQuestKeyChain: s04
+  JadeShadowQuestKeyChain: s20
+  RailjackBuildQuestKeyChain: q11
+operator: q09
+steam: { achievement_158: q10, achievement_175: s01, achievement_176: q14, achievement_191: q11 }

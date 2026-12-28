@@ -1,21 +1,14 @@
 import { A } from "@core/router";
 import type { PageProps } from "@core/types";
-import { ago, Notice, useTitle } from "@core/ui";
+import { STEAM } from "@core/achievements";
+import { SteamPanel } from "@core/steam-panel";
+import { Notice, useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { goalKey } from "../../shared/web/checklist";
-import { HEADER, readSave, steamName, type Save } from "./save";
+import { HEADER, readSave, type Save } from "./save";
 import type { Game, Mission, View } from "./types";
 import { markDone } from "./view";
-
-interface Answer { achievements: Record<string, string | null>; source: { label: string; url: string }; fetchedAt: string; stale: boolean; error?: string; retryAfter?: number }
-const ERRORS: Record<string, string> = {
-  invalid_id: "That isn't a Steam profile. Copy the address of your profile page.",
-  not_found: "Steam knows no profile with that name.",
-  private: "Steam doesn't show this profile's achievements. In Steam, open Edit Profile, then Privacy Settings, and set “Game details” to Public. The profile also has to own the game.",
-  unavailable: "Steam didn't answer in a way TrailNet understands. Your profile here is unchanged.",
-  rate_limited: "Steam wants us to slow down.",
-};
 
 export function SyncPage({ game }: PageProps<View>): JSX.Element {
   useTitle("Sync");
@@ -23,65 +16,20 @@ export function SyncPage({ game }: PageProps<View>): JSX.Element {
     <section>
       <h1>Sync</h1>
       <p class="lead">Bring in what you've already done, so TrailNet knows what's safe to show you.</p>
-      <div class="rdr-sync"><Steam game={game} /><SaveFile game={game} /></div>
+      <div class="rdr-sync"><SteamPanel game={game.id}><Proof game={game} /></SteamPanel><SaveFile game={game} /></div>
       <p class="muted">On a console, neither works, because the game shares nothing there. <A to="/rdr2/progress">Set your progress by hand</A> instead: it takes one tap per chapter.</p>
     </section>
   );
 }
 
-function Steam({ game }: { game: Game }): JSX.Element {
-  const saved = typeof game.facts.steam === "string" ? game.facts.steam : "";
-  // On a new device the saved name arrives after the page is drawn, so it only gives way to what's typed.
-  const [typed, type] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const load = async (): Promise<void> => {
-    const who = steamName(typed ?? saved);
-    setError("");
-    setAnswer(null);
-    if (!who) { setError(ERRORS.invalid_id!); return; }
-    setBusy(true);
-    try {
-      const response = await fetch(`/api/games/rdr2/account/${who}`);
-      const body = (await response.json()) as Answer;
-      if (!response.ok) {
-        setError((ERRORS[body.error ?? ""] ?? "That didn't work this time.") + (body.retryAfter ? ` Try again in ${Math.max(1, Math.ceil(body.retryAfter / 60))} min.` : ""));
-        return;
-      }
-      game.set({ steam: who });
-      setAnswer(body);
-    } catch {
-      setError(navigator.onLine ? "TrailNet's server can't be reached." : "You're offline. Try again when you're back.");
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <div class="panel">
-      <h2>From Steam</h2>
-      <p>TrailNet reads your public achievements. They tell which chapters you've finished.</p>
-      <form class="row" onSubmit={(e) => { e.preventDefault(); void load(); }}>
-        <label class="grow">Your Steam profile's address or name<input autocomplete="off" autocapitalize="off" spellcheck={false} value={typed ?? saved} onInput={(e) => type(e.currentTarget.value)} /></label>
-        <button class="primary" disabled={busy || !(typed ?? saved).trim()}>{busy ? "Loading…" : saved ? "Refresh" : "Import"}</button>
-      </form>
-      <p class="muted">No login. It needs “Game details” set to Public in Steam's privacy settings.</p>
-      {error && <Notice kind="bad">{error}</Notice>}
-      {answer && <Proof key={answer.fetchedAt} game={game} answer={answer} />}
-    </div>
-  );
-}
-
-function Proof({ game, answer }: { game: Game; answer: Answer }): JSX.Element {
-  const names = Object.keys(answer.achievements);
+/** Offers what the achievements prove. Nothing in the story changes before the player says so. */
+function Proof({ game }: { game: Game }): JSX.Element | null {
+  const names = Object.keys(game.facts).filter((k) => k.startsWith(STEAM)).map((k) => k.slice(STEAM.length));
   const { story, goals } = game.view.proof(names);
-  const source = <>From <a href={answer.source.url} rel="noreferrer" target="_blank">{answer.source.label}</a>, {ago(answer.fetchedAt)}.{answer.stale && " Steam didn't answer now, so this is an earlier copy."}</>;
-  if (!story && goals.length === 0) {
-    return <Notice>{names.length === 0 ? "This profile has no achievements in the game yet." : `Read ${names.length} achievements. Your profile already has everything they show.`} {source}</Notice>;
-  }
+  if (names.length === 0) return null;
+  if (!story && goals.length === 0) return <p>Your progress already has everything your achievements show. <A to="/rdr2/achievements">See them all</A></p>;
   return (
     <div class="suggest">
-      <p>Read {names.length} achievements. {source}</p>
       {story && <UpTo game={game} mission={story} />}
       {goals.length > 0 && (
         <div class="row"><p class="grow">Reached: {goals.map((g) => g.name.toLowerCase()).join(", ")}</p>

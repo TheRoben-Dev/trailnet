@@ -1,5 +1,5 @@
 import { A, navigate } from "@core/router";
-import { Notice, Redacted, useTitle } from "@core/ui";
+import { Notice, NumberField, Redacted, useTitle } from "@core/ui";
 import type { ComponentChildren, JSX } from "preact";
 import { useState } from "preact/hooks";
 import { isHidden } from "./types";
@@ -111,7 +111,7 @@ function Planner({ c, cost, ...shared }: Shared & { c: Unit; cost: Cost }): JSX.
 type Spot = Pick<Stage, "level" | "ascension">;
 function Levels({ kit: { atCap, least, rules: { top } }, words, name, now, goal, set }: { kit: UpgradeKit; words: UpgradeWords; name: string; now: Spot; goal: Spot; set(now: Partial<Spot>, goal: Partial<Spot>): void }): JSX.Element {
   const level = (label: string, value: number, change: (n: number) => void): JSX.Element => (
-    <input type="number" inputMode="numeric" min={1} max={top} aria-label={`${name}, ${label}`} value={String(value)}
+    <NumberField min={1} max={top} aria-label={`${name}, ${label}`} value={String(value)}
       onChange={(e) => { const n = Math.max(1, whole(e.currentTarget.value, top) ?? value); e.currentTarget.value = String(n); change(n); }} />
   );
   const from = (n: number): Partial<Spot> => ({ level: n, ascension: least(n) });
@@ -175,7 +175,7 @@ function Drops({ game, up, words, kit: { rules: { farmed } }, kinds, list }: Sha
   const [open, setOpen] = useState(false);
   const field = (key: string, label: ComponentChildren): JSX.Element => {
     const v = game.facts[key];
-    return <label>{label}<input type="number" inputMode="numeric" min={0} value={typeof v === "number" ? String(v) : ""} onChange={(e) => game.set({ [key]: whole(e.currentTarget.value, 1e9) })} /></label>;
+    return <label>{label}<NumberField min={0} value={typeof v === "number" ? String(v) : ""} onChange={(e) => game.set({ [key]: whole(e.currentTarget.value, 1e9) })} /></label>;
   };
   return (
     <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}><summary>What your runs drop</summary>
@@ -223,7 +223,7 @@ function Line({ row, game, up, words }: Shared & { row: Row }): JSX.Element {
       {isHidden(name) ? <span class="picture none" aria-hidden="true">?</span> : <Picture kind="item" id={row.id} name={name} size={44} />}
       <span class="up-name">{isHidden(name) ? <Redacted node={name} game={game} inline /> : name}
         <small class="num">{row.need === null ? "Counts toward the EXP above" : row.missing === 0 ? `${number(row.need)} needed, all there` : row.missing === row.need ? `${number(row.need)} needed` : `${number(row.need)} needed, ${number(row.missing!)} missing`}</small></span>
-      <label class="up-have"><span class="visually-hidden">You have, {shown}</span><input type="number" inputMode="numeric" min={0} placeholder="Have" value={row.have > 0 ? String(row.have) : ""}
+      <label class="up-have"><span class="visually-hidden">You have, {shown}</span><NumberField min={0} placeholder="Have" value={row.have > 0 ? String(row.have) : ""}
         onChange={(e) => game.set({ [haveKey(row.id)]: whole(e.currentTarget.value, 1e9) || null })} /></label>
     </li>
   );

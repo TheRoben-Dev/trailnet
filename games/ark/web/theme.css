@@ -1,0 +1,56 @@
+/* ARK is a hide pack from the first week: red leather lashed with rope, closed with bone, and the one thing in it that glows is the implant. */
+@import "@fontsource/skranji/400.css";
+@import "@fontsource/skranji/700.css";
+@layer theme {
+  [data-game=ark] {
+    --bg: oklch(0.18 0.018 50); --raise: oklch(0.28 0.03 50); --lift: oklch(0.335 0.038 52);
+    --line: oklch(0.43 0.045 54); --line-strong: oklch(0.69 0.065 68);
+    --text: oklch(0.955 0.022 82); --muted: oklch(0.825 0.04 74); --on-accent: oklch(0.21 0.035 45);
+    --sun: oklch(0.86 0.1 200); --bone: oklch(0.91 0.036 86); --implant: oklch(0.86 0.1 200);
+    --head: "Skranji", "Trebuchet MS", sans-serif;
+    --round-s: .7rem .55rem .75rem .5rem; --round: 1.1rem .8rem 1.2rem .75rem; --round-l: 1.3rem .9rem 1.4rem .85rem;
+    --shade: 0 1rem 1.6rem -1.1rem oklch(0.06 0.015 45);
+    /* A flake struck from flint. */
+    --flake: polygon(47% 0, 78% 7%, 100% 38%, 93% 74%, 66% 100%, 27% 95%, 3% 69%, 0 31%, 19% 9%);
+  }
+  :root[data-game=ark] {
+    .scene { --a: oklch(0.4 0.085 42); --b: oklch(0.35 0.06 55); --c: oklch(0.42 0.085 58); --d: oklch(0.32 0.055 38);
+      /* Cuts in rows, as on a piece of bone. */
+      &::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(100deg, transparent 20%, oklch(0.82 0.07 72) 80%); mask: url("./carving.svg") 100% 0 / max(100%, 66rem) auto no-repeat; opacity: .17; } }
+
+    h1, h2, h3, h4, legend { font-weight: 700; letter-spacing: 0; line-height: 1.14; }
+    h1 { font-size: clamp(2.1rem, 1.6rem + 2.3vw, 3.4rem); }
+    .hero h1 { font-size: clamp(2.5rem, 1.8rem + 3.6vw, 4.5rem); line-height: 1.02; }
+    main > section > h2 { font-size: 1.7rem; }
+    .eyebrow { font-size: 1.1rem; font-weight: 400; }
+
+    /* Hide, sewn by hand along its edge. */
+    :is(.panel, .card, .trackers, .chapter):not(.today .card, .welcome, .aims-top, .ach-top) { background: none; border: 0 solid transparent; border-radius: 0; box-shadow: none; padding: 1.7rem;
+      border-image: url("./hide.svg") 24 fill / 24px / 0 round; }
+
+    /* What matters now is red leather, lashed with rope. The variables turn with it. */
+    :is(.today .card, .welcome, .aims-top, .ach-top) {
+      --raise: oklch(0.36 0.065 40); --lift: oklch(0.43 0.075 42); --bg: oklch(0.25 0.045 40); --text: oklch(0.975 0.02 85); --muted: oklch(0.89 0.04 76); --line: oklch(0.52 0.08 45); --line-strong: oklch(0.76 0.075 65); --good: var(--implant);
+      color: var(--text); padding: 1.7rem 1.8rem; border: 0 solid transparent; border-radius: 0; box-shadow: none;
+      background: radial-gradient(120% 130% at 22% 0, oklch(0.41 0.085 40), transparent 62%), radial-gradient(90% 120% at 100% 100%, oklch(0.28 0.055 38), transparent 70%), oklch(0.345 0.07 39);
+      border-image: url("./lashed.svg") 30 / 30px / 5px round; }
+    .today { gap: 1.7rem; .card { strong { font-size: 1.45rem; font-weight: 700; line-height: 1.12; } small { font: 400 1.02rem var(--head); color: var(--bone); } &:hover { filter: brightness(1.12); } } }
+    main > section > .today, .welcome + .today { margin-top: 1.7rem; }
+
+    /* Flint for a place to go, and the implant for what matters now. */
+    .badge { width: 3.3rem; height: 3.3rem; border-radius: 0; clip-path: var(--flake); color: var(--bone); background: conic-gradient(from 25deg at 44% 42%, oklch(0.47 0.016 70) 17%, oklch(0.4 0.014 60) 0 39%, oklch(0.33 0.012 55) 0 62%, oklch(0.38 0.014 60) 0 84%, oklch(0.52 0.018 75) 0); }
+    .today .badge { width: 4.4rem; height: 4.4rem; font-size: 1.2rem; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); color: oklch(0.2 0.04 210); background: linear-gradient(135deg, oklch(0.95 0.05 198) 50%, oklch(0.8 0.115 203) 0); }
+
+    :is(button, .button):not(.link, .redacted-inline, .more) { border-radius: var(--round-s); font-weight: 700; }
+    :is(button, .button).primary:not(:disabled) { background: linear-gradient(175deg, oklch(0.95 0.028 90), oklch(0.85 0.05 80)); color: var(--on-accent); border-color: transparent; box-shadow: inset 0 -3px 0 oklch(0.7 0.06 72), 0 .4rem .8rem -.5rem oklch(0.06 0.015 45);
+      &:hover { background: oklch(0.96 0.026 90); } }
+    .chips button[aria-pressed=true] { background: var(--bone); color: var(--on-accent); }
+
+    /* A string of beads. Those of the implant's colour are what you've done. */
+    .ring { &::before { border-radius: 0; mask: url("./gauge.svg") 0 0 / 100% 100%; background: conic-gradient(var(--tone) calc(var(--p) * 1%), color-mix(in oklab, var(--bone) 26%, transparent) 0); } b { font-weight: 700; font-size: calc(var(--size, 7rem) * .29); } }
+
+    .profile .initial { background: var(--bone); }
+    .tabs { border-radius: 1.1rem .9rem 1.2rem .8rem; &::before { background: var(--bone); } :is(a, .more), &::before { border-radius: .8rem .6rem .85rem .6rem; } :is(a, .more) { font-weight: 700; } }
+    @media (width <= 48rem) { .tabs:not(.sub) { border-radius: 0; > :is(a, button)[aria-current] .icon { background: var(--bone); } } }
+  }
+}

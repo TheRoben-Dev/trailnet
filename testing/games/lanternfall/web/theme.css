@@ -1,0 +1,9 @@
+/* The smallest theme that counts: its own colours and corners, and its own light behind the header. */
+@layer theme {
+  [data-game=lanternfall] {
+    --bg: oklch(0.2 0.03 200); --raise: oklch(0.255 0.035 200); --lift: oklch(0.32 0.04 200);
+    --line: oklch(0.39 0.04 200); --line-strong: oklch(0.65 0.05 200);
+    --round-s: .3rem; --round: .5rem; --round-l: .8rem;
+  }
+  :root[data-game=lanternfall] .scene { --a: oklch(0.38 0.08 200); --b: oklch(0.36 0.07 230); --c: oklch(0.42 0.1 50); --d: oklch(0.34 0.06 180); }
+}

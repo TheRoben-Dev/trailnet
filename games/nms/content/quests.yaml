@@ -1,0 +1,34 @@
+# Missions: names and order. The story in one line, as the wiki and three walkthroughs list it on 2026-12-23. `after` names only what's known to be asked for.
+# Ids never change once released: a profile's ticks use them.
+kinds: { main: Story, side: Beside the story }
+chapters:
+  - id: artemis
+    title: The Artemis Path
+    kind: main
+    quests:
+      - { id: q01, title: "Awakenings" }
+      - { id: q02, title: "Alone Amidst the Stars", after: [q01] }
+      - { id: q03, title: "Ghosts in the Machine", after: [q02] }
+      - { id: q04, title: "A Leap in the Dark", after: [q03] }
+      - { id: q05, title: "The First Traveller", after: [q04] }
+      - { id: q06, title: "Patterns in Time", after: [q05] }
+      - { id: q07, title: "16 / 16", after: [q06] }
+      - { id: q08, title: "The Purge", after: [q07] }
+      - { id: q09, title: "New Beginnings", after: [q08] }
+  - id: atlas
+    title: The Atlas Path
+    kind: main
+    quests:
+      - { id: a01, title: "Reach your first Atlas Interface", after: [q01] }
+      - { id: a02, title: "Finish the Atlas Path", after: [a01] }
+  - id: beside
+    title: Beside the story
+    kind: side
+    quests:
+      - { id: s01, title: "Base Computer Archives", after: [q01] }
+      - { id: s02, title: "Dreams of the Deep", after: [q01] }
+      - { id: s03, title: "Starbirth", after: [q01] }
+      - { id: s04, title: "A Trace of Metal", after: [q01] }
+      - { id: s05, title: "Under a Rebel Star", after: [q01] }
+      - { id: s06, title: "They Who Returned", after: [q08] }
+      - { id: s07, title: "In Stellar Multitudes", after: [a02, s06] }

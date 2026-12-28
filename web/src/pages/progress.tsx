@@ -4,7 +4,7 @@ import { useApp, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { pointKey } from "../core/progress";
 import type { Chapter, Point } from "../core/types";
-import { Dialog, Notice, useTitle } from "../core/ui";
+import { Dialog, Notice, NumberField, useTitle } from "../core/ui";
 import { FirstRun } from "./home";
 import { Waiting } from "./shell";
 
@@ -146,7 +146,7 @@ function Trackers({ game }: { game: LoadedGame }): JSX.Element | null {
             </label>
           ) : (
             <label key={t.key}>{t.label}
-              <input type="number" inputMode="numeric" min={0} max={t.max} value={typeof facts[t.key] === "number" ? String(facts[t.key]) : ""}
+              <NumberField min={0} max={t.max} value={typeof facts[t.key] === "number" ? String(facts[t.key]) : ""}
                 onChange={(e) => {
                   const v = e.currentTarget.value === "" ? null : Math.min(Math.max(0, Math.round(Number(e.currentTarget.value))), t.max ?? 9999);
                   set({ [t.key]: v });

@@ -1,0 +1,39 @@
+# Which of the game's own texts stand on the Lore page, and what each waits for. A text that isn't here is left out.
+# `parts` are the game's names for its fragments, or the start of them with a *. `use` is `text` for what the Codex shows, or `secret` for what a
+# hologram tells once its puzzle is solved. `headings: false` leaves out the names in between, so the parts read as one story.
+fragments:
+  - { id: worlds, shelf: codex, title: The worlds, about: "From Mercury to Sedna, one paragraph each.", use: text, gates: { MoonFragmentA: q09 },
+      parts: [MercuryFragmentA, VenusFragmentA, EarthFragmentA, WildlifeFragmentA, EarthSettlementsFragmentA, MarsFragmentA, CorpusWeaponsFragmentA, PhobosFragmentA, CeresFragmentA, JupiterFragmentA,
+        EuropaFragmentA, EuropaLandscapeFragmentA, SaturnFragmentA, UranusFragmentA, NeptuneFragmentA, PlutoFragmentA, ErisFragmentA, SednaFragmentA, VoidFragmentA, MoonFragmentA] }
+  - { id: sides, shelf: codex, title: Who lives there, about: "Clones, merchants and something that eats both.", use: text,
+      parts: [GrineerFragmentA, GrineerLeadershipFragmentA, GrineerLabourFragmentA, GrineerTechnologyFragmentA, CorpusFragmentA, CorpusCrewFragmentA, PhobosSettlementFragmentA, RoboticsFragmentA,
+        CitizensFragmentA, InfestedFragmentA, InfestationFragmentA, LephantisFragmentA] }
+  - { id: tenno, shelf: codex, title: The Tenno, about: "Your side of it, as far as anybody admits to knowing.", use: text,
+      parts: [WarframesFragmentB, WarframesFragmentA, LotusFragmentA, OrbiterFragmentA, LandingCraftFragmentA, SentinelsFragmentA, DojoFragmentA, ArchaicWeaponsFragmentA] }
+  - { id: gold, shelf: codex, title: The Orokin, about: "The golden empire, and what little is left of it.", use: text, parts: [OrokinFragmentA, OrokinDerelictFragmentA, TheCollapseFragmentA] }
+  - { id: beast, shelf: codex, title: What Ordis forgot, about: "He hid it in 43 pieces, across the whole system. This is all of them, in order.", use: secret, headings: false, req: q09,
+      parts: [Fragments/*] }
+  - { id: husband, shelf: plains, title: The Wife of the Earth and the Husband of the Sea, about: "A love story, in twenty parts, about how Cetus came to be.", use: secret, headings: false, parts: [EidolonFragment*] }
+  - { id: gara, shelf: plains, title: The legend of Gara, about: "The warrior of glass, the Unum, and the giant that came at night.", use: secret, headings: false, req: s01, parts: [GlassFragment*] }
+  - { id: cetus, shelf: plains, title: Life in Cetus, about: "How the Ostrons live, eat, trade and speak.", use: text, gates: { EidolonFragmentG: q10, GlassFragmentC: s01 }, parts: [EidolonFragment*, GlassFragment*] }
+  - { id: ghouls, shelf: plains, title: Things in the ground, about: "Reports about the Ghouls, from people who got away.", use: text, parts: [GhoulFragment*] }
+  - { id: hand, shelf: plains, title: The scientist and the Kavat, about: "Sigor Savah had one job. Then an animal brought them a hand.", use: secret, headings: false, parts: [GhoulFragment*] }
+  - { id: warden, shelf: plains, title: The lost one, about: "Someone else's memories of the lake.", use: secret, headings: false, req: s12, parts: [RevenantFragment*] }
+  - { id: eudico, shelf: fortuna, title: Eudico, about: "Five memories.", use: text, headings: false, req: q04, parts: [EudicoLoreFragment*] }
+  - { id: business, shelf: fortuna, title: The Business, about: "Five memories.", use: text, headings: false, req: q04, parts: [TheBusinessLoreFragment*] }
+  - { id: ticker, shelf: fortuna, title: Ticker, about: "Five memories.", use: text, headings: false, req: q04, parts: [TickerLoreFragment*] }
+  - { id: smokefinger, shelf: fortuna, title: Smokefinger, about: "Five memories.", use: text, headings: false, req: q04, parts: [SmokefingerLoreFragment*] }
+  - { id: legs, shelf: fortuna, title: Legs, about: "Five memories.", use: text, headings: false, req: q04, parts: [LegsLoreFragment*] }
+  - { id: zuud, shelf: fortuna, title: Rude Zuud, about: "Five memories.", use: text, headings: false, req: q04, parts: [RudeZuudLoreFragment*] }
+  - { id: duck, shelf: fortuna, title: Little Duck, about: "Five memories.", use: text, headings: false, req: q10, parts: [LittleDuckLoreFragment*] }
+  - { id: parvos, shelf: profit, title: The golden hand, about: "How a farmer's child founded a faith in money.", use: text, req: s13, parts: [CorpusRelief*] }
+  - { id: partnership, shelf: profit, title: The Partnership, about: "Alad V finds an investor. Or the other way around.", use: text, headings: false, req: q08, parts: [GasCityLoreFragment*] }
+  - { id: islands, shelf: king, title: The islands that are gone, about: "Someone curious writes down what everybody else has forgotten.", use: text, req: q19, parts: [DuviriLoreFragmentSet*] }
+  - { id: spider, shelf: notes, title: Along came a spider, about: "A story for children, more or less.", use: text, headings: false, req: q20, parts: [DuviriMITWLoreFragment*] }
+  - { id: albrecht, shelf: notes, title: Albrecht's notes, about: "Five pages, from the first mistake to the last plan.", use: text, req: q20, parts: [AlbrectLoreFragment*] }
+# The longer files behind some Warframes. They tell what the Tenno are, long before a quest does.
+frames:
+  - { name: Excalibur, req: q09 }
+  - { name: Mag Prime, title: Mag, req: q09 }
+  - { name: Ember, req: q09 }
+  - { name: Rhino Prime, title: Rhino, req: q14 }

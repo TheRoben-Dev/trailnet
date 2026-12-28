@@ -1,0 +1,51 @@
+# What gives the story away, and the quest that has to be finished before TrailNet says it. The ids are in quests.yaml.
+# A place on the star chart also waits for the quests the game itself asks for there.
+systems:
+  Lua: q09
+  Kuva Fortress: q10
+  Duviri: q19
+  Zariman: s18
+  Höllvania: q22
+  Dark Refractory, Deimos: q23
+  Fornax: q27
+  Perita: q27
+places: { Sanctum Anatomica: q20 }
+# Words in the names of places, items and texts.
+terms:
+  Hunhow: q08
+  Umbra: q14
+  Umbral: q14
+  Erra: q16
+  Narmer: q18
+  Archon: q18
+  Amar: q18
+  Boreal: q18
+  Nira: q18
+  Kahl: q18
+  Drifter: q18
+  Sirocco: q18
+  Zariman: s18
+  Thrax: q19
+  Duviri: q19
+  Dax Herald: q19
+  Murmur: q20
+  Netracell: q20
+  Deep Archimedea: q20
+  Fragmented: q20
+  Cavia: q20
+  Techrot: q22
+  Scaldra: q22
+  Höllvania: q22
+  "1999": q22
+  Coda: q22
+  Hell-Scrub: q22
+  Anarch: q23
+  Anarchs: q23
+  Hunhullus: q23
+  Dactolyst: q23
+  Roathe: q23
+  Fornax: q27
+  Perita: q27
+# Things to master whose name or mere existence says too much. Other names are in the game's own Market from the first day.
+items: { War: q09, Broken War: q09, War Prime: q09, Skiajati: q14, Paracesis: q15, Caliban: q18, Nataruk: q18, Vinquibus: q23 }
+groups: { amp: q10 }

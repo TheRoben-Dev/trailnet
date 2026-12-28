@@ -1,0 +1,193 @@
+# The story: names and order only. Compared on 2026-12-23 in two lists, https://gta.wiki/w/Missions_in_GTA_V and
+# https://github.com/iskwipi/gtav-hunder, which went by IGN and the GTA Fandom wiki. All three characters have missions open at the same time, so a player's order can differ a little.
+# TrailNet needs one fixed order to know what is still ahead, and this is it. Ids never change once released: a profile's ticks use them.
+# `lines` are chains that anyone can start later: `after` opens the first, and each of the others follows the one before it.
+# A setup that only one plan for a heist needs is a line of its own, because nobody plays them all.
+kinds: { main: Story, end: Ending, side: Strangers and freaks, job: Side jobs }
+chapters:
+  - id: c1
+    title: "Los Santos"
+    kind: main
+    missions:
+      - "c1m01 Prologue"
+      - "c1m02 Franklin and Lamar"
+      - "c1m03 Repossession"
+      - "c1m04 Complications"
+      - "c1m05 Father/Son"
+      - "c1m06 Marriage Counseling"
+      - "c1m07 Daddy's Little Girl"
+      - "c1m08 Chop"
+      - "c1m09 The Long Stretch"
+      - "c1m10 Friend Request"
+      - "c1m11 Casing the Jewel Store"
+      - "c1m12 The Jewel Store Job"
+  - id: c2
+    title: "Blaine County"
+    kind: main
+    missions:
+      - "c2m01 Mr. Philips"
+      - "c2m02 Nervous Ron"
+      - "c2m03 Trevor Philips Industries"
+      - "c2m04 Crystal Maze"
+      - "c2m05 Friends Reunited"
+  - id: c3
+    title: "Government work"
+    kind: main
+    missions:
+      - "c3m01 Fame or Shame"
+      - "c3m02 Dead Man Walking"
+      - "c3m03 Three's Company"
+      - "c3m04 By the Book"
+      - "c3m05 Scouting the Port"
+      - "c3m06 Minisub"
+      - "c3m07 The Merryweather Heist"
+      - "c3m08 Did Somebody Say Yoga?"
+      - "c3m09 Hood Safari"
+      - "c3m10 The Hotel Assassination"
+      - "c3m11 Blitz Play Intro"
+      - "c3m12 Masks"
+      - "c3m13 Boiler Suits"
+      - "c3m14 Trash Truck"
+      - "c3m15 Tow Truck"
+      - "c3m16 Blitz Play"
+  - id: c4
+    title: "Friends in high places"
+    kind: main
+    missions:
+      - "c4m01 I Fought the Law..."
+      - "c4m02 Eye in the Sky"
+      - "c4m03 Mr. Richards"
+      - "c4m04 Caida Libre"
+      - "c4m05 Deep Inside"
+      - "c4m06 Minor Turbulence"
+      - "c4m07 Paleto Score Setup"
+      - "c4m08 Military Hardware"
+      - "c4m09 Predator"
+      - "c4m10 The Paleto Score"
+      - "c4m11 Derailed"
+      - "c4m12 Monkey Business"
+  - id: c5
+    title: "Old debts"
+    kind: main
+    missions:
+      - "c5m01 Hang Ten"
+      - "c5m02 Surveying the Score"
+      - "c5m03 Bury the Hatchet"
+      - "c5m04 Pack Man"
+      - "c5m05 Fresh Meat"
+      - "c5m06 Cleaning out the Bureau"
+      - "c5m07 Architect's Plans"
+      - "c5m08 Reuniting the Family"
+      - "c5m09 The Bureau Raid"
+      - "c5m10 The Wrap Up"
+      - "c5m11 Lamar Down"
+      - "c5m12 The Ballad of Rocco"
+      - "c5m13 Legal Trouble"
+      - "c5m14 Meltdown"
+  - id: c6
+    title: "One last job"
+    kind: main
+    missions:
+      - "c6m01 Planning the Big Score"
+      - "c6m02 The Big Score"
+  # Only one of these three happens, and what a player picks decides who is left to play.
+  - id: c7
+    title: The last choice
+    kind: end
+    lines:
+      - { after: c6m02, missions: ["end1 Something Sensible"] }
+      - { after: c6m02, missions: ["end2 The Time's Come"] }
+      - { after: c6m02, missions: ["end3 The Third Way"] }
+  - id: setups
+    title: Setups for one of the plans
+    kind: job
+    lines:
+      - { after: c1m11, missions: ["p01 Carbine Rifles"] }
+      - { after: c1m11, missions: ["p02 Bugstars Equipment"] }
+      - { after: c1m11, missions: ["p03 BZ Gas Grenades"] }
+      - { after: c3m05, missions: ["p04 Cargobob"] }
+      - { after: c5m07, missions: ["p05 Fire Truck"] }
+      - { after: c6m01, missions: ["p06 Stingers"] }
+      - { after: c6m01, missions: ["p07 Gauntlet"] }
+      - { after: c6m01, missions: ["p08 Driller"] }
+      - { after: c6m01, missions: ["p09 Sidetracked"] }
+  - id: lester
+    title: Lester's assassinations
+    kind: job
+    lines:
+      - { after: c3m10, missions: ["j01 The Multi Target Assassination"] }
+      - { after: c4m01, missions: ["j02 The Vice Assassination", "j03 The Bus Assassination", "j04 The Construction Assassination"] }
+  - id: franklin
+    title: "Franklin: strangers and freaks"
+    kind: side
+    lines:
+      - after: c1m03
+        missions: ["f01 Pulling Favors", "f02 Pulling Another Favor", "f03 Pulling Favors Again", "f04 Still Pulling Favors", "f05 Pulling One Last Favor"]
+      - after: f01
+        missions: ["f06 Shift Work"]
+      - after: f01
+        missions: ["f07 Paparazzo", "f08 Paparazzo - The Sex Tape", "f09 Paparazzo - The Partnership", "f10 Paparazzo - The Meltdown", "f11 Paparazzo - The Highness", "f12 Paparazzo - Reality Check"]
+      - after: c3m01
+        missions: ["f13 Far Out", "f14 The Final Frontier"]
+      - after: f01
+        missions: ["f15 Grass Roots - Franklin", "f16 Grass Roots - The Pickup", "f17 Grass Roots - The Drag", "f18 Grass Roots - The Smoke-In"]
+      - after: c4m06
+        missions: ["f19 Risk Assessment", "f20 Liquidity Risk", "f21 Targeted Risk", "f22 Uncalculated Risk"]
+      - after: c4m09
+        missions: ["f23 Exercising Demons - Franklin"]
+      - after: c1m03
+        missions: ["f24 A Starlet in Vinewood"]
+      - after: { any: [end1, end2, end3] }
+        missions: ["f25 The Last One"]
+  - id: michael
+    title: "Michael: strangers and freaks"
+    kind: side
+    lines:
+      - after: c1m05
+        missions: ["m01 Seeking the Truth", "m02 Accepting the Truth", "m03 Assuming the Truth", "m04 Chasing the Truth", "m05 Bearing the Truth", "m06 Delivering the Truth", "m07 Exercising the Truth", "m08 Unknowing the Truth"]
+      - after: c1m04
+        missions: ["m09 Exercising Demons - Michael"]
+      - after: c3m03
+        missions: ["m10 Grass Roots - Michael"]
+      - after: c3m16
+        missions: ["m11 Death at Sea", "m12 What Lies Beneath"]
+  - id: trevor
+    title: "Trevor: strangers and freaks"
+    kind: side
+    lines:
+      - after: c2m01
+        missions: ["t01 Special Bonds"]
+      - after: c2m02
+        missions: ["t02 Target Practice", "t03 Fair Game"]
+      - after: c2m03
+        missions: ["t04 Rampage: Rednecks", "t05 Rampage: Vagos", "t06 Rampage: Ballas", "t07 Rampage: Military", "t08 Rampage: Hipsters"]
+      - after: c2m05
+        missions: ["t09 Nigel and Mrs. Thornhill", "t10 Vinewood Souvenirs - Willie", "t11 Vinewood Souvenirs - Tyler", "t12 Vinewood Souvenirs - Kerry", "t13 Vinewood Souvenirs - Mark", "t14 Vinewood Souvenirs - Al Di Napoli", "t15 Vinewood Souvenirs - The Last Act"]
+      - after: c3m03
+        missions: ["t16 Grass Roots - Trevor"]
+      - after: c4m06
+        missions: ["t17 The Civil Border Patrol", "t18 An American Welcome", "t19 Minute Man Blues"]
+      - after: c5m01
+        missions: ["t20 Extra Commission", "t21 Closing the Deal", "t22 Surreal Estate", "t23 Breach of Contract"]
+      - after: c5m08
+        missions: ["t24 Exercising Demons - Trevor"]
+      - after: { any: [end2, end3] }
+        missions: ["t25 Mrs. Philips", "t26 Damaged Goods"]
+# What a Steam achievement proves about the story, and about the checklist.
+steam:
+  story:
+    ach00: c1m02
+    ach05: c1m12
+    ach01: c3m01
+    ach06: c3m07
+    ach42: c3m16
+    ach02: c4m04
+    ach07: c4m10
+    ach03: c5m03
+    ach08: c5m09
+    ach09: c6m02
+  checklist:
+    ach15: [spaceship]
+    ach16: [scraps]
+    ach19: [jumps]
+    ach29: [bridges, knives]

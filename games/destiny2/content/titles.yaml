@@ -1,0 +1,17 @@
+# The kinds of seals, in the order of the Titles page. A seal the game adds later stands under "other" until it has a place here.
+# Seals the game has moved to Legacy can't be earned any more, and are left out.
+groups:
+  - { id: world, name: Campaigns and worlds }
+  - { id: raid, name: Raids }
+  - { id: dungeon, name: Dungeons }
+  - { id: play, name: Playing your way }
+  - { id: event, name: Events }
+  - { id: other, name: Newer ones }
+seals:
+  world: ["2205068290", "3588958240", "2724376914", "4186496383", "3061040177", "79180995", "379405979", "560097044"]
+  raid: ["548534407", "3954661385", "334829503", "238107129", "1976056830", "2613142083", "2886738008", "3734352323", "2960810718", "1827854727", "1486062207"]
+  dungeon: ["1504131436", "2105055614", "2723381343", "1021469803", "1705744655", "4183969062", "854126634"]
+  play: ["1210906304", "347825339", "475207334", "2161171268", "2185719388", "361765966", "1733555826", "3776992251", "3665267419"]
+  event: ["3896035657", "2130405703", "3417748255", "2470605514", "1317417718", "2592822840", "3598951881"]
+# An event's Triumphs start over when it ends.
+during: { "3896035657": the Dawning, "2130405703": Call to Arms, "3417748255": Arms Week, "2470605514": Heavy Metal, "1317417718": Guardian Games, "2592822840": the Festival of the Lost, "3598951881": Solstice }

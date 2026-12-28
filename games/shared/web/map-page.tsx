@@ -38,7 +38,7 @@ export function MapPage({ game, map, params, lead, children }: { game: GameConte
     if (m) show(m);
   };
   const open = shown.reduce((n, l) => n + l.points.filter((p) => !p.done).length, 0);
-  const where = selected ? whereabouts(map.places, selected.x, selected.y) : "";
+  const where = selected ? near(map.places, selected) : "";
   const layer = selected && map.layers.find((l) => l.id === selected.layer);
 
   return (
@@ -52,8 +52,8 @@ export function MapPage({ game, map, params, lead, children }: { game: GameConte
               {selected && layer && (
                 <>
                   <LayerIcon layer={layer} />
-                  <div><strong>{selected.name}</strong><small>{layer.name === selected.name ? "" : `${layer.name} · `}{layer.area ? `Roughly ${where[0]?.toLowerCase() ?? ""}${where.slice(1)}` : where}</small></div>
-                  <label class="check"><input type="checkbox" checked={selected.done} onChange={(e) => mark(selected, e.currentTarget.checked)} /><span>Found</span></label>
+                  <div><strong>{selected.name}</strong><small>{layer.name === selected.name ? "" : layer.name}{where && !(layer.name === selected.name) && " · "}{layer.area ? `Roughly ${where[0]?.toLowerCase() ?? ""}${where.slice(1)}` : where}</small></div>
+                  <label class="check"><input type="checkbox" checked={selected.done} onChange={(e) => mark(selected, e.currentTarget.checked)} /><span>{layer.tick ?? "Found"}</span></label>
                 </>
               )}
             </div>
@@ -87,11 +87,11 @@ export function MapPage({ game, map, params, lead, children }: { game: GameConte
             <h2>{l.name}</h2>
             {l.note && <p class="muted">{l.note}</p>}
             <ul class="checks">{l.points.filter((m) => !left || !m.done).map((m) => {
-              const where = whereabouts(map.places, m.x, m.y);
+              const where = near(map.places, m);
               return (
                 <li key={m.id}>
                   <label class="check"><input type="checkbox" checked={m.done} onChange={(e) => mark(m, e.currentTarget.checked)} /><span>{m.name}<small>{where}</small></span></label>
-                  <button type="button" class="quiet" aria-label={`Show on the map: ${m.name}, ${where}`} onClick={() => show(m)}>Show</button>
+                  <button type="button" class="quiet" aria-label={`Show on the map: ${m.name}${where && `, ${where}`}`} onClick={() => show(m)}>Show</button>
                 </li>
               );
             })}</ul>
@@ -103,6 +103,11 @@ export function MapPage({ game, map, params, lead, children }: { game: GameConte
       {children}
     </section>
   );
+}
+
+/** Where a marker is, unless it's the place itself. */
+function near(places: MapData["places"], m: Marker): string {
+  return places.some((p) => p.name === m.name && p.x === m.x && p.y === m.y) ? "" : whereabouts(places, m.x, m.y);
 }
 
 function Toggle({ layer, on, flip }: { layer: Layer; on: boolean; flip(): void }): JSX.Element {

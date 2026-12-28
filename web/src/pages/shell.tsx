@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { useApp, type Hit, type LoadedGame } from "../core/app";
 import { Icon } from "../core/icons";
 import { A, navigate, usePath } from "../core/router";
@@ -7,7 +7,10 @@ import { Scene } from "../core/scene";
 import { Notice } from "../core/ui";
 import { applyUpdate, onUpdate, updateReady } from "../core/updates";
 import { GameHome, Home } from "./home";
+import { AccountsPage, SignInPage } from "./accounts";
+import { AchievementsPage } from "./achievements";
 import { GuidePage, GuidesPage } from "./guides";
+import { LorePage, StoryPage } from "./lore";
 import { ProgressPage } from "./progress";
 import { RemindersPage } from "./reminders";
 import { SettingsPage } from "./settings";
@@ -38,25 +41,32 @@ export function Shell(): JSX.Element {
   }, []);
 
   const [, id, section, ...params] = path.split("/").map(decodeURIComponent);
-  const game = app.games.find((g) => g.manifest.id === id);
-  const accent = game?.manifest.theme.accent;
+  const out = app.store.access === "out";
+  const game = out ? undefined : app.games.find((g) => g.manifest.id === id);
+  const theme = game?.manifest;
+  // On the root, so that the page behind the shell and everything above it follow the game too.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (theme) { root.dataset.game = theme.id; root.style.setProperty("--accent", theme.theme.accent); } else { delete root.dataset.game; root.style.removeProperty("--accent"); }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(root).backgroundColor);
+  }, [theme]);
   const stale = app.index && game ? game.index.sources.filter((s) => s.stale) : [];
   const failing = stale.filter((s) => s.syncedAt), missing = stale.filter((s) => !s.syncedAt);
 
   return (
-    <div class="shell" style={accent ? { "--accent": accent } : undefined}>
+    <div class="shell">
       <a class="skip" href="#main">Skip to content</a>
       <Scene />
       <header class="top">
-        <A to="/" class="brand"><img src="/icon.svg" alt="" width="36" height="36" />TrailNet</A>
-        <button type="button" class="search-open" onClick={() => setSearching(true)}>
+        <A to="/" class="brand"><img src="/logo.svg" alt="" width="32" height="40" />TrailNet</A>
+        {!out && <><button type="button" class="search-open" onClick={() => setSearching(true)}>
           <Icon name="search" /><span>Search</span><kbd>/</kbd>
         </button>
         <SyncState />
         <A to="/settings" class="profile" aria-label={`Profile and settings: ${app.store.profile?.name ?? "no profile"}`}>
           <span class="initial" data-initial={[...(app.store.profile?.name ?? "?")][0]!.toUpperCase()} />
           <span>{app.store.profile?.name ?? "Set up"}</span>
-        </A>
+        </A></>}
       </header>
       {game && <GameNav game={game} path={path} />}
       <main id="main" ref={main} tabIndex={-1}>
@@ -80,13 +90,14 @@ export function Shell(): JSX.Element {
           </Notice>
         )}
         {game?.error && <Notice kind="bad">{game.error}</Notice>}
-        <Route path={path} game={game} id={id} section={section} params={params} />
+        {out ? <SignInPage /> : !app.store.profile && !app.store.asked ? <p class="muted" role="status">Loading…</p>
+          : <Route path={path} game={game} id={id} section={section} params={params} />}
       </main>
       <footer class="foot">
-        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games or any other maker of the games it covers."}</p>
+        <p>TrailNet is a fan project. {game?.manifest.notice ?? "It is not affiliated with or endorsed by HoYoverse, Rockstar Games, Epic Games, Digital Extremes or any other maker of the games it covers."}</p>
         <p><A to="/settings/about">Credits and licenses</A></p>
       </footer>
-      {searching && <Search onClose={() => setSearching(false)} />}
+      {searching && !out && <Search onClose={() => setSearching(false)} />}
     </div>
   );
 }
@@ -95,13 +106,17 @@ function Route({ path, game, id, section, params }: {
   path: string; game: LoadedGame | undefined; id: string | undefined; section: string | undefined; params: string[];
 }): JSX.Element {
   if (path === "/") return <Home />;
-  if (id === "settings") return section === "updates" ? <UpdatesPage /> : section === "reminders" ? <RemindersPage /> : <SettingsPage section={section} />;
+  if (id === "settings") return section === "updates" ? <UpdatesPage /> : section === "reminders" ? <RemindersPage /> : section === "accounts" ? <AccountsPage /> : <SettingsPage section={section} />;
   if (!game) return <Missing />;
   if (!section) return <GameHome game={game} />;
   if (section === "guides" && game.manifest.capabilities.includes("guides")) {
     return params[0] ? <GuidePage game={game} id={params[0]} /> : <GuidesPage game={game} />;
   }
+  if (section === "lore" && game.manifest.capabilities.includes("lore")) {
+    return params[0] ? <StoryPage key={path} game={game} id={params[0]} /> : <LorePage game={game} />;
+  }
   if (section === "progress" && game.manifest.capabilities.includes("progress")) return <ProgressPage game={game} />;
+  if (section === "achievements" && game.manifest.capabilities.includes("achievements")) return <AchievementsPage game={game} />;
   const page = game.module.pages.find((p) => p.path === section && game.manifest.capabilities.includes(p.capability));
   if (!page) return <Missing />;
   if (!game.ready) return <Waiting game={game} />;
@@ -128,12 +143,16 @@ export function sections(game: LoadedGame): { to: string; title: string; icon: s
   return [
     ...game.module.pages.filter((p) => p.nav && has.includes(p.capability)).map((p) => ({ to: `${base}/${p.path}`, title: p.title, icon: p.capability, about: p.about })),
     ...(has.includes("guides") ? [{ to: `${base}/guides`, title: "Guides", icon: "guides", about: "Short reads that keep spoilers hidden" }] : []),
+    ...(has.includes("lore") ? [{ to: `${base}/lore`, title: "Lore", icon: "lore", about: "Stories of this universe, as far as you've come" }] : []),
+    ...(has.includes("achievements") ? [{ to: `${base}/achievements`, title: "Achievements", icon: "achievements", about: "What you've earned, and what's left" }] : []),
     ...(has.includes("progress") ? [{ to: `${base}/progress`, title: "Progress", icon: "progress", about: "Tell TrailNet how far you've come" }] : []),
   ];
 }
 
 /** How many places fit in the bar on phones and tablets. With more pages than that, the last place opens a sheet with the rest. */
 const BAR = 5;
+/** With more pages than this, the row with all of them needs a wider window. */
+const ROW = 11;
 
 function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Element {
   const nav = useRef<HTMLElement>(null), sheet = useRef<HTMLDialogElement>(null);
@@ -146,18 +165,19 @@ function GameNav({ game, path }: { game: LoadedGame; path: string }): JSX.Elemen
   const links = [{ to: base, title: "Home", icon: "home" }, ...sections(game)];
   const current = (l: { to: string }): "page" | undefined => (path === l.to || (l.to !== base && path.startsWith(`${l.to}/`)) ? "page" : undefined);
   const rest = links.length > BAR ? links.slice(BAR - 1) : [];
+  const many = links.length > ROW;
   const close = (): void => sheet.current?.close();
   useEffect(close, [path]);
   useEffect(() => {
     // The sheet belongs to the bar, so it goes when the window grows past it.
-    const wide = matchMedia("(width >= 64rem)");
+    const wide = matchMedia(`(width >= ${many ? 76 : 64}rem)`);
     wide.addEventListener("change", close);
     return () => wide.removeEventListener("change", close);
-  }, []);
+  }, [many]);
   // Wide windows show every link. On phones and tablets, CSS swaps the ones marked "rest" for the button.
   return (
     <>
-      <nav class="tabs" ref={nav} aria-label={game.manifest.name}>
+      <nav class={many ? "tabs many" : "tabs"} ref={nav} aria-label={game.manifest.name}>
         {links.map((l) => (
           <A key={l.to} to={l.to} class={rest.includes(l) ? "rest" : undefined} aria-current={current(l)}><Icon name={l.icon} />{l.title}</A>
         ))}
@@ -210,7 +230,7 @@ function Search({ onClose }: { onClose(): void }): JSX.Element {
       />
       <ul id="hits" role="listbox" aria-label="Results">
         {hits.map((h, i) => (
-          <li key={h.to} id={`hit-${i}`} role="option" aria-selected={i === active} onClick={() => go(h)}>
+          <li key={h.to} id={`hit-${i}`} role="option" data-to={h.to} aria-selected={i === active} onClick={() => go(h)}>
             {h.icon && <img src={h.icon} alt="" width="36" height="36" loading="lazy" />}
             <span><strong>{h.title}</strong><small>{h.snippet ?? h.label}</small></span>
           </li>

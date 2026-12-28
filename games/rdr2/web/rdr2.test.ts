@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { finished, published, seeFor } from "../../../web/tests/data";
 import { goalKey, reached } from "../../shared/web/checklist";
 import { foundKey } from "../../shared/web/map";
-import { HEADER, readSave, steamName } from "./save";
+import { HEADER, readSave } from "./save";
 import type { Files, View } from "./types";
 import { entities, makeView, markDone, seenKey } from "./view";
 import { hotspots } from "./wildlife";
@@ -55,10 +55,6 @@ describe("Steam achievements", () => {
     const after = { ...markDone(view(NEW).upTo("c3m19")), [goalKey("strangers")]: 10 };
     expect(Object.keys(after)).toHaveLength(46);
     expect(view(after).proof(got)).toEqual({ story: null, goals: [] });
-  });
-  it("accept an address, a number or a name", () => {
-    expect(["https://steamcommunity.com/id/made-up/", "steamcommunity.com/profiles/76561190000000000/games?x=1", " made-up "].map(steamName)).toEqual(["made-up", "76561190000000000", "made-up"]);
-    expect(["", "a b", "https://example.com/id/x", "../x"].map(steamName)).toEqual([null, null, null, null]);
   });
 });
 

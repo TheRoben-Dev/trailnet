@@ -1,0 +1,21 @@
+# When achievements stop being a spoiler. The names of them and of their groups come from the client's tables. What an
+# achievement names (agents, places, chapters) always has to be known to the player. Outside the groups listed under
+# `open`, one that names no chapter we know waits for the newest story.
+manual: HoYoverse doesn't publish which achievements you have, so TrailNet can't read them. Tick them here instead.
+open:
+  - "1003" # Proxy Business
+  - "2001" # Withered Domain
+  - "2002" # Combat Techniques
+  - "2004" # Combat Achievements
+  - "4001" # Proxy Business
+
+# Places and things only achievements name, and when they stop being a spoiler. The rest are in news.yaml.
+terms:
+  "Suibian Temple": q40821
+  "Cloud Crests": q40821
+
+# Descriptions that tell nothing about the story.
+safe:
+  - "(Unlock|Visit|Find|Tune|Have a coffee|Purchase|Win|Sample|Obtain|Observe|Use|Collect|Help|Make)\\b[^\"“]*(on Sixth Street|at Bardic Needle|at Coff Cafe[^\"“]*|Box Galaxy gadget store|Howl's Newsstand|video store|videotapes)\\."
+  - "Reach Trust Lv\\. \\d with \\d+ Agents\\."
+  - "Complete Quality Time Wish Events \\d+ times\\."

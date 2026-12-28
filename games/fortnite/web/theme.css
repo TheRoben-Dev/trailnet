@@ -1,0 +1,43 @@
+/* Fortnite is a loading screen just before the drop: royal blue slabs at a slant, comic dots, heavy capitals and one yellow button. */
+@layer theme {
+  [data-game=fortnite] {
+    --bg: oklch(0.25 0.105 264); --raise: oklch(0.315 0.115 262); --lift: oklch(0.39 0.13 260);
+    --line: oklch(0.46 0.12 258); --line-strong: oklch(0.72 0.11 248);
+    --muted: oklch(0.86 0.05 245); --sun: oklch(0.91 0.175 100); --on-accent: oklch(0.24 0.09 264);
+    --round-s: .3rem; --round: .45rem; --round-l: .6rem;
+    --shade: 0 .7rem 1.4rem -.8rem oklch(0.12 0.08 268);
+    /* A darker lower edge, as if panels and buttons were thick. */
+    --edge: oklch(0.22 0.1 266 / .75);
+    --slab: linear-gradient(170deg, color-mix(in oklab, var(--lift) 60%, var(--raise)), var(--raise));
+  }
+  :root[data-game=fortnite] {
+    .scene { mask-image: linear-gradient(black 20%, transparent); opacity: .85;
+      background: radial-gradient(circle at center, oklch(0.8 0.13 225 / .34) 1.6px, transparent 2px) 0 0 / 13px 13px,
+        linear-gradient(112deg, oklch(0.5 0.2 262) 0 24%, oklch(0.44 0.19 266) 24% 47%, oklch(0.52 0.19 252) 47% 71%, oklch(0.42 0.2 278) 71%);
+      > i { display: none; } &::after { display: none; } }
+
+    h1, h2, .fn-pick strong { font-weight: 850; text-transform: uppercase; letter-spacing: -.015em; }
+    h1 { text-shadow: 0 .06em 0 oklch(0.2 0.1 268); }
+
+    :is(.panel, .today .card, .shortcuts a, .fn-shop li, .fn-stats div) { border-color: transparent; background: var(--slab); box-shadow: inset 0 -.28rem 0 var(--edge), var(--shade); }
+    /* One corner is cut off. It's painted and not clipped, so that a focus ring still shows. */
+    :is(.panel, .today .card) { box-shadow: none; background: linear-gradient(-45deg, transparent .8rem, var(--edge) 0) 0 100% / 100% .28rem no-repeat border-box, linear-gradient(-45deg, transparent .8rem, var(--raise) 0, color-mix(in oklab, var(--lift) 60%, var(--raise))) border-box; }
+    .badge { border-radius: var(--round-s); }
+
+    .primary { background: var(--sun); color: var(--on-accent); min-height: 3.1rem; border-radius: var(--round-s); font-weight: 850; text-transform: uppercase; box-shadow: inset 0 -.24rem 0 oklch(0.76 0.17 80);
+      &:active { box-shadow: none; translate: 0 .12rem; } }
+    main :is(.quiet, .danger, .chips button) { border-radius: var(--round-s); }
+    .chips button[aria-pressed=true] { background: var(--text); color: var(--on-accent); border-color: transparent; }
+
+    .fn-art { background: linear-gradient(155deg, oklch(0.68 0.16 235), oklch(0.43 0.19 266)); clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+    .fn-shop strong { font-weight: 800; text-transform: uppercase; }
+    .fn-item > .num { color: var(--sun); }
+    .fn-stats dd { font-weight: 850; }
+
+    @media (width > 48rem) {
+      .tabs { :is(a, .more) { border-radius: 0; transform: skewX(-9deg); font-weight: 800; text-transform: uppercase; }
+        &::before { border-radius: 0; transform: skewX(-9deg); background: var(--sun); } [aria-current] { color: var(--on-accent); } }
+    }
+    @media (width <= 48rem) { .tabs [aria-current] { color: var(--sun); } }
+  }
+}

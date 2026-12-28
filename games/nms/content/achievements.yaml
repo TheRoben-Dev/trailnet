@@ -1,0 +1,36 @@
+# Steam's achievements for No Man's Sky: names from Steam, descriptions in our own words. Ids are Steam's own, in lower case.
+list: { label: Steam's list, url: "https://steamcommunity.com/stats/275850/achievements/", checked: "2026-12-23" }
+groups:
+  - { id: travel, name: On the move }
+  - { id: meet, name: Life and language }
+  - { id: trade, name: Money and combat }
+  - { id: build, name: Home and company }
+  - { id: survive, name: Staying alive }
+items:
+  - { id: pioneer2, group: travel, name: "Symphony For A Lost Traveler", about: "Reach Nomad in On-foot Exploration" }
+  - { id: theeverlasting, group: travel, name: "Have Spacesuit - Will Travel", about: "Reach Adventurer in On-foot Exploration" }
+  - { id: trailblazer, group: travel, name: "The Stars, Like Dust", about: "Reach Trailblazer in Space Exploration" }
+  - { id: pioneer, group: travel, name: "The Longest Voyage", about: "Reach Pioneer in Space Exploration" }
+  - { id: discoverer, group: travel, name: "A Space Odyssey", about: "Reach Discoverer in Space Exploration" }
+  - { id: taxonomist, group: meet, name: "Contact", about: "Reach Known in Alien Colonist Encounters" }
+  - { id: archivist, group: meet, name: "Who Goes There?", about: "Reach Diplomat in Alien Colonist Encounters" }
+  - { id: attenborg, group: meet, name: "What Mad Universe", about: "Reach Ambassador in Alien Colonist Encounters" }
+  - { id: confused, group: meet, name: "Babel-17", about: "Reach Confused in Words Collected" }
+  - { id: almostthere, group: meet, name: "The Languages of Pao", about: "Reach Interpreter in Words Collected" }
+  - { id: babelfish, group: meet, name: "Citizen of the Galaxy", about: "Reach Babelfish in Words Collected" }
+  - { id: naturalist, group: meet, name: "A Scanner Darkly", about: "Reach Naturalist in Planet Zoology Scanned" }
+  - { id: classifier, group: meet, name: "The Star Beast", about: "Reach Archivist in Planet Zoology Scanned" }
+  - { id: encyclopaedia, group: meet, name: "Galapagos", about: "Reach Encyclopedia in Planet Zoology Scanned" }
+  - { id: limitedfunds, group: trade, name: "Foundation", about: "Reach Entrepreneur in Most Units Accrued" }
+  - { id: spacetrucker, group: trade, name: "The Space Merchants", about: "Reach Trader in Most Units Accrued" }
+  - { id: shippingmagnate, group: trade, name: "The Diamond Age", about: "Reach Magnate in Most Units Accrued" }
+  - { id: thug, group: trade, name: "Use of Weapons", about: "Reach Novice in Ships Destroyed" }
+  - { id: warcrime, group: trade, name: "Pattern for Conquest", about: "Reach Notorious in Ships Destroyed" }
+  - { id: genocidal, group: trade, name: "The Forever War", about: "Reach Legend in Ships Destroyed" }
+  - { id: cradle, group: build, name: "Cradle", about: "Claim a base or buy a freighter" }
+  - { id: navigators, group: build, name: "Navigators", about: "Build an Exocraft" }
+  - { id: reunion, group: build, name: "Reunion", about: "Visit another player's base" }
+  - { id: gettingon, group: survive, name: "Stranger in a Strange Land", about: "Reach Robust in Extreme Survival" }
+  - { id: methuselah, group: survive, name: "The Sentinel", about: "Reach Everlasting in Extreme Survival" }
+  - { id: takeadeepbreath, group: survive, name: "Take a Deep Breath", about: "Reach the centre of the galaxy in Survival mode" }
+  - { id: toliveforever, group: survive, name: "To Live Forever", about: "Reach the centre of the galaxy in Permadeath mode" }

@@ -1,0 +1,130 @@
+# What has to be finished before the game's own texts may be read. The texts themselves come with the sync.
+# A text that no rule here covers is left out, so what a later version adds stays away until someone places it.
+# On top of these rules, a text also waits for every agent, place and system it names (`terms` here and in news.yaml).
+# Agent files follow the agents, and liner notes the drive discs, as spoilers.yaml has them.
+
+# The Hollow manual, by the number of a card. The first range that fits counts.
+cards:
+  - { from: 10000, to: 10016, req: q100302000 }
+  - { from: 10017, to: 10017, req: q41651 } # Miasma
+  - { from: 10018, to: 10023, req: q100303000 }
+  - { from: 10024, to: 10024, req: q42306 } # Roscaelifer
+  - { from: 10025, to: 10030, req: q100303000 }
+  - { from: 10031, to: 10031, req: q40401 } # The Outer Ring
+  - { from: 10032, to: 10034, req: q41651 }
+  - { from: 10035, to: 10047, req: q42306 }
+  - { from: 20000, to: 20010, req: q100303000 }
+  - { from: 20011, to: 20011, req: q41651 }
+  - { from: 20012, to: 20015, req: q100303000 }
+  - { from: 20016, to: 20016, req: q41651 }
+  - { from: 20017, to: 20017, req: q100303000 }
+  - { from: 20018, to: 20018, req: q41651 }
+  - { from: 20019, to: 20019, req: q42306 }
+  - { from: 20020, to: 20022, req: q100303000 }
+  - { from: 20023, to: 20025, req: q40701 }
+  - { from: 20026, to: 20032, req: q41931 }
+  - { from: 20033, to: 20038, req: q42306 }
+  - { from: 30000, to: 30012, req: q100303000 }
+  - { from: 30013, to: 30016, req: q41931 }
+  - { from: 30017, to: 30032, req: q40701 }
+  - { from: 30033, to: 30047, req: q41931 }
+  - { from: 30048, to: 30055, req: q42306 }
+  - { from: 35001, to: 35001, req: q100303000 }
+  - { from: 40000, to: 40003, req: q41931 }
+  - { from: 40004, to: 40011, req: q42306 }
+
+# Letters, journals and places. `#` stands for the numbers from `from` to `to`. The titles are TrailNet's.
+papers:
+  - title: Journal of a Diamond Division recruit
+    about: Found on an old laptop, one virus at a time.
+    shelf: papers
+    req: q41651
+    texts: [{ name: "Hacker_DataName#", text: "Hacker_DataText#", from: 1, to: 12, digits: 2 }]
+  - title: The Irradiant crystals of Melinoe
+    about: Section 6's notes on each crystal it brought home.
+    shelf: papers
+    req: q40701
+    texts: [{ name: "MiniScape_Collectable_CollectName__#", text: "MiniScape_Collectable_CollectDes__#", from: 1, to: 21 }]
+  - title: "Miyabi's operation report"
+    about: A formal document, more or less.
+    shelf: papers
+    req: q40701
+    texts: [{ text: "MessageItem_4000028_detail" }]
+  - title: Letters in drift bottles
+    about: A stranger's last story, washed up one bottle at a time.
+    shelf: papers
+    req: q40821
+    texts: [{ name: "MessageItem_#_title", text: "MessageItem_#_detail", from: 4000030, to: 4000033 }]
+  - title: Wishes to the Sea God
+    about: Bottles thrown into the bay by very hopeful Bangboo.
+    shelf: papers
+    req: q41411
+    texts: [{ name: "MessageItem_#_title", text: "MessageItem_#_detail", from: 4000039, to: 4000041 }]
+  - title: Papers from the Porcelume factory
+    about: Research logs, flyers and letters that never left the island.
+    shelf: papers
+    req: q41931
+    texts: [{ name: "AntiqueTextCollection_#_Name", text: "AntiqueTextCollection_#_Content", from: 1355001, to: 1355018 }]
+  - title: A rejected Defense Force report
+    about: The risks of starting something again.
+    shelf: papers
+    req: q41344
+    texts: [{ text: "MessageItem_4000042_detail" }]
+  - title: A letter from Isolde
+    about: Written before everyone knew.
+    shelf: papers
+    req: q41344
+    texts: [{ text: "MessageItem_4000043_detail" }]
+  - title: "Moss's notes"
+    about: The diary of someone who settled in the town.
+    shelf: papers
+    req: q41411
+    texts: [{ text: "MessageItem_#_detail", from: 4000044, to: 4000045 }]
+  - title: "Ye Shiyuan's letter"
+    about: Written, erased and written again.
+    shelf: papers
+    req: q41651
+    texts: [{ text: "MessageItem_4000047_detail" }]
+  - title: "A letter from Xiao'Guang"
+    about: To a junior, from far away.
+    shelf: papers
+    req: q41651
+    texts: [{ text: "MessageItem_4000201_detail" }]
+  - title: "Remielle's letter"
+    about: Left behind in a room that only two people would enter.
+    shelf: papers
+    req: q42306
+    texts: [{ text: "MessageItem_4000213_detail" }]
+  - title: "Maya's letter"
+    about: To someone she thought she'd never see again.
+    shelf: papers
+    req: q42306
+    texts: [{ text: "MessageItem_4000214_detail" }]
+  - title: Places in the Lemnian Hollow and beyond
+    about: What the map says about the island and the peninsula.
+    shelf: papers
+    req: q41931
+    texts: [{ name: "BigSceneMapName_#", text: "BigSceneMapDes_#", from: 410010101, to: 410010132 }]
+  - title: Places below the clouds
+    about: What the map says about the newest Hollows.
+    shelf: papers
+    req: q42306
+    texts: [{ name: "BigSceneMapName_#", text: "BigSceneMapDes_#", from: 410010138, to: 410010176 }]
+
+# Words that give something away, on top of the agents' names and the terms in news.yaml.
+terms:
+  "Exaltist": q40701
+  "Exaltists": q40701
+  "Sacrifice": q40701
+  "The Creator": q41651
+  "Porcelume": q40943
+  "Porcelumex": q40943
+  "Sunbringer": q41651
+  "Vesper": q41851
+  "Failume Heights": q40821
+  "Qingming Sword": q40821
+  "Airspace Patrol": q42133
+  "Marcel Group": q40701
+  "Mockingbird": q40701
+  "Obsidian Division": q41344
+  "Bringer": q40701
