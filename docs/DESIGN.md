@@ -53,16 +53,23 @@ To make one:
 
 ## The start page
 
-It answers "what's going on in my games", in TrailNet's own look. From the top: the games, what's coming up, the feed, something to read, achievements.
+It answers "what's going on in my games", in TrailNet's own look. From the top: what to do today, the games, what's coming up, the feed, something to read, achievements.
 
+- **Today** is what to do now across the games. Dailies and weeklies can be ticked off, and clear themselves when they start over. They come from the
+  pinned games, or without pins from those with progress. What's the player's own, such as an egg or a wish, comes from every game that's shown. What was
+  ticked goes last on the next visit, never while somebody is ticking.
 - **Every game's card has one shape.** The same corners, shadow, picture height, two lines and four places, so the shelf reads as one. A game
   shows itself through its picture, colours and title font. Never style a card for a single game.
 - **A picture on every card,** from the game: characters the player may see, the current map, or its own artwork, downloaded by the server.
   Never one that's drawn to fill the space.
 - **Two lines that say something now:** what to do next, or what's current. A title or a shortcut isn't enough.
+- **The pin** in the corner of a picture moves a game to the top, in the order they were pinned, on every device. The rest of the page follows the same
+  order. Once something is pinned, the other games become rows: one picture, the name and one line. Without pins every game is a card. The list
+  of rows stays where it is on the screen when something is pinned.
+- **Choose games** says which games are on the page at all, and which of those are in What's new. The hidden ones wait under More games.
 - **Coming up** takes the room beside the last card, or a low row of its own in two columns when the cards fill theirs, so the grid never ends in a hole.
   It's short enough to fit a card's height: the cards' rows are equally tall, so a longer list would stretch every card.
-- **What's new** says what was added to each game in short lines. The player picks the games. It stands beside the games from `66rem`, and below them
+- **What's new** says what was added to each game in short lines. It says how many games it follows. It stands beside the games from `66rem`, and below them
   on smaller windows.
 - What's hidden is only counted, in pictures, names and the feed alike.
 

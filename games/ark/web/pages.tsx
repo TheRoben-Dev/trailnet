@@ -1,6 +1,6 @@
 import { Icon } from "@core/icons";
 import { A } from "@core/router";
-import type { Glance, PageProps } from "@core/types";
+import type { Glance, PageProps, Todo } from "@core/types";
 import { useTitle } from "@core/ui";
 import type { JSX } from "preact";
 import { goalKey, reached, type Goal } from "../../shared/web/checklist";
@@ -25,11 +25,13 @@ export function GoalsPage({ game }: PageProps<View>): JSX.Element {
 const goals = (view: View): Goal[] => view.goals.flatMap((g) => g.goals);
 const done = (view: View): number => goals(view).filter((g) => reached(g) === g.goal).length;
 
+const DAY = 86_400_000;
+const NEXT = { egg: "born", baby: "a juvenile", young: "an adolescent", teen: "grown up", grown: "" };
 /** Whoever needs the player first, and what for. */
 function first(babies: Baby[], now: number): { name: string; text: string } | null {
   const next = babies.map((b) => ({ b, s: stage(b.born, b.grown, now) })).filter((x) => x.s.stage !== "grown").sort((a, b) => a.s.next - b.s.next)[0];
   if (!next) return null;
-  const what = { egg: "born", baby: "a juvenile", young: "an adolescent", teen: "grown up", grown: "" }[next.s.stage], name = next.b.name || next.b.of.name;
+  const what = NEXT[next.s.stage], name = next.b.name || next.b.of.name;
   return { name, text: `${what} in ${span(next.s.next - now)}` };
 }
 
@@ -44,6 +46,14 @@ export function Summary({ game }: { game: Game }): JSX.Element {
   );
 }
 
+/** Whoever is born or grows into the next stage within a day. */
+function soon(babies: Baby[], now: number): Todo[] {
+  return babies.flatMap((b) => {
+    const s = stage(b.born, b.grown, now);
+    return s.stage === "grown" || s.next - now > DAY ? [] : [{ id: b.id, name: `${b.name || b.of.name}: ${NEXT[s.stage]}`, note: "In your nursery", to: "/ark/nursery", until: new Date(s.next).toISOString() }];
+  });
+}
+
 export function glance({ view, asset }: Game): Glance {
   const next = first(view.babies, Date.now()), own = [...new Map(view.own.map((o) => [o.of.id, o.of])).values()];
   return {
@@ -52,7 +62,8 @@ export function glance({ view, asset }: Game): Glance {
       next ? { label: "Nursery", text: `${next.name}: ${next.text}`, to: "/ark/nursery" } : { label: "Nursery", text: "Start a clock for an egg", to: "/ark/nursery" },
       own.length ? { label: "Your tames", text: `${view.own.length} of ${own.length} ${own.length === 1 ? "kind" : "kinds"}`, to: "/ark/tames" } : { label: "Guardians and artifacts", text: `${done(view)} of ${goals(view).length}`, to: "/ark/guardians" },
     ],
-    dates: view.babies.filter((b) => b.grown > Date.now()).slice(0, 2).map((b) => ({ name: b.name || b.of.name, verb: "is grown up", at: new Date(b.grown).toISOString(), to: "/ark/nursery" })),
+    dates: view.babies.filter((b) => b.grown > Date.now() + DAY).slice(0, 2).map((b) => ({ name: b.name || b.of.name, verb: "is grown up", at: new Date(b.grown).toISOString(), to: "/ark/nursery" })),
+    today: soon(view.babies, Date.now()),
     updates: view.news.slice(0, 3).map((n) => ({ id: n.id, title: n.title, at: n.at, to: n.url, added: n.added.map((text) => ({ text })) })),
   };
 }

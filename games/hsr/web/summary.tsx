@@ -45,8 +45,16 @@ export function Summary({ game }: { game: Game }): JSX.Element {
 
 export function glance({ view }: Game): Glance {
   const all = [...view.characters.values()], own = [...imported(view), ...all.filter((c) => c.owned)];
-  return pullGlance(view, {
+  const card = pullGlance(view, {
     base: "/hsr", now: "Warping now", crew: [...own, ...all].map((c) => c.id), portrait: (id) => image("preview", id),
     farm: plan(view).stops[0]?.places[0],
+    every: {
+      day: [{ id: "daily", name: "Daily Training", note: "500 activity points", to: "/hsr/farm" }],
+      week: view.activities.some((a) => a.kind === "echo") ? [{ id: "echo", name: "Echo of War", note: "Three with rewards a week", to: "/hsr/upgrades" }] : [],
+    },
   });
+  // Endgame, in the last week of a cycle. The dates are kept in the server's own time.
+  const offset = (view.news?.serverOffset ?? 1) * 3_600_000, now = Date.now();
+  const modes = view.activities.flatMap((a) => (a.kind === "endgame" && a.to ? [{ ...a, end: Date.parse(a.to) - offset }] : [])).filter((a) => a.end > now && a.end - now < 7 * 86_400_000);
+  return { ...card, today: [...card.today ?? [], ...modes.map((m) => ({ id: m.id, name: m.name, note: "Last week of this cycle", to: "/hsr/teams", until: new Date(m.end).toISOString(), routine: true }))] };
 }

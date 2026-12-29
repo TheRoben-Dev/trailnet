@@ -133,6 +133,8 @@ A module that fails to load, sync, build or draw is reported and switched off on
   use its artwork from Steam: name `steam_news.cover(app)` in `assets`, as `games/rdr2/server` does, and set `focus` to the part to keep. Never commit one.
 - `lines`: the most useful thing now comes first, such as where to farm or what's in the shop. The card shows two.
 - `dates`: what ends or leaves, for Coming up.
+- `today`: what to do now, for Today. Mark what everybody does again and again as `routine`, with `until` for when it starts over: `games/shared/web/resets.ts`
+  counts the days and weeks. Leave `routine` out for what's the player's own. Check the reset times against the game, and don't repeat anything from `dates`.
 - `updates`: what was added to the game, for the feed. Each has a date, a link and a few short lines. Leave out what sells something. `pullGlance` in
   `games/shared/web/glance.ts` makes it from a game's version notes, and `trailnet_shared.steam_news` reads a game's announcements on Steam.
 

@@ -6,7 +6,7 @@ import { Pixels, title } from "./parts";
 import { headline } from "./today-page";
 import { todos } from "./todos";
 import type { Game } from "./types";
-import { nextBundle } from "./view";
+import { nextBundle, NOW } from "./view";
 
 export function Summary({ game }: { game: Game }): JSX.Element {
   const { view } = game, { now } = view, first = todos(view)[0], bundle = nextBundle(view.rooms), missing = bundle?.slots.find((s) => !s.got);
@@ -20,16 +20,18 @@ export function Summary({ game }: { game: Game }): JSX.Element {
   );
 }
 
-export function glance({ view, asset }: Game): Glance {
-  const first = todos(view)[0], bundle = nextBundle(view.rooms), missing = bundle?.slots.find((s) => !s.got);
+export function glance({ view, asset, facts }: Game): Glance {
+  const list = todos(view), first = list[0], bundle = nextBundle(view.rooms), missing = bundle?.slots.find((s) => !s.got);
   return {
-    pictures: [asset("cover.jpg")!], focus: "50% 40%",
+    pictures: [asset("cover.jpg")!], focus: "0% 80%",
     lines: [
       { label: `${title(view.now.season)} ${view.now.day}, year ${view.now.year}`, text: first?.title ?? (headline(view) || "Set the day and see what's on"), to: "/stardew/today" },
       bundle && missing ? { label: `${bundle.name} bundle`, text: `${bundle.need - bundle.have} to go, such as ${missing.name.toLowerCase()}`, to: "/stardew/bundles" } : { label: "Your farm", text: view.farm ? `${Math.floor(view.percent)}% of perfection` : "Load your save to fill everything in", to: view.farm ? "/stardew/perfection" : "/stardew/sync" },
     ],
     // The valley has a calendar of its own, and none of its dates are ours.
     dates: [],
+    // Only for whoever has said which day it is. Everybody else is on the first of spring.
+    today: facts[NOW.day] === undefined ? [] : list.slice(0, 2).map((t) => ({ id: t.key, name: t.title, note: `${title(view.now.season)} ${view.now.day}`, to: t.to })),
     updates: view.news.slice(0, 3).map((n) => ({ id: n.id, title: n.title, at: n.at, to: n.url, added: n.added.map((text) => ({ text })) })),
   };
 }

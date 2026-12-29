@@ -48,5 +48,6 @@ export function glance({ view }: Game): Glance {
   return pullGlance(view, {
     base: "/zzz", now: "Channels now", crew: [...own, ...all].map((c) => c.id), portrait: (id) => image("card", id),
     farm: plan(view).stops[0]?.stage.name,
+    every: { day: [{ id: "daily", name: "Daily errands", to: "/zzz/farm" }], week: [{ id: "ridu", name: "Ridu Weekly", to: "/zzz/farm" }] },
   });
 }

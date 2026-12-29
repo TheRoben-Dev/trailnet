@@ -154,6 +154,13 @@ export interface Update {
   id: string; title: string; at: string; /** A page of ours, or an https address elsewhere. */ to: string;
   added: { label?: string; text: string }[];
 }
+/** Something to do now, for Today on the start page. */
+export interface Todo {
+  /** The same every time it comes back. */ id: string; name: string; note?: string; to: string;
+  /** When it starts over, leaves or happens. */ until?: string;
+  /** What everybody who plays has to do again, such as a daily. It can be ticked off until `until`, and shows for the games somebody plays. */
+  routine?: boolean;
+}
 /** What a game says on the start page. Every game's card has the same shape, so a module gives content and no markup. */
 export interface Glance {
   /** The card shows the first three that load, side by side, and one alone fills the width. Only what the player may see. */
@@ -161,8 +168,11 @@ export interface Glance {
   /** The part to keep when a picture is cut to size, as in CSS `object-position`. */ focus?: string;
   /** What's worth knowing now, the most useful first. The card shows two, and fills up with its own. */
   lines: { label: string; text: string; to: string }[];
+  /** What ends or comes, for Coming up. Something that's in `today` isn't here too. */
   dates: Dated[];
   updates: Update[];
+  /** What to do today, only what the player may see. */
+  today?: Todo[];
 }
 
 /** The web half of a game module. `view` is the only place that sees unredacted data. */
