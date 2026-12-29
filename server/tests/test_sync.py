@@ -92,6 +92,15 @@ def test_the_data_does_not_wait_for_the_images(config: Config, monkeypatch: pyte
     assert ready == [True]
 
 
+def test_data_from_before_everything_was_packed_gets_its_packed_copy(config: Config) -> None:
+    assert publish(config)
+    root = published_root(config.data) / "lanternfall"
+    packed = root / read_json(published_root(config.data) / "index.json")["games"]["lanternfall"]["version"] / "guides.json.gz"
+    packed.unlink()
+    assert publish(config)
+    assert gzip.decompress(packed.read_bytes()) == packed.with_suffix("").read_bytes()
+
+
 def test_a_source_that_was_never_tried_has_not_failed(config: Config) -> None:
     assert publish(config, [with_source(config, [])])
     [source] = read_json(published_root(config.data) / "index.json")["games"]["lanternfall"]["sources"]

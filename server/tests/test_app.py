@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import time
 from collections.abc import Iterator
 from dataclasses import replace
@@ -94,6 +95,21 @@ def test_large_texts_are_sent_packed(client: TestClient, accept: str, encoding: 
     reply = client.get(f"/data/lanternfall/{version}/texts.json", headers={"Accept-Encoding": accept})
     assert reply.headers.get("content-encoding") == encoding and reply.headers["vary"] == "Accept-Encoding"
     assert len(reply.json()) == 3
+
+
+@pytest.mark.parametrize(("accept", "encoding"), [("gzip, br", "gzip"), ("identity", None)])
+def test_the_app_and_its_data_are_sent_packed(client: TestClient, config: Config, accept: str, encoding: str | None) -> None:
+    script = config.static / "assets/app-1.js"
+    script.write_text("let first;")
+    version = client.get("/data/index.json").json()["games"]["lanternfall"]["version"]
+    for path, kind in [("/", "text/html"), ("/assets/app-1.js", "text/javascript"), (f"/data/lanternfall/{version}/guides.json", "application/json")]:
+        reply = client.get(path, headers={"Accept-Encoding": accept})
+        assert reply.headers.get("content-encoding") == encoding and reply.headers["vary"] == "Accept-Encoding"
+        assert reply.headers["content-type"].startswith(kind)
+    # A changed file is never answered from memory.
+    script.write_text("let second;")
+    os.utime(script, (1, 1))
+    assert client.get("/assets/app-1.js", headers={"Accept-Encoding": accept}).text == "let second;"
 
 
 def test_pages_carry_the_security_headers(client: TestClient) -> None:

@@ -76,3 +76,20 @@ test("the app starts and keeps edits without a server", async ({ page }) => {
   await page.goto(`${ORIGIN}/hsr/warps`);
   await expect(page.locator(".chance")).toBeVisible();
 });
+
+test("fonts for rarer letters are fetched when a page needs one, and then work offline", async ({ page, context }) => {
+  await page.goto(ORIGIN);
+  await controlled(page);
+  const fonts = (): Promise<string[]> => page.evaluate(async () => {
+    const name = (await caches.keys()).find((n) => n.startsWith("trailnet-app-"))!;
+    return (await (await caches.open(name)).keys()).map((r) => new URL(r.url).pathname).filter((f) => f.endsWith(".woff2"));
+  });
+  const before = await fonts();
+  expect(before.length).toBeGreaterThan(0);
+  expect(before.filter((f) => !/-latin-(?!ext-)/.test(f))).toEqual([]);
+  await page.evaluate(async () => { await document.fonts.load("1rem 'Figtree Variable'", "ő"); });
+  await expect.poll(async () => (await fonts()).filter((f) => f.includes("figtree-latin-ext")).length).toBe(1);
+  await context.setOffline(true);
+  await page.reload();
+  expect(await page.evaluate(async () => (await document.fonts.load("1rem 'Figtree Variable'", "ő")).length)).toBe(1);
+});

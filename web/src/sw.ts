@@ -1,5 +1,5 @@
 // Offline support. Each app version has its own cache with every file it needs, so a page never mixes
-// files from two versions. Game data is cached separately and survives app updates.
+// files from two versions. Only fonts for rarer letters are added later, when a page first uses one. Game data is cached separately and survives app updates.
 declare const __FILES__: string[];
 declare const __BUILD__: string;
 
@@ -57,6 +57,8 @@ sw.addEventListener("fetch", (event) => {
     event.respondWith(permanent(event.request, IMAGES));
   } else if (url.pathname.startsWith("/data/")) {
     event.respondWith(permanent(event.request, DATA));
+  } else if (url.pathname.startsWith("/assets/")) {
+    event.respondWith(permanent(event.request, APP));
   } else {
     const key = event.request.mode === "navigate" ? "/" : url.pathname;
     event.respondWith(caches.open(APP).then(async (c) => (await c.match(key)) ?? fetch(event.request)));

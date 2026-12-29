@@ -30,7 +30,7 @@ the same account signs in there again.
 ## Offline
 
 Once opened, the app has its own files, the published game data and your profile on the device. Character
-images are kept as you see them. An account import needs a connection, and the last one stays.
+images are kept as you see them, and so are fonts for letters beyond Western European ones. An account import needs a connection, and the last one stays.
 
 A new app version is fetched in the background and taken into use when nothing is being typed and you move to
 another page.

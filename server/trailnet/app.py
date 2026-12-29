@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import gzip
 import logging
+import mimetypes
 import re
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
-from functools import partial
+from functools import lru_cache, partial
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -114,6 +116,22 @@ async def body(request: Request) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise HTTPException(400, "invalid_json")
     return value
+
+
+@lru_cache(maxsize=128)
+def squeezed(path: Path, _changed: int) -> bytes:
+    return gzip.compress(path.read_bytes(), mtime=0)
+
+
+async def app_file(request: Request, path: Path, headers: dict[str, str]) -> Response:
+    """A file of the app itself, compressed when that helps. There are few of them, so the results stay in memory."""
+    if path.suffix not in {".html", ".js", ".css", ".svg", ".webmanifest"}:
+        return FileResponse(path, headers=headers)
+    headers = {**headers, "Vary": "Accept-Encoding"}
+    if "gzip" not in request.headers.get("accept-encoding", ""):
+        return FileResponse(path, headers=headers)
+    small = await asyncio.to_thread(squeezed, path, path.stat().st_mtime_ns)
+    return Response(small, headers={**headers, "Content-Encoding": "gzip"}, media_type=mimetypes.guess_type(path)[0])
 
 
 class Accounts:
@@ -502,10 +520,10 @@ def create_app(config: Config | None = None) -> Starlette:
         if root in path.parents and path.is_file():
             hashed = path.parent == root / "assets"
             headers = {"Cache-Control": IMMUTABLE if hashed else "no-cache"}
-            return FileResponse(path, headers=headers)
+            return await app_file(request, path, headers)
         if request.url.path.startswith(("/api/", "/assets/", "/data/")) or not (root / "index.html").is_file():
             return problem("not_found", 404)
-        return FileResponse(root / "index.html", headers={"Cache-Control": "no-cache"})
+        return await app_file(request, root / "index.html", {"Cache-Control": "no-cache"})
 
     async def on_http_error(_: Request, error: Exception) -> Response:
         assert isinstance(error, HTTPException)

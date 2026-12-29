@@ -243,7 +243,7 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
             done: dict[str, Any] = {"version": version, "files": sorted(files), "publishedAt": now_iso(), "error": None}
             if texts is not None:
                 stand = "t" + hashlib.sha256(texts).hexdigest()[:15]
-                _write(root / game.id / stand, {TEXTS: texts}, packed=True)
+                _write(root / game.id / stand, {TEXTS: texts})
                 done[TEXTS] = stand
             _write(root / game.id / version, files)
             entry = done
@@ -261,13 +261,12 @@ def publish(config: Config, games: list[Game] | None = None) -> bool:
     return healthy
 
 
-def _write(target: Path, files: dict[str, bytes], packed: bool = False) -> None:
-    if (target / ".complete").exists():
+def _write(target: Path, files: dict[str, bytes]) -> None:
+    if (target / ".complete").exists() and all((target / f"{name}.json.gz").exists() for name in files):
         return
     for name, body in files.items():
         write_bytes(target / f"{name}.json", body)
-        if packed:
-            write_bytes(target / f"{name}.json.gz", gzip.compress(body, mtime=0))
+        write_bytes(target / f"{name}.json.gz", gzip.compress(body, mtime=0))
     write_bytes(target / ".complete", b"")
 
 
