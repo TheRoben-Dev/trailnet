@@ -25,6 +25,7 @@ async function demo(request: APIRequestContext): Promise<Record<string, Facts>> 
     },
     zzz: { ...all(zzz.progress), ...packZzz(zenless), ...own(zenless.characters.map((c) => c.id)) },
     rdr2: all(rdr2.progress), warframe: all(warframe.progress),
+    core: { "pin/hsr": 1, "pin/warframe": 2, "pin/zzz": 3 },
   };
 }
 
@@ -64,7 +65,7 @@ async function shoot(page: Page, from?: string, height = 800, path?: string): Pr
 }
 
 for (const [name, path, from, height] of [
-  ["start", "/", ".games", 1700],
+  ["start", "/", ".to-do", 1700],
   ["build-check", "/hsr/check/1308", ".report", 1000], ["farm-next", "/hsr/farm"], ["teams", "/hsr/teams", ".team-title"],
   ["pull-calculator", "/hsr/warps", ".warp"], ["zenless", "/zzz/check/1191", ".report"],
 ] as const) {

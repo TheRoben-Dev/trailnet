@@ -43,7 +43,7 @@ export function Shell(): JSX.Element {
   const [, id, section, ...params] = path.split("/").map(decodeURIComponent);
   const out = app.store.access === "out";
   const game = out ? undefined : app.games.find((g) => g.manifest.id === id);
-  const theme = game?.manifest;
+  const theme = game?.manifest, Backdrop = game?.module.Backdrop;
   // On the root, so that the page behind the shell and everything above it follow the game too.
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -56,7 +56,7 @@ export function Shell(): JSX.Element {
   return (
     <div class="shell">
       <a class="skip" href="#main">Skip to content</a>
-      <Scene />
+      <Scene>{Backdrop && <Backdrop />}</Scene>
       <header class="top">
         <A to="/" class="brand"><img src="/logo.svg" alt="" width="32" height="40" />TrailNet</A>
         {!out && <><button type="button" class="search-open" onClick={() => setSearching(true)}>

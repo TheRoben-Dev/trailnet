@@ -187,6 +187,8 @@ export interface GameModule<V = unknown> {
   reminders?: { key: string; label: string; about: string }[];
   /** Lets the player mark single things to be reminded of. Shown below those. */
   Marks?: ComponentType<{ game: GameContext<V> }>;
+  /** Moving line art in the light behind every page of the game. Decoration only, and has to look finished standing still. */
+  Backdrop?: ComponentType;
   /** The module's part of the game's home screen. */
   Summary?: ComponentType<{ game: GameContext<V> }>;
   /** The module's part of the start page. */

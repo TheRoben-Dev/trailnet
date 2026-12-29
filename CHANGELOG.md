@@ -4,13 +4,18 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
 
 ## Unreleased
 
+- A smaller download: fonts for rarer letters are fetched only when a page needs one, and the server compresses the app and the games' data.
+
+## 0.14.0 (2026-12-29)
+
 - Pin the games you play most to the top of the start page, with the pin on each card. They stay in the order you pinned them, on all your devices, and the other games become
   a short list below.
 - Today, at the top of the start page: the dailies and weeklies of the games you've pinned, to tick off until they start over, and what's yours, such as an egg
   about to hatch in ARK, something from your wishlist in the Fortnite shop or a birthday in Stardew Valley.
 - Choose games on the start page hides the ones you don't play. They wait under More games, and their progress stays. The same place picks the games in What's
   new, instead of a row of buttons.
-- A smaller download: fonts for rarer letters are fetched only when a page needs one, and the server compresses the app and the games' data.
+- Star Rail's pages have a moving background: planets and moons travel slowly along the gold orbits. It rests when you scroll past it, and stands still if your
+  device is set to reduce motion.
 - Server: Starlette 1.11, which closes the security advisories against the version before it.
 - Game data: when a source is briefly overloaded or broken, the sync tries again before it reports a problem.
 - A video shows that it's loading, on a dark screen, instead of a white box while YouTube takes its time.

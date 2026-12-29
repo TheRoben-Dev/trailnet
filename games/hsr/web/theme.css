@@ -17,9 +17,15 @@
     --parchment: linear-gradient(115deg, oklch(0.88 0.06 86), oklch(0.8 0.075 80));
     --ink: oklch(0.21 0.035 262);
 
-    .scene { height: 62rem; --a: oklch(0.31 0.09 264); --b: oklch(0.31 0.08 245); --c: oklch(0.32 0.07 228); --d: oklch(0.25 0.06 272);
-      &::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -3rem; translate: -50%; width: max(100rem, 100%); aspect-ratio: 16 / 11; background: var(--leaf); opacity: .62;
-        mask: url("./orbits.svg") 0 0 / 100% 100% no-repeat, linear-gradient(black 55%, transparent 96%); mask-composite: intersect; } }
+    .scene { height: 62rem; --a: oklch(0.31 0.09 264); --b: oklch(0.31 0.08 245); --c: oklch(0.32 0.07 228); --d: oklch(0.25 0.06 272); }
+    /* The lines stand still. What rides on them is in sky.tsx, and moves. One unit is a unit of rings.svg,
+       and the width is a round number so that it falls on whole pixels and bodies stay exactly on their lines. */
+    .sky { --unit: calc(100cqw / 1600); position: absolute; z-index: 1; left: 50%; top: -3rem; translate: -50%; width: max(1600px, round(up, 100%, 400px)); aspect-ratio: 16 / 11; container-type: inline-size; color: oklch(0.86 0.08 82); opacity: .66; mask: linear-gradient(black 55%, transparent 96%);
+      &::before { content: ""; position: absolute; inset: 0; background: var(--leaf); mask: url("./rings.svg") 0 0 / 100% 100% no-repeat; }
+      b { position: absolute; left: calc(var(--x) * var(--unit)); top: calc(var(--y) * var(--unit)); width: 0; height: 0; rotate: var(--at); }
+      svg { position: absolute; left: calc(var(--left) * var(--unit)); top: calc(var(--top) * var(--unit)); width: calc(var(--wide) * var(--unit)); height: calc(var(--high) * var(--unit)); }
+      .gap { fill: oklch(0.2 0.045 262); } }
+    @media (prefers-reduced-motion: no-preference) { .sky b { animation: orbit var(--lap) linear infinite var(--way); } }
     /* The straight lines of a horoscope stay behind the page while it scrolls. */
     body::before { content: ""; position: fixed; z-index: -1; inset: 0; background: var(--gold); mask: url("./aspects.svg") 50% 50% / cover no-repeat; opacity: .13; pointer-events: none; }
 
@@ -65,7 +71,7 @@
     .tabs { border-color: color-mix(in oklab, var(--gold) 60%, transparent); &:has([aria-current])::before { background: var(--parchment); } [aria-current] { color: var(--ink); } }
     @media (width > 48rem) { .tabs { border-radius: var(--round); :is(a, .more), &::before { border-radius: var(--round-s); } } }
     @media (width <= 48rem) {
-      .scene::before { width: 50rem; left: auto; right: -15rem; top: -7.8rem; translate: none; opacity: .7; mask-image: url("./orbits.svg"), linear-gradient(black 45%, transparent 72%); }
+      .sky { width: 800px; left: auto; right: -15rem; top: -7.8rem; translate: none; opacity: .74; mask-image: linear-gradient(black 45%, transparent 72%); }
       .total .ring { margin: 1.7rem 1.4rem 1.5rem; }
       :is(.sheet-head, .report-head)::before { mask-image: url("./orbits.svg"), linear-gradient(black 35%, transparent 65%); mask-position: 78% -3.5rem, 0 0; mask-size: 62rem auto, auto; mask-composite: intersect; }
       .tabs:not(.sub) { border-top: 1px solid var(--gold); border-radius: 0;
