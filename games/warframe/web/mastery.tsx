@@ -8,6 +8,7 @@ import { Picture, source } from "./parts";
 import type { Game, Item, System, View } from "./types";
 import { OFFICIAL, ownKey, rankName, skillKey, spotKey } from "./view";
 import { slug } from "./drops";
+import { routines } from "./routines";
 
 const CHART = "chart", SKILLS = "intrinsics";
 const count = (n: number): string => n.toLocaleString("en");
@@ -180,7 +181,7 @@ export function Summary({ game }: { game: Game }): JSX.Element {
   );
 }
 
-export function glance({ view, facts }: Game): Glance {
+export function glance({ view, facts, see }: Game): Glance {
   const { rank, next, points, groups } = view, near = groups.flatMap((g) => g.items).filter((i) => !i.done && i.have > 0).sort((a, b) => b.have / b.cap - a.have / a.cap)[0];
   return {
     pictures: ["/data/assets/warframe/cover.jpg"], focus: "46% 0%",
@@ -188,7 +189,7 @@ export function glance({ view, facts }: Game): Glance {
       points === 0 && facts[OFFICIAL] === undefined ? { label: "Mastery", text: "Bring in your ranks", to: "/warframe/sync" } : { label: rankName(rank), text: `${count(next - points)} to the next`, to: "/warframe/mastery" },
       near ? { label: "Furthest along", text: `${near.name}, rank ${near.have} of ${near.cap}`, to: `/warframe/mastery/${near.id}` } : { label: "Right now", text: "Fissures, Sortie and Baro", to: "/warframe/fissures" },
     ],
-    dates: [],
+    ...routines(Date.now(), see("q18")),
     updates: view.news.slice(0, 2).map((n) => ({
       id: n.id, title: n.title, at: n.at, to: n.url,
       added: [...(n.added.length > 0 ? [{ text: n.added.join(", ") }] : []), ...(n.hidden > 0 ? [{ text: `${n.added.length > 0 ? "And " : ""}${n.hidden} ${n.hidden === 1 ? "thing" : "things"} beyond your trail` }] : [])],
