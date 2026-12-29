@@ -23,9 +23,10 @@ phone and computer, and it keeps working when you're offline.
 
 ## All your games on one page
 
-What to do next in each game, what ends soon, and what the latest updates added. You pick which games are in the feed.
+Today's dailies and weeklies to tick off, what to do next in each game, what ends soon, and what the latest updates added. Pin the games you
+play most, and hide the ones you don't.
 
-<img src="docs/images/start.jpg" alt="The start page: a card with a picture for each game, and a feed beside them with what was added in the latest updates.">
+<img src="docs/images/start.jpg" alt="The start page: a list of what to do today, a card with a picture for each pinned game, a short list of the others, and a feed with what the latest updates added.">
 
 ## See what holds a character back
 

@@ -2,7 +2,7 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.14.0 (2026-12-29)
 
 - Pin the games you play most to the top of the start page, with the pin on each card. They stay in the order you pinned them, on all your devices, and the other games become
   a short list below.
