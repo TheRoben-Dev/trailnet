@@ -2,6 +2,10 @@
 
 All notable changes to TrailNet. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- A smaller download: fonts for rarer letters are fetched only when a page needs one, and the server compresses the app and the games' data.
+
 ## 0.14.0 (2026-12-29)
 
 - Pin the games you play most to the top of the start page, with the pin on each card. They stay in the order you pinned them, on all your devices, and the other games become

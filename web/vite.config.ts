@@ -29,6 +29,9 @@ function games(): Plugin {
   };
 }
 
+/** Font files for letters beyond basic Latin and Western European. Few pages need one, so it's saved the first time it's used. */
+const extraLetters = (file: string): boolean => file.endsWith(".woff2") && !/-latin-(?!ext-)/.test(file);
+
 /** Builds the service worker last, with the exact list of files this version consists of. */
 function serviceWorker(): Plugin {
   let files: string[] = [];
@@ -40,7 +43,7 @@ function serviceWorker(): Plugin {
     },
     async closeBundle() {
       const pub = readdirSync(resolve(here, "public"));
-      const list = [...new Set([...files, ...pub])].filter((f) => f !== "index.html" && !f.endsWith(".woff")).sort();
+      const list = [...new Set([...files, ...pub])].filter((f) => f !== "index.html" && !f.endsWith(".woff") && !extraLetters(f)).sort();
       const hash = createHash("sha256");
       for (const f of ["index.html", ...list]) hash.update(f).update(readFileSync(resolve(dist, f)));
       await build({
