@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { finished, published } from "../tests/data";
 import { madeUpSave } from "../tests/nms-save";
 import { madeUpSkyrimSave } from "../tests/skyrim-save";
@@ -1137,4 +1137,24 @@ test("Skyrim: a save shows how far each achievement is, and never leaves the bro
   await page.getByRole("button", { name: "Forget it" }).click();
   await expect(page.locator(".sky-counts")).toHaveCount(0);
   expect(sent.join()).not.toMatch(/Private Number|TESV/);
+});
+
+test("a game's moving background rests when it's out of sight, and stands still on request", async ({ browser, request }) => {
+  const p = await profile(request, "Stargazer", { hsr: { ...MIDWAY } });
+  const running = (page: Page): Promise<number> => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && (a.effect as KeyframeEffect).target?.closest(".scene")).length);
+  const context = await browser.newContext({ viewport: { width: 402, height: 760 } }), page = await openAs(context, p, "/hsr/characters");
+  await expect(page.locator(".sky b").first()).toBeAttached();
+  await expect.poll(() => running(page)).toBeGreaterThan(20);
+  await page.evaluate(() => { document.body.style.minHeight = "400vh"; scrollTo(0, 2400); });
+  await expect.poll(() => running(page)).toBe(0);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(() => running(page)).toBeGreaterThan(20);
+  await context.close();
+
+  const still = await browser.newContext({ viewport: { width: 402, height: 760 }, reducedMotion: "reduce" }), other = await openAs(still, p, "/hsr/characters");
+  await expect(other.locator(".sky b").first()).toBeAttached();
+  expect(await running(other)).toBe(0);
+  await other.goto("/");
+  await expect(other.locator(".sky")).toHaveCount(0);
+  await still.close();
 });

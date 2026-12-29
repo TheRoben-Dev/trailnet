@@ -10,6 +10,8 @@ All notable changes to TrailNet. Versions follow [semantic versioning](https://s
   about to hatch in ARK, something from your wishlist in the Fortnite shop or a birthday in Stardew Valley.
 - Choose games on the start page hides the ones you don't play. They wait under More games, and their progress stays. The same place picks the games in What's
   new, instead of a row of buttons.
+- Star Rail's pages have a moving background: planets and moons travel slowly along the gold orbits. It rests when you scroll past it, and stands still if your
+  device is set to reduce motion.
 - Server: Starlette 1.11, which closes the security advisories against the version before it.
 - Game data: when a source is briefly overloaded or broken, the sync tries again before it reports a problem.
 - A video shows that it's loading, on a dark screen, instead of a white box while YouTube takes its time.

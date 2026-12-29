@@ -4,6 +4,7 @@ import { FarmPage } from "./farming";
 import { GearPage } from "./gear";
 import { Marks, NewsPage, PlannerPage, WarpPage } from "./pulls";
 import { OwnedPicker, Roster } from "./roster";
+import { Sky } from "./sky";
 import { glance, Summary } from "./summary";
 import { TeamsPage } from "./teams-page";
 import { UpgradePage } from "./upgrades";
@@ -43,6 +44,7 @@ export default defineGame<View>({
     { key: "endgame", label: "Endgame resets", about: "Memory of Chaos, Pure Fiction and Apocalyptic Shadow, once you've unlocked them." },
   ],
   Marks,
+  Backdrop: Sky,
   Summary,
   glance,
   Setup: OwnedPicker,
